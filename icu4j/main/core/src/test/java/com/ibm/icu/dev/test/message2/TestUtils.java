@@ -12,7 +12,10 @@ import com.ibm.icu.message2.MFFunctionRegistry;
 import com.ibm.icu.message2.MessageFormatter;
 import com.ibm.icu.message2.MessageFormatter.BidiIsolation;
 import com.ibm.icu.message2.MessageFormatter.ErrorHandlingBehavior;
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -235,25 +238,15 @@ public class TestUtils {
         return unit.toString();
     }
 
-    static Reader jsonReader(boolean isCldrTest, String jsonFileName)
-            throws URISyntaxException, IOException {
-        Path json = getTestFile(TestUtils.class, isCldrTest, jsonFileName);
-        return Files.newBufferedReader(json, StandardCharsets.UTF_8);
+    static Reader jsonReader(boolean isCldrTest, String jsonFileName) {
+        if (isCldrTest) {
+            jsonFileName = "/com/ibm/icu/dev/data/cldr/messageFormat/tests/" + jsonFileName;
+        }
+        return jsonReader(jsonFileName);
     }
 
-    private static Path getTestFile(Class<?> cls, boolean isCldrTest, String fileName)
-            throws URISyntaxException, IOException {
-        Path filePath;
-        if (isCldrTest) {
-            URI getPath = cls.getClassLoader().getResource(".").toURI();
-            filePath = Paths.get(getPath).resolve("com/ibm/icu/dev/data/cldr/messageFormat/tests");
-        } else {
-            String packageName = cls.getPackage().getName().replace('.', '/');
-            URI getPath = cls.getClassLoader().getResource(packageName).toURI();
-            filePath = Paths.get(getPath);
-        }
-
-        Path json = Paths.get(fileName);
-        return filePath.resolve(json);
+    static Reader jsonReader(String jsonFileName) {
+        InputStream json = TestUtils.class.getResourceAsStream(jsonFileName);
+        return new BufferedReader(new InputStreamReader(json, StandardCharsets.UTF_8));
     }
 }
