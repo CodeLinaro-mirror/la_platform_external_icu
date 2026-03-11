@@ -75,7 +75,9 @@ public class ICUResourceBundle extends UResourceBundle {
     }
 
     WholeBundle wholeBundle;
-    private ICUResourceBundle container;
+    private final ICUResourceBundle container;
+    // Android patch: Cache resDepth to reduce the compiled code size.
+    private final int resDepth;
 
     /** Loader for bundle instances, for caching. */
     private abstract static class Loader {
@@ -1194,8 +1196,9 @@ public class ICUResourceBundle extends UResourceBundle {
         }
     }
 
+    // Android patch: Cache resDepth to reduce the compiled code size.
     private int getResDepth() {
-        return (container == null) ? 0 : container.getResDepth() + 1;
+        return resDepth;
     }
 
     /**
@@ -1755,6 +1758,9 @@ public class ICUResourceBundle extends UResourceBundle {
     /** Constructor for the root table of a bundle. */
     protected ICUResourceBundle(WholeBundle wholeBundle) {
         this.wholeBundle = wholeBundle;
+        this.container = null;
+        // Android patch: Cache resDepth to reduce the compiled code size.
+        this.resDepth = 0;
     }
 
     // constructor for inner classes
@@ -1762,6 +1768,8 @@ public class ICUResourceBundle extends UResourceBundle {
         this.key = key;
         wholeBundle = container.wholeBundle;
         this.container = container;
+        // Android patch: Cache resDepth to reduce the compiled code size.
+        this.resDepth = container.resDepth + 1;
         parent = container.parent;
     }
 
