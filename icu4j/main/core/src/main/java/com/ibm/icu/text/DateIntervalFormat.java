@@ -1196,7 +1196,6 @@ public class DateIntervalFormat extends UFormat implements Cloneable {
      * @param parse_pos The position to start parsing at. Since no parsing is supported, upon return
      *     this param is unchanged.
      * @return A newly created {@code Formattable} object, or NULL on failure.
-     * @internal
      * @deprecated This API is ICU internal only.
      */
     @Override
