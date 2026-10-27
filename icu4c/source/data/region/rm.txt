@@ -15,7 +15,7 @@ rm{
         017{"Africa Centrala"}
         018{"Africa Meridiunala"}
         019{"America"}
-        021{"America dal nord"}
+        021{"America Settentriunala"}
         029{"Caribica"}
         030{"Asia da l’Ost"}
         034{"Asia dal Sid"}
@@ -112,7 +112,7 @@ rm{
         EZ{"zona da l’euro"}
         FI{"Finlanda"}
         FJ{"Fidschi"}
-        FK{"Inslas Falkland (Inslas Malvinas)"}
+        FK{"Inslas Falkland"}
         FM{"Micronesia"}
         FO{"Inslas Feroe"}
         FR{"Frantscha"}
@@ -135,7 +135,7 @@ rm{
         GU{"Guam"}
         GW{"Guinea-Bissau"}
         GY{"Guyana"}
-        HK{"Hongkong"}
+        HK{"Regiun d’administraziun speziala Hongkong, China"}
         HM{"Inslas da Heard e McDonald"}
         HN{"Honduras"}
         HR{"Croazia"}
@@ -189,7 +189,7 @@ rm{
         ML{"Mali"}
         MM{"Myanmar (Burma)"}
         MN{"Mongolia"}
-        MO{"Macao"}
+        MO{"Regiun d’administraziun speziala Macao, China"}
         MP{"Inslas Mariannas dal Nord"}
         MQ{"Martinica"}
         MR{"Mauretania"}
@@ -224,7 +224,7 @@ rm{
         PM{"Saint Pierre e Miquelon"}
         PN{"Pitcairn"}
         PR{"Puerto Rico"}
-        PS{"Palestina"}
+        PS{"Territori Palestinais"}
         PT{"Portugal"}
         PW{"Palau"}
         PY{"Paraguai"}
@@ -304,6 +304,9 @@ rm{
     }
     Countries%short{
         GB{"GB"}
+        HK{"Hongkong"}
+        MO{"Macao"}
+        PS{"Palestina"}
         US{"USA"}
     }
     Countries%variant{
@@ -311,6 +314,7 @@ rm{
         CG{"Republica dal Congo"}
         CI{"Côte d’Ivoire"}
         CZ{"Republica Tscheca"}
+        FK{"Inslas Falkland (Inslas Malvinas)"}
         NZ{"Aotearoa (Nova Zelanda)"}
         SZ{"Swasiland"}
         TL{"Timor-Leste"}

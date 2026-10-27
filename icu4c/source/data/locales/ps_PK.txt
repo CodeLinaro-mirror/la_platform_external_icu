@@ -8,15 +8,16 @@ ps_PK{
         "ط ظ ع غ ف ق ک ګگ ل م ن ڼ هة وؤ یےيېۍئ]"
     }
     calendar{
+        default{"gregorian"}
         gregorian{
             DateTimePatterns{
                 "h:mm:ss a zzzz",
                 "h:mm:ss a z",
                 "h:mm:ss a",
                 "h:mm a",
-                "EEEE د y د MMMM d",
-                "y MMMM d",
-                "y MMM d",
+                "EEEE d, MMMM, y",
+                "d MMMM y",
+                "d MMM y",
                 "y/M/d",
                 "{1} {0}",
                 "{1} {0}",

@@ -13,7 +13,6 @@ scn{
         014{"Àfrica livantina"}
         015{"Àfrica di tramuntana"}
         017{"Àfrica di menzu"}
-        018{"Àfrica di sciroccu"}
         019{"Mèrichi"}
         021{"Mèrica di tramuntana"}
         029{"Caràibbi"}
@@ -112,7 +111,7 @@ scn{
         EZ{"Zuna Euru"}
         FI{"Fillannia"}
         FJ{"Figi"}
-        FK{"Ìsuli Falkland (Ìsuli Marvini)"}
+        FK{"Ìsuli Falkland"}
         FM{"Micrunisia"}
         FO{"Ìsuli Faroe"}
         FR{"Franza"}
@@ -135,7 +134,7 @@ scn{
         GU{"Guam"}
         GW{"Guinìa-Bissau"}
         GY{"Guiana"}
-        HK{"Hong Kong"}
+        HK{"Hong Kong RAS dâ Cina"}
         HM{"Ìsuli Heard e McDonald"}
         HN{"Hunnuras"}
         HR{"Cruazzia"}
@@ -189,7 +188,7 @@ scn{
         ML{"Mali"}
         MM{"Myanmar (Birmania)"}
         MN{"Mungolia"}
-        MO{"Macau"}
+        MO{"Macau RAS dâ Cina"}
         MP{"Ìsuli Marianna di Tramuntana"}
         MQ{"Martinica"}
         MR{"Mauritania"}
@@ -224,7 +223,7 @@ scn{
         PM{"S. Pierre e Miquelon"}
         PN{"Ìsuli Pitcairn"}
         PR{"Portu Ricu"}
-        PS{"Palistina"}
+        PS{"Tirritori Palistinesi"}
         PT{"Purtugallu"}
         PW{"Palau"}
         PY{"Paraguay"}
@@ -304,12 +303,16 @@ scn{
     }
     Countries%short{
         GB{"RJ"}
+        HK{"Hong Kong"}
+        MO{"Macau"}
+        PS{"Palistina"}
         US{"SJ"}
     }
     Countries%variant{
         CD{"Congu (RDC)"}
         CG{"Congu (Ripùbblica)"}
         CZ{"Ripùbblica Ceca"}
+        FK{"Ìsuli Falkland (Ìsuli Marvini)"}
         NZ{"Aotearoa Nova Zilannia"}
         SZ{"Swazzilannia"}
         TL{"Timor di Livanti"}

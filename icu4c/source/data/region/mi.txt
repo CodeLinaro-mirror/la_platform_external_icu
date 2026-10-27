@@ -112,7 +112,7 @@ mi{
         EZ{"Te Rohe o Ūropi"}
         FI{"Whinarana"}
         FJ{"Whītī"}
-        FK{"Motu Whākana (Ira Māwina)"}
+        FK{"Motu Whākarangi"}
         FM{"Mekanēhia"}
         FO{"Motu Wharau"}
         FR{"Wīwī"}
@@ -135,7 +135,7 @@ mi{
         GU{"Kuama"}
         GW{"Kini-Pihao"}
         GY{"Kaiana"}
-        HK{"Hongipua"}
+        HK{"Hongipua Haina"}
         HM{"Ngā Moutere Heriti me Makitānara"}
         HN{"Honotura"}
         HR{"Koroātia"}
@@ -146,7 +146,7 @@ mi{
         IE{"Airani"}
         IL{"Iharaira"}
         IM{"Te Moutere Mana"}
-        IN{"Inia"}
+        IN{"Īnia"}
         IO{"Te Rohe o te Moana Īniana Piritihi"}
         IQ{"Irāka"}
         IR{"Irāna"}
@@ -189,7 +189,7 @@ mi{
         ML{"Māri"}
         MM{"Pēma"}
         MN{"Mongōria"}
-        MO{"Makau"}
+        MO{"Makau Haina"}
         MP{"Ngā Motu Mariana ki te Raki"}
         MQ{"Mātiniki"}
         MR{"Mauritānia"}
@@ -224,7 +224,7 @@ mi{
         PM{"Hato Piere & Mikerona"}
         PN{"Pitikeina"}
         PR{"Peta Riko"}
-        PS{"Parihitini"}
+        PS{"Ngā Rohe o Parihitini"}
         PT{"Potukara"}
         PW{"Pārau"}
         PY{"Parakai"}
@@ -302,10 +302,16 @@ mi{
     Countries%chagos{
         IO{"Te Rohe o te Moana Īnia Piritene"}
     }
+    Countries%short{
+        HK{"Hongipua"}
+        MO{"Makau"}
+        PS{"Parihitini"}
+    }
     Countries%variant{
         CD{"Kōngo"}
         CG{"Kōngo (Whenua Tūhake)"}
         CZ{"Te Whenua Tūhake o Tieke"}
+        FK{"Motu Whākana (Ira Māwina)"}
         SZ{"Warerangi"}
     }
 }

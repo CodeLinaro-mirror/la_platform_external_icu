@@ -89,7 +89,7 @@ yo{
         CR{"Kuusita Ríkà"}
         CU{"Kúbà"}
         CV{"Etíokun Kápé féndè"}
-        CW{"Curaçao"}
+        CW{"Kírósáwù"}
         CX{"Erékùsù Christmas"}
         CY{"Kúrúsì"}
         CZ{"Ṣẹ́ẹ́kì"}
@@ -135,7 +135,7 @@ yo{
         GU{"Guamu"}
         GW{"Gene-Busau"}
         GY{"Guyana"}
-        HK{"Hong Kong"}
+        HK{"Agbègbè Ìṣàkóso Ìṣúná Hong Kong Tí Ṣánà Ń Darí"}
         HM{"Erékùsù Heard àti Erékùsù McDonald"}
         HN{"Hondurasi"}
         HR{"Kòróátíà"}
@@ -189,7 +189,7 @@ yo{
         ML{"Mali"}
         MM{"Manamari"}
         MN{"Mogolia"}
-        MO{"Màkáò"}
+        MO{"Agbègbè Ìṣàkóso Pàtàkì Macao"}
         MP{"Etikun Guusu Mariana"}
         MQ{"Matinikuwi"}
         MR{"Maritania"}
@@ -224,7 +224,7 @@ yo{
         PM{"Pẹẹri ati mikuloni"}
         PN{"Pikarini"}
         PR{"Pọto Riko"}
-        PS{"Palẹsítínì"}
+        PS{"Agbègbè ara Palẹsítínì"}
         PT{"Pọ́túgà"}
         PW{"Paalu"}
         PY{"Paraguye"}
@@ -289,7 +289,7 @@ yo{
         VU{"Faniatu"}
         WF{"Wali ati futuna"}
         WS{"Samọ"}
-        XA{"ìsọ̀rọ̀sí irọ́"}
+        XA{"Ìsọ̀rọ̀sí irọ́"}
         XB{"Agbègbè irọ́"}
         XK{"Kòsófò"}
         YE{"Yemeni"}
@@ -304,6 +304,11 @@ yo{
     }
     Countries%chagos{
         IO{"Àkójọpọ̀ Àwọn Erékùṣù Ṣágòsì"}
+    }
+    Countries%short{
+        HK{"Hong Kong"}
+        MO{"Màkáò"}
+        PS{"Palẹsítínì"}
     }
     Countries%variant{
         CD{"Kóńgò (Tiwantiwa)"}
