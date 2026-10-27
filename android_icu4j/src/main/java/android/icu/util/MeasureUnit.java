@@ -54,9 +54,8 @@ public class MeasureUnit implements Serializable {
      * If type set to null, measureUnitImpl is in use instead of type and subType.
      * 
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected final String type;
 
@@ -65,17 +64,15 @@ public class MeasureUnit implements Serializable {
      * subType.
      * 
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected final String subType;
 
     /**
      * Used by new draft APIs in ICU 68.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private MeasureUnitImpl measureUnitImpl;
 
     /**
@@ -119,15 +116,11 @@ public class MeasureUnit implements Serializable {
 
         /**
          * SI prefix: quetta, 10^30.
-         *
-         * @hide Hide new API in Android temporarily
          */
         QUETTA(30, "quetta", 10),
 
         /**
          * SI prefix: ronna, 10^27.
-         *
-         * @hide Hide new API in Android temporarily
          */
         RONNA(27, "ronna", 10),
 
@@ -238,15 +231,11 @@ public class MeasureUnit implements Serializable {
 
         /**
          * SI prefix: ronto, 10^-27.
-         *
-         * @hide Hide new API in Android temporarily
          */
         RONTO(-27, "ronto", 10),
 
         /**
          * SI prefix: quecto, 10^-30.
-         *
-         * @hide Hide new API in Android temporarily
          */
         QUECTO(-30, "quecto", 10),
 
@@ -304,8 +293,8 @@ public class MeasureUnit implements Serializable {
          * Returns the identifier of the prefix.
          *
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public String getIdentifier() {
             return identifier;
@@ -332,9 +321,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected MeasureUnit(String type, String subType) {
         this.type = type;
@@ -370,8 +358,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * @deprecated Internal API for ICU use only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static MeasureUnit fromMeasureUnitImpl(MeasureUnitImpl measureUnitImpl) {
         measureUnitImpl.serialize();
@@ -479,8 +467,8 @@ public class MeasureUnit implements Serializable {
      * @param denominator The constant denominator to set.
      * @return A new MeasureUnit with the specified constant denominator.
      * @throws UnsupportedOperationException if the unit is not a COMPOUND unit.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public MeasureUnit withConstantDenominator(long denominator) {
         if (denominator < 0) {
             throw new IllegalArgumentException("Denominator cannot be negative");
@@ -521,8 +509,8 @@ public class MeasureUnit implements Serializable {
      *
      * @return The value of the constant denominator.
      * @throws UnsupportedOperationException if the unit is not a COMPOUND unit.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public long getConstantDenominator() {
         // TODO(ICU-23219)
         MeasureUnitImpl measureUnitImpl = getCopyOfMeasureUnitImpl();
@@ -766,9 +754,8 @@ public class MeasureUnit implements Serializable {
      * However, for special purposes (such as CLDR tooling), it is available.
      *
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static MeasureUnit internalGetInstance(String type, String subType) {
         if (type == null || subType == null) {
@@ -793,8 +780,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static MeasureUnit findBySubType(String subType) {
         populateCache();
@@ -811,16 +798,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected interface Factory {
         /**
          * @deprecated This API is ICU internal only.
-         * @hide original deprecated declaration
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // original deprecated declaration
         @Deprecated
         MeasureUnit create(String type, String subType);
     }
@@ -893,9 +878,8 @@ public class MeasureUnit implements Serializable {
      * with public static instances (G_FORCE, METER_PER_SECOND_SQUARED, etc.) only.
      * Adding of others is deferred until later to avoid circular static init
      * dependencies with classes Currency and TimeUnit.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     static synchronized private void populateCache() {
         if (cacheIsPopulated) {
             return;
@@ -928,9 +912,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected synchronized static MeasureUnit addUnit(String type, String unitName, Factory factory) {
         Map<String, MeasureUnit> tmp = cache.get(type);
@@ -997,8 +980,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of angle: steradian
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit STERADIAN = MeasureUnit.internalGetInstance("angle", "steradian");
 
     /**
@@ -1008,20 +991,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of area: bu-jp
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit BU_JP = MeasureUnit.internalGetInstance("area", "bu-jp");
 
     /**
      * Constant for unit of area: cho
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit CHO = MeasureUnit.internalGetInstance("area", "cho");
 
     /**
      * Constant for unit of area: dunam
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DUNAM = MeasureUnit.internalGetInstance("area", "dunam");
 
     /**
@@ -1031,8 +1014,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of area: se-jp
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SE_JP = MeasureUnit.internalGetInstance("area", "se-jp");
 
     /**
@@ -1082,8 +1065,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of concentr: katal
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit KATAL = MeasureUnit.internalGetInstance("concentr", "katal");
 
     /**
@@ -1094,9 +1077,9 @@ public class MeasureUnit implements Serializable {
     /**
      * Constant for unit of concentr: milligram-per-deciliter
      * (renamed to milligram-ofglucose-per-deciliter in CLDR 39 / ICU 69).
+     * @deprecated ICU 78 use MILLIGRAM_OFGLUCOSE_PER_DECILITER
      */
-    // Android-removed: Revert deprecation of the method to not break app compatibility.
-    // @Deprecated
+    @Deprecated
     public static final MeasureUnit MILLIGRAM_PER_DECILITER = MeasureUnit.internalGetInstance("concentr", "milligram-ofglucose-per-deciliter");
 
     /**
@@ -1106,26 +1089,26 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of concentr: mole
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit MOLE = MeasureUnit.internalGetInstance("concentr", "mole");
 
     /**
      * Constant for unit of concentr: ofglucose
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit OFGLUCOSE = MeasureUnit.internalGetInstance("concentr", "ofglucose");
 
     /**
      * Constant for unit of concentr: part
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit PART = MeasureUnit.internalGetInstance("concentr", "part");
 
     /**
      * Constant for unit of concentr: part-per-1e6
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit PART_PER_1E6 = MeasureUnit.internalGetInstance("concentr", "part-per-1e6");
 
     /**
@@ -1136,8 +1119,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of concentr: part-per-1e9
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit PART_PER_1E9 = MeasureUnit.internalGetInstance("concentr", "part-per-1e9");
 
     /**
@@ -1152,8 +1135,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of concentr: permyriad
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit PERMYRIAD = MeasureUnit.internalGetInstance("concentr", "permyriad");
 
     /**
@@ -1243,8 +1226,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of duration: day-person
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DAY_PERSON = MeasureUnit.internalGetInstance("duration", "day-person");
 
     /**
@@ -1254,8 +1237,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of duration: fortnight
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit FORTNIGHT = MeasureUnit.internalGetInstance("duration", "fortnight");
 
     /**
@@ -1285,8 +1268,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of duration: month-person
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit MONTH_PERSON = MeasureUnit.internalGetInstance("duration", "month-person");
 
     /**
@@ -1296,7 +1279,6 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of duration: night
-     * @hide Hide new API in Android temporarily
      */
     public static final MeasureUnit NIGHT = MeasureUnit.internalGetInstance("duration", "night");
 
@@ -1317,8 +1299,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of duration: week-person
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit WEEK_PERSON = MeasureUnit.internalGetInstance("duration", "week-person");
 
     /**
@@ -1328,8 +1310,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of duration: year-person
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit YEAR_PERSON = MeasureUnit.internalGetInstance("duration", "year-person");
 
     /**
@@ -1339,20 +1321,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of electric: coulomb
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit COULOMB = MeasureUnit.internalGetInstance("electric", "coulomb");
 
     /**
      * Constant for unit of electric: farad
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit FARAD = MeasureUnit.internalGetInstance("electric", "farad");
 
     /**
      * Constant for unit of electric: henry
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit HENRY = MeasureUnit.internalGetInstance("electric", "henry");
 
     /**
@@ -1367,8 +1349,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of electric: siemens
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SIEMENS = MeasureUnit.internalGetInstance("electric", "siemens");
 
     /**
@@ -1378,20 +1360,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of energy: becquerel
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit BECQUEREL = MeasureUnit.internalGetInstance("energy", "becquerel");
 
     /**
      * Constant for unit of energy: british-thermal-unit
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit BRITISH_THERMAL_UNIT = MeasureUnit.internalGetInstance("energy", "british-thermal-unit");
 
     /**
      * Constant for unit of energy: british-thermal-unit-it
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit BRITISH_THERMAL_UNIT_IT = MeasureUnit.internalGetInstance("energy", "british-thermal-unit-it");
 
     /**
@@ -1401,14 +1383,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of energy: calorie-it
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit CALORIE_IT = MeasureUnit.internalGetInstance("energy", "calorie-it");
 
     /**
      * Constant for unit of energy: electronvolt
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit ELECTRONVOLT = MeasureUnit.internalGetInstance("energy", "electronvolt");
 
     /**
@@ -1418,8 +1400,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of energy: gray
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit GRAY = MeasureUnit.internalGetInstance("energy", "gray");
 
     /**
@@ -1444,20 +1426,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of energy: sievert
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SIEVERT = MeasureUnit.internalGetInstance("energy", "sievert");
 
     /**
      * Constant for unit of energy: therm-us
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit THERM_US = MeasureUnit.internalGetInstance("energy", "therm-us");
 
     /**
      * Constant for unit of force: kilogram-force
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit KILOGRAM_FORCE = MeasureUnit.internalGetInstance("force", "kilogram-force");
 
     /**
@@ -1467,14 +1449,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of force: newton
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit NEWTON = MeasureUnit.internalGetInstance("force", "newton");
 
     /**
      * Constant for unit of force: pound-force
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit POUND_FORCE = MeasureUnit.internalGetInstance("force", "pound-force");
 
     /**
@@ -1549,8 +1531,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of length: chain
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit CHAIN = MeasureUnit.internalGetInstance("length", "chain");
 
     /**
@@ -1560,8 +1542,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of length: earth-radius
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit EARTH_RADIUS = MeasureUnit.internalGetInstance("length", "earth-radius");
 
     /**
@@ -1586,14 +1568,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of length: jo-jp
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit JO_JP = MeasureUnit.internalGetInstance("length", "jo-jp");
 
     /**
      * Constant for unit of length: ken
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit KEN = MeasureUnit.internalGetInstance("length", "ken");
 
     /**
@@ -1658,44 +1640,44 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of length: ri-jp
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit RI_JP = MeasureUnit.internalGetInstance("length", "ri-jp");
 
     /**
      * Constant for unit of length: rin
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit RIN = MeasureUnit.internalGetInstance("length", "rin");
 
     /**
      * Constant for unit of length: rod
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit ROD = MeasureUnit.internalGetInstance("length", "rod");
 
     /**
      * Constant for unit of length: shaku-cloth
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SHAKU_CLOTH = MeasureUnit.internalGetInstance("length", "shaku-cloth");
 
     /**
      * Constant for unit of length: shaku-length
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SHAKU_LENGTH = MeasureUnit.internalGetInstance("length", "shaku-length");
 
     /**
      * Constant for unit of length: solar-radius
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit SOLAR_RADIUS = MeasureUnit.internalGetInstance("length", "solar-radius");
 
     /**
      * Constant for unit of length: sun
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SUN = MeasureUnit.internalGetInstance("length", "sun");
 
     /**
@@ -1720,20 +1702,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of light: solar-luminosity
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit SOLAR_LUMINOSITY = MeasureUnit.internalGetInstance("light", "solar-luminosity");
 
     /**
      * Constant for unit of magnetic: tesla
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit TESLA = MeasureUnit.internalGetInstance("magnetic", "tesla");
 
     /**
      * Constant for unit of magnetic: weber
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit WEBER = MeasureUnit.internalGetInstance("magnetic", "weber");
 
     /**
@@ -1743,26 +1725,26 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of mass: dalton
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DALTON = MeasureUnit.internalGetInstance("mass", "dalton");
 
     /**
      * Constant for unit of mass: earth-mass
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit EARTH_MASS = MeasureUnit.internalGetInstance("mass", "earth-mass");
 
     /**
      * Constant for unit of mass: fun
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit FUN = MeasureUnit.internalGetInstance("mass", "fun");
 
     /**
      * Constant for unit of mass: grain
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit GRAIN = MeasureUnit.internalGetInstance("mass", "grain");
 
     /**
@@ -1802,14 +1784,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of mass: slug
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SLUG = MeasureUnit.internalGetInstance("mass", "slug");
 
     /**
      * Constant for unit of mass: solar-mass
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit SOLAR_MASS = MeasureUnit.internalGetInstance("mass", "solar-mass");
 
     /**
@@ -1830,9 +1812,9 @@ public class MeasureUnit implements Serializable {
     /**
      * Constant for unit of mass: metric-ton
      * (renamed to tonne in CLDR 42 / ICU 72).
+     * @deprecated ICU 78 use TONNE
      */
-    // Android-removed: Revert deprecation of the method to not break app compatibility.
-    // @Deprecated
+    @Deprecated
     public static final MeasureUnit METRIC_TON = MeasureUnit.internalGetInstance("mass", "tonne");
 
     /**
@@ -1872,14 +1854,13 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of pressure: bar
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit BAR = MeasureUnit.internalGetInstance("pressure", "bar");
 
     /**
      * Constant for unit of pressure: gasoline-energy-density
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final MeasureUnit GASOLINE_ENERGY_DENSITY = MeasureUnit.internalGetInstance("pressure", "gasoline-energy-density");
 
     /**
@@ -1894,14 +1875,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of pressure: kilopascal
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit KILOPASCAL = MeasureUnit.internalGetInstance("pressure", "kilopascal");
 
     /**
      * Constant for unit of pressure: megapascal
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit MEGAPASCAL = MeasureUnit.internalGetInstance("pressure", "megapascal");
 
     /**
@@ -1916,14 +1897,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of pressure: ofhg
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit OFHG = MeasureUnit.internalGetInstance("pressure", "ofhg");
 
     /**
      * Constant for unit of pressure: pascal
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit PASCAL = MeasureUnit.internalGetInstance("pressure", "pascal");
 
     /**
@@ -1934,7 +1915,6 @@ public class MeasureUnit implements Serializable {
     /**
      * Constant for unit of speed: beaufort
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final MeasureUnit BEAUFORT = MeasureUnit.internalGetInstance("speed", "beaufort");
 
     /**
@@ -1949,7 +1929,6 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of speed: light-speed
-     * @hide Hide new API in Android temporarily
      */
     public static final MeasureUnit LIGHT_SPEED = MeasureUnit.internalGetInstance("speed", "light-speed");
 
@@ -1985,20 +1964,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of temperature: rankine
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit RANKINE = MeasureUnit.internalGetInstance("temperature", "rankine");
 
     /**
      * Constant for unit of torque: newton-meter
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit NEWTON_METER = MeasureUnit.internalGetInstance("torque", "newton-meter");
 
     /**
      * Constant for unit of torque: pound-force-foot
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit POUND_FOOT = MeasureUnit.internalGetInstance("torque", "pound-force-foot");
 
     /**
@@ -2008,8 +1987,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: barrel
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit BARREL = MeasureUnit.internalGetInstance("volume", "barrel");
 
     /**
@@ -2064,14 +2043,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: cup-imperial
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit CUP_IMPERIAL = MeasureUnit.internalGetInstance("volume", "cup-imperial");
 
     /**
      * Constant for unit of volume: cup-jp
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit CUP_JP = MeasureUnit.internalGetInstance("volume", "cup-jp");
 
     /**
@@ -2086,26 +2065,26 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: dessert-spoon
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DESSERT_SPOON = MeasureUnit.internalGetInstance("volume", "dessert-spoon");
 
     /**
      * Constant for unit of volume: dessert-spoon-imperial
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DESSERT_SPOON_IMPERIAL = MeasureUnit.internalGetInstance("volume", "dessert-spoon-imperial");
 
     /**
      * Constant for unit of volume: dram
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DRAM = MeasureUnit.internalGetInstance("volume", "dram");
 
     /**
      * Constant for unit of volume: drop
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit DROP = MeasureUnit.internalGetInstance("volume", "drop");
 
     /**
@@ -2115,14 +2094,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: fluid-ounce-imperial
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit FLUID_OUNCE_IMPERIAL = MeasureUnit.internalGetInstance("volume", "fluid-ounce-imperial");
 
     /**
      * Constant for unit of volume: fluid-ounce-metric
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit FLUID_OUNCE_METRIC = MeasureUnit.internalGetInstance("volume", "fluid-ounce-metric");
 
     /**
@@ -2142,20 +2121,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: jigger
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit JIGGER = MeasureUnit.internalGetInstance("volume", "jigger");
 
     /**
      * Constant for unit of volume: koku
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit KOKU = MeasureUnit.internalGetInstance("volume", "koku");
 
     /**
      * Constant for unit of volume: kosaji
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit KOSAJI = MeasureUnit.internalGetInstance("volume", "kosaji");
 
     /**
@@ -2175,14 +2154,14 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: osaji
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit OSAJI = MeasureUnit.internalGetInstance("volume", "osaji");
 
     /**
      * Constant for unit of volume: pinch
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit PINCH = MeasureUnit.internalGetInstance("volume", "pinch");
 
     /**
@@ -2192,8 +2171,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: pint-imperial
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit PINT_IMPERIAL = MeasureUnit.internalGetInstance("volume", "pint-imperial");
 
     /**
@@ -2208,20 +2187,20 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: quart-imperial
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static final MeasureUnit QUART_IMPERIAL = MeasureUnit.internalGetInstance("volume", "quart-imperial");
 
     /**
      * Constant for unit of volume: sai
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SAI = MeasureUnit.internalGetInstance("volume", "sai");
 
     /**
      * Constant for unit of volume: shaku
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit SHAKU = MeasureUnit.internalGetInstance("volume", "shaku");
 
     /**
@@ -2236,8 +2215,8 @@ public class MeasureUnit implements Serializable {
 
     /**
      * Constant for unit of volume: to-jp
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static final MeasureUnit TO_JP = MeasureUnit.internalGetInstance("volume", "to-jp");
 
     // End generated MeasureUnit constants
@@ -2266,8 +2245,8 @@ public class MeasureUnit implements Serializable {
      *
      * @return this object in a MeasureUnitImpl form.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public MeasureUnitImpl getCopyOfMeasureUnitImpl() {
         return this.measureUnitImpl == null ?

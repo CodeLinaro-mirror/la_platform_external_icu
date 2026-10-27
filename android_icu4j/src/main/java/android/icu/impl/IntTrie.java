@@ -23,8 +23,8 @@ import android.icu.text.UTF16;
  *
  * @author synwee
  * @see android.icu.impl.Trie
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class IntTrie extends Trie
 {
     // public constructors ---------------------------------------------
@@ -222,7 +222,7 @@ public class IntTrie extends Trie
      * @return true if the argument Trie has the same data as this Trie, false
      *         otherwise
      */
-    ///CLOVER:OFF
+    //CLOVER:OFF
     @Override
     public boolean equals(Object other)
     {
@@ -243,7 +243,7 @@ public class IntTrie extends Trie
         assert false : "hashCode not designed";
         return 42;
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     // protected methods -----------------------------------------------
 

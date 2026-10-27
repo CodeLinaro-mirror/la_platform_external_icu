@@ -16,9 +16,11 @@
 
 package com.android.i18n.system;
 
+import android.annotation.Hide;
 import android.compat.Compatibility;
 import android.compat.annotation.ChangeId;
 import android.compat.annotation.EnabledAfter;
+import android.icu.impl.ICUResourceBundleReader;
 import android.icu.impl.ZoneMeta;
 import android.icu.platform.AndroidDataFiles;
 import android.icu.impl.CacheValue;
@@ -35,9 +37,8 @@ import dalvik.annotation.compat.VersionCodes;
 /**
  * Provides hooks for {@link dalvik.system.ZygoteHooks} to call into this class to initialize
  * in the Zygote.
- *
- * @hide
  */
+@Hide
 @libcore.api.IntraCoreApi
 public final class ZygoteHooks {
 
@@ -95,6 +96,7 @@ public final class ZygoteHooks {
         // Cache the timezone bundles, e.g. metaZones.res, in Zygote due to app compat.
         // http://b/339899412
         UResourceBundleNative.cacheTimeZoneBundles();
+        ICUResourceBundleReader.deduplicateTableArrays();
         ATrace.traceEnd();
     }
 

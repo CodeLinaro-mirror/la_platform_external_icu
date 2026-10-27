@@ -59,10 +59,6 @@ filegroup {
 
 cc_defaults {
     name: "icu_common_cflags",
-    cflags: [
-        // http://b/452729455. It can be re-enabled once ICU is updated from upstream.
-        "-Wno-unnecessary-virtual-specifier",
-    ],
 }
 
 cc_defaults {
@@ -110,6 +106,8 @@ java_aconfig_library {
     libs: [
         "aconfig-annotations-lib-sdk-none",
         "aconfig_storage_stub_none",
+        "checks-sdk-int-at-least-annotation-sdk-none",
+        "framework-api-annotations-lib",
         "unsupportedappusage-sdk-none",
     ],
     apex_available: [

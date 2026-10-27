@@ -25,9 +25,8 @@ import android.icu.util.ULocale;
  * Returns RbnfLenientScanners that use the old RuleBasedNumberFormat
  * implementation behind setLenientParseMode, which is based on Collator.
  * @deprecated This API is ICU internal only.
- * @hide Only a subset of ICU is exposed in Android
- * @hide draft / provisional / internal are hidden on Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 @Deprecated
 public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
     private static final boolean DEBUG = ICUDebug.enabled("rbnf");
@@ -35,8 +34,8 @@ public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public RbnfScannerProviderImpl() {
         cache = new HashMap<String, RbnfLenientScanner>();
@@ -71,8 +70,8 @@ public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
      * it will correctly parse "two hundred zero" and "fifteen hundred".
      * 
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public RbnfLenientScanner get(ULocale locale, String extras) {
         RbnfLenientScanner result = null;
@@ -92,8 +91,8 @@ public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected RbnfLenientScanner createScanner(ULocale locale, String extras) {
         RuleBasedCollator collator = null;
@@ -112,12 +111,12 @@ public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
         catch (Exception e) {
             // If we get here, it means we have a malformed set of
             // collation rules, which hopefully won't happen
-            ///CLOVER:OFF
+            //CLOVER:OFF
             if (DEBUG){ // debug hook
                 e.printStackTrace(); System.out.println("++++");
             }
             collator = null;
-            ///CLOVER:ON
+            //CLOVER:ON
         }
 
         return new RbnfLenientScannerImpl(collator);
@@ -165,7 +164,7 @@ public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
             return new int[] { -1, 0 };
         }
 
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // The following method contains the same signature as findText
         //  and has never been used by anything once.
         @SuppressWarnings("unused")
@@ -216,7 +215,7 @@ public class RbnfScannerProviderImpl implements RbnfLenientScannerProvider {
 
             return new int[] { keyStart, strIter.getOffset() - keyStart };
         }
-        ///CLOVER:ON
+        //CLOVER:ON
 
         public int prefixLength(String str, String prefix) {
             // Create two collation element iterators, one over the target string

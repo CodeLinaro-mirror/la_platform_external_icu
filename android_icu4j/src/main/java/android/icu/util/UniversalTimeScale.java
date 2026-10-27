@@ -189,8 +189,8 @@ public final class UniversalTimeScale
      * @see #getTimeScaleValue
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final int EPOCH_OFFSET_MINUS_1_VALUE = 7;
     
@@ -203,8 +203,8 @@ public final class UniversalTimeScale
      * @see #getTimeScaleValue
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final int UNITS_ROUND_VALUE = 8;
     
@@ -217,8 +217,8 @@ public final class UniversalTimeScale
      * @see #getTimeScaleValue
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final int MIN_ROUND_VALUE = 9;
     
@@ -231,8 +231,8 @@ public final class UniversalTimeScale
      * @see #getTimeScaleValue
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final int MAX_ROUND_VALUE = 10;
     
@@ -244,8 +244,8 @@ public final class UniversalTimeScale
      * @see #getTimeScaleValue
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final int MAX_SCALE_VALUE = 11;
     
@@ -320,12 +320,12 @@ public final class UniversalTimeScale
     /*
      * Prevent construction of this class.
      */
-    ///CLOVER:OFF
+    //CLOVER:OFF
     private UniversalTimeScale()
     {
         // nothing to do
     }
-    ///CLOVER:ON
+    //CLOVER:ON
     
     /**
      * Convert a <code>long</code> datetime from the given time scale to the universal time scale.
@@ -596,8 +596,8 @@ public final class UniversalTimeScale
      * @return the time in the given time scale
      * 
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static BigDecimal toBigDecimalTrunc(BigDecimal universalTime, int timeScale)
     {

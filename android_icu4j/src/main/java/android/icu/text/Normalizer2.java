@@ -169,7 +169,6 @@ public abstract class Normalizer2 {
      * Returns an unmodifiable singleton instance.
      * @return the requested Normalizer2, if successful
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static Normalizer2 getNFKCSimpleCasefoldInstance() {
         return Norm2AllModes.getNFKC_SCFInstance().comp;
     }
@@ -434,9 +433,8 @@ public abstract class Normalizer2 {
      * Sole constructor.  (For invocation by subclass constructors,
      * typically implicit.)
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected Normalizer2() {
     }

@@ -149,49 +149,41 @@ public final class RelativeDateTimeFormatter {
 
         /**
          * Quarters
-         * @hide Hide new API in Android temporarily
          */
         QUARTERS,
 
         /**
          * Sundays
-         * @hide Hide new API in Android temporarily
          */
         SUNDAYS,
 
         /**
          * Mondays
-         * @hide Hide new API in Android temporarily
          */
         MONDAYS,
 
         /**
          * Tuesdays
-         * @hide Hide new API in Android temporarily
          */
         TUESDAYS,
 
         /**
          * Wednesdays
-         * @hide Hide new API in Android temporarily
          */
         WEDNESDAYS,
 
         /**
          * Thursdays
-         * @hide Hide new API in Android temporarily
          */
         THURSDAYS,
 
         /**
          * Fridays
-         * @hide Hide new API in Android temporarily
          */
         FRIDAYS,
 
         /**
          * Saturdays
-         * @hide Hide new API in Android temporarily
          */
         SATURDAYS,
     }
@@ -402,8 +394,8 @@ public final class RelativeDateTimeFormatter {
      * There is no public constructor to this class; the only instances are the
      * constants defined here.
      * <p>
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static class Field extends Format.Field {
         private static final long serialVersionUID = -5327685528663492325L;
 
@@ -425,8 +417,8 @@ public final class RelativeDateTimeFormatter {
          * Serizalization method resolve instances to the constant Field values
          *
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         @Override
         protected Object readResolve() throws InvalidObjectException {
@@ -573,7 +565,7 @@ public final class RelativeDateTimeFormatter {
         if (nf == null) {
             nf = NumberFormat.getInstance(locale);
         } else {
-            nf = (NumberFormat) nf.clone();
+            nf = nf.clone();
         }
         return new RelativeDateTimeFormatter(
                 data.qualitativeUnitMap,
@@ -982,7 +974,7 @@ public final class RelativeDateTimeFormatter {
         // This class is thread-safe, yet numberFormat is not. To ensure thread-safety of this
         // class we must guarantee that only one thread at a time uses our numberFormat.
         synchronized (numberFormat) {
-            return (NumberFormat) numberFormat.clone();
+            return numberFormat.clone();
         }
     }
 

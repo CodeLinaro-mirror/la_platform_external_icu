@@ -954,15 +954,13 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * and there is an extra "Leap Month 5" which associated with ORDINAL_MONTH
      * value 5 before "Month 6" of year 4664.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int ORDINAL_MONTH = 23;
 
-    // Android patch: Soft removal the BASE_FIELD_COUNT API on Android.
     /**
      * The number of fields defined by this class.  Subclasses may define
      * addition fields starting with this number.
-     * @removed ICU 58 The numeric value may change over time, see ICU ticket #12420.
      */
+    @android.annotation.RemovedFromApi // removed on Android but @stable in ICU
     @Deprecated
     protected static final int BASE_FIELD_COUNT;
     static {
@@ -1118,8 +1116,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see #WEEKEND_CEASE
      * @see #getDayOfWeekType
      * @deprecated ICU 54 use {@link #getWeekDataForRegion(String)}, {@link #getWeekData()}, {@link #setWeekData(WeekData)}
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int WEEKDAY = 0;
 
@@ -1131,8 +1129,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see #WEEKEND_CEASE
      * @see #getDayOfWeekType
      * @deprecated  ICU 54 use {@link #getWeekDataForRegion(String)}, {@link #getWeekData()}, {@link #setWeekData(WeekData)}
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int WEEKEND = 1;
 
@@ -1145,8 +1143,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see #WEEKEND_CEASE
      * @see #getDayOfWeekType
      * @deprecated ICU 54 use {@link #getWeekDataForRegion(String)}, {@link #getWeekData()}, {@link #setWeekData(WeekData)}
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int WEEKEND_ONSET = 2;
 
@@ -1159,8 +1157,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see #WEEKEND_ONSET
      * @see #getDayOfWeekType
      * @deprecated ICU 54 use {@link #getWeekDataForRegion(String)}, {@link #getWeekData()}, {@link #setWeekData(WeekData)}
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int WEEKEND_CEASE = 3;
 
@@ -1655,13 +1653,13 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
         // Allocate fields through the framework method.  Subclasses
         // may override this to define additional fields.
         fields = handleCreateFields();
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // todo: fix, difficult to test without subclassing
         if (fields == null || fields.length < BASE_FIELD_COUNT ||
                 fields.length > MAX_FIELD_COUNT) {
             throw new IllegalStateException("Invalid fields[]");
         }
-        ///CLOVER:ON
+        //CLOVER:ON
         stamp = new byte[fields.length];
         int mask = (1 << ERA) |
                 (1 << YEAR) |
@@ -1867,8 +1865,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
     /**
      * <strong>[icu]</strong> Returns the list of locales for which Calendars are installed.
      * @return the list of locales for which Calendars are installed.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static ULocale[] getAvailableULocales()
     {
         // TODO
@@ -2004,7 +2002,6 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @return true if the date in the fields is in a Temporal proposal
      *               defined leap year. False otherwise.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public boolean inTemporalLeapYear() {
         // Default to Gregorian based leap year rule.
         return getActualMaximum(DAY_OF_YEAR) == 366;
@@ -2030,7 +2027,6 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      *
      * @return       One of 25 possible strings in {"M01".."M13", "M01L".."M12L"}.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public String getTemporalMonthCode() {
         int month = get(MONTH);
         assert(month < 12);
@@ -2054,7 +2050,6 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @param temporalMonth One of 25 possible strings in {"M01".. "M12", "M13", "M01L",
      *  "M12L"}.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public void setTemporalMonthCode( String temporalMonth ) {
         if (temporalMonth.length() == 3 && temporalMonth.charAt(0) == 'M') {
             for (int m = 0; m < gTemporalMonthCodes.length; m++) {
@@ -2114,8 +2109,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * to MONTH correctly if ORDINAL_MONTH has higher priority.
      * @return the value for the given time field.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected int internalGetMonth()
     {
@@ -2134,8 +2129,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      *   ORDINAL_MONTH are both unset.
      * @return the value for the MONTH.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected int internalGetMonth(int defaultValue) {
         if (resolveFields(MONTH_PRECEDENCE) == MONTH) {
@@ -2224,17 +2219,16 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected int getRelatedYearDifference() {
         return 0;
     }
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public int getRelatedYear() {
         return get(EXTENDED_YEAR) + getRelatedYearDifference();
@@ -2242,9 +2236,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public void setRelatedYear(int year) {
         set(EXTENDED_YEAR, year - getRelatedYearDifference());
@@ -2437,7 +2430,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
         switch (field) {
         case DAY_OF_MONTH:
         {
-            Calendar cal = (Calendar) clone();
+            Calendar cal = clone();
             cal.setLenient(true);
             cal.prepareGetActual(field, false);
             result = handleGetMonthLength(cal.get(EXTENDED_YEAR), cal.get(MONTH));
@@ -2446,7 +2439,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
         case DAY_OF_YEAR:
         {
-            Calendar cal = (Calendar) clone();
+            Calendar cal = clone();
             cal.setLenient(true);
             cal.prepareGetActual(field, false);
             result = handleGetYearLength(cal.get(EXTENDED_YEAR));
@@ -2609,7 +2602,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
         // clone the calendar so we don't mess with the real one, and set it to
         // accept anything for the field values
-        Calendar work = (Calendar) clone();
+        Calendar work = clone();
 
         // need to resolve time here, otherwise, fields set for actual limit
         // may cause conflict with fields previously set (but not yet resolved).
@@ -3439,8 +3432,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * subclass
      * @param locale the locale for which the symbols should be drawn
      * @return a <code>DateFormat</code> appropriate to this calendar
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     protected DateFormat handleGetDateFormat(String pattern, String override, ULocale locale) {
         FormatConfiguration fmtConfig = new FormatConfiguration();
         fmtConfig.pattern = pattern;
@@ -3546,9 +3539,9 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      *     <li>Return format string instead of DateFormat.</li>
      * </ul>
      * This is not meant as public API.
-     * @hide draft / provisional / internal are hidden on Android
      */
     // TODO: Check if calType can be passed via keyword on loc parameter instead.
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static String getDateTimeFormatString(ULocale loc, String calType, int dateStyle,
             int timeStyle) {
         if (timeStyle < DateFormat.NONE || timeStyle > DateFormat.SHORT) {
@@ -3728,9 +3721,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static String getDateTimePattern(Calendar cal, ULocale uLocale, int dateStyle) {
         PatternData patternData = PatternData.make(cal, uLocale);
@@ -3739,8 +3731,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static String getDateAtTimePattern(Calendar cal, ULocale uLocale, int dateStyle) {
         PatternData patternData = PatternData.make(cal, uLocale);
@@ -3807,10 +3799,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * SimpleDateFormat factory method.
      *
      * @deprecated This API is ICU internal only.
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public static class FormatConfiguration {
         private String pattern;
@@ -3827,9 +3817,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
          * Returns the pattern string
          * @return the format pattern string
          * @deprecated This API is ICU internal only.
-         * @hide original deprecated declaration
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public String getPatternString() {
             return pattern;
@@ -3837,9 +3826,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
         /**
          * @deprecated This API is ICU internal only.
-         * @hide original deprecated declaration
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public String getOverrideString() {
             return override;
@@ -3849,9 +3837,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
          * Returns the calendar
          * @return the calendar
          * @deprecated This API is ICU internal only.
-         * @hide original deprecated declaration
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public Calendar getCalendar() {
             return cal;
@@ -3861,9 +3848,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
          * Returns the locale
          * @return the locale
          * @deprecated This API is ICU internal only.
-         * @hide original deprecated declaration
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public ULocale getLocale() {
             return loc;
@@ -3873,9 +3859,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
          * Returns the format symbols
          * @return the format symbols
          * @deprecated This API is ICU internal only.
-         * @hide original deprecated declaration
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public DateFormatSymbols getDateFormatSymbols() {
             return formatData;
@@ -3928,8 +3913,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * The year in this calendar is counting from 1 backward if the era is 0.
      * @return The year in era 0 of this calendar is counting backward from 1.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected boolean isEra0CountingBackward() {
         return false;
@@ -4587,8 +4572,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see #isWeekend(Date)
      * @see #isWeekend()
      * @deprecated ICU 54 use {@link #getWeekDataForRegion(String)}, {@link #getWeekData()}, {@link #setWeekData(WeekData)}
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public int getDayOfWeekType(int dayOfWeek) {
         if (dayOfWeek < SUNDAY || dayOfWeek > SATURDAY) {
@@ -4633,8 +4618,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see #isWeekend(Date)
      * @see #isWeekend()
      * @deprecated ICU 54 use {@link #getWeekDataForRegion(String)}, {@link #getWeekData()}, {@link #setWeekData(WeekData)}
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public int getWeekendTransition(int dayOfWeek) {
         if (dayOfWeek == weekendOnset) {
@@ -4698,7 +4683,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * Overrides Cloneable
      */
     @Override
-    public Object clone()
+    public Calendar clone()
     {
         try {
             Calendar other = (Calendar) super.clone();
@@ -4707,8 +4692,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
             other.stamp = new byte[fields.length];
             System.arraycopy(this.fields, 0, other.fields, 0, fields.length);
             System.arraycopy(this.stamp, 0, other.stamp, 0, fields.length);
-
-            other.zone = (TimeZone) zone.clone();
+            other.zone = zone.clone();
             return other;
         }
         catch (CloneNotSupportedException e) {
@@ -5657,8 +5641,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * value range is from 0 to 23:59:59.999 inclusive. This value
      * reflects local zone wall time.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected long computeMillisInDayLong() {
         // Do the time portion of the conversion.
@@ -5758,8 +5742,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @param millisInDay milliseconds of the time fields
      * @return total zone offset (raw + DST) for the given moment
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected int computeZoneOffset(long millis, long millisInDay) {
         int[] offsets = new int[2];
@@ -5872,7 +5856,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
     // (The following method is not called because all existing subclasses
     // override it.  2003-06-11 ICU 2.6 Alan)
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      * Returns the number of days in the given month of the given extended
      * year of this calendar system.  Subclasses should override this
@@ -5884,7 +5868,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
         return handleComputeMonthStart(extendedYear, month+1, true) -
                 handleComputeMonthStart(extendedYear, month, true);
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     /**
      * Returns the number of days in the given extended year of this
@@ -5915,8 +5899,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @param extendedYear the extendedYear, as returned by handleGetExtendedYear
      * @return the default month
      * @see #MONTH
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     protected int getDefaultMonthInYear(int extendedYear) {
         return Calendar.JANUARY;
     }
@@ -5929,8 +5913,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @param month the month, as returned by getDefaultMonthInYear
      * @return the default day of the month
      * @see #DAY_OF_MONTH
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     protected int getDefaultDayInMonth(int extendedYear, int month) {
         return 1;
     }
@@ -6107,7 +6091,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
 
     // (The following method is not called because all existing subclasses
     // override it.  2003-06-11 ICU 2.6 Alan)
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      * Subclasses may override this method to compute several fields
      * specific to each calendar system.  These are:
@@ -6147,7 +6131,7 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
         internalSet(ERA, era);
         internalSet(YEAR, eyear);
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     //----------------------------------------------------------------------
     // Subclass API
@@ -6432,9 +6416,8 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      *
      * @return <code>true</code> if this calendar has a default century.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public boolean haveDefaultCentury() {
         return true;
@@ -6463,9 +6446,9 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#VALID_LOCALE
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
-     * @hide draft / provisional / internal are hidden on Android
      */
     @android.compat.annotation.UnsupportedAppUsage
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public final ULocale getLocale(ULocale.Type type) {
         return type == ULocale.ACTUAL_LOCALE ?
                 this.actualLocale : this.validLocale;
@@ -6490,9 +6473,9 @@ public abstract class Calendar implements Serializable, Cloneable, Comparable<Ca
     final void setLocale(ULocale valid, ULocale actual) {
         // Change the following to an assertion later
         if ((valid == null) != (actual == null)) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new IllegalArgumentException();
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         // Another check we could do is that the actual locale is at
         // the same level or less specific than the valid locale.

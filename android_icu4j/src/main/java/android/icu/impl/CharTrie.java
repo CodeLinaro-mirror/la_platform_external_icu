@@ -18,11 +18,11 @@ import android.icu.text.UTF16;
  * Trie implementation which stores data in char, 16 bits.
  * @author synwee
  * @see android.icu.impl.Trie
- * @hide Only a subset of ICU is exposed in Android
  */
 
  // note that i need to handle the block calculations later, since chartrie
  // in icu4c uses the same index array.
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class CharTrie extends Trie
 {
     // public constructors ---------------------------------------------
@@ -213,7 +213,7 @@ public class CharTrie extends Trie
      * @return true if the argument Trie has the same data as this Trie, false
      *         otherwise
      */
-    ///CLOVER:OFF
+    //CLOVER:OFF
     @Override
     public boolean equals(Object other)
     {
@@ -230,7 +230,7 @@ public class CharTrie extends Trie
         assert false : "hashCode not designed";
         return 42;
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     // protected methods -----------------------------------------------
 

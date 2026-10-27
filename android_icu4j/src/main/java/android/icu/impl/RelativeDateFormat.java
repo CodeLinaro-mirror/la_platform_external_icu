@@ -29,15 +29,15 @@ import android.icu.util.UResourceBundle;
 
 /**
  * @author srl
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class RelativeDateFormat extends DateFormat {
 
     /**
      * @author srl
-     * @hide Only a subset of ICU is exposed in Android
      *
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static class URelativeString {
         URelativeString(int offset, String string) {
             this.offset = offset;
@@ -309,7 +309,7 @@ public class RelativeDateFormat extends DateFormat {
      * @return the number of days in "until-now"
      */
     private static int dayDifference(Calendar until) {
-        Calendar nowCal = (Calendar)until.clone();
+        Calendar nowCal = until.clone();
         Date nowDate = new Date(System.currentTimeMillis());
         nowCal.clear();
         nowCal.setTime(nowDate);

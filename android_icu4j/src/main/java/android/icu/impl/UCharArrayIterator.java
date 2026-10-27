@@ -15,11 +15,11 @@ import android.icu.text.UCharacterIterator;
 
 /**
  * @author Doug Felt
- * @hide Only a subset of ICU is exposed in Android
  *
  */
 
-public final class UCharArrayIterator extends UCharacterIterator {
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
+public final class UCharArrayIterator extends UCharacterIterator implements Cloneable {
     private final char[] text;
     private final int start;
     private final int limit;
@@ -86,9 +86,9 @@ public final class UCharArrayIterator extends UCharacterIterator {
      * @return copy of this iterator
      */
     @Override
-    public Object clone(){
+    public UCharArrayIterator clone() {
         try {
-          return super.clone();
+          return (UCharArrayIterator) super.clone();
         } catch (CloneNotSupportedException e) {
             return null; // never invoked
         }

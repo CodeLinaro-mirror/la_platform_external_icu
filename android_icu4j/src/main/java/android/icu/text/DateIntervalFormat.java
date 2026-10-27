@@ -269,7 +269,7 @@ import android.icu.util.UResourceBundle;
  * may not be used concurrently with any other functions.
  */
 
-public class DateIntervalFormat extends UFormat {
+public class DateIntervalFormat extends UFormat implements Cloneable {
 
     /**
      * An immutable class containing the result of a date interval formatting operation.
@@ -346,9 +346,8 @@ public class DateIntervalFormat extends UFormat {
 
     /**
      * Class for span fields in FormattedDateInterval.
-     *
-     * @hide Only a subset of ICU is exposed in Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class SpanField extends UFormat.SpanField {
         private static final long serialVersionUID = -6330879259553618133L;
 
@@ -369,8 +368,8 @@ public class DateIntervalFormat extends UFormat {
          * serialization method resolve instances to the constant
          * DateIntervalFormat.SpanField values
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         @Override
         protected Object readResolve() throws InvalidObjectException {
@@ -503,9 +502,8 @@ public class DateIntervalFormat extends UFormat {
      * @param simpleDateFormat will be used for formatting
      *
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public DateIntervalFormat(String skeleton, DateIntervalInfo dtItvInfo,
                                SimpleDateFormat simpleDateFormat)
@@ -516,8 +514,8 @@ public class DateIntervalFormat extends UFormat {
         fSkeleton = skeleton;
         fInfo = dtItvInfo;
         isDateIntervalInfoDefault = false;
-        fFromCalendar = (Calendar) fDateFormat.getCalendar().clone();
-        fToCalendar = (Calendar) fDateFormat.getCalendar().clone();
+        fFromCalendar = fDateFormat.getCalendar().clone();
+        fToCalendar = fDateFormat.getCalendar().clone();
         initializePattern(null);
     }
 
@@ -528,8 +526,8 @@ public class DateIntervalFormat extends UFormat {
         fSkeleton = skeleton;
         fInfo = new DateIntervalInfo(locale).freeze();
         isDateIntervalInfoDefault = true;
-        fFromCalendar = (Calendar) fDateFormat.getCalendar().clone();
-        fToCalendar = (Calendar) fDateFormat.getCalendar().clone();
+        fFromCalendar = fDateFormat.getCalendar().clone();
+        fToCalendar = fDateFormat.getCalendar().clone();
         initializePattern(LOCAL_PATTERN_CACHE);
 }
 
@@ -782,7 +780,7 @@ public class DateIntervalFormat extends UFormat {
     {
         // clone. If it is frozen, clone returns itself, otherwise, clone
         // returns a copy.
-        dtitvinf = (DateIntervalInfo)dtitvinf.clone();
+        dtitvinf = dtitvinf.clone();
         DateTimePatternGenerator generator = DateTimePatternGenerator.getInstance(locale);
         return new DateIntervalFormat(skeleton, dtitvinf, new SimpleDateFormat(generator.getBestPattern(skeleton), locale));
     }
@@ -793,13 +791,13 @@ public class DateIntervalFormat extends UFormat {
      * @return    A copy of the object.
      */
     @Override
-    public synchronized Object clone()
+    public synchronized DateIntervalFormat clone()
     {
         DateIntervalFormat other = (DateIntervalFormat) super.clone();
-        other.fDateFormat = (SimpleDateFormat) fDateFormat.clone();
-        other.fInfo = (DateIntervalInfo) fInfo.clone();
-        other.fFromCalendar = (Calendar) fFromCalendar.clone();
-        other.fToCalendar = (Calendar) fToCalendar.clone();
+        other.fDateFormat = fDateFormat.clone();
+        other.fInfo = fInfo.clone();
+        other.fFromCalendar = fFromCalendar.clone();
+        other.fToCalendar = fToCalendar.clone();
         other.fDatePattern = fDatePattern;
         other.fTimePattern = fTimePattern;
         other.fDateTimeFormat = fDateTimeFormat;
@@ -893,9 +891,8 @@ public class DateIntervalFormat extends UFormat {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public String getPatterns(Calendar fromCalendar,
             Calendar toCalendar,
@@ -977,8 +974,6 @@ public class DateIntervalFormat extends UFormat {
      *                          offsets refer to the first instance.
      * @return                  Reference to 'appendTo' parameter.
      * @throws    IllegalArgumentException  if the two calendars are not equivalent.
-     *
-     * @hide Hide new API in Android temporarily
      */
     public final StringBuffer format(Temporal fromTemporal,
             Temporal toTemporal,
@@ -1024,8 +1019,6 @@ public class DateIntervalFormat extends UFormat {
      * @param toTemporal        temporal set to the end of the interval
      *                          to be formatted into a string
      * @return                  A FormattedDateInterval containing the format result.
-     *
-     * @hide Hide new API in Android temporarily
      */
     public FormattedDateInterval formatToValue(Temporal fromTemporal, Temporal toTemporal) {
         Calendar fromCalendar = JavaTimeConverters.temporalToCalendar(fromTemporal);
@@ -1300,8 +1293,6 @@ public class DateIntervalFormat extends UFormat {
      * @return          A newly created {@code Formattable} object, or NULL
      *                  on failure.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
     @Override
     @Deprecated
@@ -1318,7 +1309,7 @@ public class DateIntervalFormat extends UFormat {
      */
     public DateIntervalInfo getDateIntervalInfo()
     {
-        return (DateIntervalInfo)fInfo.clone();
+        return fInfo.clone();
     }
 
 
@@ -1330,7 +1321,7 @@ public class DateIntervalFormat extends UFormat {
     {
         // clone it. If it is frozen, the clone returns itself.
         // Otherwise, clone returns a copy
-        fInfo = (DateIntervalInfo)newItvPattern.clone();
+        fInfo = newItvPattern.clone();
         this.isDateIntervalInfoDefault = false;
         fInfo.freeze(); // freeze it
         if ( fDateFormat != null ) {
@@ -1348,7 +1339,7 @@ public class DateIntervalFormat extends UFormat {
             // Here we clone, like other getters here, but unlike
             // DateFormat.getTimeZone() and Calendar.getTimeZone()
             // which return the TimeZone from the Calendar's zone variable
-            return (TimeZone)(fDateFormat.getTimeZone().clone());
+            return fDateFormat.getTimeZone().clone();
         }
         // If fDateFormat is null (unexpected), return default timezone.
         return TimeZone.getDefault();
@@ -1362,7 +1353,7 @@ public class DateIntervalFormat extends UFormat {
     public void setTimeZone(TimeZone zone)
     {
         // zone is cloned once for all three usages below:
-        TimeZone zoneToSet = (TimeZone)zone.clone();
+        TimeZone zoneToSet = zone.clone();
         if (fDateFormat != null) {
             fDateFormat.setTimeZone(zoneToSet);
         }
@@ -1412,7 +1403,7 @@ public class DateIntervalFormat extends UFormat {
      */
     public synchronized DateFormat getDateFormat()
     {
-        return (DateFormat)fDateFormat.clone();
+        return fDateFormat.clone();
     }
 
 
@@ -2450,9 +2441,8 @@ public class DateIntervalFormat extends UFormat {
     /**
      * Get the internal patterns for the skeleton
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public Map<String, PatternInfo> getRawPatterns() {
         // this is unmodifiable, so ok to return directly

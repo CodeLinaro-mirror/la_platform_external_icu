@@ -331,9 +331,8 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
      * wants to create their own interval patterns and use them to create
      * date interval formatter.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public DateIntervalInfo()
     {
@@ -379,7 +378,7 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
             // Marking fIntervalPatterns read-only makes cloning cheaper.
             fIntervalPatternsReadOnly = true;
             // We freeze what goes in the cache without freezing this object.
-            DIICACHE.put(key, ((DateIntervalInfo) clone()).freeze());
+            DIICACHE.put(key, clone().freeze());
         } else {
             initializeFromReadOnlyPatterns(dii);
         }
@@ -816,9 +815,8 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
      *                         is earlier date or later date
      * @return                 pattern info object
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static PatternInfo genPatternInfo(String intervalPattern,
                                       boolean laterDateFirst) {
@@ -920,7 +918,7 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
      * @return     a copy of the object
      */
     @Override
-    public Object clone()
+    public DateIntervalInfo clone()
     {
         if ( frozen ) {
             return this;
@@ -933,7 +931,7 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
      * Clone an unfrozen DateIntervalInfo object.
      * @return     a copy of the object
      */
-    private Object cloneUnfrozenDII() //throws IllegalStateException
+    private DateIntervalInfo cloneUnfrozenDII() //throws IllegalStateException
     {
         try {
             DateIntervalInfo other = (DateIntervalInfo) super.clone();
@@ -949,9 +947,9 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
             other.frozen = false;
             return other;
         } catch ( CloneNotSupportedException e ) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new  ICUCloneNotSupportedException("clone is not supported", e);
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -1152,9 +1150,8 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public Map<String,Set<String>> getPatterns() {
         LinkedHashMap<String,Set<String>> result = new LinkedHashMap<>();
@@ -1167,9 +1164,8 @@ public class DateIntervalInfo implements Cloneable, Freezable<DateIntervalInfo>,
     /**
      * Get the internal patterns, with a deep clone for safety.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public Map<String, Map<String, PatternInfo>> getRawPatterns() {
         LinkedHashMap<String, Map<String, PatternInfo>> result = new LinkedHashMap<>();

@@ -44,10 +44,9 @@ import android.icu.util.CodePointTrie;
 /**
  * Rule Based Break Iterator
  * This is a port of the C++ class RuleBasedBreakIterator from ICU4C.
- *
- * @hide Only a subset of ICU is exposed in Android
  */
-public class RuleBasedBreakIterator extends BreakIterator {
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
+public class RuleBasedBreakIterator extends BreakIterator implements Cloneable {
     //=======================================================================
     // Constructors & Factories
     //=======================================================================
@@ -97,9 +96,9 @@ public class RuleBasedBreakIterator extends BreakIterator {
      * @param phraseBreaking a flag indicating if phrase breaking is required.
      * @throws IOException if there is an error while reading the rules from the buffer.
      * @see    #compileRules(String, OutputStream)
-     * @hide draft / provisional / internal are hidden on Android
      */
-    /* package-potected */ static RuleBasedBreakIterator getInstanceFromCompiledRules(
+    /* package-potected */ @android.annotation.Hide // draft / provisional / internal are hidden on Android
+    static RuleBasedBreakIterator getInstanceFromCompiledRules(
             ByteBuffer bytes, boolean phraseBreaking) throws IOException {
         RuleBasedBreakIterator instance = getInstanceFromCompiledRules(bytes);
         instance.fPhraseBreaking = phraseBreaking;
@@ -120,8 +119,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
      * @throws IOException if there is an error while reading the rules from the buffer.
      * @see    #compileRules(String, OutputStream)
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static RuleBasedBreakIterator getInstanceFromCompiledRules(ByteBuffer bytes) throws IOException {
         RuleBasedBreakIterator  This = new RuleBasedBreakIterator();
@@ -142,13 +141,13 @@ public class RuleBasedBreakIterator extends BreakIterator {
             fRData = RBBIDataWrapper.get(ByteBuffer.wrap(ruleOS.toByteArray()));
             fLookAheadMatches = new int[fRData.fFTable.fLookAheadResultsSize];
         } catch (IOException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             // An IO exception can only arrive here if there is a bug in the RBBI Rule compiler,
             //  causing bogus compiled rules to be produced, but with no compile error raised.
             RuntimeException rte = new RuntimeException("RuleBasedBreakIterator rule compilation internal error: "
                     + e.getMessage());
             throw rte;
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -162,11 +161,11 @@ public class RuleBasedBreakIterator extends BreakIterator {
      * behavior as this one.
      */
     @Override
-    public Object clone()  {
+    public RuleBasedBreakIterator clone()  {
         RuleBasedBreakIterator result;
         result = (RuleBasedBreakIterator)super.clone();
         if (fText != null) {
-            result.fText = (CharacterIterator)(fText.clone());
+            result.fText = (CharacterIterator)fText.clone();
         }
         result.fLookAheadMatches = new int[fRData.fFTable.fLookAheadResultsSize];
         result.fBreakCache = result.new BreakCache(fBreakCache);
@@ -252,8 +251,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
      * The rule data for this BreakIterator instance.
      * Not intended for public use. Declared public for testing purposes only.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public RBBIDataWrapper    fRData;
 
@@ -299,8 +298,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
      *   flag set.  Normal RBBI iterators don't use it, although the code
      *   for updating it is live.  Dictionary Based break iterators (a subclass
      *   of us) access this field directly.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private int fDictionaryCharCount;
 
     private DictionaryCache     fDictionaryCache = new DictionaryCache();
@@ -348,8 +347,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
      * Dump the contents of the state table and character classes for this break iterator.
      * For debugging only.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void dump(java.io.PrintStream out) {
         if (out == null) {
@@ -684,8 +683,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
      /**
      * Control debug, trace and dump options.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final String fDebugEnv = ICUDebug.enabled(RBBI_DEBUG_ARG) ?
                                            ICUDebug.value(RBBI_DEBUG_ARG) : null;
@@ -962,8 +961,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
      * because the safe table does not require as many options.
      *
      * @param fromPosition the position in the input text to begin the iteration.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     private int handleSafePrevious(int fromPosition) {
         char            state;
         short           category = 0;
@@ -1159,8 +1158,8 @@ public class RuleBasedBreakIterator extends BreakIterator {
          * @param endPos    The end position of a range of text
          * @param firstRuleStatus The rule status index that applies to the break at startPos
          * @param otherRuleStatus The rule status index that applies to boundaries other than startPos
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         void populateDictionary(int startPos, int endPos,
                                 int firstRuleStatus, int otherRuleStatus) {
             if ((endPos - startPos) <= 1) {
@@ -1253,7 +1252,7 @@ public class RuleBasedBreakIterator extends BreakIterator {
          */
         DictionaryCache(DictionaryCache src)  {
             try {
-                fBreaks = (DictionaryBreakEngine.DequeI)src.fBreaks.clone();
+                fBreaks = src.fBreaks.clone();
             }
             catch (CloneNotSupportedException e) {
                 throw new RuntimeException(e);

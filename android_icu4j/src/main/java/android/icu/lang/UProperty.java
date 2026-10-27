@@ -34,9 +34,8 @@ public interface UProperty
     /**
      * Special value indicating undefined property.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int UNDEFINED = -1;
 
@@ -532,36 +531,31 @@ public interface UProperty
      * Binary property IDS_Unary_Operator.
      * For programmatic determination of Ideographic Description Sequences.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int IDS_UNARY_OPERATOR = 72;
 
     /**
      * Binary property ID_Compat_Math_Start.
      * <p>Used in mathematical identifier profile in UAX #31.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int ID_COMPAT_MATH_START = 73;
 
     /**
      * Binary property ID_Compat_Math_Continue.
      * <p>Used in mathematical identifier profile in UAX #31.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int ID_COMPAT_MATH_CONTINUE = 74;
 
     /**
      * Binary property Modifier_Combining_Mark.
      * <p>Used by the AMTRA algorithm in UAX #53.
-     *
-     * @hide Hide new API in Android temporarily
      */
     public static final int MODIFIER_COMBINING_MARK = 75;
 
     /**
      * One more than the last constant for binary Unicode properties.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int BINARY_LIMIT = 76;
 
@@ -746,22 +740,20 @@ public interface UProperty
      * Enumerated property Identifier_Status.
      * Used for UTS #39 General Security Profile for Identifiers
      * (https://www.unicode.org/reports/tr39/#General_Security_Profile).
-     * @hide Hide new API in Android temporarily
      */
     public static final int IDENTIFIER_STATUS = 0x1019;
 
     /**
      * Enumerated property Indic_Conjunct_Break.
      * Used in the grapheme cluster break algorithm in UAX #29.
-     * @hide Hide new API in Android temporarily
      */
     public static final int INDIC_CONJUNCT_BREAK = 0x101A;
 
     /**
      * One more than the last constant for enumerated/integer Unicode properties.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int INT_LIMIT = 0x101B;
 
@@ -783,8 +775,8 @@ public interface UProperty
     /**
      * One more than the last constant for bit-mask Unicode properties.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int MASK_LIMIT = 0x2001;
 
@@ -802,8 +794,8 @@ public interface UProperty
     /**
      * One more than the last constant for double Unicode properties.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int DOUBLE_LIMIT = 0x3001;
 
@@ -834,8 +826,8 @@ public interface UProperty
      * Deprecated string property ISO_Comment.
      * Corresponds to UCharacter.getISOComment(int).
      * @deprecated ICU 49
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int ISO_COMMENT = 0x4003;
 
@@ -887,8 +879,8 @@ public interface UProperty
      * Beginning with ICU 49, ICU APIs return null or an empty string for this property.
      * Corresponds to UCharacter.getName1_0(int).
      * @deprecated ICU 49
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int UNICODE_1_NAME = 0x400B;
 
@@ -907,8 +899,8 @@ public interface UProperty
     /**
      * One more than the last constant for string Unicode properties.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int STRING_LIMIT = 0x400E;
 
@@ -935,14 +927,13 @@ public interface UProperty
      *
      * @see UCharacter#hasIdentifierType(int, UCharacter.IdentifierType)
      * @see UCharacter#getIdentifierTypes(int, java.util.EnumSet)
-     * @hide Hide new API in Android temporarily
      */
     public static final int IDENTIFIER_TYPE = 0x7001;
     /**
      * One more than the last constant for Unicode properties with unusual value types.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int OTHER_PROPERTY_LIMIT = 0x7002;
 
@@ -976,8 +967,8 @@ public interface UProperty
          * The number of predefined property name choices.  Individual
          * properties or values may have more than COUNT aliases.
          * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-         * @hide unsupported on Android
          */
+        @android.annotation.Hide // unsupported on Android
         @Deprecated
         static final int COUNT = 2;
     }

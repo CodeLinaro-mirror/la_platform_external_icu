@@ -16,18 +16,21 @@
 
 package com.android.icu.util.regex;
 
+import android.annotation.Hide;
+
 import libcore.util.NativeAllocationRegistry;
 
 /**
  * Provide an entry point to use ICU4C icu::RegexPattern.
- *
- * @hide
  */
+@Hide
 @libcore.api.IntraCoreApi
 public class PatternNative {
 
-    private static final NativeAllocationRegistry REGISTRY = NativeAllocationRegistry
-        .createMalloced(PatternNative.class.getClassLoader(), getNativeFinalizer());
+    private static class RegistryHolder {
+        private static final NativeAllocationRegistry REGISTRY = NativeAllocationRegistry
+            .createMalloced(PatternNative.class.getClassLoader(), getNativeFinalizer());
+    }
 
     @dalvik.annotation.optimization.ReachabilitySensitive
     private final long address;
@@ -41,9 +44,8 @@ public class PatternNative {
      *              {@link java.util.regex.Pattern#COMMENTS},
      *              {@link java.util.regex.Pattern#MULTILINE} and
      *              {@link java.util.regex.Pattern#DOTALL}.
-     *
-     * @hide
      */
+    @Hide
     @libcore.api.IntraCoreApi
     public static PatternNative create(String pattern, int flags) {
         return new PatternNative(pattern, flags);
@@ -51,7 +53,7 @@ public class PatternNative {
 
     private PatternNative(String pattern, int flags) {
         address = compileImpl(pattern, flags);
-        REGISTRY.registerNativeAllocation(this, address);
+        RegistryHolder.REGISTRY.registerNativeAllocation(this, address);
     }
 
     /* package */ int getMatchedGroupIndex(String groupName) {

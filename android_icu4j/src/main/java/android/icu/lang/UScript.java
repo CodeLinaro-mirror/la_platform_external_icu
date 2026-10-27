@@ -645,8 +645,8 @@ public final class UScript {
     /**
      * Typo, use DUPLOYAN
      * @deprecated ICU 54
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final int DUPLOYAN_SHORTAND             = DUPLOYAN;
     /**
@@ -881,40 +881,32 @@ public final class UScript {
     public static final int NAG_MUNDARI = 199; /* Nagm */
 
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int ARABIC_NASTALIQ = 200; /* Aran */
 
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int GARAY = 201; /* Gara */
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int GURUNG_KHEMA = 202; /* Gukh */
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int KIRAT_RAI = 203; /* Krai */
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int OL_ONAL = 204; /* Onao */
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int SUNUWAR = 205; /* Sunu */
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int TODHRI = 206; /* Todr */
     /***/
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     public static final int TULU_TIGALARI = 207; /* Tutg */
 
-    /** @hide Hide new API in Android temporarily*/
+    /***/
     public static final int BERIA_ERFE = 208; /* Berf */
-    /** @hide Hide new API in Android temporarily*/
+    /***/
     public static final int SIDETIC = 209; /* Sidt */
-    /** @hide Hide new API in Android temporarily*/
+    /***/
     public static final int TAI_YO = 210; /* Tayo */
-    /** @hide Hide new API in Android temporarily*/
+    /***/
     public static final int TOLONG_SIKI = 211; /* Tols */
-    /** @hide Hide new API in Android temporarily*/
+    /***/
     public static final int TRADITIONAL_HAN_WITH_LATIN = 212; /* Hntl */
 
     /**
@@ -922,8 +914,8 @@ public final class UScript {
      * The highest value is available via UCharacter.getIntPropertyMaxValue(UProperty.SCRIPT).
      *
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public static final int CODE_LIMIT   = 213;
 
@@ -1530,10 +1522,10 @@ public final class UScript {
         return (ScriptMetadata.getScriptProps(script) & ScriptMetadata.CASED) != 0;
     }
 
-    ///CLOVER:OFF
+    //CLOVER:OFF
     /**
      *  Private Constructor. Never default construct
      */
     private UScript(){}
-    ///CLOVER:ON
+    //CLOVER:ON
 }

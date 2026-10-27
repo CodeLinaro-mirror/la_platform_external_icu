@@ -26,9 +26,9 @@ import android.icu.util.ULocale;
 
 /**
  * @author tomzhang
- * @hide Only a subset of ICU is exposed in Android
  */
-public class SimpleFilteredSentenceBreakIterator extends BreakIterator {
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
+public class SimpleFilteredSentenceBreakIterator extends BreakIterator implements Cloneable {
 
     private BreakIterator delegate;
     private UCharacterIterator text; // TODO(Tom): suffice to move into the local scope in next() ?
@@ -200,14 +200,14 @@ public class SimpleFilteredSentenceBreakIterator extends BreakIterator {
     }
 
     @Override
-    public Object clone() {
+    public SimpleFilteredSentenceBreakIterator clone() {
         SimpleFilteredSentenceBreakIterator other = (SimpleFilteredSentenceBreakIterator) super.clone();
         try {
             if (delegate != null) {
-                other.delegate = (BreakIterator) delegate.clone();
+                other.delegate = delegate.clone();
             }
             if (text != null) {
-                other.text = (UCharacterIterator) text.clone();
+                other.text = text.clone();
             }
             if (backwardsTrie != null) {
                 other.backwardsTrie = backwardsTrie.clone();
@@ -289,9 +289,7 @@ public class SimpleFilteredSentenceBreakIterator extends BreakIterator {
         delegate.setText(newText);
     }
 
-    /**
-     * @hide Only a subset of ICU is exposed in Android
-     */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static class Builder extends FilteredBreakIteratorBuilder {
         /**
          * filter set to store all exceptions

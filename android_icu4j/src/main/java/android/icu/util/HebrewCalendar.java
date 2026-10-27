@@ -671,9 +671,8 @@ public class HebrewCalendar extends Calendar {
      * The rule here is that if (year % 19) == 0, 3, 6, 8, 11, 14, or 17.
      * The formula below performs the same test, believe it or not.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static boolean isLeapYear(int year) {
         //return (year * 12 + 17) % 19 >= 12;
@@ -745,8 +744,6 @@ public class HebrewCalendar extends Calendar {
      * Overrides {@link Calendar#validateField(int)} to provide
      * special handling for month validation for Hebrew calendar.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
     @Override
     @Deprecated
@@ -889,8 +886,8 @@ public class HebrewCalendar extends Calendar {
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     protected final int getRelatedYearDifference() {
@@ -903,7 +900,6 @@ public class HebrewCalendar extends Calendar {
     /**
      * {@inheritDoc}
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     @Override
     public boolean inTemporalLeapYear() {
         return isLeapYear(get(EXTENDED_YEAR));
@@ -925,7 +921,6 @@ public class HebrewCalendar extends Calendar {
      *
      * @return       One of 13 possible strings in {"M01".. "M05", "M05L", "M06" .. "M12"}.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     @Override
     public String getTemporalMonthCode() {
         return gTemporalMonthCodesForHebrew[get(MONTH)];
@@ -941,7 +936,6 @@ public class HebrewCalendar extends Calendar {
      * .. "M12" for leap year.
      * @param temporalMonth The value to be set for temporal monthCode.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     @Override
     public void setTemporalMonthCode( String temporalMonth ) {
         if (temporalMonth.length() == 3 || temporalMonth.length() == 4) {
@@ -962,8 +956,8 @@ public class HebrewCalendar extends Calendar {
     /**
      * {@inheritDoc}
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     protected int internalGetMonth()

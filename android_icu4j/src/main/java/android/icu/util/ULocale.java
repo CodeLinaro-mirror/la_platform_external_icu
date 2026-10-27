@@ -18,7 +18,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -115,7 +114,7 @@ import android.icu.text.LocaleDisplayNames.DialectHandling;
  * @author Ram Viswanadha
  */
 @SuppressWarnings("javadoc")    // android.icu.text.Collator is in another project
-public final class ULocale implements Serializable, Comparable<ULocale> {
+public final class ULocale implements Serializable, Comparable<ULocale>, Cloneable {
     // using serialver from jdk1.4.2_05
     private static final long serialVersionUID = 3715177670352309217L;
 
@@ -599,8 +598,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @see SecurityManager#checkPermission(java.security.Permission)
      * @see java.util.PropertyPermission
      * @see ULocale#setDefault(Category, ULocale)
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static synchronized void setDefault(ULocale newLocale){
         Locale.setDefault(newLocale.toLocale());
         defaultULocale = newLocale;
@@ -673,8 +672,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param newLocale the new default locale
      * @see SecurityManager#checkPermission(java.security.Permission)
      * @see java.util.PropertyPermission
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static synchronized void setDefault(Category category, ULocale newLocale) {
         Locale newJavaDefault = newLocale.toLocale();
         int idx = category.ordinal();
@@ -688,7 +687,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * immutable, there is no reason to clone it, so this API returns 'this'.
      */
     @Override
-    public Object clone() {
+    public ULocale clone() {
         return this;
     }
 
@@ -956,8 +955,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @return
      *     String with region to use ("" if none found).
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static String getRegionForSupplementalData(
                             ULocale locale, boolean inferRegion) {
@@ -1199,6 +1198,7 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param keywordName name of the keyword whose value is desired. Case insensitive.
      * @return String the value of the keyword as a string
      */
+    @com.android.icu.optimization.NeverInline
     public static String getKeywordValue(String localeID, String keywordName) {
         return new LocaleIDParser(localeID).getKeywordValue(keywordName);
     }
@@ -1742,38 +1742,192 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
         return parser.getName();
     }
 
-    private static synchronized boolean isKnownCanonicalizedLocale(String name) {
-        if (name.equals("c") || name.equals("en") || name.equals("en_US")) {
-            return true;
-        }
-        if (gKnownCanonicalizedCases == null) {
-            List<String> items = Arrays.asList(
-                "af", "af_ZA", "am", "am_ET", "ar", "ar_001", "as", "as_IN", "az", "az_AZ",
-                "be", "be_BY", "bg", "bg_BG", "bn", "bn_IN", "bs", "bs_BA", "ca", "ca_ES",
-                "cs", "cs_CZ", "cy", "cy_GB", "da", "da_DK", "de", "de_DE", "el", "el_GR",
-                "en", "en_GB", "en_US", "es", "es_419", "es_ES", "et", "et_EE", "eu",
-                "eu_ES", "fa", "fa_IR", "fi", "fi_FI", "fil", "fil_PH", "fr", "fr_FR",
-                "ga", "ga_IE", "gl", "gl_ES", "gu", "gu_IN", "he", "he_IL", "hi", "hi_IN",
-                "hr", "hr_HR", "hu", "hu_HU", "hy", "hy_AM", "id", "id_ID", "is", "is_IS",
-                "it", "it_IT", "ja", "ja_JP", "jv", "jv_ID", "ka", "ka_GE", "kk", "kk_KZ",
-                "km", "km_KH", "kn", "kn_IN", "ko", "ko_KR", "ky", "ky_KG", "lo", "lo_LA",
-                "lt", "lt_LT", "lv", "lv_LV", "mk", "mk_MK", "ml", "ml_IN", "mn", "mn_MN",
-                "mr", "mr_IN", "ms", "ms_MY", "my", "my_MM", "nb", "nb_NO", "ne", "ne_NP",
-                "nl", "nl_NL", "no", "or", "or_IN", "pa", "pa_IN", "pl", "pl_PL", "ps", "ps_AF",
-                "pt", "pt_BR", "pt_PT", "ro", "ro_RO", "ru", "ru_RU", "sd", "sd_IN", "si",
-                "si_LK", "sk", "sk_SK", "sl", "sl_SI", "so", "so_SO", "sq", "sq_AL", "sr",
-                "sr_Cyrl_RS", "sr_Latn", "sr_RS", "sv", "sv_SE", "sw", "sw_TZ", "ta",
-                "ta_IN", "te", "te_IN", "th", "th_TH", "tk", "tk_TM", "tr", "tr_TR", "uk",
-                "uk_UA", "ur", "ur_PK", "uz", "uz_UZ", "vi", "vi_VN", "yue", "yue_Hant",
-                "yue_Hant_HK", "yue_HK", "zh", "zh_CN", "zh_Hans", "zh_Hans_CN", "zh_Hant",
-                "zh_Hant_TW", "zh_TW", "zu", "zu_ZA");
-            gKnownCanonicalizedCases = new HashSet<>(items);
-
-        }
-        return gKnownCanonicalizedCases.contains(name);
+    private static final class KnownLocalesHolder {
+        static final Set<String> KNOWN_LOCALES =
+                Set.of(
+                        "c",
+                        "en",
+                        "en_US",
+                        "af",
+                        "af_ZA",
+                        "am",
+                        "am_ET",
+                        "ar",
+                        "ar_001",
+                        "as",
+                        "as_IN",
+                        "az",
+                        "az_AZ",
+                        "be",
+                        "be_BY",
+                        "bg",
+                        "bg_BG",
+                        "bn",
+                        "bn_IN",
+                        "bs",
+                        "bs_BA",
+                        "ca",
+                        "ca_ES",
+                        "cs",
+                        "cs_CZ",
+                        "cy",
+                        "cy_GB",
+                        "da",
+                        "da_DK",
+                        "de",
+                        "de_DE",
+                        "el",
+                        "el_GR",
+                        "en_GB",
+                        "es",
+                        "es_419",
+                        "es_ES",
+                        "et",
+                        "et_EE",
+                        "eu",
+                        "eu_ES",
+                        "fa",
+                        "fa_IR",
+                        "fi",
+                        "fi_FI",
+                        "fil",
+                        "fil_PH",
+                        "fr",
+                        "fr_FR",
+                        "ga",
+                        "ga_IE",
+                        "gl",
+                        "gl_ES",
+                        "gu",
+                        "gu_IN",
+                        "he",
+                        "he_IL",
+                        "hi",
+                        "hi_IN",
+                        "hr",
+                        "hr_HR",
+                        "hu",
+                        "hu_HU",
+                        "hy",
+                        "hy_AM",
+                        "id",
+                        "id_ID",
+                        "is",
+                        "is_IS",
+                        "it",
+                        "it_IT",
+                        "ja",
+                        "ja_JP",
+                        "jv",
+                        "jv_ID",
+                        "ka",
+                        "ka_GE",
+                        "kk",
+                        "kk_KZ",
+                        "km",
+                        "km_KH",
+                        "kn",
+                        "kn_IN",
+                        "ko",
+                        "ko_KR",
+                        "ky",
+                        "ky_KG",
+                        "lo",
+                        "lo_LA",
+                        "lt",
+                        "lt_LT",
+                        "lv",
+                        "lv_LV",
+                        "mk",
+                        "mk_MK",
+                        "ml",
+                        "ml_IN",
+                        "mn",
+                        "mn_MN",
+                        "mr",
+                        "mr_IN",
+                        "ms",
+                        "ms_MY",
+                        "my",
+                        "my_MM",
+                        "nb",
+                        "nb_NO",
+                        "ne",
+                        "ne_NP",
+                        "nl",
+                        "nl_NL",
+                        "no",
+                        "or",
+                        "or_IN",
+                        "pa",
+                        "pa_IN",
+                        "pl",
+                        "pl_PL",
+                        "ps",
+                        "ps_AF",
+                        "pt",
+                        "pt_BR",
+                        "pt_PT",
+                        "ro",
+                        "ro_RO",
+                        "ru",
+                        "ru_RU",
+                        "sd",
+                        "sd_IN",
+                        "si",
+                        "si_LK",
+                        "sk",
+                        "sk_SK",
+                        "sl",
+                        "sl_SI",
+                        "so",
+                        "so_SO",
+                        "sq",
+                        "sq_AL",
+                        "sr",
+                        "sr_Cyrl_RS",
+                        "sr_Latn",
+                        "sr_RS",
+                        "sv",
+                        "sv_SE",
+                        "sw",
+                        "sw_TZ",
+                        "ta",
+                        "ta_IN",
+                        "te",
+                        "te_IN",
+                        "th",
+                        "th_TH",
+                        "tk",
+                        "tk_TM",
+                        "tr",
+                        "tr_TR",
+                        "uk",
+                        "uk_UA",
+                        "ur",
+                        "ur_PK",
+                        "uz",
+                        "uz_UZ",
+                        "vi",
+                        "vi_VN",
+                        "yue",
+                        "yue_Hant",
+                        "yue_Hant_HK",
+                        "yue_HK",
+                        "zh",
+                        "zh_CN",
+                        "zh_Hans",
+                        "zh_Hans_CN",
+                        "zh_Hant",
+                        "zh_Hant_TW",
+                        "zh_TW",
+                        "zu",
+                        "zu_ZA");
     }
 
-    private static Set<String> gKnownCanonicalizedCases = null;
+    private static boolean isKnownCanonicalizedLocale(String name) {
+        return KnownLocalesHolder.KNOWN_LOCALES.contains(name);
+    }
 
     /**
      * <strong>[icu]</strong> Given a keyword and a value, return a new locale with an updated
@@ -2029,9 +2183,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @return the localized script name.
      * @see Category#DISPLAY
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public String getDisplayScriptInContext() {
         return getDisplayScriptInContextInternal(this, getDefault(Category.DISPLAY));
@@ -2051,9 +2204,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public String getDisplayScriptInContext(ULocale displayLocale) {
         return getDisplayScriptInContextInternal(this, displayLocale);
@@ -2076,9 +2228,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static String getDisplayScriptInContext(String localeID, String displayLocaleID) {
         return getDisplayScriptInContextInternal(new ULocale(localeID), new ULocale(displayLocaleID));
@@ -2099,9 +2250,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static String getDisplayScriptInContext(String localeID, ULocale displayLocale) {
         return getDisplayScriptInContextInternal(new ULocale(localeID), displayLocale);
@@ -2432,9 +2582,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * specific data being requested, then the actual locale will be
      * above the valid locale.  If the object was not constructed from
      * locale data, then the valid locale is <i>null</i>.
-     *
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static Type ACTUAL_LOCALE = new Type();
 
     /**
@@ -2448,8 +2597,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      *
      * <p>Note: The valid locale will be returned correctly in ICU
      * 3.0 or later.  In ICU 2.8, it is not returned correctly.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static Type VALID_LOCALE = new Type();
 
     /**
@@ -2457,9 +2606,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
      * @see android.icu.util.ULocale#VALID_LOCALE
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Type {
         private Type() {}
     }
@@ -2671,24 +2819,22 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     /**
      * Options for minimizeSubtags.
      * @deprecated This API is ICU internal only.
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public enum Minimize {
         /**
          * Favor including the script, when either the region <b>or</b> the script could be suppressed, but not both.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         FAVOR_SCRIPT,
         /**
          * Favor including the region, when either the region <b>or</b> the script could be suppressed, but not both.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         FAVOR_REGION
     }
@@ -2721,9 +2867,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
      * @param fieldToFavor Indicate which should be preferred, when either the region <b>or</b> the script could be suppressed, but not both.
      * @return The minimized ULocale instance.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static ULocale minimizeSubtags(ULocale loc, Minimize fieldToFavor) {
         String[] tags = new String[3];
@@ -4083,23 +4228,22 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
     }
     /**
      * @deprecated This API is ICU internal only.
-     * @hide Only a subset of ICU is exposed in Android
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public static class RegionValidateMap {
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public RegionValidateMap() {
             this.map = Arrays.copyOf(gValidRegionMap, gValidRegionMap.length);
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public boolean isSet(String region) {
             int index = value(region);
@@ -4110,16 +4254,16 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public boolean equals(RegionValidateMap that) {
             return Arrays.equals(map, that.map);
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         protected int value(String region) {
               if (region.matches("[a-zA-Z][a-zA-Z]")) {
@@ -4131,8 +4275,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
         }
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         protected int[] map;
         static private int[] gValidRegionMap = {
@@ -4146,8 +4290,8 @@ public final class ULocale implements Serializable, Comparable<ULocale> {
 
         /**
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public static RegionValidateMap BUILTIN = new RegionValidateMap();
     }

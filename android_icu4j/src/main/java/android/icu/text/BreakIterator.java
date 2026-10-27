@@ -229,15 +229,15 @@ public abstract class BreakIterator implements Cloneable
      * @return The clone.
      */
     @Override
-    public Object clone()
+    public BreakIterator clone()
     {
         try {
-            return super.clone();
+            return (BreakIterator) super.clone();
         }
         catch (CloneNotSupportedException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new ICUCloneNotSupportedException(e);
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -764,8 +764,8 @@ public abstract class BreakIterator implements Cloneable
      * @param locale the Locale for which this instance is to be registered
      * @param kind the type of iterator for which this instance is to be registered
      * @return a registry key that can be used to unregister this instance
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static Object registerInstance(BreakIterator iter, Locale locale, int kind) {
         return registerInstance(iter, ULocale.forLocale(locale), kind);
     }
@@ -783,8 +783,8 @@ public abstract class BreakIterator implements Cloneable
      * @param locale the Locale for which this instance is to be registered
      * @param kind the type of iterator for which this instance is to be registered
      * @return a registry key that can be used to unregister this instance
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static Object registerInstance(BreakIterator iter, ULocale locale, int kind) {
         // If the registered object matches the one in the cache, then
         // flush the cached object.
@@ -805,8 +805,8 @@ public abstract class BreakIterator implements Cloneable
      * again.
      * @param key the registry key returned by a previous call to registerInstance
      * @return true if the iterator for the key was successfully unregistered
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     public static boolean unregister(Object key) {
         if (key == null) {
             throw new IllegalArgumentException("registry key must not be null");
@@ -819,7 +819,7 @@ public abstract class BreakIterator implements Cloneable
         // dependencies in getBreakInstance by rewriting part of the
         // LocaleData code, or perhaps by accepting it into the
         // module.
-        ///CLOVER:OFF
+        //CLOVER:OFF
         if (shim != null) {
             // Unfortunately, we don't know what is being unregistered
             // -- what `kind' and what locale -- so we flush all
@@ -831,7 +831,7 @@ public abstract class BreakIterator implements Cloneable
             return shim.unregister(key);
         }
         return false;
-        ///CLOVER:ON
+        //CLOVER:ON
     }
 
     // end of registration
@@ -840,9 +840,8 @@ public abstract class BreakIterator implements Cloneable
      * Returns a particular kind of BreakIterator for a locale.
      * Avoids writing a switch statement with getXYZInstance(where) calls.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static BreakIterator getBreakInstance(ULocale where, int kind) {
         if (where == null) {
@@ -882,8 +881,8 @@ public abstract class BreakIterator implements Cloneable
      * <strong>[icu]</strong> Returns a list of locales for which BreakIterators can be used.
      * @return An array of Locales.  All of the locales in the array can
      * be used when creating a BreakIterator.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static synchronized ULocale[] getAvailableULocales()
     {
         // to avoid linking ICULocaleData
@@ -897,7 +896,7 @@ public abstract class BreakIterator implements Cloneable
 
         BreakIteratorCache(ULocale where, BreakIterator iter) {
             this.where = where;
-            this.iter = (BreakIterator) iter.clone();
+            this.iter = iter.clone();
         }
 
         ULocale getLocale() {
@@ -905,7 +904,7 @@ public abstract class BreakIterator implements Cloneable
         }
 
         BreakIterator createBreakInstance() {
-            return (BreakIterator) iter.clone();
+            return iter.clone();
         }
     }
 
@@ -933,12 +932,12 @@ public abstract class BreakIterator implements Cloneable
                 throw e;
             }
             catch (Exception e) {
-                ///CLOVER:OFF
+                //CLOVER:OFF
                 if(DEBUG){
                     e.printStackTrace();
                 }
                 throw new RuntimeException(e.getMessage());
-                ///CLOVER:ON
+                //CLOVER:ON
             }
         }
         return shim;
@@ -965,8 +964,8 @@ public abstract class BreakIterator implements Cloneable
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#VALID_LOCALE
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public final ULocale getLocale(ULocale.Type type) {
         return type == ULocale.ACTUAL_LOCALE ?
             this.actualLocale : this.validLocale;
@@ -991,9 +990,9 @@ public abstract class BreakIterator implements Cloneable
     final void setLocale(ULocale valid, ULocale actual) {
         // Change the following to an assertion later
         if ((valid == null) != (actual == null)) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new IllegalArgumentException();
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         // Another check we could do is that the actual locale is at
         // the same level or less specific than the valid locale.

@@ -266,8 +266,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      *
      * @return the array of digit strings
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public String[] getDigitStringsLocal() {
         return digitStrings;
@@ -279,8 +279,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * digit strings array is <em>not</em> a sequence of increasing code points, returns -1.
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public int getCodePointZero() {
         return codePointZero;
@@ -773,8 +773,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * @deprecated This API is for technology preview only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public String getApproximatelySignString() {
         return approximatelyString;
@@ -782,8 +782,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * @deprecated This API is for technology preview only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public void setApproximatelySignString(String approximatelySignString) {
         if (approximatelySignString == null) {
@@ -986,8 +986,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * Internal API for NumberFormat
      * @return String currency pattern string
      * @deprecated This API is for ICU internal use only
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public String getCurrencyPattern() {
         return currencyPattern;
@@ -1154,14 +1154,12 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * {@inheritDoc}
      */
     @Override
-    public Object clone() {
+    public DecimalFormatSymbols clone() {
         try {
-            return super.clone();
+            return (DecimalFormatSymbols) super.clone();
             // other fields are bit-copied
         } catch (CloneNotSupportedException e) {
-            ///CLOVER:OFF
             throw new ICUCloneNotSupportedException(e);
-            ///CLOVER:ON
         }
     }
 
@@ -1331,8 +1329,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     // BEGIN Android-added: Libcore bridge needs localized pattern separator. http://b/112080617
     /**
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static String getLocalizedPatternSeparator(ULocale locale, NumberingSystem ns) {
         CacheData data = getCachedLocaleData(locale, ns);
         return data.numberElements[13];
@@ -1479,7 +1477,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
         // to handle the actual/valid ulocale fields.
 
         stream.defaultReadObject();
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // we don't have data for these old serialized forms any more
         if (serialVersionOnStream < 1) {
             // Didn't have monetarySeparator or exponential field;
@@ -1496,7 +1494,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
             // notation isn't supported by the old classes, even though the
             // symbol is there.
         }
-        ///CLOVER:ON
+        //CLOVER:ON
         if (serialVersionOnStream < 3) {
             // Resurrected objects from old streams will have no
             // locale.  There is no 100% fix for this.  A
@@ -1920,9 +1918,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#VALID_LOCALE
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
-     * @hide draft / provisional / internal are hidden on Android
      */
     @android.compat.annotation.UnsupportedAppUsage(maxTargetSdk = 30, trackingBug = 170729553)
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public final ULocale getLocale(ULocale.Type type) {
         return type == ULocale.ACTUAL_LOCALE ?
             this.actualLocale : this.validLocale;
@@ -1947,9 +1945,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     final void setLocale(ULocale valid, ULocale actual) {
         // Change the following to an assertion later
         if ((valid == null) != (actual == null)) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             throw new IllegalArgumentException();
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         // Another check we could do is that the actual locale is at
         // the same level or less specific than the valid locale.

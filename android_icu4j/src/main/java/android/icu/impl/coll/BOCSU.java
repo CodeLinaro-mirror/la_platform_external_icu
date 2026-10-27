@@ -77,8 +77,8 @@ import android.icu.util.ByteArrayWrapper;
  * need an example.)</p>
  *
  * @author Syn Wee Quek
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class BOCSU 
 {      
     // public methods -------------------------------------------------------
@@ -221,11 +221,11 @@ public class BOCSU
     /**
      * Constructor private to prevent initialization
      */
-    ///CLOVER:OFF
+    //CLOVER:OFF
     private BOCSU()
     {
     }            
-    ///CLOVER:ON                                                                                       
+    //CLOVER:ON                                                                                       
     
     // private methods -------------------------------------------------------
     

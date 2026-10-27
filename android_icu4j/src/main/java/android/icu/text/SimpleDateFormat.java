@@ -386,7 +386,7 @@ import android.icu.util.UResourceBundle;
  * @see          TimeZoneFormat
  * @author       Mark Davis, Chen-Lieh Huang, Alan Liu
  */
-public class SimpleDateFormat extends DateFormat {
+public class SimpleDateFormat extends DateFormat implements Cloneable {
 
     // the official serial version ID which says cryptically
     // which version we're compatible with
@@ -704,18 +704,17 @@ public class SimpleDateFormat extends DateFormat {
      */
     public SimpleDateFormat(String pattern, DateFormatSymbols formatData)
     {
-        this(pattern, (DateFormatSymbols)formatData.clone(), null, null, null, true, null);
+        this(pattern, formatData.clone(), null, null, null, true, null);
     }
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public SimpleDateFormat(String pattern, DateFormatSymbols formatData, ULocale loc)
     {
-        this(pattern, (DateFormatSymbols)formatData.clone(), null, null, loc, true,null);
+        this(pattern, formatData.clone(), null, null, loc, true,null);
     }
 
     /**
@@ -726,7 +725,7 @@ public class SimpleDateFormat extends DateFormat {
      */
     SimpleDateFormat(String pattern, DateFormatSymbols formatData, Calendar calendar, ULocale locale,
                      boolean useFastFormat, String override) {
-        this(pattern, (DateFormatSymbols)formatData.clone(), (Calendar)calendar.clone(), null, locale, useFastFormat,override);
+        this(pattern, formatData.clone(), calendar.clone(), null, locale, useFastFormat,override);
     }
 
     /*
@@ -749,9 +748,8 @@ public class SimpleDateFormat extends DateFormat {
      * @param formatConfig the format configuration
      * @return A SimpleDateFormat instance
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static SimpleDateFormat getInstance(Calendar.FormatConfiguration formatConfig) {
 
@@ -923,7 +921,7 @@ public class SimpleDateFormat extends DateFormat {
         defaultCenturyBase = baseTime;
         // clone to avoid messing up date stored in calendar object
         // when this method is called while parsing
-        Calendar tmpCal = (Calendar)calendar.clone();
+        Calendar tmpCal = calendar.clone();
         tmpCal.setTimeInMillis(baseTime);
         tmpCal.add(Calendar.YEAR, -80);
         defaultCenturyStart = tmpCal.getTime();
@@ -1206,8 +1204,8 @@ public class SimpleDateFormat extends DateFormat {
      * adds fieldNum and capitalizationContext parameters.
      *
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected String subFormat(char ch, int count, int beginOffset,
                                int fieldNum, DisplayContext capitalizationContext,
@@ -1230,8 +1228,8 @@ public class SimpleDateFormat extends DateFormat {
      * has to pass it in to us.
      *
      * @deprecated This API is ICU internal only.
- * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     @SuppressWarnings("fallthrough")
     protected void subFormat(StringBuffer buf,
@@ -1749,7 +1747,7 @@ public class SimpleDateFormat extends DateFormat {
                 }
                 // Note, the call to UCharacter.toTitleCase below is the only place that
                 // (the clone of) capitalizationBrkIter is actually used.
-                BreakIterator mutableCapitalizationBrkIter = (BreakIterator)capitalizationBrkIter.clone();
+                BreakIterator mutableCapitalizationBrkIter = capitalizationBrkIter.clone();
                 String firstField = buf.substring(bufstart); // bufstart or beginOffset, should be the same
                 String firstFieldTitleCase = UCharacter.toTitleCase(locale, firstField, mutableCapitalizationBrkIter,
                                                      UCharacter.TITLECASE_NO_LOWERCASE | UCharacter.TITLECASE_NO_BREAK_ADJUSTMENT);
@@ -1896,9 +1894,8 @@ public class SimpleDateFormat extends DateFormat {
      * Internal high-speed method.  Reuses a StringBuffer for results
      * instead of creating a String on the heap for each call.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     protected void zeroPaddingNumber(NumberFormat nf,StringBuffer buf, int value,
                                      int minDigits, int maxDigits) {
@@ -2338,7 +2335,7 @@ public class SimpleDateFormat extends DateFormat {
                 // stop working if Calendar.clone() is ever rewritten to call complete().
                 Calendar copy;
                 if (ambiguousYear[0]) { // the two-digit year == the default start year
-                    copy = (Calendar)cal.clone();
+                    copy = cal.clone();
                     Date parsedDate = copy.getTime();
                     if (parsedDate.before(getDefaultCenturyStart())) {
                         // We can't use add here because that does a complete() first.
@@ -2346,7 +2343,7 @@ public class SimpleDateFormat extends DateFormat {
                     }
                 }
                 if (tztype != TimeType.UNKNOWN) {
-                    copy = (Calendar)cal.clone();
+                    copy = cal.clone();
                     TimeZone tz = copy.getTimeZone();
                     BasicTimeZone btz = null;
                     if (tz instanceof BasicTimeZone) {
@@ -2577,8 +2574,8 @@ public class SimpleDateFormat extends DateFormat {
      * @deprecated This API is ICU internal only.
      * Does not handle monthPattern.
      * field is always Calendar.MONTH
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     private int matchAlphaMonthStrings(String text, int start, String[] wideData, String[] shortData, Calendar cal)
     {
@@ -2660,8 +2657,8 @@ public class SimpleDateFormat extends DateFormat {
      * sets the <code>cal</code> field <code>field</code> to the index
      * of the best match, if matching succeeded.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     private int matchString(String text, int start, int field, String[] data, String monthPattern, Calendar cal)
     {
@@ -2865,8 +2862,8 @@ public class SimpleDateFormat extends DateFormat {
      * set the appropriate field of <code>cal</code> with the parsed
      * value.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     @SuppressWarnings("fallthrough")
     private int subParse(String text, int start, char ch, int count,
@@ -3727,7 +3724,7 @@ public class SimpleDateFormat extends DateFormat {
      */
     public DateFormatSymbols getDateFormatSymbols()
     {
-        return (DateFormatSymbols)formatData.clone();
+        return formatData.clone();
     }
 
     /**
@@ -3736,7 +3733,7 @@ public class SimpleDateFormat extends DateFormat {
      */
     public void setDateFormatSymbols(DateFormatSymbols newFormatSymbols)
     {
-        this.formatData = (DateFormatSymbols)newFormatSymbols.clone();
+        this.formatData = newFormatSymbols.clone();
     }
 
     /**
@@ -3776,9 +3773,9 @@ public class SimpleDateFormat extends DateFormat {
      * Overrides Cloneable
      */
     @Override
-    public Object clone() {
+    public SimpleDateFormat clone() {
         SimpleDateFormat other = (SimpleDateFormat) super.clone();
-        other.formatData = (DateFormatSymbols) formatData.clone();
+        other.formatData = formatData.clone();
         // We must create a new copy of work buffer used by
         // the fast numeric field format code.
         if (this.decimalBuf != null) {
@@ -3833,13 +3830,13 @@ public class SimpleDateFormat extends DateFormat {
         throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         int capitalizationSettingValue = (serialVersionOnStream > 1)? stream.readInt(): -1;
-        ///CLOVER:OFF
+        //CLOVER:OFF
         // don't have old serial data to test with
         if (serialVersionOnStream < 1) {
             // didn't have defaultCenturyStart field
             defaultCenturyBase = System.currentTimeMillis();
         }
-        ///CLOVER:ON
+        //CLOVER:ON
         else {
             // fill in dependent transient field
             parseAmbiguousDatesAsAfter(defaultCenturyStart);
@@ -4010,9 +4007,8 @@ public class SimpleDateFormat extends DateFormat {
      *                                     pattern letter
      * @return                  Reference to 'appendTo' parameter.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public final StringBuffer intervalFormatByAlgorithm(Calendar fromCalendar,
                                                         Calendar toCalendar,

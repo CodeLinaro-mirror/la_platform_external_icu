@@ -17,9 +17,7 @@ import android.icu.text.PluralRules;
 import android.icu.util.MeasureUnit;
 import android.icu.util.ULocale;
 
-/**
- * @hide Only a subset of ICU is exposed in Android
- */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class MacroProps implements Cloneable {
     public Notation notation;
     public MeasureUnit unit;
@@ -143,10 +141,9 @@ public class MacroProps implements Cloneable {
     }
 
     @Override
-    public Object clone() {
-        // TODO: Remove this method?
+    public MacroProps clone() {
         try {
-            return super.clone();
+            return (MacroProps) super.clone();
         } catch (CloneNotSupportedException e) {
             throw new AssertionError(e);
         }

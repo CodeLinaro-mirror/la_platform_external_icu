@@ -39,9 +39,9 @@ package {
 filegroup {
     name: "android_icu4j_public_api_files",
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
     ],
-    path: "src/main/java",
+    path: "api_stubs",
 }
 
 filegroup {
@@ -50,19 +50,29 @@ filegroup {
     path: "src/main/java",
 }
 
+// Ravenwood specific ICU sources
+filegroup {
+    name: "icu-ravenwood-sources",
+    srcs: ["libcore_bridge/src/java/**/*_ravenwood.java"],
+    visibility: [
+        "//frameworks/base/ravenwood",
+    ],
+}
+
 // The files contains Android-specific codes to expose intra-core APIs
 // from ICU4J/ICU4C to libcore or core platform APIs to the framework.
 // The package is com.android.icu.* and should not expose any public APIs.
 filegroup {
     name: "libcore_icu_bridge_src_files",
     srcs: ["libcore_bridge/src/java/**/*.java"],
+    exclude_srcs: [":icu-ravenwood-sources"],
     path: "libcore_bridge/src/java",
 }
 
 java_defaults {
     name: "libcore_icu_bridge_defaults",
     srcs: [
-        "libcore_bridge/src/java/**/*.java",
+        ":libcore_icu_bridge_src_files",
         ":app-compat-annotations-source",
     ],
     jarjar_rules: "jarjar-rules.txt",
@@ -85,6 +95,7 @@ java_library_host {
     ],
     libs: [
         "art.module.api.annotations",
+        "framework-annotations-lib",
     ],
 }
 
@@ -100,6 +111,7 @@ java_library_static {
     // The resource files are generated in the downstream branch master-icu-dev.
     java_resource_dirs: ["resources"],
     libs: [
+        "icu-neverinline-stub",
         "unsupportedappusage",
         // Need framework-api-annotations-lib for @FlaggedApi.
         // Put framework-api-annotations into libs to avoid exposing the definition of framework's
@@ -207,11 +219,16 @@ java_sdk_library {
         "//prebuilts:__subpackages__",
     ],
     // Added to make sure that no private classes leak out in stubs.
-    defaults: ["libcore_icu_bridge_defaults"],
+    defaults: [
+        // The I18N module compiles against only the ART module stubs without
+        // android.* framework classes on its classpath, so it cannot resolve
+        // Javadoc links to framework APIs in isolation.
+        "incomplete-api-surface-java-defaults",
+        "libcore_icu_bridge_defaults",
+    ],
     srcs: [
         // Added to make sure that no private classes leak out in stubs.
-        ":android_icu4j_repackaged_src_files",
-        ":android_icu4j_public_api_files",
+        ":android_icu4j_api_stubs_files",
     ],
     libs: [
         // Needed for FlaggedApi and possibly others.
@@ -270,12 +287,16 @@ java_sdk_library {
 // API.
 java_sdk_library {
     name: "i18n.module.intra.core.api",
-    defaults: ["libcore_icu_bridge_defaults"],
-    srcs: [
-        ":android_icu4j_repackaged_src_files",
+    defaults: [
+        // The I18N intra-core module compiles against only the ART intra-core
+        // stubs without android.* framework classes on its classpath, so it
+        // cannot resolve Javadoc links to framework APIs in isolation.
+        "incomplete-api-surface-java-defaults",
+        "libcore_icu_bridge_defaults",
     ],
-    stub_only_libs: [
-        "stub-annotations",
+    srcs: [
+        ":android_icu4j_api_stubs_files",
+        ":framework-api-annotations",
     ],
     visibility: [
         "//libcore:__subpackages__",
@@ -296,8 +317,6 @@ java_sdk_library {
     system_modules: "art-module-intra-core-api-stubs-system-modules",
 
     droiddoc_options: [
-        "--hide-annotation libcore.api.Hide ",
-        "--show-single-annotation libcore.api.IntraCoreApi ",
         // Exclude FlaggedApi as Metalava cannot resolve the flags reference
         // because this is not given the flags library on the classpath as
         // doing so creates a cycle.
@@ -315,12 +334,6 @@ java_sdk_library {
     lint: {
         warning_checks: ["SuspiciousIndentation"],
     },
-
-    // This module's output stubs contain apis defined in "i18n.module.public.api.stubs",
-    // but adding "i18n.module.public.api" as a dependency of this module leads to circular
-    // dependency and requires further bootstrapping. Thus, disable stubs generation from the
-    // api signature files and generate stubs from the source Java files instead.
-    build_from_text_stub: false,
 }
 
 // Referenced implicitly from i18n.module.intra.core.api.
@@ -418,7 +431,7 @@ java_sdk_library {
     name: "legacy.i18n.module.platform.api",
     defaults: ["libcore_icu_bridge_defaults"],
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
     ],
     visibility: [
         "//build/soong/java/core-libraries",
@@ -442,13 +455,9 @@ java_sdk_library {
         api_surface: "core-platform-legacy",
     },
 
-    droiddoc_options: [
-        "--hide-annotation libcore.api.Hide ",
-        "--show-single-annotation libcore.api.CorePlatformApi ",
-    ],
-
     libs: [
         "icu_aconfig_flags_lib",
+        "framework-annotations-lib",
     ],
 
     // Don't copy any output files to the dist.
@@ -463,7 +472,7 @@ java_sdk_library {
     name: "stable.i18n.module.platform.api",
     defaults: ["libcore_icu_bridge_defaults"],
     srcs: [
-        ":android_icu4j_repackaged_src_files",
+        ":android_icu4j_api_stubs_files",
     ],
     visibility: [
         "//build/soong/java/core-libraries",
@@ -480,15 +489,14 @@ java_sdk_library {
     sdk_version: "none",
     system_modules: "art-module-lib-api-stubs-system-modules",
 
-    droiddoc_options: [
-        "--hide-annotation libcore.api.Hide ",
-        "--show-single-annotation libcore.api.CorePlatformApi\\(status=libcore.api.CorePlatformApi.Status.STABLE\\)",
-    ],
-
     public: {
         // Select api-surface defined in build/soong/java/metalava/main-config.xml
         api_surface: "core-platform",
     },
+
+    libs: [
+        "framework-annotations-lib",
+    ],
 
     // Don't copy any output files to the dist.
     no_dist: true,
@@ -549,42 +557,32 @@ java_test {
         "//cts/tests/tests/icu",
     ],
     srcs: [
+        ":ravenwood-test-annotations",
         "src/main/tests/**/*.java",
         "testing/src/**/*.java",
     ],
     libs: [
-        "icu_aconfig_flags_lib",
         "telephony-common",
-        "telephony_flags_core_java_lib",
     ],
     static_libs: [
         "flag-junit",
+        "icu_aconfig_flags_lib",
         "junit",
         "platform-parametric-runner-lib",
         "platform-test-annotations",
+        "telephony_flags_core_java_lib",
     ],
 }
 
-// Equivalent to android-icu4j-tests, excluding the tests under testing/.
-// We run this as ICU CTS on Ravenwood, where the testing/ tests won't pass due to lack of
-// libcore.
-java_test {
-    name: "android-icu4j-tests-core-only",
-    defaults: ["android-icu4j-tests-default"],
-    visibility: [
-        "//cts/tests/tests/icu",
-    ],
-    srcs: [
-        "src/main/tests/**/*.java",
-        "testing/src/android/icu/testsharding/**/*.java",
-    ],
-    // TODO(b/340889954) Un-excluide the excluded tests.
-    exclude_srcs: [
-        // This class has a "known-failure", which we can't exclude on Ravenwood without
-        // modifying this file, so let's just exclude the whole class for now.
-        "src/main/tests/android/icu/dev/test/format/NumberFormatRegressionTest.java",
+java_library {
+    name: "icu-neverinline-stub",
+    srcs: ["stub/com/android/icu/optimization/NeverInline.java"],
+    sdk_version: "core_current",
+    visibility: ["//visibility:private"],
+}
 
-        // This test takes too much time and hits the timeout.
-        "src/main/tests/android/icu/dev/test/rbbi/RBBIMonkeyTest.java",
-    ],
+filegroup {
+    name: "android_icu4j_api_stubs_files",
+    srcs: ["api_stubs/**/*.java"],
+    path: "api_stubs",
 }

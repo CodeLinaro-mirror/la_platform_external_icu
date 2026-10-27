@@ -527,7 +527,6 @@ public final class NumberFormatter {
      * @return An {@link UnlocalizedNumberFormatter}, to be used for chaining.
      * @throws SkeletonSyntaxException If the given string is not a valid number formatting skeleton.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_26Q2_API)
     public static UnlocalizedNumberFormatter forSkeleton(String skeleton) {
         return NumberSkeletonImpl.getOrCreate(skeleton);
     }
@@ -537,8 +536,8 @@ public final class NumberFormatter {
      * accessible to tests.
      *
      * @deprecated ICU 60 This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static UnlocalizedNumberFormatter fromDecimalFormat(
             DecimalFormatProperties properties,

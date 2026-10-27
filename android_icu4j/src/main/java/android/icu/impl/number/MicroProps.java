@@ -17,8 +17,8 @@ import android.icu.util.MeasureUnit;
  * MicroProps is the first MicroPropsGenerator that should be should be called,
  * producing an initialized MicroProps instance that will be passed on and
  * modified throughout the rest of the chain of MicroPropsGenerator instances.
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class MicroProps implements Cloneable, MicroPropsGenerator {
     // Populated globally:
     public SignDisplay sign;
@@ -96,7 +96,7 @@ public class MicroProps implements Cloneable, MicroPropsGenerator {
     @Override
     public MicroProps processQuantity(DecimalQuantity quantity) {
         if (immutable) {
-            return (MicroProps) this.clone();
+            return this.clone();
         } else if (exhausted) {
             // Safety check
             throw new AssertionError("Cannot re-use a mutable MicroProps in the quantity chain");
@@ -107,9 +107,9 @@ public class MicroProps implements Cloneable, MicroPropsGenerator {
     }
 
     @Override
-    public Object clone() {
+    public MicroProps clone() {
         try {
-            return super.clone();
+            return (MicroProps) super.clone();
         } catch (CloneNotSupportedException e) {
             throw new AssertionError(e);
         }

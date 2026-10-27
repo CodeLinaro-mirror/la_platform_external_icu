@@ -33,10 +33,9 @@ import android.icu.impl.Grego;
  * Note: The consumer of this class reading or writing VTIMEZONE data is responsible to
  * decode or encode Non-ASCII text.  Methods reading/writing VTIMEZONE data in this class
  * do nothing with MIME encoding.
- *
- * @hide Only a subset of ICU is exposed in Android
  */
-public class VTimeZone extends BasicTimeZone {
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
+public class VTimeZone extends BasicTimeZone implements Cloneable {
 
     private static final long serialVersionUID = -6851467294127795902L;
 
@@ -351,7 +350,7 @@ public class VTimeZone extends BasicTimeZone {
      * {@inheritDoc}
      */
     @Override
-    public Object clone() {
+    public VTimeZone clone() {
         if (isFrozen()) {
             return this;
         }
@@ -422,9 +421,9 @@ public class VTimeZone extends BasicTimeZone {
         try {
             ICU_TZVERSION = TimeZone.getTZDataVersion();
         } catch (MissingResourceException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             ICU_TZVERSION = null;
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -510,9 +509,9 @@ public class VTimeZone extends BasicTimeZone {
                 return false;
             }
         } catch (IOException ioe) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             return false;
-            ///CLOVER:ON
+            //CLOVER:ON
         }
         return parse();
     }
@@ -527,11 +526,11 @@ public class VTimeZone extends BasicTimeZone {
      * Parse VTIMEZONE data and create a RuleBasedTimeZone
      */
     private boolean parse() {
-        ///CLOVER:OFF
+        //CLOVER:OFF
         if (vtzlines == null || vtzlines.size() == 0) {
             return false;
         }
-        ///CLOVER:ON
+        //CLOVER:ON
 
         // timezone ID
         String tzid = null;
@@ -2089,7 +2088,7 @@ public class VTimeZone extends BasicTimeZone {
      * {@inheritDoc}
      */
     @Override
-    public TimeZone cloneAsThawed() {
+    public VTimeZone cloneAsThawed() {
         VTimeZone vtz = (VTimeZone)super.cloneAsThawed();
         vtz.tz = (BasicTimeZone)tz.cloneAsThawed();
         vtz.isFrozen = false;

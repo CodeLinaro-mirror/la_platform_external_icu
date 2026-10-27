@@ -44,8 +44,8 @@ import android.icu.util.BytesTrie;
  * singleton instance and cache it.
  *
  * @author Alan Liu
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class UPropertyAliases {
     // Byte offsets from the start of the data, after the generic header.
     private static final int IX_VALUE_MAPS_OFFSET=0;
@@ -225,12 +225,12 @@ public final class UPropertyAliases {
         try {
             INSTANCE = new UPropertyAliases();
         } catch(IOException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             MissingResourceException mre = new MissingResourceException(
                     "Could not construct UPropertyAliases. Missing pnames.icu", "", "");
             mre.initCause(e);
             throw mre;
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 

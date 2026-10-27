@@ -28,10 +28,8 @@ import android.icu.util.UResourceBundle;
  * used by SimpleDateFormat implementation.
  * This class is not thread-safe.
  */
-/**
- * @hide Only a subset of ICU is exposed in Android
- */
-public final class DateNumberFormat extends NumberFormat {
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
+public final class DateNumberFormat extends NumberFormat implements Cloneable {
 
     private static final long serialVersionUID = -6315692826916346953L;
 
@@ -281,7 +279,7 @@ public final class DateNumberFormat extends NumberFormat {
     }
 
     @Override
-    public Object clone() {
+    public DateNumberFormat clone() {
         DateNumberFormat dnfmt = (DateNumberFormat)super.clone();
         dnfmt.digits = this.digits.clone();
         dnfmt.decimalBuf = new char[DECIMAL_BUF_SIZE];

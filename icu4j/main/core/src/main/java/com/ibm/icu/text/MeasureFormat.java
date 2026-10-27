@@ -343,7 +343,6 @@ public class MeasureFormat extends UFormat {
      * @see java.text.Format#parseObject(java.lang.String, java.text.ParsePosition)
      * @throws UnsupportedOperationException
      *             Not supported.
-     * @draft ICU 53 (Retain)
      */
     @Override
     public Measure parseObject(String source, ParsePosition pos) {
@@ -548,7 +547,7 @@ public class MeasureFormat extends UFormat {
      * @stable ICU 53
      */
     public NumberFormat getNumberFormat() {
-        return (NumberFormat) numberFormat.clone();
+        return numberFormat.clone();
     }
 
     /**
@@ -628,7 +627,7 @@ public class MeasureFormat extends UFormat {
         if (numberFormat == null) {
             numberFormat = NumberFormat.getInstance(locale);
         } else {
-            numberFormat = (NumberFormat) numberFormat.clone();
+            numberFormat = numberFormat.clone();
         }
         this.numberFormat = numberFormat;
 

@@ -28,11 +28,11 @@ import android.icu.util.ICUCloneNotSupportedException;
  *
  * @see CharacterIterator
  * @deprecated ICU 2.4. Use java.text.StringCharacterIterator instead.
- * @hide Only a subset of ICU is exposed in Android
  */
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
 @Deprecated
-///CLOVER:OFF
-public final class StringCharacterIterator implements CharacterIterator
+//CLOVER:OFF
+public final class StringCharacterIterator implements CharacterIterator, Cloneable
 {
     private String text;
     private int begin;
@@ -300,12 +300,10 @@ public final class StringCharacterIterator implements CharacterIterator
      */
     @Override
     @Deprecated
-    public Object clone()
+    public StringCharacterIterator clone()
     {
         try {
-            StringCharacterIterator other
-            = (StringCharacterIterator) super.clone();
-            return other;
+            return (StringCharacterIterator) super.clone();
         }
         catch (CloneNotSupportedException e) {
             throw new ICUCloneNotSupportedException(e);
@@ -313,4 +311,4 @@ public final class StringCharacterIterator implements CharacterIterator
     }
 
 }
-///CLOVER:ON
+//CLOVER:ON

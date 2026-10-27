@@ -520,7 +520,7 @@ public final class CollationElementIterator
         // TODO: do we need to remember the cloned iterator in a field?
         UCharacterIterator src;
         try {
-            src = (UCharacterIterator) source.clone();
+            src = source.clone();
         } catch (CloneNotSupportedException e) {
             // Fall back to ICU 52 behavior of iterating over the text contents
             // of the UCharacterIterator.
@@ -673,7 +673,6 @@ public final class CollationElementIterator
     /**
      * Mock implementation of hashCode(). This implementation always returns a constant
      * value. When Java assertion is enabled, this method triggers an assertion failure.
-     * @hide original deprecated declaration
      */
     @Override
     public int hashCode() {
@@ -683,9 +682,8 @@ public final class CollationElementIterator
 
     /**
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public RuleBasedCollator getRuleBasedCollator() {
         return rbc_;

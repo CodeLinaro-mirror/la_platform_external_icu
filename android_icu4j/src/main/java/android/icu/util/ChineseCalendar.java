@@ -313,8 +313,8 @@ public class ChineseCalendar extends Calendar {
      * with the given time zone, the locale, the epoch year and the time zone
      * used for astronomical calculation.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     protected ChineseCalendar(TimeZone zone, ULocale locale, TimeZone zoneAstroCalc) {
         super(zone, locale);
@@ -1007,9 +1007,8 @@ public class ChineseCalendar extends Calendar {
     /**
      * {@inheritDoc}
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Override
     @Deprecated
     public boolean haveDefaultCentury() {
@@ -1045,7 +1044,6 @@ public class ChineseCalendar extends Calendar {
      * @return true if the date in the fields is in a Temporal proposal
      *               defined leap year. False otherwise.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     @Override
     public boolean inTemporalLeapYear() {
         return getActualMaximum(DAY_OF_YEAR) > 360;
@@ -1066,7 +1064,6 @@ public class ChineseCalendar extends Calendar {
      *
      * @return       One of 24 possible strings in {"M01".."M12", "M01L".."M12L"}.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     @Override
     public String getTemporalMonthCode() {
         // We need to call get, not internalGet, to force the calculation
@@ -1089,7 +1086,6 @@ public class ChineseCalendar extends Calendar {
      * @param temporalMonth One of 25 possible strings in {"M01".. "M12", "M13", "M01L",
      *  "M12L"}.
      */
-    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_25Q2_API)
     @Override
     public void setTemporalMonthCode( String temporalMonth ) {
         if (temporalMonth.length() != 4 || temporalMonth.charAt(0) != 'M' || temporalMonth.charAt(3) != 'L') {
@@ -1114,8 +1110,8 @@ public class ChineseCalendar extends Calendar {
     /**
      * {@inheritDoc}
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     protected int internalGetMonth()
@@ -1123,7 +1119,7 @@ public class ChineseCalendar extends Calendar {
         if (resolveFields(MONTH_PRECEDENCE) == MONTH) {
             return internalGet(MONTH);
         }
-        Calendar temp = (Calendar) clone();
+        Calendar temp = clone();
         temp.set(Calendar.MONTH, 0);
         temp.set(Calendar.IS_LEAP_MONTH, 0);
         temp.set(Calendar.DATE, 1);
@@ -1138,8 +1134,8 @@ public class ChineseCalendar extends Calendar {
     /**
      * {@inheritDoc}
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
     @Deprecated
     protected int internalGetMonth(int defaultValue)
@@ -1152,13 +1148,11 @@ public class ChineseCalendar extends Calendar {
 
     /**
      * {@inheritDoc}
-     *
-     * @hide Hide new API in Android temporarily
      */
     @Override
     public int getActualMaximum(int field) {
         if (field == DAY_OF_MONTH) {
-            Calendar cal = (Calendar) clone();
+            Calendar cal = clone();
             cal.setLenient(true);
             cal.prepareGetActual(field, false);
             int eyear = cal.get(EXTENDED_YEAR);

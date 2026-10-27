@@ -18,9 +18,9 @@ import android.icu.text.UCharacterIterator;
  * This class is a wrapper around UCharacterIterator and implements the
  * CharacterIterator protocol
  * @author ram
- * @hide Only a subset of ICU is exposed in Android
  */
-public class UCharacterIteratorWrapper implements CharacterIterator{
+@android.annotation.Hide // Only a subset of ICU is exposed in Android
+public class UCharacterIteratorWrapper implements CharacterIterator, Cloneable {
 
     public UCharacterIteratorWrapper(UCharacterIterator iter){
         this.iterator = iter;
@@ -141,10 +141,10 @@ public class UCharacterIteratorWrapper implements CharacterIterator{
      * @return A copy of this
      */
     @Override
-    public Object clone(){
+    public UCharacterIteratorWrapper clone() {
         try {
             UCharacterIteratorWrapper result = (UCharacterIteratorWrapper) super.clone();
-            result.iterator = (UCharacterIterator)this.iterator.clone();
+            result.iterator = this.iterator.clone();
             return result;
         } catch (CloneNotSupportedException e) {
             return null; // only invoked if bad underlying character iterator

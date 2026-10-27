@@ -295,8 +295,8 @@ public final class MessagePattern implements Cloneable, Freezable<MessagePattern
 
     /**
      * @return true if getApostropheMode() == ApostropheMode.DOUBLE_REQUIRED
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     /* package */ boolean jdkAposMode() {
         return aposMode == ApostropheMode.DOUBLE_REQUIRED;
     }
@@ -793,7 +793,7 @@ public final class MessagePattern implements Cloneable, Freezable<MessagePattern
      * @return a copy of this object (or itself if frozen).
      */
     @Override
-    public Object clone() {
+    public MessagePattern clone() {
         if(isFrozen()) {
             return this;
         } else {
@@ -1266,13 +1266,14 @@ public final class MessagePattern implements Cloneable, Freezable<MessagePattern
         } else {
             return ARG_NAME_NOT_NUMBER;
         }
-        while(start<limit) {
-            c=s.charAt(start++);
-            if('0'<=c && c<='9') {
-                if(number>=Integer.MAX_VALUE/10) {
-                    badNumber=true;  // overflow
+        while (start < limit) {
+            c = s.charAt(start++);
+            if ('0' <= c && c <= '9') {
+                if (number >= Integer.MAX_VALUE / 10) {
+                    badNumber = true; // overflow
+                } else {
+                    number = number * 10 + (c - '0');
                 }
-                number=number*10+(c-'0');
             } else {
                 return ARG_NAME_NOT_NUMBER;
             }
@@ -1350,9 +1351,9 @@ public final class MessagePattern implements Cloneable, Freezable<MessagePattern
     /**
      * Appends the s[start, limit[ substring to sb, but with only half of the apostrophes
      * according to JDK pattern behavior.
-     * @hide draft / provisional / internal are hidden on Android
      */
-    /* package */ static void appendReducedApostrophes(String s, int start, int limit,
+    /* package */ @android.annotation.Hide // draft / provisional / internal are hidden on Android
+    static void appendReducedApostrophes(String s, int start, int limit,
                                                        StringBuilder sb) {
         int doubleApos=-1;
         for(;;) {

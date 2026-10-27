@@ -413,8 +413,8 @@ public abstract class DateFormat extends UFormat {
      * of the *related* calendar which may be different than the
      * one used by the DateFormat.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     final static int RELATED_YEAR = 34;
 
@@ -437,8 +437,8 @@ public abstract class DateFormat extends UFormat {
      * no related Calendar field. No pattern character is currently
      * defined for this.
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public final static int TIME_SEPARATOR = 37;
 
@@ -446,8 +446,8 @@ public abstract class DateFormat extends UFormat {
      * <strong>[icu]</strong> Number of FieldPosition selectors for DateFormat.
      * Valid selectors range from 0 to FIELD_COUNT-1.
      * @deprecated ICU 58 The numeric value may change over time, see ICU ticket #12420.
-     * @hide unsupported on Android
      */
+    @android.annotation.Hide // unsupported on Android
     @Deprecated
     public final static int FIELD_COUNT = 38;
     // A previous comment for the above stated that we must have
@@ -484,8 +484,8 @@ public abstract class DateFormat extends UFormat {
         /**
          * alias of PARSE_PARTIAL_LITERAL_MATCH
          * @deprecated
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         PARSE_PARTIAL_MATCH
     };
@@ -688,8 +688,6 @@ public abstract class DateFormat extends UFormat {
      *   timezone pattern character 'z'.
      *
      * @return the formatted date/time string.
-     *
-     * @hide Hide new API in Android temporarily
      */
     public StringBuffer format(Temporal date, StringBuffer toAppendTo,
             FieldPosition fieldPosition) {
@@ -701,8 +699,6 @@ public abstract class DateFormat extends UFormat {
      *
      * @param date the time value to be formatted into a time string.
      * @return the formatted time string.
-     *
-     * @hide Hide new API in Android temporarily
      */
     public final String format(Temporal date)
     {
@@ -1069,9 +1065,8 @@ public abstract class DateFormat extends UFormat {
      * List of all of the date skeleton constants for iteration.
      * Note that this is fragile; be sure to add any values that are added above.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final List<String> DATE_SKELETONS = Arrays.asList(
             YEAR,
@@ -1161,9 +1156,8 @@ public abstract class DateFormat extends UFormat {
      * List of all of the time skeleton constants for iteration.
      * Note that this is fragile; be sure to add any values that are added above.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final List<String> TIME_SKELETONS = Arrays.asList(
             HOUR,
@@ -1232,9 +1226,8 @@ public abstract class DateFormat extends UFormat {
      * List of all of the zone skeleton constants for iteration.
      * Note that this is fragile; be sure to add any values that are added above.
      * @deprecated This API is ICU internal only.
-     * @hide original deprecated declaration
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final List<String> ZONE_SKELETONS = Arrays.asList(
             LOCATION_TZ,
@@ -1251,48 +1244,48 @@ public abstract class DateFormat extends UFormat {
     /**
      * <strong>[icu]</strong> Constant for date skeleton with standalone month.
      * @deprecated ICU 50 Use {@link #MONTH} instead.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final String STANDALONE_MONTH = "LLLL";
 
     /**
      * <strong>[icu]</strong> Constant for date skeleton with standalone abbreviated month.
      * @deprecated ICU 50 Use {@link #ABBR_MONTH} instead.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final String ABBR_STANDALONE_MONTH = "LLL";
 
     /**
      * <strong>[icu]</strong> Constant for date skeleton with hour, minute, and generic timezone.
      * @deprecated ICU 50 Use instead {@link #HOUR_MINUTE}+{@link #ABBR_GENERIC_TZ} or some other timezone presentation.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final String HOUR_MINUTE_GENERIC_TZ = "jmv";
 
     /**
      * <strong>[icu]</strong> Constant for date skeleton with hour, minute, and timezone.
      * @deprecated ICU 50 Use instead {@link #HOUR_MINUTE}+{@link #ABBR_SPECIFIC_TZ} or some other timezone presentation.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final String HOUR_MINUTE_TZ = "jmz";
 
     /**
      * <strong>[icu]</strong> Constant for date skeleton with hour and generic timezone.
      * @deprecated ICU 50 Use instead {@link #HOUR}+{@link #ABBR_GENERIC_TZ} or some other timezone presentation.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final String HOUR_GENERIC_TZ = "jv";
 
     /**
      * <strong>[icu]</strong> Constant for date skeleton with hour and timezone.
      * @deprecated ICU 50 Use instead {@link #HOUR}+{@link #ABBR_SPECIFIC_TZ} or some other timezone presentation.
-     * @hide original deprecated declaration
      */
+    @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static final String HOUR_TZ = "jz";
 
@@ -1300,8 +1293,8 @@ public abstract class DateFormat extends UFormat {
      * Constant for Unicode string name of new (in 2019) Japanese calendar era,
      * root/English abbreviated version (ASCII-range characters).
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final String JP_ERA_2019_ROOT = "Reiwa";
 
@@ -1309,8 +1302,8 @@ public abstract class DateFormat extends UFormat {
      * Constant for Unicode string name of new (in 2019) Japanese calendar era,
      * Japanese abbreviated version (Han, or fullwidth Latin for testing).
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final String JP_ERA_2019_JA = "\u4EE4\u548C";
 
@@ -1318,8 +1311,8 @@ public abstract class DateFormat extends UFormat {
      * Constant for Unicode string name of new (in 2019) Japanese calendar era,
      * root and Japanese narrow version (ASCII-range characters).
      * @deprecated This API is ICU internal only.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final String JP_ERA_2019_NARROW = "R";
 
@@ -1532,8 +1525,8 @@ public abstract class DateFormat extends UFormat {
     /**
      * <strong>[icu]</strong> Returns the set of locales for which DateFormats are installed.
      * @return the set of locales for which DateFormats are installed.
-     * @hide draft / provisional / internal are hidden on Android
      */
+    @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static ULocale[] getAvailableULocales()
     {
         return ICUResourceBundle.getAvailableULocales();
@@ -1564,7 +1557,7 @@ public abstract class DateFormat extends UFormat {
      */
     public void setNumberFormat(NumberFormat newNumberFormat)
     {
-        numberFormat = (NumberFormat)newNumberFormat.clone();
+        numberFormat = newNumberFormat.clone();
         fixNumberFormatForDates(numberFormat);
     }
 
@@ -1735,14 +1728,14 @@ public abstract class DateFormat extends UFormat {
     /**
      * Overrides hashCode.
      */
-    ///CLOVER:OFF
+    //CLOVER:OFF
     // turn off code coverage since all subclasses override this
     @Override
     public int hashCode() {
         return numberFormat.hashCode();
         // just enough fields for a reasonable distribution
     }
-    ///CLOVER:ON
+    //CLOVER:ON
 
     /**
      * Overrides equals.
@@ -1763,12 +1756,12 @@ public abstract class DateFormat extends UFormat {
      * Overrides clone.
      */
     @Override
-    public Object clone()
+    public DateFormat clone()
     {
         DateFormat other = (DateFormat) super.clone();
-        other.calendar = (Calendar) calendar.clone();
+        other.calendar = calendar.clone();
         if (numberFormat != null) {
-            other.numberFormat = (NumberFormat) numberFormat.clone();
+            other.numberFormat = numberFormat.clone();
         }
         return other;
     }
@@ -1807,10 +1800,10 @@ public abstract class DateFormat extends UFormat {
                  cal.getLocale(ULocale.ACTUAL_LOCALE));
             return result;
         } catch (MissingResourceException e) {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             // coverage requires separate run with no data, so skip
             return new SimpleDateFormat("M/d/yy h:mm a");
-            ///CLOVER:ON
+            //CLOVER:ON
         }
     }
 
@@ -2377,8 +2370,8 @@ public abstract class DateFormat extends UFormat {
         /**
          * Constant identifying the related year field.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public static final Field RELATED_YEAR = new Field("related year", -1);
 
@@ -2395,8 +2388,8 @@ public abstract class DateFormat extends UFormat {
         /**
          * Constant identifying the time separator field.
          * @deprecated This API is ICU internal only.
-         * @hide draft / provisional / internal are hidden on Android
          */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public static final Field TIME_SEPARATOR = new Field("time separator", -1);
 
@@ -2468,18 +2461,18 @@ public abstract class DateFormat extends UFormat {
          */
         @Override
         protected Object readResolve() throws InvalidObjectException {
-            ///CLOVER:OFF
+            //CLOVER:OFF
             if (this.getClass() != DateFormat.Field.class) {
                 throw new InvalidObjectException(
                     "A subclass of DateFormat.Field must implement readResolve.");
             }
-            ///CLOVER:ON
+            //CLOVER:ON
             Object o = FIELD_NAME_MAP.get(this.getName());
-            ///CLOVER:OFF
+            //CLOVER:OFF
             if (o == null) {
                 throw new InvalidObjectException("Unknown attribute name.");
             }
-            ///CLOVER:ON
+            //CLOVER:ON
             return o;
         }
     }

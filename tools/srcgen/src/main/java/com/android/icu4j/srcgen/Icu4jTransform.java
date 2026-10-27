@@ -34,7 +34,6 @@ import com.google.currysrc.api.process.ast.BodyDeclarationLocators;
 import com.google.currysrc.api.process.ast.TypeLocator;
 import com.google.currysrc.processors.AddAnnotation;
 import com.google.currysrc.processors.AddDefaultConstructor;
-import com.google.currysrc.processors.AnnotationInfo;
 import com.google.currysrc.processors.HidePublicClasses;
 import com.google.currysrc.processors.InsertHeader;
 import com.google.currysrc.processors.ModifyQualifiedNames;
@@ -67,6 +66,7 @@ public class Icu4jTransform {
       "android.icu.lang.UCharacter$EastAsianWidth",
       "android.icu.lang.UCharacter$GraphemeClusterBreak",
       "android.icu.lang.UCharacter$HangulSyllableType",
+      "android.icu.lang.UCharacter$IdentifierType",
       "android.icu.lang.UCharacter$IndicPositionalCategory",
       "android.icu.lang.UCharacter$IndicSyllabicCategory",
       "android.icu.lang.UCharacter$JoiningGroup",
@@ -371,13 +371,11 @@ public class Icu4jTransform {
       "method:android.icu.text.AlphabeticIndex#getFirstCharactersInScripts()",
       "method:android.icu.text.BreakIterator#getBreakInstance(ULocale,int)",
       "method:android.icu.text.CollationElementIterator#getRuleBasedCollator()",
-      "method:android.icu.text.CollationElementIterator#hashCode()",
       "method:android.icu.text.Collator#doCompare(CharSequence,CharSequence)",
       "method:android.icu.text.Collator#setStrength2(int)",
       "method:android.icu.text.Collator#setVariableTop(String)",
       "method:android.icu.text.Collator#setVariableTop(int)",
       "method:android.icu.text.CompactDecimalFormat#CompactDecimalFormat(String,DecimalFormatSymbols,CompactStyle,PluralRules,long[],Map<String,String[][]>,Map<String,String[]>,Collection<String>)",
-      "method:android.icu.text.CurrencyPluralInfo#hashCode()",
       "method:android.icu.text.DateFormatSymbols#getDateFormatBundle(Calendar,Locale)",
       "method:android.icu.text.DateFormatSymbols#getDateFormatBundle(Calendar,ULocale)",
       "method:android.icu.text.DateFormatSymbols#getDateFormatBundle(Class<? extends Calendar>,Locale)",
@@ -388,7 +386,6 @@ public class Icu4jTransform {
       "method:android.icu.text.DateIntervalFormat#DateIntervalFormat(String,DateIntervalInfo,SimpleDateFormat)",
       "method:android.icu.text.DateIntervalFormat#getPatterns(Calendar,Calendar,Output<String>)",
       "method:android.icu.text.DateIntervalFormat#getRawPatterns()",
-      "method:android.icu.text.DateIntervalFormat#parseObject(String,ParsePosition)",
       "method:android.icu.text.DateIntervalInfo#DateIntervalInfo()",
       "method:android.icu.text.DateIntervalInfo#genPatternInfo(String,boolean)",
       "method:android.icu.text.DateIntervalInfo#getPatterns()",
@@ -522,7 +519,6 @@ public class Icu4jTransform {
       "method:android.icu.text.PluralRules#getKeywordStatus(String,int,Set<Double>,Output<Double>,SampleType)",
       "method:android.icu.text.PluralRules#getRules(String)",
       "method:android.icu.text.PluralRules#getSamples(String,SampleType)",
-      "method:android.icu.text.PluralRules#hashCode()",
       "method:android.icu.text.PluralRules#isLimited(String)",
       "method:android.icu.text.PluralRules#isLimited(String,SampleType)",
       "method:android.icu.text.PluralRules#matches(FixedDecimal,String)",
@@ -543,7 +539,6 @@ public class Icu4jTransform {
       "method:android.icu.text.PluralRules$FixedDecimal#compareTo(FixedDecimal)",
       "method:android.icu.text.PluralRules$FixedDecimal#decimals(double)",
       "method:android.icu.text.PluralRules$FixedDecimal#doubleValue()",
-      "method:android.icu.text.PluralRules$FixedDecimal#equals(Object)",
       "method:android.icu.text.PluralRules$FixedDecimal#floatValue()",
       "method:android.icu.text.PluralRules$FixedDecimal#get(Operand)",
       "method:android.icu.text.PluralRules$FixedDecimal#getBaseFactor()",
@@ -556,7 +551,6 @@ public class Icu4jTransform {
       "method:android.icu.text.PluralRules$FixedDecimal#getVisibleDecimalDigitCount()",
       "method:android.icu.text.PluralRules$FixedDecimal#getVisibleDecimalDigitCountWithoutTrailingZeros()",
       "method:android.icu.text.PluralRules$FixedDecimal#hasIntegerValue()",
-      "method:android.icu.text.PluralRules$FixedDecimal#hashCode()",
       "method:android.icu.text.PluralRules$FixedDecimal#intValue()",
       "method:android.icu.text.PluralRules$FixedDecimal#isHasIntegerValue()",
       "method:android.icu.text.PluralRules$FixedDecimal#isNegative()",
@@ -582,7 +576,6 @@ public class Icu4jTransform {
       "method:android.icu.text.SimpleDateFormat#subFormat(StringBuffer,char,int,int,int,DisplayContext,FieldPosition,Calendar)",
       "method:android.icu.text.SimpleDateFormat#subFormat(char,int,int,int,DisplayContext,FieldPosition,Calendar)",
       "method:android.icu.text.SimpleDateFormat#zeroPaddingNumber(NumberFormat,StringBuffer,int,int,int)",
-      "method:android.icu.text.StringPrepParseException#hashCode()",
       "method:android.icu.text.StringSearch#setMatchNotFound()",
       "method:android.icu.text.TimeZoneNames#getDisplayNames(String,NameType[],long,String[],int)",
       "method:android.icu.text.TimeZoneNames#loadAllDisplayNames()",
@@ -624,7 +617,6 @@ public class Icu4jTransform {
       "method:android.icu.util.CopticCalendar#handleGetExtendedYear()",
       "method:android.icu.util.Currency#parse(ULocale,String,int,ParsePosition)",
       "method:android.icu.util.HebrewCalendar#isLeapYear(int)",
-      "method:android.icu.util.HebrewCalendar#validateField(int)",
       "method:android.icu.util.JapaneseCalendar#haveDefaultCentury()",
       "method:android.icu.util.MeasureUnit#MeasureUnit(String,String)",
       "method:android.icu.util.MeasureUnit#addUnit(String,String,Factory)",
@@ -815,6 +807,8 @@ public class Icu4jTransform {
    */
   private static final String[] ANDROID_REMOVED_SET = {
       /* ASCII order please. */
+      // Soft removal the BASE_FIELD_COUNT API on Android.
+      "field:android.icu.util.Calendar#BASE_FIELD_COUNT",
       // Unstable "constant" value - different values in different API levels. http://b/77850660.
       "field:android.icu.util.JapaneseCalendar#CURRENT_ERA",
   };
@@ -899,6 +893,7 @@ public class Icu4jTransform {
     private static final String COMMAND_USAGE = "Usage: " + Icu4jTransform.class.getCanonicalName()
             + " [--hide-non-allowlisted-api <allowlisted-api-file>]"
             + " [--flagged-api <flagged-api-file>]"
+            + " [--never-inline <never-inline-file>]"
             + " <source-dir>+ <target-dir> <core-platform-api-file> <intra-core-api-file>"
             + " <unsupported-app-usage-file>";
 
@@ -908,7 +903,7 @@ public class Icu4jTransform {
 
     public Icu4jRules(String[] args) {
       Path allowlistedApiPath = null;
-      if ("--hide-non-allowlisted-api".equals(args[0])) {
+      if (args.length >= 2 && "--hide-non-allowlisted-api".equals(args[0])) {
         allowlistedApiPath = Paths.get(args[1]);
         String[] newArgs = new String[args.length - 2];
         System.arraycopy(args, 2, newArgs, 0, args.length - 2);
@@ -916,8 +911,16 @@ public class Icu4jTransform {
       }
 
       Path flaggedApiListPath = null;
-      if ("--flagged-api".equals(args[0])) {
+      if (args.length >= 2 && "--flagged-api".equals(args[0])) {
         flaggedApiListPath = Paths.get(args[1]);
+        String[] newArgs = new String[args.length - 2];
+        System.arraycopy(args, 2, newArgs, 0, args.length - 2);
+        args = newArgs;
+      }
+
+      Path neverInlinePath = null;
+      if (args.length >= 2 && "--never-inline".equals(args[0])) {
+        neverInlinePath = Paths.get(args[1]);
         String[] newArgs = new String[args.length - 2];
         System.arraycopy(args, 2, newArgs, 0, args.length - 2);
         args = newArgs;
@@ -945,7 +948,7 @@ public class Icu4jTransform {
       }
 
       rules = createTransformRules(corePlatformApiFile, intraCoreApiFile,
-          unsupportedAppUsageFile, allowlistedApiPath, flaggedApiListPath);
+          unsupportedAppUsageFile, allowlistedApiPath, flaggedApiListPath, neverInlinePath);
       outputSourceFileGenerator = Icu4jTransformRules.createOutputFileGenerator(targetDir);
     }
 
@@ -984,7 +987,7 @@ public class Icu4jTransform {
     private static List<Rule> createTransformRules(Path corePlatformApiFile,
             Path intraCoreApiFile,
             Path unsupportedAppUsagePath,
-            Path allowlistedApiPath, Path flaggedApiListPath) {
+            Path allowlistedApiPath, Path flaggedApiListPath, Path neverInlinePath) {
       // The rules needed to repackage source code that declares or references com.ibm.icu code
       // so it references android.icu instead.
       Rule[] repackageRules = getRepackagingRules();
@@ -998,6 +1001,9 @@ public class Icu4jTransform {
           // e.g. importantly in <code> blocks and unimportantly in non-Javadoc comments.
           createOptionalRule(
               new ReplaceTextCommentScanner(ORIGINAL_ICU_PACKAGE, ANDROID_ICU_PACKAGE)),
+
+          // Doc change: Change CLOVER Markdown style comments into line comments.
+          createOptionalRule(new ReplaceTextCommentScanner("///CLOVER:", "//CLOVER:")),
 
           // AST change: Hide all ICU public classes except those in the PUBLIC_API_CLASSES
           // allowlist.
@@ -1022,8 +1028,8 @@ public class Icu4jTransform {
           createMarkElementsWithDeprecatedAnnotationRule(),
           createMarkElementsWithDeprecatedJavadocTagRule(),
 
-          // AST change: Add @removed doc to removed API in Android
-          createMarkElementsWithRemovedJavadocTagRule(),
+          // AST change: Add @RemovedFromApi annotation to remove API in Android
+          createMarkElementsWithRemovedFromApiAnnotationRule(),
 
 
           // AST change: Remove JavaDoc tags that Android has no need of:
@@ -1064,6 +1070,10 @@ public class Icu4jTransform {
           // AST change: Add FlaggedApi to specified classes and members
           rulesList.add(createOptionalRule(Annotations.addFlaggedApi(flaggedApiListPath)));
       }
+      if (neverInlinePath != null) {
+          // AST change: Add NeverInline to specified classes and members
+          rulesList.add(createOptionalRule(Annotations.addNeverInline(neverInlinePath)));
+      }
       return rulesList;
     }
 
@@ -1079,7 +1089,12 @@ public class Icu4jTransform {
       List<BodyDeclarationLocator> blocklist =
           BodyDeclarationLocators.createLocatorsFromStrings(INITIAL_DEPRECATED_SET);
       return createOptionalRule(
-          new TagMatchingDeclarations(blocklist, "@hide original deprecated declaration"));
+          AddAnnotation.markerAnnotationFromLocators(
+              "android.annotation.Hide",
+              blocklist,
+              "original deprecated declaration"
+          )
+      );
     }
 
     private static Rule createMarkElementsWithDeprecatedAnnotationRule() {
@@ -1099,18 +1114,28 @@ public class Icu4jTransform {
       return createOptionalRule(new TagMatchingDeclarations(locatorTags));
     }
 
-    private static Rule createMarkElementsWithRemovedJavadocTagRule() {
+    private static Rule createMarkElementsWithRemovedFromApiAnnotationRule() {
       List<BodyDeclarationLocator> locators =
           BodyDeclarationLocators.createLocatorsFromStrings(ANDROID_REMOVED_SET);
-      return createOptionalRule(new TagMatchingDeclarations(locators,
-          "@removed on Android but @stable in ICU"));
+      return createOptionalRule(
+          AddAnnotation.markerAnnotationFromLocators(
+              "android.annotation.RemovedFromApi",
+              locators,
+              "removed on Android but @stable in ICU"
+          )
+      );
     }
 
     private static Rule createHideBlocklistedDeclarationsRule() {
       List<BodyDeclarationLocator> blocklist =
           BodyDeclarationLocators.createLocatorsFromStrings(DECLARATIONS_TO_HIDE);
       return createOptionalRule(
-          new TagMatchingDeclarations(blocklist, "@hide unsupported on Android"));
+          AddAnnotation.markerAnnotationFromLocators(
+              "android.annotation.Hide",
+              blocklist,
+              "unsupported on Android"
+          )
+      );
     }
 
     private static Rule createHidePublicClassesRule() {
