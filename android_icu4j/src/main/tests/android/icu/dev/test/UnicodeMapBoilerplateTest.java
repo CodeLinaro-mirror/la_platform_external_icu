@@ -9,23 +9,19 @@
  */
 package android.icu.dev.test;
 
-import java.util.List;
-
-import org.junit.Test;
-
 import android.icu.impl.UnicodeMap;
+import java.util.List;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
 import android.icu.testsharding.MainTestShard;
 
-/**
- * Moved from UnicodeMapTest
- */
+/** Moved from UnicodeMapTest */
 @MainTestShard
+@RunWith(JUnit4.class)
 public class UnicodeMapBoilerplateTest extends TestBoilerplate<UnicodeMap<String>> {
 
     private static String[] TEST_VALUES = {"A", "B", "C", "D", "E", "F"};
-
-    public void TestUnicodeMapBoilerplate() throws Exception {
-    }
 
     @Test
     public void test() throws Exception {
@@ -56,5 +52,4 @@ public class UnicodeMapBoilerplateTest extends TestBoilerplate<UnicodeMap<String
         list.add(result);
         return true;
     }
-
 }

@@ -8,30 +8,27 @@
  *******************************************************************************
  */
 
-/**
- * Port From:   ICU4C v1.8.1 : format : IntlTestNumberFormat
- * Source File: $ICU4CRoot/source/test/intltest/tsnmfmt.cpp
- **/
-
+/*
+ * Port From: ICU4C v1.8.1 : format : IntlTestNumberFormat Source File:
+ * $ICU4CRoot/source/test/intltest/tsnmfmt.cpp
+ */
 package android.icu.dev.test.format;
-
-import java.util.Locale;
-import java.util.Random;
-
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 
 import android.icu.dev.test.CoreTestFmwk;
 import android.icu.dev.test.TestFmwk;
 import android.icu.text.DecimalFormat;
 import android.icu.text.NumberFormat;
 import android.icu.util.ULocale;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Random;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
 import android.icu.testsharding.MainTestShard;
 
 /**
- * This test does round-trip testing (format -> parse -> format -> parse -> etc.) of
- * NumberFormat.
+ * This test does round-trip testing (format -> parse -> format -> parse -> etc.) of NumberFormat.
  */
 @MainTestShard
 @RunWith(JUnit4.class)
@@ -39,9 +36,7 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
 
     public NumberFormat fNumberFormat;
 
-    /**
-     * Internal use
-     */
+    /** Internal use */
     private void _testLocale(Locale locale) {
         String localeName = locale + " (" + locale.getDisplayName() + ")";
 
@@ -57,16 +52,14 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
         fNumberFormat = NumberFormat.getPercentInstance(locale);
         _testFormat();
 
-        if (locale.toString().compareTo("en_US_POSIX") != 0 ) {
-           logln("Scientific test " + localeName);
-           fNumberFormat = NumberFormat.getScientificInstance(locale);
-           _testFormat();
+        if (locale.toString().compareTo("en_US_POSIX") != 0) {
+            logln("Scientific test " + localeName);
+            fNumberFormat = NumberFormat.getScientificInstance(locale);
+            _testFormat();
         }
     }
 
-    /**
-     * call _testFormat for currency, percent and plain number instances
-     */
+    /** call _testFormat for currency, percent and plain number instances */
     @Test
     public void TestLocale() {
         Locale locale = Locale.getDefault();
@@ -85,16 +78,14 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
         _testFormat();
     }
 
-    /**
-     * call tryIt with many variations, called by testLocale
-     */
+    /** call tryIt with many variations, called by testLocale */
     private void _testFormat() {
 
-        if (fNumberFormat == null){
+        if (fNumberFormat == null) {
             errln("**** FAIL: Null format returned by createXxxInstance.");
-             return;
+            return;
         }
-        DecimalFormat s = (DecimalFormat)fNumberFormat;
+        DecimalFormat s = (DecimalFormat) fNumberFormat;
         logln("pattern :" + s.toPattern());
 
         tryIt(-2.02147304840132e-68);
@@ -112,7 +103,6 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
 
         tryIt(-9.18228054496402e+255);
         tryIt(-9.69413034454191e+273);
-
 
         tryIt(1.234e-200);
         tryIt(-2.3e-168);
@@ -132,8 +122,8 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
 
         tryIt(Integer.MIN_VALUE);
         tryIt(Integer.MAX_VALUE);
-        tryIt((double)Integer.MIN_VALUE);
-        tryIt((double)Integer.MAX_VALUE);
+        tryIt((double) Integer.MIN_VALUE);
+        tryIt((double) Integer.MAX_VALUE);
         tryIt(Integer.MIN_VALUE - 1.0);
         tryIt(Integer.MAX_VALUE + 1.0);
 
@@ -155,15 +145,12 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
 
         Random random = createRandom(); // use test framework's random seed
         for (int j = 0; j < 10; j++) {
-            double d = random.nextDouble()*2e10 - 1e10;
+            double d = random.nextDouble() * 2e10 - 1e10;
             tryIt(d);
-
         }
     }
 
-    /**
-     * Perform tests using aNumber and fNumberFormat, called in many variations
-     */
+    /** Perform tests using aNumber and fNumberFormat, called in many variations */
     public void tryIt(double aNumber) {
         final int DEPTH = 10;
         double[] number = new double[DEPTH];
@@ -181,59 +168,46 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
             } else {
                 try {
                     number[i - 1] = fNumberFormat.parse(string[i - 1]).doubleValue();
-                } catch(java.text.ParseException pe) {
-                    errln("**** FAIL: Parse of " + string[i-1] + " failed: " + message);
+                } catch (java.text.ParseException pe) {
+                    errln("**** FAIL: Parse of " + string[i - 1] + " failed: " + message);
                     dump = true;
                     break;
                 }
             }
 
             string[i] = fNumberFormat.format(number[i]);
-            if (i > 0)
-            {
-                if (numberMatch == 0 && number[i] == number[i-1])
-                    numberMatch = i;
-                else if (numberMatch > 0 && number[i] != number[i-1])
-                {
+            if (i > 0) {
+                if (numberMatch == 0 && number[i] == number[i - 1]) numberMatch = i;
+                else if (numberMatch > 0 && number[i] != number[i - 1]) {
                     errln("**** FAIL: Numeric mismatch after match: " + message);
                     dump = true;
                     break;
                 }
-                if (stringMatch == 0 && string[i] == string[i-1])
-                    stringMatch = i;
-                else if (stringMatch > 0 && string[i] != string[i-1])
-                {
+                if (stringMatch == 0 && Objects.equals(string[i], string[i - 1])) stringMatch = i;
+                else if (stringMatch > 0 && !Objects.equals(string[i], string[i - 1])) {
                     errln("**** FAIL: String mismatch after match: " + message);
                     dump = true;
                     break;
                 }
             }
-            if (numberMatch > 0 && stringMatch > 0)
-                break;
+            if (numberMatch > 0 && stringMatch > 0) break;
 
-            if (i == DEPTH)
-            --i;
+            if (i == DEPTH) --i;
 
-        if (stringMatch > 2 || numberMatch > 2)
-        {
-            errln("**** FAIL: No string and/or number match within 2 iterations: " + message);
-            dump = true;
-        }
-
-        if (dump)
-        {
-            for (int k=0; k<=i; ++k)
-            {
-                logln(k + ": " + number[k] + " F> " +
-                      string[k] + " P> ");
+            if (stringMatch > 2 || numberMatch > 2) {
+                errln("**** FAIL: No string and/or number match within 2 iterations: " + message);
+                dump = true;
             }
-        }
+
+            if (dump) {
+                for (int k = 0; k <= i; ++k) {
+                    logln(k + ": " + number[k] + " F> " + string[k] + " P> ");
+                }
+            }
         }
     }
 
-    /**
-     *  perform tests using aNumber and fNumberFormat, called in many variations
-     **/
+    /** perform tests using aNumber and fNumberFormat, called in many variations */
     public void tryIt(int aNumber) {
         long number;
 
@@ -248,39 +222,35 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
         }
 
         if (number != aNumber) {
-            errln("**** FAIL: Parse of " + stringNum + " failed: " + message
-                + " Got:" + number
-                + " Expected:" + aNumber);
+            errln(
+                    "**** FAIL: Parse of "
+                            + stringNum
+                            + " failed: "
+                            + message
+                            + " Got:"
+                            + number
+                            + " Expected:"
+                            + aNumber);
         }
-
     }
 
-    /**
-     *  test NumberFormat::getAvailableLocales
-     **/
+    /** test NumberFormat::getAvailableLocales */
     @Test
     public void TestAvailableLocales() {
         final Locale[] locales = NumberFormat.getAvailableLocales();
         int count = locales.length;
         logln(count + " available locales");
-        if (count != 0)
-        {
+        if (count != 0) {
             String all = "";
-            for (int i = 0; i< count; ++i)
-            {
-                if (i!=0)
-                    all += ", ";
+            for (int i = 0; i < count; ++i) {
+                if (i != 0) all += ", ";
                 all += locales[i].getDisplayName();
             }
             logln(all);
-        }
-        else
-            errln("**** FAIL: Zero available locales or null array pointer");
+        } else errln("**** FAIL: Zero available locales or null array pointer");
     }
 
-    /**
-     *  call testLocale for all locales
-     **/
+    /** call testLocale for all locales */
     @Test
     public void TestMonster() {
         final String SEP = "============================================================\n";
@@ -288,8 +258,7 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
         final Locale[] allLocales = NumberFormat.getAvailableLocales();
         Locale[] locales = allLocales;
         count = locales.length;
-        if (count != 0)
-        {
+        if (count != 0) {
             if (TestFmwk.getExhaustiveness() < 10 && count > 7) {
                 count = 7;
                 locales = new Locale[count];
@@ -304,8 +273,7 @@ public class IntlTestNumberFormat extends CoreTestFmwk {
                 locales[5] = new Locale("en", "IN", "");
                 locales[6] = new Locale("su", "", "");
             }
-            for (int i=0; i<count; ++i)
-            {
+            for (int i = 0; i < count; ++i) {
                 logln(SEP);
                 _testLocale(locales[i]);
             }

@@ -4,18 +4,18 @@
 
 package android.icu.message2;
 
-import java.text.AttributedCharacterIterator;
-
 import android.icu.text.ConstrainedFieldPosition;
 import android.icu.text.FormattedValue;
+import java.text.AttributedCharacterIterator;
 
 /**
  * Not yet implemented: The result of a message formatting operation.
  *
- * <p>This contains information about where the various fields and placeholders
- * ended up in the final result.</p>
- * <p>This class allows the result to be exported in several data types,
- * including a {@link String}, {@link AttributedCharacterIterator}, more (TBD).</p>
+ * <p>This contains information about where the various fields and placeholders ended up in the
+ * final result.
+ *
+ * <p>This class allows the result to be exported in several data types, including a {@link String},
+ * {@link AttributedCharacterIterator}, more (TBD).
  *
  * @deprecated This API is for ICU internal use only.
  */
@@ -37,7 +37,7 @@ public class FormattedMessage implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      *
      * @deprecated This API is for ICU internal use only.
      */
@@ -51,7 +51,7 @@ public class FormattedMessage implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      *
      * @deprecated This API is for ICU internal use only.
      */
@@ -65,7 +65,7 @@ public class FormattedMessage implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      *
      * @deprecated This API is for ICU internal use only.
      */
@@ -79,7 +79,7 @@ public class FormattedMessage implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      *
      * @deprecated This API is for ICU internal use only.
      */
@@ -93,7 +93,7 @@ public class FormattedMessage implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      *
      * @deprecated This API is for ICU internal use only.
      */
@@ -107,7 +107,7 @@ public class FormattedMessage implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      *
      * @deprecated This API is for ICU internal use only.
      */
