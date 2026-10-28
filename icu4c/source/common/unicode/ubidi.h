@@ -19,12 +19,13 @@
 #ifndef UBIDI_H
 #define UBIDI_H
 
-#include "unicode/unistr.h"
 #include "unicode/utypes.h"
 #include "unicode/uchar.h"
 
 #if U_SHOW_CPLUSPLUS_API
 #include "unicode/localpointer.h"
+// Android patch: Guard C++ header unistr.h with U_SHOW_CPLUSPLUS_API.
+#include "unicode/unistr.h"
 #endif   // U_SHOW_CPLUSPLUS_API
 
 /**
