@@ -14,7 +14,7 @@ en_CA{
         LC{"Saint Lucia"}
         MF{"Saint Martin"}
         PM{"Saint-Pierre-et-Miquelon"}
-        PS{"Palestinian territories"}
+        PS{"Palestine"}
         SH{"Saint Helena, Ascension & Tristan da Cunha"}
         SJ{"Svalbard and Jan Mayen"}
         ST{"São Tomé and Príncipe"}
@@ -26,7 +26,6 @@ en_CA{
         WF{"Wallis and Futuna"}
     }
     Countries%short{
-        MO{"Macau"}
         SH{"Saint Helena"}
     }
 }

@@ -189,7 +189,7 @@ eo{
         ML{"Malio"}
         MM{"Birmo"}
         MN{"Mongolujo"}
-        MO{"Makao (SAR de Ĉinujo)"}
+        MO{"Makao"}
         MP{"Nord-Marianoj"}
         MQ{"Martiniko"}
         MR{"Maŭritanio"}
@@ -224,7 +224,7 @@ eo{
         PM{"Sankta Piero kaj Mikelono"}
         PN{"Pitkarna Insulo"}
         PR{"Puertoriko"}
-        PS{"Palestinaj teritorioj"}
+        PS{"Palestino"}
         PT{"Portugalujo"}
         PW{"Palaŭo"}
         PY{"Paragvajo"}
@@ -304,8 +304,6 @@ eo{
     }
     Countries%short{
         GB{"Britujo"}
-        MO{"Makao"}
-        PS{"Palestino"}
     }
     Countries%variant{
         CD{"Demokratia Respubliko Kongo"}

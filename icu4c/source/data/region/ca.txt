@@ -112,7 +112,7 @@ ca{
         EZ{"zona euro"}
         FI{"Finlàndia"}
         FJ{"Fiji"}
-        FK{"illes Falkland"}
+        FK{"illes Falkland (illes Malvines)"}
         FM{"Micronèsia"}
         FO{"illes Fèroe"}
         FR{"França"}
@@ -135,7 +135,7 @@ ca{
         GU{"Guam"}
         GW{"Guinea Bissau"}
         GY{"Guyana"}
-        HK{"Hong Kong (RAE Xina)"}
+        HK{"Hong Kong"}
         HM{"illes Heard i McDonald"}
         HN{"Hondures"}
         HR{"Croàcia"}
@@ -189,7 +189,7 @@ ca{
         ML{"Mali"}
         MM{"Myanmar (Birmània)"}
         MN{"Mongòlia"}
-        MO{"Macau (RAE Xina)"}
+        MO{"Macau"}
         MP{"illes Marianes del Nord"}
         MQ{"Martinica"}
         MR{"Mauritània"}
@@ -224,7 +224,7 @@ ca{
         PM{"Saint-Pierre-et-Miquelon"}
         PN{"illes Pitcairn"}
         PR{"Puerto Rico"}
-        PS{"Territoris palestins"}
+        PS{"Palestina"}
         PT{"Portugal"}
         PW{"Palau"}
         PY{"Paraguai"}
@@ -304,9 +304,6 @@ ca{
     }
     Countries%short{
         GB{"RU"}
-        HK{"Hong Kong"}
-        MO{"Macau"}
-        PS{"Palestina"}
         UN{"ONU"}
         US{"EUA"}
     }
@@ -315,7 +312,6 @@ ca{
         CG{"República del Congo"}
         CI{"Costa d’Ivori"}
         CZ{"República Txeca"}
-        FK{"illes Falkland (illes Malvines)"}
         NZ{"Aotearoa (Nova Zelanda)"}
         SZ{"Swazilàndia"}
         TL{"Timor Oriental"}

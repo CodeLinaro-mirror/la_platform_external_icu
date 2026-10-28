@@ -302,8 +302,8 @@ supplementalData:table(nofallback){
             "islamic-tbla",
         }
         AF{
-            "persian",
             "gregorian",
+            "persian",
             "islamic",
             "islamic-civil",
             "islamic-tbla",
@@ -402,8 +402,8 @@ supplementalData:table(nofallback){
             "islamic-tbla",
         }
         IR{
-            "persian",
             "gregorian",
+            "persian",
             "islamic",
             "islamic-civil",
             "islamic-tbla",
@@ -534,8 +534,8 @@ supplementalData:table(nofallback){
             "islamic-tbla",
         }
         TH{
-            "buddhist",
             "gregorian",
+            "buddhist",
         }
         TJ{
             "gregorian",
@@ -33650,6 +33650,13 @@ supplementalData:table(nofallback){
             }
             preferred{"h"}
         }
+        en_CD{
+            allowed{
+                "H",
+                "hB",
+            }
+            preferred{"H"}
+        }
         en_HK{
             allowed{
                 "h",
@@ -33669,6 +33676,15 @@ supplementalData:table(nofallback){
             preferred{"H"}
         }
         en_MY{
+            allowed{
+                "h",
+                "hb",
+                "H",
+                "hB",
+            }
+            preferred{"h"}
+        }
+        en_TW{
             allowed{
                 "h",
                 "hb",

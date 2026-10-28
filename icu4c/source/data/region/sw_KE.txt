@@ -51,7 +51,7 @@ sw_KE{
         PG{"Papua Guinea Mpya"}
         PM{"St. Pierre na Miquelon"}
         PR{"Pwetoriko"}
-        PS{"Himaya za Palestina"}
+        PS{"Palestina"}
         QO{"Eneo la Oceania"}
         SG{"Singapuri"}
         ST{"Sao Tome na Prinsipe"}
