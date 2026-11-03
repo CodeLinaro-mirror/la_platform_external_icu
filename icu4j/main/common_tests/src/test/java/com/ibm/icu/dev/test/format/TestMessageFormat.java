@@ -955,7 +955,7 @@ public class TestMessageFormat extends CoreTestFmwk {
     // This tests passing named arguments instead of numbers to format().
     @Test
     public void testFormatNamedArguments() {
-        var arguments = Map.of("startDate", new Date(871068000000L));
+        Map<String, Object> arguments = Map.of("startDate", new Date(871068000000L));
 
         StringBuffer result = new StringBuffer();
 

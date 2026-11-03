@@ -957,8 +957,9 @@ public class MessageFormat extends UFormat implements Cloneable {
      * @return the passed-in StringBuffer
      * @stable ICU 3.8
      */
+    // Android-changed: Revert API change in ICU 79 temporarily.
     public final StringBuffer format(
-            Map<String, ?> arguments, StringBuffer result, FieldPosition pos) {
+            Map<String, Object> arguments, StringBuffer result, FieldPosition pos) {
         format(null, arguments, new AppendableWrapper(result), pos);
         return result;
     }
@@ -997,7 +998,8 @@ public class MessageFormat extends UFormat implements Cloneable {
      * @see #format(String, Object[])
      * @stable ICU 3.8
      */
-    public static String format(String pattern, Map<String, ?> arguments) {
+    // Android-changed: Revert API change in ICU 79 temporarily.
+    public static String format(String pattern, Map<String, Object> arguments) {
         MessageFormat temp = new MessageFormat(pattern);
         return temp.format(arguments);
     }
