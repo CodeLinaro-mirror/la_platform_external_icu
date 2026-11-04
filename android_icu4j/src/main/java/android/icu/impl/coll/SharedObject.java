@@ -93,7 +93,26 @@ public class SharedObject implements Cloneable {
 
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Reference<T extends SharedObject> implements AutoCloseable {
-        private static final Cleaner CLEANER = Cleaner.create();
+        // BEGIN Android-changed: Use SystemCleaner on Android to avoid spawning a thread in Zygote.
+        // private static final Cleaner CLEANER = Cleaner.create();
+        private static final Cleaner CLEANER = createCleaner();
+
+        private static Cleaner createCleaner() {
+            // Only use SystemCleaner when repackaged as android.icu on Android;
+            // un-repackaged com.ibm.icu builds also compile and run on host JVMs where
+            // android.system.SystemCleaner is not on the classpath.
+            if (!SharedObject.class.getName().startsWith("android.icu.")) {
+                return Cleaner.create();
+            }
+            try {
+                return (Cleaner) Class.forName("android.system.SystemCleaner")
+                        .getMethod("cleaner")
+                        .invoke(null);
+            } catch (ReflectiveOperationException e) {
+                throw new AssertionError("Failed to obtain SystemCleaner", e);
+            }
+        }
+        // END Android-changed: Use SystemCleaner on Android to avoid spawning a thread in Zygote.
 
         // We need a final field to reach the SharedObject to be cleaned when
         // it is no longer used.
