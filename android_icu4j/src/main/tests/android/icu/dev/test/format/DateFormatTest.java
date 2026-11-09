@@ -9341,9 +9341,10 @@ public class DateFormatTest extends CoreTestFmwk {
                 "Thu, September 25, 7 Reiwa at 7:47\u202FPM PDT");
 
         // Buddhist calendar
+        // Android-changed: Android keeps Thai SHORT time pattern as "HH:mm น.".
         oneCalendarTest(
                 new Locale("th", "TH", "TH"),
-                "๒๕ กันยายน ค.ศ. ๒๐๒๕ เวลา ๑๙:๔๗",
+                "๒๕ กันยายน ค.ศ. ๒๐๒๕ เวลา ๑๙:๔๗ น.",
                 "พฤหัส ๒๕ กันยายน ๒๐๒๕ เวลา ๑๙:๔๗ GMT-๗");
         oneCalendarTest(
                 Locale.forLanguageTag("en-US-u-ca-buddhist"),

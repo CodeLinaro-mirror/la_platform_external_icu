@@ -9,7 +9,6 @@ import com.ibm.icu.util.ULocale;
 import com.ibm.icu.util.UResourceBundle;
 import java.io.IOException;
 import java.net.URL;
-import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.util.MissingResourceException;
 import org.junit.Test;
@@ -18,13 +17,25 @@ import org.junit.runners.JUnit4;
 
 @RunWith(JUnit4.class)
 public class ResourceBundleWrapperCachingTest {
+    // BEGIN Android-added: Directory resource URLs return null on Android APK/DEX classloaders,
+    // so delegate resource lookup to the test class using a resource path prefix.
+    private static ClassLoader createPrefixedClassLoader(String prefix) {
+        return new ClassLoader(null) {
+            @Override
+            protected URL findResource(String name) {
+                String rel = name.startsWith("/") ? name.substring(1) : name;
+                return ResourceBundleWrapperCachingTest.class.getResource(prefix + rel);
+            }
+        };
+    }
+    // END Android-added
+
     @Test
     public void testCacheOnDifferentClassloaders() {
         // Loading first bundle
-        try (var firstCL =
-                new URLClassLoader(
-                        new URL[] {getClass().getResource("/com/ibm/icu/dev/test/locale/first/")},
-                        null)) {
+        // Android-changed: Use prefix-delegating ClassLoader instead of directory URLClassLoader.
+        {
+            var firstCL = createPrefixedClassLoader("/com/ibm/icu/dev/test/locale/first/");
             // Making sure that resources are available
             assertNotNull(firstCL.getResource("localization.properties"));
             assertNotNull(firstCL.getResource("localization_de.properties"));
@@ -39,15 +50,12 @@ public class ResourceBundleWrapperCachingTest {
             assertEquals("Dies ist eine erste Zeile", bundle.getString("First"));
             // 'Second' is not in the first bundle
             assertThrows(MissingResourceException.class, () -> bundle.getString("Second"));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
 
         // Loading second bundle
-        try (var secondFL =
-                new URLClassLoader(
-                        new URL[] {getClass().getResource("/com/ibm/icu/dev/test/locale/second/")},
-                        null)) {
+        // Android-changed: Use prefix-delegating ClassLoader instead of directory URLClassLoader.
+        try {
+            var secondFL = createPrefixedClassLoader("/com/ibm/icu/dev/test/locale/second/");
             // Making sure that resources are available
             assertNotNull(secondFL.getResource("localization.properties"));
             assertNotNull(secondFL.getResource("localization_de.properties"));

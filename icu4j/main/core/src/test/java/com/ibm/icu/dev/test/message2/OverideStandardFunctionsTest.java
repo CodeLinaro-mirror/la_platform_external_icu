@@ -120,11 +120,12 @@ public class OverideStandardFunctionsTest extends CoreTestFmwk {
                         .expected("The answer is 42!")
                         .build());
         // Shows that the standard implementation is still there, when not masked with a registry
+        // Android-changed: Android bundles full ICU currency data so en-US formats USD as "$".
         TestUtils.runTestCase(
                 new TestCase.Builder()
                         .pattern("The answer is {$count}!")
                         .arguments(Map.of("count", amount))
-                        .expected("The answer is USD 123.00!")
+                        .expected("The answer is $123.00!")
                         .build());
     }
 
