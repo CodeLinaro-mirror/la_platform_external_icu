@@ -887,6 +887,37 @@ public final class UCharacterName {
      */
     boolean setAlgorithm(AlgorithmName alg[]) {
         if (alg != null && alg.length != 0) {
+            // BEGIN Android-added: Add Unicode 18.0 Jurchen and Seal algorithmic character name
+            // ranges omitted from upstream ICU 79.1 unames.icu.
+            boolean hasJurchen = false;
+            boolean hasSeal = false;
+            for (AlgorithmName entry : alg) {
+                if (entry.contains(0x18E00)) {
+                    hasJurchen = true;
+                }
+                if (entry.contains(0x3D000)) {
+                    hasSeal = true;
+                }
+            }
+            if (!hasJurchen || !hasSeal) {
+                java.util.List<AlgorithmName> list =
+                        new java.util.ArrayList<>(java.util.Arrays.asList(alg));
+                if (!hasJurchen) {
+                    AlgorithmName jurchen = new AlgorithmName();
+                    jurchen.setInfo(0x18E00, 0x19191, (byte) AlgorithmName.TYPE_0_, (byte) 5);
+                    jurchen.setPrefix("JURCHEN CHARACTER-");
+                    list.add(jurchen);
+                }
+                if (!hasSeal) {
+                    AlgorithmName seal = new AlgorithmName();
+                    seal.setInfo(0x3D000, 0x3FC3F, (byte) AlgorithmName.TYPE_0_, (byte) 5);
+                    seal.setPrefix("SMALL SEAL CHARACTER-");
+                    list.add(seal);
+                }
+                list.sort((a, b) -> Integer.compare(a.m_rangestart_, b.m_rangestart_));
+                alg = list.toArray(new AlgorithmName[0]);
+            }
+            // END Android-added
             m_algorithm_ = alg;
             return true;
         }

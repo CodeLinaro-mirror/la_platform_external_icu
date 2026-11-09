@@ -1613,6 +1613,22 @@ U_NAMESPACE_END
 
 U_NAMESPACE_USE
 
+// BEGIN Android-added: Fallback AlgorithmicRange entries for Unicode 18.0 Jurchen and Seal blocks
+// omitted from upstream ICU 79.1 unames.icu.
+namespace {
+struct FallbackAlgRange {
+    AlgorithmicRange header;
+    char prefix[24];
+};
+static_assert(sizeof(FallbackAlgRange) == sizeof(AlgorithmicRange) + 24);
+
+const FallbackAlgRange kFallbackAlgRanges[] = {
+    {{0x18E00, 0x19191, 0, 5, sizeof(FallbackAlgRange)}, "JURCHEN CHARACTER-"},
+    {{0x3D000, 0x3FC3F, 0, 5, sizeof(FallbackAlgRange)}, "SMALL SEAL CHARACTER-"},
+};
+}  // namespace
+// END Android-added
+
 U_CAPI int32_t U_EXPORT2
 u_charName(UChar32 code, UCharNameChoice nameChoice,
            char *buffer, int32_t bufferLength,
@@ -1650,6 +1666,21 @@ u_charName(UChar32 code, UCharNameChoice nameChoice,
         algRange=(AlgorithmicRange *)((uint8_t *)algRange+algRange->size);
         --i;
     }
+
+    // BEGIN Android-added: Check fallback Unicode 18.0 algorithmic ranges if not in unames.icu.
+    if (i == 0) {
+        for (const auto& fallback : kFallbackAlgRanges) {
+            if (fallback.header.start <= static_cast<uint32_t>(code) &&
+                static_cast<uint32_t>(code) <= fallback.header.end) {
+                length = getAlgName(const_cast<AlgorithmicRange*>(&fallback.header),
+                                    static_cast<uint32_t>(code), nameChoice,
+                                    buffer, static_cast<uint16_t>(bufferLength));
+                i = 1;
+                break;
+            }
+        }
+    }
+    // END Android-added
 
     if(i==0) {
         if (nameChoice == U_EXTENDED_CHAR_NAME) {
@@ -1791,6 +1822,14 @@ u_charFromName(UCharNameChoice nameChoice,
         algRange=(AlgorithmicRange *)((uint8_t *)algRange+algRange->size);
         --i;
     }
+
+    // BEGIN Android-added: Check fallback Unicode 18.0 algorithmic ranges if not in unames.icu.
+    for (const auto& fallback : kFallbackAlgRanges) {
+        if ((cp = findAlgName(const_cast<AlgorithmicRange*>(&fallback.header), nameChoice, query)) != 0xffff) {
+            return cp;
+        }
+    }
+    // END Android-added
 
     /* normal character name */
     findName.otherName=&query;
