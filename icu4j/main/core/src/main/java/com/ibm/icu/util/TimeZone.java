@@ -956,16 +956,21 @@ public abstract class TimeZone implements Serializable, Cloneable, Freezable<Tim
         TimeZone tmpDefaultZone = defaultZone;
 
         if (tmpDefaultZone == null) {
-            synchronized (defaultZoneLock) {
-                tmpDefaultZone = defaultZone;
-                if (tmpDefaultZone == null) {
-                    if (TZ_IMPL == TIMEZONE_JDK) {
-                        tmpDefaultZone = new JavaTimeZone();
-                    } else {
-                        java.util.TimeZone temp = java.util.TimeZone.getDefault();
-                        tmpDefaultZone = getFrozenTimeZone(temp.getID());
+            // Android-added: Lock java.util.TimeZone.class before defaultZoneLock to avoid AB/BA
+            // deadlock with java.util.TimeZone.setDefault() -> TimeZone.setICUDefault(null)
+            // (http://b/30937209).
+            synchronized (java.util.TimeZone.class) {
+                synchronized (defaultZoneLock) {
+                    tmpDefaultZone = defaultZone;
+                    if (tmpDefaultZone == null) {
+                        if (TZ_IMPL == TIMEZONE_JDK) {
+                            tmpDefaultZone = new JavaTimeZone();
+                        } else {
+                            java.util.TimeZone temp = java.util.TimeZone.getDefault();
+                            tmpDefaultZone = getFrozenTimeZone(temp.getID());
+                        }
+                        defaultZone = tmpDefaultZone;
                     }
-                    defaultZone = tmpDefaultZone;
                 }
             }
         }
