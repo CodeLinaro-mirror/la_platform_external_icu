@@ -6,9 +6,13 @@
  * Copyright (C) 2003-2016, Google, International Business Machines Corporation
  * and others. All Rights Reserved.
  ********************************************************************************
-*/
+ */
 package android.icu.util;
 
+import android.icu.impl.ICUCache;
+import android.icu.impl.ICUData;
+import android.icu.impl.ICUResourceBundle;
+import android.icu.impl.SimpleCache;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -16,13 +20,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.MissingResourceException;
 
-import android.icu.impl.ICUCache;
-import android.icu.impl.ICUData;
-import android.icu.impl.ICUResourceBundle;
-import android.icu.impl.SimpleCache;
-
 /**
- * Provide information about gender in locales based on data in CLDR. Currently supplies gender of lists.
+ * Provide information about gender in locales based on data in CLDR. Currently supplies gender of
+ * lists.
+ *
  * @author markdavis
  * @deprecated This API is ICU internal only.
  */
@@ -33,7 +34,9 @@ public class GenderInfo {
     private final ListGenderStyle style; // set based on locale
 
     /**
-     * Gender: OTHER means either the information is unavailable, or the person has declined to state MALE or FEMALE.
+     * Gender: OTHER means either the information is unavailable, or the person has declined to
+     * state MALE or FEMALE.
+     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
@@ -61,6 +64,7 @@ public class GenderInfo {
 
     /**
      * Create GenderInfo from a ULocale.
+     *
      * @param uLocale desired locale
      * @deprecated This API is ICU internal only.
      */
@@ -72,6 +76,7 @@ public class GenderInfo {
 
     /**
      * Create GenderInfo from a Locale.
+     *
      * @param locale desired locale
      * @deprecated This API is ICU internal only.
      */
@@ -82,38 +87,39 @@ public class GenderInfo {
     }
 
     /**
-     * Enum only meant for use in CLDR and in testing. Indicates the category for the locale.
-     * This only affects gender for lists more than one. For lists of 1 item, the gender
-     * of the list always equals the gender of that sole item.
+     * Enum only meant for use in CLDR and in testing. Indicates the category for the locale. This
+     * only affects gender for lists more than one. For lists of 1 item, the gender of the list
+     * always equals the gender of that sole item.
+     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public enum ListGenderStyle {
         /**
-         * For an empty list, returns OTHER;
-         * For a single item, returns its gender;
-         * Otherwise always OTHER.
+         * For an empty list, returns OTHER; For a single item, returns its gender; Otherwise always
+         * OTHER.
+         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         NEUTRAL,
         /**
-         * For an empty list, returns OTHER;
-         * For a single item, returns its gender;
-         * Otherwise gender(all male) = male, gender(all female) = female, otherwise gender(list) = other.
-         * So any 'other' value makes the overall gender be 'other'.
+         * For an empty list, returns OTHER; For a single item, returns its gender; Otherwise
+         * gender(all male) = male, gender(all female) = female, otherwise gender(list) = other. So
+         * any 'other' value makes the overall gender be 'other'.
+         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         MIXED_NEUTRAL,
         /**
-         * For an empty list, returns OTHER;
-         * For a single item, returns its gender;
-         * Otherwise, gender(all female) = female, otherwise gender(list) = male.
-         * So for more than one item, any 'other' value makes the overall gender be 'male'.
+         * For an empty list, returns OTHER; For a single item, returns its gender; Otherwise,
+         * gender(all female) = female, otherwise gender(list) = male. So for more than one item,
+         * any 'other' value makes the overall gender be 'male'.
+         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -121,7 +127,7 @@ public class GenderInfo {
         MALE_TAINTS;
 
         private static Map<String, ListGenderStyle> fromNameMap =
-            new HashMap<String, ListGenderStyle>(3);
+                new HashMap<String, ListGenderStyle>(3);
 
         static {
             fromNameMap.put("neutral", NEUTRAL);
@@ -145,6 +151,7 @@ public class GenderInfo {
 
     /**
      * Get the gender of a list, based on locale usage.
+     *
      * @param genders a list of genders.
      * @return the gender of the list.
      * @deprecated This API is ICU internal only.
@@ -157,6 +164,7 @@ public class GenderInfo {
 
     /**
      * Get the gender of a list, based on locale usage.
+     *
      * @param genders a list of genders.
      * @return the gender of the list.
      * @deprecated This API is ICU internal only.
@@ -170,46 +178,47 @@ public class GenderInfo {
         if (genders.size() == 1) {
             return genders.get(0); // degenerate case
         }
-        switch(style) {
-        case NEUTRAL:
-            return Gender.OTHER;
-        case MIXED_NEUTRAL:
-            boolean hasFemale = false;
-            boolean hasMale = false;
-            for (Gender gender : genders) {
-                switch (gender) {
-                case FEMALE:
-                    if (hasMale) {
-                        return Gender.OTHER;
+        switch (style) {
+            case NEUTRAL:
+                return Gender.OTHER;
+            case MIXED_NEUTRAL:
+                boolean hasFemale = false;
+                boolean hasMale = false;
+                for (Gender gender : genders) {
+                    switch (gender) {
+                        case FEMALE:
+                            if (hasMale) {
+                                return Gender.OTHER;
+                            }
+                            hasFemale = true;
+                            break;
+                        case MALE:
+                            if (hasFemale) {
+                                return Gender.OTHER;
+                            }
+                            hasMale = true;
+                            break;
+                        case OTHER:
+                            return Gender.OTHER;
                     }
-                    hasFemale = true;
-                    break;
-                case MALE:
-                    if (hasFemale) {
-                        return Gender.OTHER;
-                    }
-                    hasMale = true;
-                    break;
-                case OTHER:
-                    return Gender.OTHER;
                 }
-            }
-            return hasMale ? Gender.MALE : Gender.FEMALE;
+                return hasMale ? Gender.MALE : Gender.FEMALE;
             // Note: any OTHER would have caused a return in the loop, which always happens.
-        case MALE_TAINTS:
-            for (Gender gender : genders) {
-                if (gender != Gender.FEMALE) {
-                    return Gender.MALE;
+            case MALE_TAINTS:
+                for (Gender gender : genders) {
+                    if (gender != Gender.FEMALE) {
+                        return Gender.MALE;
+                    }
                 }
-            }
-            return Gender.FEMALE;
-        default:
-            return Gender.OTHER;
+                return Gender.FEMALE;
+            default:
+                return Gender.OTHER;
         }
     }
 
     /**
      * Only for testing and use with CLDR.
+     *
      * @param genderStyle gender style
      * @deprecated This API is ICU internal only.
      */
@@ -222,8 +231,7 @@ public class GenderInfo {
     private static GenderInfo neutral = new GenderInfo(ListGenderStyle.NEUTRAL);
 
     private static class Cache {
-        private final ICUCache<ULocale, GenderInfo> cache =
-            new SimpleCache<ULocale, GenderInfo>();
+        private final ICUCache<ULocale, GenderInfo> cache = new SimpleCache<ULocale, GenderInfo>();
 
         public GenderInfo get(ULocale locale) {
             GenderInfo result = cache.get(locale);
@@ -243,10 +251,12 @@ public class GenderInfo {
         }
 
         private static GenderInfo load(ULocale ulocale) {
-            UResourceBundle rb = UResourceBundle.getBundleInstance(
-                    ICUData.ICU_BASE_NAME,
-                    "genderList",
-                    ICUResourceBundle.ICU_DATA_CLASS_LOADER, true);
+            UResourceBundle rb =
+                    UResourceBundle.getBundleInstance(
+                            ICUData.ICU_BASE_NAME,
+                            "genderList",
+                            ICUResourceBundle.ICU_DATA_CLASS_LOADER,
+                            true);
             UResourceBundle genderList = rb.get("genderList");
             try {
                 return new GenderInfo(

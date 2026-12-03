@@ -2,19 +2,18 @@
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
 /*
-*******************************************************************************
-*   Copyright (C) 2007-2010, International Business Machines
-*   Corporation and others.  All Rights Reserved.
-*******************************************************************************
-*/
+ *******************************************************************************
+ *   Copyright (C) 2007-2010, International Business Machines
+ *   Corporation and others.  All Rights Reserved.
+ *******************************************************************************
+ */
 
 package android.icu.dev.test.bidi;
-
-import org.junit.Test;
 
 import android.icu.impl.Utility;
 import android.icu.lang.UCharacter;
 import android.icu.lang.UCharacterDirection;
+import org.junit.Test;
 import android.icu.testsharding.MainTestShard;
 
 /**
@@ -22,7 +21,6 @@ import android.icu.testsharding.MainTestShard;
  *
  * @author Lina Kemmel, Matitiahu Allouche
  */
-
 @MainTestShard
 public class TestCharFromDirProp extends BidiFmwk {
 
@@ -35,8 +33,14 @@ public class TestCharFromDirProp extends BidiFmwk {
         while (i-- > 0) {
             char c = charFromDirProp[i];
             int dir = UCharacter.getDirection(c);
-            assertEquals("UCharacter.getDirection(TestData.charFromDirProp[" + i
-                    + "] == U+" + Utility.hex(c) + ") failed", i, dir);
+            assertEquals(
+                    "UCharacter.getDirection(TestData.charFromDirProp["
+                            + i
+                            + "] == U+"
+                            + Utility.hex(c)
+                            + ") failed",
+                    i,
+                    dir);
         }
         logln("\nExiting TestCharFromDirProp");
     }

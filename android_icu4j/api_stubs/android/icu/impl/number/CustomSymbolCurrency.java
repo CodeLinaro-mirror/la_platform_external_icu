@@ -6,6 +6,7 @@ package android.icu.impl.number;
 import android.icu.text.DecimalFormatSymbols;
 import android.icu.util.Currency;
 import android.icu.util.ULocale;
+import java.util.Objects;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class CustomSymbolCurrency extends Currency {
@@ -15,7 +16,8 @@ public class CustomSymbolCurrency extends Currency {
     private String symbol1;
     private String symbol2;
 
-    public static Currency resolve(Currency currency, ULocale locale, DecimalFormatSymbols symbols) {
+    public static Currency resolve(
+            Currency currency, ULocale locale, DecimalFormatSymbols symbols) {
         if (currency == null) {
             currency = symbols.getCurrency();
         }
@@ -53,7 +55,8 @@ public class CustomSymbolCurrency extends Currency {
     }
 
     @Override
-    public String getName(ULocale locale, int nameStyle, String pluralCount, boolean[] isChoiceFormat) {
+    public String getName(
+            ULocale locale, int nameStyle, String pluralCount, boolean[] isChoiceFormat) {
         return super.getName(locale, nameStyle, pluralCount, isChoiceFormat);
     }
 
@@ -68,9 +71,17 @@ public class CustomSymbolCurrency extends Currency {
     }
 
     @Override
-    public boolean equals(Object other) {
-        return super.equals(other)
-                && ((CustomSymbolCurrency) other).symbol1.equals(symbol1)
-                && ((CustomSymbolCurrency) other).symbol2.equals(symbol2);
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (!(obj instanceof CustomSymbolCurrency)) {
+            return false;
+        }
+        CustomSymbolCurrency other = (CustomSymbolCurrency) obj;
+        return Objects.equals(symbol1, other.symbol1) && Objects.equals(symbol2, other.symbol2);
     }
 }

@@ -9,12 +9,11 @@
  */
 package android.icu.impl.breakiter;
 
-import java.text.CharacterIterator;
-
 import android.icu.impl.CharacterIteration;
 import android.icu.lang.UCharacter;
 import android.icu.lang.UProperty;
 import android.icu.text.UnicodeSet;
+import java.text.CharacterIterator;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class UnhandledBreakEngine implements LanguageBreakEngine {
@@ -36,8 +35,8 @@ public final class UnhandledBreakEngine implements LanguageBreakEngine {
     // threading specific issue). Possibly stop on script boundaries?
 
     volatile UnicodeSet fHandled = new UnicodeSet();
-    public UnhandledBreakEngine() {
-    }
+
+    public UnhandledBreakEngine() {}
 
     @Override
     public boolean handles(int c) {
@@ -45,8 +44,12 @@ public final class UnhandledBreakEngine implements LanguageBreakEngine {
     }
 
     @Override
-    public int findBreaks(CharacterIterator text, int startPos, int endPos,
-            DictionaryBreakEngine.DequeI foundBreaks, boolean isPhraseBreaking) {
+    public int findBreaks(
+            CharacterIterator text,
+            int startPos,
+            int endPos,
+            DictionaryBreakEngine.DequeI foundBreaks,
+            boolean isPhraseBreaking) {
 
         UnicodeSet uniset = fHandled;
         int c = CharacterIteration.current32(text);
@@ -58,10 +61,9 @@ public final class UnhandledBreakEngine implements LanguageBreakEngine {
     }
 
     /**
-     * Update the set of unhandled characters to include
-     * all that have the same script as c.
-     * May be called concurrently with handles() or findBreaks().
-     * Must not be called concurrently with itself.
+     * Update the set of unhandled characters to include all that have the same script as c. May be
+     * called concurrently with handles() or findBreaks(). Must not be called concurrently with
+     * itself.
      */
     public void handleChar(int c) {
         UnicodeSet originalSet = fHandled;

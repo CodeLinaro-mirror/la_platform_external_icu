@@ -10,6 +10,10 @@
 
 package android.icu.util;
 
+import android.icu.impl.ICUData;
+import android.icu.impl.ICUResourceBundle;
+import android.icu.impl.ICUResourceBundleReader;
+import android.icu.impl.ResourceBundleWrapper;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.Enumeration;
@@ -22,31 +26,25 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 
-import android.icu.impl.ICUData;
-import android.icu.impl.ICUResourceBundle;
-import android.icu.impl.ICUResourceBundleReader;
-import android.icu.impl.ResourceBundleWrapper;
-
 /**
  * <strong>[icu enhancement]</strong> ICU's replacement for {@link java.util.ResourceBundle}.&nbsp;Methods, fields, and other functionality specific to ICU are labeled '<strong>[icu]</strong>'.
  *
- * <p>A class representing a collection of resource information pertaining to a given
- * locale. A resource bundle provides a way of accessing locale- specific information in a
- * data file. You create a resource bundle that manages the resources for a given locale
- * and then ask it for individual resources.
+ * <p>A class representing a collection of resource information pertaining to a given locale. A
+ * resource bundle provides a way of accessing locale- specific information in a data file. You
+ * create a resource bundle that manages the resources for a given locale and then ask it for
+ * individual resources.
  *
- * <p>In ResourceBundle, an object is created and the sub-items are fetched using the
- * getString and getObject methods.  In UResourceBundle, each individual element of a
- * resource is a resource by itself.
+ * <p>In ResourceBundle, an object is created and the sub-items are fetched using the getString and
+ * getObject methods. In UResourceBundle, each individual element of a resource is a resource by
+ * itself.
  *
- * <p>Resource bundles in ICU are currently defined using text files that conform to the
- * following <a
- * href="https://github.com/unicode-org/icu-docs/blob/main/design/bnf_rb.txt">BNF
- * definition</a>.  More on resource bundle concepts and syntax can be found in the <a
+ * <p>Resource bundles in ICU are currently defined using text files that conform to the following
+ * <a href="https://github.com/unicode-org/icu-docs/blob/main/design/bnf_rb.txt">BNF definition</a>.
+ * More on resource bundle concepts and syntax can be found in the <a
  * href="https://unicode-org.github.io/icu/userguide/locale/resources">Users Guide</a>.
  *
- * <p>The packaging of ICU *.res files can be of two types
- * ICU4C:
+ * <p>The packaging of ICU *.res files can be of two types ICU4C:
+ *
  * <pre>
  *       root.res
  *         |
@@ -58,7 +56,9 @@ import android.icu.impl.ResourceBundleWrapper;
  *  |        |
  * fr_CA.res fr_FR.res
  * </pre>
+ *
  * JAVA/JDK:
+ *
  * <pre>
  *    LocaleElements.res
  *         |
@@ -71,15 +71,17 @@ import android.icu.impl.ResourceBundleWrapper;
  * LocaleElements_fr_CA.res   LocaleElements_fr_FR.res
  * </pre>
  *
- * Depending on the organization of your resources, the syntax to getBundleInstance will
- * change.  To open ICU style organization use:
+ * Depending on the organization of your resources, the syntax to getBundleInstance will change. To
+ * open ICU style organization use:
  *
  * <pre>
  *      UResourceBundle bundle =
  *          UResourceBundle.getBundleInstance("com/mycompany/resources",
  *                                            "en_US", myClassLoader);
  * </pre>
+ *
  * To open Java/JDK style organization use:
+ *
  * <pre>
  *      UResourceBundle bundle =
  *          UResourceBundle.getBundleInstance("com.mycompany.resources.LocaleElements",
@@ -87,94 +89,96 @@ import android.icu.impl.ResourceBundleWrapper;
  * </pre>
  *
  * <p>Note: Please use pass a class loader for loading non-ICU resources. Java security does not
- * allow loading of resources across jar files. You must provide your class loader
- * to load the resources
-
+ * allow loading of resources across jar files. You must provide your class loader to load the
+ * resources
+ *
  * @author ram
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class UResourceBundle extends ResourceBundle {
 
-
     /**
-     * <strong>[icu]</strong> Creates a resource bundle using the specified base name and locale.
-     * ICU_DATA_CLASS is used as the default root.
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
+     * <strong>[icu]</strong> Creates a resource bundle using the specified base name and locale. ICU_DATA_CLASS is
+     * used as the default root.
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
      * @param localeName the locale for which a resource bundle is desired
-     * @throws MissingResourceException If no resource bundle for the specified base name
-     * can be found
+     * @throws MissingResourceException If no resource bundle for the specified base name can be
+     *     found
      * @return a resource bundle for the given base name and locale
      */
-    public static UResourceBundle getBundleInstance(String baseName, String localeName){
-        return getBundleInstance(baseName, localeName, ICUResourceBundle.ICU_DATA_CLASS_LOADER,
-                                 false);
+    public static UResourceBundle getBundleInstance(String baseName, String localeName) {
+        return getBundleInstance(
+                baseName, localeName, ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
     }
 
     /**
      * <strong>[icu]</strong> Creates a resource bundle using the specified base name, locale, and class root.
      *
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
      * @param localeName the locale for which a resource bundle is desired
      * @param root the class object from which to load the resource bundle
-     * @throws MissingResourceException If no resource bundle for the specified base name
-     * can be found
+     * @throws MissingResourceException If no resource bundle for the specified base name can be
+     *     found
      * @return a resource bundle for the given base name and locale
      */
-    public static UResourceBundle getBundleInstance(String baseName, String localeName,
-                                                    ClassLoader root){
+    public static UResourceBundle getBundleInstance(
+            String baseName, String localeName, ClassLoader root) {
         return getBundleInstance(baseName, localeName, root, false);
     }
 
     /**
-     * <strong>[icu]</strong> Creates a resource bundle using the specified base name, locale, and class
-     * root.
+     * <strong>[icu]</strong> Creates a resource bundle using the specified base name, locale, and class root.
      *
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
      * @param localeName the locale for which a resource bundle is desired
      * @param root the class object from which to load the resource bundle
-     * @param disableFallback Option to disable locale inheritance.
-     *                          If true the fallback chain will not be built.
-     * @throws MissingResourceException
-     *     if no resource bundle for the specified base name can be found
+     * @param disableFallback Option to disable locale inheritance. If true the fallback chain will
+     *     not be built.
+     * @throws MissingResourceException if no resource bundle for the specified base name can be
+     *     found
      * @return a resource bundle for the given base name and locale
-     *
      */
-    protected static UResourceBundle getBundleInstance(String baseName, String localeName,
-                                                       ClassLoader root, boolean disableFallback) {
+    protected static UResourceBundle getBundleInstance(
+            String baseName, String localeName, ClassLoader root, boolean disableFallback) {
         return instantiateBundle(baseName, localeName, root, disableFallback);
     }
 
     /**
-     * <strong>[icu]</strong> Sole constructor.  (For invocation by subclass constructors, typically
-     * implicit.)  This is public for compatibility with Java, whose compiler
-     * will generate public default constructors for an abstract class.
+     * <strong>[icu]</strong> Sole constructor. (For invocation by subclass constructors, typically implicit.) This
+     * is public for compatibility with Java, whose compiler will generate public default
+     * constructors for an abstract class.
      */
-    public UResourceBundle() {
-    }
+    public UResourceBundle() {}
 
     /**
      * <strong>[icu]</strong> Creates a UResourceBundle for the locale specified, from which users can extract
      * resources by using their corresponding keys.
-     * @param locale  specifies the locale for which we want to open the resource.
-     *                If null the bundle for default locale is opened.
+     *
+     * @param locale specifies the locale for which we want to open the resource. If null the bundle
+     *     for default locale is opened.
      * @return a resource bundle for the given locale
      */
     public static UResourceBundle getBundleInstance(ULocale locale) {
-        if (locale==null) {
+        if (locale == null) {
             locale = ULocale.getDefault();
         }
-        return getBundleInstance(ICUData.ICU_BASE_NAME, locale.getBaseName(),
-                                 ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
+        return getBundleInstance(
+                ICUData.ICU_BASE_NAME,
+                locale.getBaseName(),
+                ICUResourceBundle.ICU_DATA_CLASS_LOADER,
+                false);
     }
 
     /**
-     * <strong>[icu]</strong> Creates a UResourceBundle for the default locale and specified base name,
-     * from which users can extract resources by using their corresponding keys.
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
+     * <strong>[icu]</strong> Creates a UResourceBundle for the default locale and specified base name, from which
+     * users can extract resources by using their corresponding keys.
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
      * @return a resource bundle for the given base name and default locale
      */
     public static UResourceBundle getBundleInstance(String baseName) {
@@ -182,37 +186,38 @@ public abstract class UResourceBundle extends ResourceBundle {
             baseName = ICUData.ICU_BASE_NAME;
         }
         ULocale uloc = ULocale.getDefault();
-        return getBundleInstance(baseName, uloc.getBaseName(), ICUResourceBundle.ICU_DATA_CLASS_LOADER,
-                                 false);
+        return getBundleInstance(
+                baseName, uloc.getBaseName(), ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
     }
 
     /**
-     * <strong>[icu]</strong> Creates a UResourceBundle for the specified locale and specified base name,
-     * from which users can extract resources by using their corresponding keys.
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
-     * @param locale  specifies the locale for which we want to open the resource.
-     *                If null the bundle for default locale is opened.
+     * <strong>[icu]</strong> Creates a UResourceBundle for the specified locale and specified base name, from which
+     * users can extract resources by using their corresponding keys.
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
+     * @param locale specifies the locale for which we want to open the resource. If null the bundle
+     *     for default locale is opened.
      * @return a resource bundle for the given base name and locale
      */
-
     public static UResourceBundle getBundleInstance(String baseName, Locale locale) {
         if (baseName == null) {
             baseName = ICUData.ICU_BASE_NAME;
         }
         ULocale uloc = locale == null ? ULocale.getDefault() : ULocale.forLocale(locale);
 
-        return getBundleInstance(baseName, uloc.getBaseName(),
-                                 ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
+        return getBundleInstance(
+                baseName, uloc.getBaseName(), ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
     }
 
     /**
-     * <strong>[icu]</strong> Creates a UResourceBundle, from which users can extract resources by using
-     * their corresponding keys.
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
-     * @param locale  specifies the locale for which we want to open the resource.
-     *                If null the bundle for default locale is opened.
+     * <strong>[icu]</strong> Creates a UResourceBundle, from which users can extract resources by using their
+     * corresponding keys.
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
+     * @param locale specifies the locale for which we want to open the resource. If null the bundle
+     *     for default locale is opened.
      * @return a resource bundle for the given base name and locale
      */
     @android.compat.annotation.UnsupportedAppUsage
@@ -223,22 +228,23 @@ public abstract class UResourceBundle extends ResourceBundle {
         if (locale == null) {
             locale = ULocale.getDefault();
         }
-        return getBundleInstance(baseName, locale.getBaseName(),
-                                 ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
+        return getBundleInstance(
+                baseName, locale.getBaseName(), ICUResourceBundle.ICU_DATA_CLASS_LOADER, false);
     }
 
     /**
-     * <strong>[icu]</strong> Creates a UResourceBundle for the specified locale and specified base name,
-     * from which users can extract resources by using their corresponding keys.
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
-     * @param locale  specifies the locale for which we want to open the resource.
-     *                If null the bundle for default locale is opened.
-     * @param loader  the loader to use
+     * <strong>[icu]</strong> Creates a UResourceBundle for the specified locale and specified base name, from which
+     * users can extract resources by using their corresponding keys.
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
+     * @param locale specifies the locale for which we want to open the resource. If null the bundle
+     *     for default locale is opened.
+     * @param loader the loader to use
      * @return a resource bundle for the given base name and locale
      */
-    public static UResourceBundle getBundleInstance(String baseName, Locale locale,
-                                                    ClassLoader loader) {
+    public static UResourceBundle getBundleInstance(
+            String baseName, Locale locale, ClassLoader loader) {
         if (baseName == null) {
             baseName = ICUData.ICU_BASE_NAME;
         }
@@ -247,20 +253,21 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Creates a UResourceBundle, from which users can extract resources by using
-     * their corresponding keys.<br><br>
-     * Note: Please use this API for loading non-ICU resources. Java security does not
-     * allow loading of resources across jar files. You must provide your class loader
-     * to load the resources
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
-     * @param locale  specifies the locale for which we want to open the resource.
-     *                If null the bundle for default locale is opened.
-     * @param loader  the loader to use
+     * <strong>[icu]</strong> Creates a UResourceBundle, from which users can extract resources by using their
+     * corresponding keys.<br>
+     * <br>
+     * Note: Please use this API for loading non-ICU resources. Java security does not allow loading
+     * of resources across jar files. You must provide your class loader to load the resources
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
+     * @param locale specifies the locale for which we want to open the resource. If null the bundle
+     *     for default locale is opened.
+     * @param loader the loader to use
      * @return a resource bundle for the given base name and locale
      */
-    public static UResourceBundle getBundleInstance(String baseName, ULocale locale,
-                                                    ClassLoader loader) {
+    public static UResourceBundle getBundleInstance(
+            String baseName, ULocale locale, ClassLoader loader) {
         if (baseName == null) {
             baseName = ICUData.ICU_BASE_NAME;
         }
@@ -271,10 +278,9 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Returns the RFC 3066 conformant locale id of this resource bundle.
-     * This method can be used after a call to getBundleInstance() to
-     * determine whether the resource bundle returned really
-     * corresponds to the requested locale or is a fallback.
+     * <strong>[icu]</strong> Returns the RFC 3066 conformant locale id of this resource bundle. This method can be
+     * used after a call to getBundleInstance() to determine whether the resource bundle returned
+     * really corresponds to the requested locale or is a fallback.
      *
      * @return the locale of this resource bundle
      */
@@ -282,38 +288,48 @@ public abstract class UResourceBundle extends ResourceBundle {
 
     /**
      * <strong>[icu]</strong> Returns the localeID
+     *
      * @return The string representation of the localeID
      */
     protected abstract String getLocaleID();
 
     /**
      * <strong>[icu]</strong> Returns the base name of the resource bundle
+     *
      * @return The string representation of the base name
      */
     protected abstract String getBaseName();
 
     /**
      * <strong>[icu]</strong> Returns the parent bundle
+     *
      * @return The parent bundle
      */
     protected abstract UResourceBundle getParent();
 
-
     /**
      * Returns the locale of this bundle
+     *
      * @return the locale of this resource bundle
      */
     @Override
-    public Locale getLocale(){
+    public Locale getLocale() {
         return getULocale().toLocale();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return "UResourceBundle{name=" + getBaseBundleName() + ", locale=" + getLocale() + '}';
     }
 
-    private enum RootType { MISSING, ICU, JAVA }
+    private enum RootType {
+        MISSING,
+        ICU,
+        JAVA
+    }
 
     private static Map<String, RootType> ROOT_CACHE = new ConcurrentHashMap<String, RootType>();
 
@@ -321,16 +337,16 @@ public abstract class UResourceBundle extends ResourceBundle {
         RootType rootType = ROOT_CACHE.get(baseName);
 
         if (rootType == null) {
-            String rootLocale = (baseName.indexOf('.')==-1) ? "root" : "";
-            try{
+            String rootLocale = (baseName.indexOf('.') == -1) ? "root" : "";
+            try {
                 ICUResourceBundle.getBundleInstance(baseName, rootLocale, root, true);
                 rootType = RootType.ICU;
-            }catch(MissingResourceException ex){
-                try{
+            } catch (MissingResourceException ex) {
+                try {
                     ResourceBundleWrapper.getBundleInstance(baseName, rootLocale, root, true);
                     rootType = RootType.JAVA;
-                }catch(MissingResourceException e){
-                    //throw away the exception
+                } catch (MissingResourceException e) {
+                    // throw away the exception
                     rootType = RootType.MISSING;
                 }
             }
@@ -348,48 +364,51 @@ public abstract class UResourceBundle extends ResourceBundle {
     /**
      * <strong>[icu]</strong> Loads a new resource bundle for the given base name, locale and class loader.
      * Optionally will disable loading of fallback bundles.
-     * @param baseName string containing the name of the data package.
-     *                    If null the default ICU package name is used.
+     *
+     * @param baseName string containing the name of the data package. If null the default ICU
+     *     package name is used.
      * @param localeName the locale for which a resource bundle is desired
      * @param root the class object from which to load the resource bundle
      * @param disableFallback disables loading of fallback lookup chain
-     * @throws MissingResourceException If no resource bundle for the specified base name
-     * can be found
+     * @throws MissingResourceException If no resource bundle for the specified base name can be
+     *     found
      * @return a resource bundle for the given base name and locale
      */
-    protected static UResourceBundle instantiateBundle(String baseName, String localeName,
-                                                       ClassLoader root, boolean disableFallback) {
+    protected static UResourceBundle instantiateBundle(
+            String baseName, String localeName, ClassLoader root, boolean disableFallback) {
         RootType rootType = getRootType(baseName, root);
 
         switch (rootType) {
-        case ICU:
-            return ICUResourceBundle.getBundleInstance(baseName, localeName, root, disableFallback);
+            case ICU:
+                return ICUResourceBundle.getBundleInstance(
+                        baseName, localeName, root, disableFallback);
 
-        case JAVA:
-            return ResourceBundleWrapper.getBundleInstance(baseName, localeName, root,
-                                                           disableFallback);
+            case JAVA:
+                return ResourceBundleWrapper.getBundleInstance(
+                        baseName, localeName, root, disableFallback);
 
-        case MISSING:
-        default:
-            UResourceBundle b;
-            try{
-                b = ICUResourceBundle.getBundleInstance(baseName, localeName, root,
-                                                        disableFallback);
-                setRootType(baseName, RootType.ICU);
-            }catch(MissingResourceException ex){
-                b = ResourceBundleWrapper.getBundleInstance(baseName, localeName, root,
-                                                            disableFallback);
-                setRootType(baseName, RootType.JAVA);
-            }
-            return b;
+            case MISSING:
+            default:
+                UResourceBundle b;
+                try {
+                    b =
+                            ICUResourceBundle.getBundleInstance(
+                                    baseName, localeName, root, disableFallback);
+                    setRootType(baseName, RootType.ICU);
+                } catch (MissingResourceException ex) {
+                    b =
+                            ResourceBundleWrapper.getBundleInstance(
+                                    baseName, localeName, root, disableFallback);
+                    setRootType(baseName, RootType.JAVA);
+                }
+                return b;
         }
     }
 
     /**
      * <strong>[icu]</strong> Returns a binary data item from a binary resource, as a read-only ByteBuffer.
      *
-     * @return a pointer to a chunk of unsigned bytes which live in a memory mapped/DLL
-     * file.
+     * @return a pointer to a chunk of unsigned bytes which live in a memory mapped/DLL file.
      * @see #getIntVector
      * @see #getInt
      * @throws MissingResourceException If no resource bundle can be found.
@@ -428,10 +447,10 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Returns a binary data from a binary resource, as a byte array with a copy
-     * of the bytes from the resource bundle.
+     * <strong>[icu]</strong> Returns a binary data from a binary resource, as a byte array with a copy of the bytes
+     * from the resource bundle.
      *
-     * @param ba  The byte array to write the bytes to. A null variable is OK.
+     * @param ba The byte array to write the bytes to. A null variable is OK.
      * @return an array of bytes containing the binary data from the resource.
      * @see #getIntVector
      * @see #getInt
@@ -469,8 +488,8 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Returns a unsigned integer from a resource.
-     * This integer is originally 28 bit and the sign gets propagated.
+     * <strong>[icu]</strong> Returns a unsigned integer from a resource. This integer is originally 28 bit and the
+     * sign gets propagated.
      *
      * @return an integer value
      * @see #getIntVector
@@ -485,8 +504,8 @@ public abstract class UResourceBundle extends ResourceBundle {
     /**
      * <strong>[icu]</strong> Returns a resource in a given resource that has a given key.
      *
-     * @param aKey               a key associated with the wanted resource
-     * @return                  a resource bundle object representing the resource
+     * @param aKey a key associated with the wanted resource
+     * @return a resource bundle object representing the resource
      * @throws MissingResourceException If resource bundle is missing.
      */
     public UResourceBundle get(String aKey) {
@@ -494,15 +513,16 @@ public abstract class UResourceBundle extends ResourceBundle {
         if (obj == null) {
             String fullName = ICUResourceBundleReader.getFullName(getBaseName(), getLocaleID());
             throw new MissingResourceException(
-                    "Can't find resource for bundle " + fullName + ", key "
-                    + aKey, this.getClass().getName(), aKey);
+                    "Can't find resource for bundle " + fullName + ", key " + aKey,
+                    this.getClass().getName(),
+                    aKey);
         }
         return obj;
     }
 
     /**
-     * Returns a resource in a given resource that has a given key, or null if the
-     * resource is not found.
+     * Returns a resource in a given resource that has a given key, or null if the resource is not
+     * found.
      *
      * @param aKey the key associated with the wanted resource
      * @return the resource, or null
@@ -533,7 +553,7 @@ public abstract class UResourceBundle extends ResourceBundle {
      * @throws UResourceTypeMismatchException If resource bundle type mismatch.
      */
     public String getString(int index) {
-        ICUResourceBundle temp = (ICUResourceBundle)get(index);
+        ICUResourceBundle temp = (ICUResourceBundle) get(index);
         if (temp.getType() == STRING) {
             return temp.getString();
         }
@@ -558,15 +578,18 @@ public abstract class UResourceBundle extends ResourceBundle {
             if (obj == null)
                 throw new MissingResourceException(
                         "Can't find resource for bundle "
-                                + this.getClass().getName() + ", key "
-                                + getKey(), this.getClass().getName(), getKey());
+                                + this.getClass().getName()
+                                + ", key "
+                                + getKey(),
+                        this.getClass().getName(),
+                        getKey());
         }
         return obj;
     }
 
     /**
-     * Returns a resource in a given resource that has a given index, or null if the
-     * resource is not found.
+     * Returns a resource in a given resource that has a given index, or null if the resource is not
+     * found.
      *
      * @param index the index of the resource
      * @return the resource, or null
@@ -593,8 +616,9 @@ public abstract class UResourceBundle extends ResourceBundle {
 
     /**
      * Returns the keys in this bundle as an enumeration
-     * @return an enumeration containing key strings,
-     *         which is empty if this is not a bundle or a table resource
+     *
+     * @return an enumeration containing key strings, which is empty if this is not a bundle or a
+     *     table resource
      */
     @Override
     public Enumeration<String> getKeys() {
@@ -603,8 +627,9 @@ public abstract class UResourceBundle extends ResourceBundle {
 
     /**
      * Returns a Set of all keys contained in this ResourceBundle and its parent bundles.
-     * @return a Set of all keys contained in this ResourceBundle and its parent bundles,
-     *         which is empty if this is not a bundle or a table resource
+     *
+     * @return a Set of all keys contained in this ResourceBundle and its parent bundles, which is
+     *     empty if this is not a bundle or a table resource
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -618,31 +643,31 @@ public abstract class UResourceBundle extends ResourceBundle {
         // Remove then-redundant caching of the keys.
         Set<String> keys = null;
         ICUResourceBundle icurb = null;
-        if(isTopLevelResource() && this instanceof ICUResourceBundle) {
+        if (isTopLevelResource() && this instanceof ICUResourceBundle) {
             // We do not cache the top-level keys in this base class so that
             // not every string/int/binary... resource has to have a keys cache field.
-            icurb = (ICUResourceBundle)this;
+            icurb = (ICUResourceBundle) this;
             keys = icurb.getTopLevelKeySet();
         }
-        if(keys == null) {
-            if(isTopLevelResource()) {
+        if (keys == null) {
+            if (isTopLevelResource()) {
                 TreeSet<String> newKeySet;
-                if(parent == null) {
+                if (parent == null) {
                     newKeySet = new TreeSet<String>();
-                } else if(parent instanceof UResourceBundle) {
-                    newKeySet = new TreeSet<String>(((UResourceBundle)parent).keySet());
+                } else if (parent instanceof UResourceBundle) {
+                    newKeySet = new TreeSet<String>(((UResourceBundle) parent).keySet());
                 } else {
                     // TODO: Java 6 ResourceBundle has keySet(); use it when we upgrade to Java 6
                     // and remove this else branch.
                     newKeySet = new TreeSet<String>();
                     Enumeration<String> parentKeys = parent.getKeys();
-                    while(parentKeys.hasMoreElements()) {
+                    while (parentKeys.hasMoreElements()) {
                         newKeySet.add(parentKeys.nextElement());
                     }
                 }
                 newKeySet.addAll(handleKeySet());
                 keys = Collections.unmodifiableSet(newKeySet);
-                if(icurb != null) {
+                if (icurb != null) {
                     icurb.setTopLevelKeySet(keys);
                 }
             } else {
@@ -653,10 +678,11 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * Returns a Set of the keys contained <i>only</i> in this ResourceBundle.
-     * This does not include further keys from parent bundles.
-     * @return a Set of the keys contained only in this ResourceBundle,
-     *         which is empty if this is not a bundle or a table resource
+     * Returns a Set of the keys contained <i>only</i> in this ResourceBundle. This does not include
+     * further keys from parent bundles.
+     *
+     * @return a Set of the keys contained only in this ResourceBundle, which is empty if this is
+     *     not a bundle or a table resource
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -668,10 +694,10 @@ public abstract class UResourceBundle extends ResourceBundle {
 
     /**
      * <strong>[icu]</strong> Returns the size of a resource. Size for scalar types is always 1, and for
-     * vector/table types is the number of child resources.
+     * vector/table types is the number of child resources. <br>
+     * <b>Note:</b> Integer array is treated as a scalar type. There are no APIs to access
+     * individual members of an integer array. It is always returned as a whole.
      *
-     * <br><b>Note:</b> Integer array is treated as a scalar type. There are no APIs to
-     * access individual members of an integer array. It is always returned as a whole.
      * @return number of resources in a given resource.
      */
     public int getSize() {
@@ -679,10 +705,9 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Returns the type of a resource.
-     * Available types are {@link #INT INT}, {@link #ARRAY ARRAY},
-     * {@link #BINARY BINARY}, {@link #INT_VECTOR INT_VECTOR},
-     * {@link #STRING STRING}, {@link #TABLE TABLE}.
+     * <strong>[icu]</strong> Returns the type of a resource. Available types are {@link #INT INT}, {@link #ARRAY
+     * ARRAY}, {@link #BINARY BINARY}, {@link #INT_VECTOR INT_VECTOR}, {@link #STRING STRING},
+     * {@link #TABLE TABLE}.
      *
      * @return type of the given resource.
      */
@@ -692,8 +717,9 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Return the version number associated with this UResourceBundle as an
-     * VersionInfo object.
+     * <strong>[icu]</strong> Return the version number associated with this UResourceBundle as an VersionInfo
+     * object.
+     *
      * @return VersionInfo object containing the version of the bundle
      */
     public VersionInfo getVersion() {
@@ -701,8 +727,8 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Returns the iterator which iterates over this
-     * resource bundle
+     * <strong>[icu]</strong> Returns the iterator which iterates over this resource bundle
+     *
      * @return UResourceBundleIterator that iterates over the resources in the bundle
      */
     public UResourceBundleIterator getIterator() {
@@ -710,8 +736,9 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Returns the key associated with a given resource. Not all the resources have
-     * a key - only those that are members of a table.
+     * <strong>[icu]</strong> Returns the key associated with a given resource. Not all the resources have a key -
+     * only those that are members of a table.
+     *
      * @return a key associated to this resource, or null if it doesn't have a key
      */
     @android.compat.annotation.UnsupportedAppUsage
@@ -740,8 +767,9 @@ public abstract class UResourceBundle extends ResourceBundle {
     public static final int TABLE = 2;
 
     /**
-     * <strong>[icu]</strong> Resource type constant for a single 28-bit integer, interpreted as
-     * signed or unsigned by the getInt() function.
+     * <strong>[icu]</strong> Resource type constant for a single 28-bit integer, interpreted as signed or unsigned
+     * by the getInt() function.
+     *
      * @see #getInt
      */
     public static final int INT = 7;
@@ -753,45 +781,49 @@ public abstract class UResourceBundle extends ResourceBundle {
 
     /**
      * Resource type constant for vectors of 32-bit integers.
+     *
      * @see #getIntVector
      */
     public static final int INT_VECTOR = 14;
 
-    //====== protected members ==============
+    // ====== protected members ==============
 
     /**
-     * <strong>[icu]</strong> Actual worker method for fetching a resource based on the given key.
-     * Sub classes must override this method if they support resources with keys.
+     * <strong>[icu]</strong> Actual worker method for fetching a resource based on the given key. Sub classes must
+     * override this method if they support resources with keys.
+     *
      * @param aKey the key string of the resource to be fetched
      * @param aliasesVisited hashtable object to hold references of resources already seen
-     * @param requested the original resource bundle object on which the get method was invoked.
-     *                  The requested bundle and the bundle on which this method is invoked
-     *                  are the same, except in the cases where aliases are involved.
+     * @param requested the original resource bundle object on which the get method was invoked. The
+     *     requested bundle and the bundle on which this method is invoked are the same, except in
+     *     the cases where aliases are involved.
      * @return UResourceBundle a resource associated with the key
      */
-    protected UResourceBundle handleGet(String aKey, HashMap<String, String> aliasesVisited,
-                                        UResourceBundle requested) {
+    protected UResourceBundle handleGet(
+            String aKey, HashMap<String, String> aliasesVisited, UResourceBundle requested) {
         return null;
     }
 
     /**
-     * <strong>[icu]</strong> Actual worker method for fetching a resource based on the given index.
-     * Sub classes must override this method if they support arrays of resources.
+     * <strong>[icu]</strong> Actual worker method for fetching a resource based on the given index. Sub classes
+     * must override this method if they support arrays of resources.
+     *
      * @param index the index of the resource to be fetched
      * @param aliasesVisited hashtable object to hold references of resources already seen
-     * @param requested the original resource bundle object on which the get method was invoked.
-     *                  The requested bundle and the bundle on which this method is invoked
-     *                  are the same, except in the cases where aliases are involved.
+     * @param requested the original resource bundle object on which the get method was invoked. The
+     *     requested bundle and the bundle on which this method is invoked are the same, except in
+     *     the cases where aliases are involved.
      * @return UResourceBundle a resource associated with the index
      */
-    protected UResourceBundle handleGet(int index, HashMap<String, String> aliasesVisited,
-                                        UResourceBundle requested) {
+    protected UResourceBundle handleGet(
+            int index, HashMap<String, String> aliasesVisited, UResourceBundle requested) {
         return null;
     }
 
     /**
-     * <strong>[icu]</strong> Actual worker method for fetching the array of strings in a resource.
-     * Sub classes must override this method if they support arrays of strings.
+     * <strong>[icu]</strong> Actual worker method for fetching the array of strings in a resource. Sub classes must
+     * override this method if they support arrays of strings.
+     *
      * @return String[] An array of strings containing strings
      */
     protected String[] handleGetStringArray() {
@@ -799,12 +831,12 @@ public abstract class UResourceBundle extends ResourceBundle {
     }
 
     /**
-     * <strong>[icu]</strong> Actual worker method for fetching the keys of resources contained in the resource.
-     * Sub classes must override this method if they support keys and associated resources.
+     * <strong>[icu]</strong> Actual worker method for fetching the keys of resources contained in the resource. Sub
+     * classes must override this method if they support keys and associated resources.
      *
      * @return Enumeration An enumeration of all the keys in this resource.
      */
-    protected Enumeration<String> handleGetKeys(){
+    protected Enumeration<String> handleGetKeys() {
         return null;
     }
 
@@ -819,9 +851,7 @@ public abstract class UResourceBundle extends ResourceBundle {
         return handleGetObjectImpl(aKey, this);
     }
 
-    /**
-     * Override the superclass method
-     */
+    /** Override the superclass method */
     // To facilitate XPath style aliases we need a way to pass the reference
     // to requested locale. The only way I could figure out is to implement
     // the look up logic here. This has a disadvantage that if the client
@@ -837,9 +867,12 @@ public abstract class UResourceBundle extends ResourceBundle {
             }
             if (obj == null)
                 throw new MissingResourceException(
-                    "Can't find resource for bundle "
-                    + this.getClass().getName() + ", key " + aKey,
-                    this.getClass().getName(), aKey);
+                        "Can't find resource for bundle "
+                                + this.getClass().getName()
+                                + ", key "
+                                + aKey,
+                        this.getClass().getName(),
+                        aKey);
         }
         return obj;
     }
@@ -868,6 +901,7 @@ public abstract class UResourceBundle extends ResourceBundle {
 
     /**
      * Is this a top-level resource, that is, a whole bundle?
+     *
      * @return true if this is a top-level resource
      * @deprecated This API is ICU internal only.
      */

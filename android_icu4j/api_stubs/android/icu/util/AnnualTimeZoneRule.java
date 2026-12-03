@@ -8,15 +8,13 @@
  *******************************************************************************
  */
 package android.icu.util;
-import java.util.Date;
 
 import android.icu.impl.Grego;
-
+import java.util.Date;
 
 /**
- * <code>AnnualTimeZoneRule</code> is a class used for representing a time zone
- * rule which takes effect annually.  Years used in this class are
- * all Gregorian calendar years.
+ * <code>AnnualTimeZoneRule</code> is a class used for representing a time zone rule which takes
+ * effect annually. Years used in this class are all Gregorian calendar years.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class AnnualTimeZoneRule extends TimeZoneRule {
@@ -33,22 +31,26 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
     private final int endYear;
 
     /**
-     * Constructs a <code>AnnualTimeZoneRule</code> with the name, the GMT offset of its
-     * standard time, the amount of daylight saving offset adjustment,
-     * the annual start time rule and the start/until years.
+     * Constructs a <code>AnnualTimeZoneRule</code> with the name, the GMT offset of its standard
+     * time, the amount of daylight saving offset adjustment, the annual start time rule and the
+     * start/until years.
      *
-     * @param name          The time zone name.
-     * @param rawOffset     The GMT offset of its standard time in milliseconds.
-     * @param dstSavings    The amount of daylight saving offset adjustment in
-     *                      milliseconds.  If this ia a rule for standard time,
-     *                      the value of this argument is 0.
-     * @param dateTimeRule  The start date/time rule repeated annually.
-     * @param startYear     The first year when this rule takes effect.
-     * @param endYear       The last year when this rule takes effect.  If this
-     *                      rule is effective forever in future, specify MAX_YEAR.
+     * @param name The time zone name.
+     * @param rawOffset The GMT offset of its standard time in milliseconds.
+     * @param dstSavings The amount of daylight saving offset adjustment in milliseconds. If this ia
+     *     a rule for standard time, the value of this argument is 0.
+     * @param dateTimeRule The start date/time rule repeated annually.
+     * @param startYear The first year when this rule takes effect.
+     * @param endYear The last year when this rule takes effect. If this rule is effective forever
+     *     in future, specify MAX_YEAR.
      */
-    public AnnualTimeZoneRule(String name, int rawOffset, int dstSavings,
-            DateTimeRule dateTimeRule, int startYear, int endYear) {
+    public AnnualTimeZoneRule(
+            String name,
+            int rawOffset,
+            int dstSavings,
+            DateTimeRule dateTimeRule,
+            int startYear,
+            int endYear) {
         super(name, rawOffset, dstSavings);
         this.dateTimeRule = dateTimeRule;
         this.startYear = startYear;
@@ -58,8 +60,8 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
     /**
      * Gets the start date/time rule associated used by this rule.
      *
-     * @return  An <code>AnnualDateTimeRule</code> which represents the start date/time
-     *          rule used by this time zone rule.
+     * @return An <code>AnnualDateTimeRule</code> which represents the start date/time rule used by
+     *     this time zone rule.
      */
     public DateTimeRule getRule() {
         return dateTimeRule;
@@ -68,8 +70,8 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
     /**
      * Gets the first year when this rule takes effect.
      *
-     * @return  The start year of this rule.  The year is in Gregorian calendar
-     *          with 0 == 1 BCE, -1 == 2 BCE, etc.
+     * @return The start year of this rule. The year is in Gregorian calendar with 0 == 1 BCE, -1 ==
+     *     2 BCE, etc.
      */
     public int getStartYear() {
         return startYear;
@@ -78,8 +80,8 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
     /**
      * Gets the end year when this rule takes effect.
      *
-     * @return  The end year of this rule (inclusive). The year is in Gregorian calendar
-     *          with 0 == 1 BCE, -1 == 2 BCE, etc.
+     * @return The end year of this rule (inclusive). The year is in Gregorian calendar with 0 == 1
+     *     BCE, -1 == 2 BCE, etc.
      */
     public int getEndYear() {
         return endYear;
@@ -88,14 +90,12 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
     /**
      * Gets the time when this rule takes effect in the given year.
      *
-     * @param year              The Gregorian year, with 0 == 1 BCE, -1 == 2 BCE, etc.
-     * @param prevRawOffset     The standard time offset from UTC before this rule
-     *                          takes effect in milliseconds.
-     * @param prevDSTSavings    The amount of daylight saving offset from the
-     *                          standard time.
-     *
-     * @return  The time when this rule takes effect in the year, or
-     *          null if this rule is not applicable in the year.
+     * @param year The Gregorian year, with 0 == 1 BCE, -1 == 2 BCE, etc.
+     * @param prevRawOffset The standard time offset from UTC before this rule takes effect in
+     *     milliseconds.
+     * @param prevDSTSavings The amount of daylight saving offset from the standard time.
+     * @return The time when this rule takes effect in the year, or null if this rule is not
+     *     applicable in the year.
      */
     public Date getStartInYear(int year, int prevRawOffset, int prevDSTSavings) {
         if (year < startYear || year > endYear) {
@@ -106,7 +106,9 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
         int type = dateTimeRule.getDateRuleType();
 
         if (type == DateTimeRule.DOM) {
-            ruleDay = Grego.fieldsToDay(year, dateTimeRule.getRuleMonth(), dateTimeRule.getRuleDayOfMonth());
+            ruleDay =
+                    Grego.fieldsToDay(
+                            year, dateTimeRule.getRuleMonth(), dateTimeRule.getRuleDayOfMonth());
         } else {
             boolean after = true;
             if (type == DateTimeRule.DOW) {
@@ -116,8 +118,11 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
                     ruleDay += 7 * (weeks - 1);
                 } else {
                     after = false;
-                    ruleDay = Grego.fieldsToDay(year, dateTimeRule.getRuleMonth(),
-                            Grego.monthLength(year, dateTimeRule.getRuleMonth()));
+                    ruleDay =
+                            Grego.fieldsToDay(
+                                    year,
+                                    dateTimeRule.getRuleMonth(),
+                                    Grego.monthLength(year, dateTimeRule.getRuleMonth()));
                     ruleDay += 7 * (weeks + 1);
                 }
             } else {
@@ -192,7 +197,8 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
      * {@inheritDoc}
      */
     @Override
-    public Date getPreviousStart(long base, int prevRawOffset, int prevDSTSavings, boolean inclusive) {
+    public Date getPreviousStart(
+            long base, int prevRawOffset, int prevDSTSavings, boolean inclusive) {
         int year = Grego.timeToYear(base);
         if (year > endYear) {
             return getFinalStart(prevRawOffset, prevDSTSavings);
@@ -212,7 +218,7 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
         if (!(other instanceof AnnualTimeZoneRule)) {
             return false;
         }
-        AnnualTimeZoneRule otherRule = (AnnualTimeZoneRule)other;
+        AnnualTimeZoneRule otherRule = (AnnualTimeZoneRule) other;
         if (startYear == otherRule.startYear
                 && endYear == otherRule.endYear
                 && dateTimeRule.equals(otherRule.dateTimeRule)) {
@@ -222,7 +228,8 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
     }
 
     /**
-     * {@inheritDoc}<br><br>
+     * {@inheritDoc}<br>
+     * <br>
      * Note: This method in <code>AnnualTimeZoneRule</code> always returns true.
      */
     @Override
@@ -232,8 +239,8 @@ public class AnnualTimeZoneRule extends TimeZoneRule {
 
     /**
      * Returns a <code>String</code> representation of this <code>AnnualTimeZoneRule</code> object.
-     * This method is used for debugging purpose only.  The string representation can be changed
-     * in future version of ICU without any notice.
+     * This method is used for debugging purpose only. The string representation can be changed in
+     * future version of ICU without any notice.
      */
     @Override
     public String toString() {

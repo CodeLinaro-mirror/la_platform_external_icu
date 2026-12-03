@@ -31,7 +31,7 @@ cd ${SRCGEN_DIR}
 
 # Create patches
 cd ${ICU4J_DIR}
-GIT_EXTERNAL_DIFF=${SCRIPT_DIR}/git_diff_create_patch.sh git diff -- ${ICU4J_DIR}
+GIT_EXTERNAL_DIFF=${SCRIPT_DIR}/git_diff_create_patch.sh git diff -- ${ICU4J_DIR}/src
 
 # Revert the changes in android_icu4j
 git checkout -- ${ICU4J_DIR}

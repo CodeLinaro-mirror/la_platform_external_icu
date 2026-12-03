@@ -344,14 +344,16 @@ en_XA{
                 "[GGGGGyMd 'one' 'two']",
             }
             appendItems{
+                Date-Timezone{"[{0} {1} 'one' 'two']"}
                 Day{"[{0} ({2}: {1}) 'one' 'two']"}
-                Day-Of-Week{"[{0} {1} 'one' 'two']"}
+                Day-Of-Week{"[{1}, {0} 'one' 'two']"}
                 Era{"[{0} {1} 'one' 'two']"}
                 Hour{"[{0} ({2}: {1}) 'one' 'two']"}
                 Minute{"[{0} ({2}: {1}) 'one' 'two']"}
                 Month{"[{0} ({2}: {1}) 'one' 'two']"}
                 Quarter{"[{0} ({2}: {1}) 'one' 'two']"}
                 Second{"[{0} ({2}: {1}) 'one' 'two']"}
+                Time-Day-Of-Week{"[{1}, {0} 'one' 'two']"}
                 Timezone{"[{0} {1} 'one' 'two']"}
                 Week{"[{0} ({2}: {1}) 'one' 'two']"}
                 Year{"[{0} {1} 'one' 'two']"}
@@ -375,7 +377,9 @@ en_XA{
                 GyMEd{"[E, M/d/y G 'one' 'two']"}
                 GyMMM{"[MMM y G 'one' 'two']"}
                 GyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                GyMMMEddd{"[E, MMM ddd, y G 'one' 'two' 'three']"}
                 GyMMMd{"[MMM d, y G 'one' 'two']"}
+                GyMMMddd{"[MMM ddd, y G 'one' 'two']"}
                 GyMd{"[M/d/y G 'one' 'two']"}
                 H{"[HH 'one']"}
                 Hm{"[HH:mm 'one']"}
@@ -385,8 +389,11 @@ en_XA{
                 MEd{"[E, M/d 'one']"}
                 MMM{"[LLL 'one']"}
                 MMMEd{"[E, MMM d 'one' 'two']"}
+                MMMEddd{"[E, MMM ddd 'one' 'two']"}
                 MMMMd{"[MMMM d 'one']"}
+                MMMMddd{"[MMMM ddd 'one' 'two']"}
                 MMMd{"[MMM d 'one']"}
+                MMMddd{"[MMM ddd 'one' 'two']"}
                 Md{"[M/d 'one']"}
                 d{"[d 'one']"}
                 h{"[h a 'one']"}
@@ -400,11 +407,23 @@ en_XA{
                 yyyyMEd{"[E, M/d/y G 'one' 'two']"}
                 yyyyMMM{"[MMM y G 'one' 'two']"}
                 yyyyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                yyyyMMMEddd{"[E, MMM ddd, y G 'one' 'two' 'three']"}
                 yyyyMMMM{"[MMMM y G 'one' 'two']"}
                 yyyyMMMd{"[MMM d, y G 'one' 'two']"}
+                yyyyMMMddd{"[MMM ddd, y G 'one' 'two']"}
                 yyyyMd{"[M/d/y G 'one' 'two']"}
                 yyyyQQQ{"[QQQ y G 'one' 'two']"}
                 yyyyQQQQ{"[QQQQ y G 'one' 'two']"}
+            }
+            dayOfMonthNames{
+                format{
+                    abbreviated{
+                        few{"[{0}ŕð one]"}
+                        one{"[{0}šţ one]"}
+                        other{"[{0}ţĥ one]"}
+                        two{"[{0}ñð one]"}
+                    }
+                }
             }
             intervalFormats{
                 Bh{
@@ -481,6 +500,10 @@ en_XA{
                 MMMEd{
                     M{"[E, MMM d – E, MMM d 'one' 'two' 'three']"}
                     d{"[E, MMM d – E, MMM d 'one' 'two' 'three']"}
+                }
+                MMMMd{
+                    M{"[MMMM d – MMMM d 'one' 'two' 'three']"}
+                    d{"[MMMM d – d 'one' 'two']"}
                 }
                 MMMd{
                     M{"[MMM d – MMM d 'one' 'two']"}
@@ -604,14 +627,16 @@ en_XA{
                 "[yyMd 'one']",
             }
             appendItems{
+                Date-Timezone{"[{0} {1} 'one' 'two']"}
                 Day{"[{0} ({2}: {1}) 'one' 'two']"}
-                Day-Of-Week{"[{0} {1} 'one' 'two']"}
+                Day-Of-Week{"[{1}, {0} 'one' 'two']"}
                 Era{"[{0} {1} 'one' 'two']"}
                 Hour{"[{0} ({2}: {1}) 'one' 'two']"}
                 Minute{"[{0} ({2}: {1}) 'one' 'two']"}
                 Month{"[{0} ({2}: {1}) 'one' 'two']"}
                 Quarter{"[{0} ({2}: {1}) 'one' 'two']"}
                 Second{"[{0} ({2}: {1}) 'one' 'two']"}
+                Time-Day-Of-Week{"[{1}, {0} 'one' 'two']"}
                 Timezone{"[{0} {1} 'one' 'two']"}
                 Week{"[{0} ({2}: {1}) 'one' 'two']"}
                 Year{"[{0} {1} 'one' 'two']"}
@@ -635,7 +660,14 @@ en_XA{
                 GyMEd{"[E, M/d/y G 'one' 'two']"}
                 GyMMM{"[MMM y G 'one' 'two']"}
                 GyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                GyMMMEddd{"[E, MMM ddd, y G 'one' 'two' 'three']"}
+                GyMMMM{"[MMMM y G 'one' 'two']"}
+                GyMMMMEd{"[E, MMMM d, y G 'one' 'two']"}
+                GyMMMMEddd{"[E, MMMM ddd, y G 'one' 'two' 'three']"}
+                GyMMMMd{"[MMMM d, y G 'one' 'two']"}
+                GyMMMMddd{"[MMMM ddd, y G 'one' 'two']"}
                 GyMMMd{"[MMM d, y G 'one' 'two']"}
+                GyMMMddd{"[MMM ddd, y G 'one' 'two']"}
                 GyMd{"[M/d/y G 'one' 'two']"}
                 H{"[HH 'one']"}
                 Hm{"[HH:mm 'one']"}
@@ -647,12 +679,17 @@ en_XA{
                 MEd{"[E, M/d 'one']"}
                 MMM{"[LLL 'one']"}
                 MMMEd{"[E, MMM d 'one' 'two']"}
+                MMMEddd{"[E, MMM ddd 'one' 'two']"}
+                MMMMEd{"[E, MMMM d 'one' 'two']"}
+                MMMMEddd{"[E, MMMM ddd 'one' 'two']"}
                 MMMMW{
                     one{"['ŵééķ' W 'öƒ' MMMM 'one' 'two' 'three']"}
                     other{"['ŵééķ' W 'öƒ' MMMM 'one' 'two' 'three']"}
                 }
                 MMMMd{"[MMMM d 'one']"}
+                MMMMddd{"[MMMM ddd 'one' 'two']"}
                 MMMd{"[MMM d 'one']"}
+                MMMddd{"[MMM ddd 'one' 'two']"}
                 Md{"[M/d 'one']"}
                 d{"[d 'one']"}
                 h{"[h a 'one']"}
@@ -667,8 +704,14 @@ en_XA{
                 yMEd{"[E, M/d/y 'one' 'two']"}
                 yMMM{"[MMM y 'one']"}
                 yMMMEd{"[E, MMM d, y 'one' 'two']"}
+                yMMMEddd{"[E, MMM ddd, y 'one' 'two']"}
                 yMMMM{"[MMMM y 'one']"}
+                yMMMMEd{"[E, MMMM d, y 'one' 'two']"}
+                yMMMMEddd{"[E, MMMM ddd, y 'one' 'two']"}
+                yMMMMd{"[MMMM d, y 'one' 'two']"}
+                yMMMMddd{"[MMMM ddd, y 'one' 'two']"}
                 yMMMd{"[MMM d, y 'one' 'two']"}
+                yMMMddd{"[MMM ddd, y 'one' 'two']"}
                 yMd{"[M/d/y 'one']"}
                 yQQQ{"[QQQ y 'one']"}
                 yQQQQ{"[QQQQ y 'one']"}
@@ -676,6 +719,9 @@ en_XA{
                     one{"['ŵééķ' w 'öƒ' Y 'one' 'two' 'three']"}
                     other{"['ŵééķ' w 'öƒ' Y 'one' 'two' 'three']"}
                 }
+                yy{"[’yy 'one']"}
+                yyMMM{"[MMM ’yy 'one' 'two']"}
+                yyMMMd{"[MMM d, ’yy 'one' 'two']"}
             }
             dayNames{
                 format{
@@ -734,6 +780,16 @@ en_XA{
                         "[Ţĥûŕšðåý one two]",
                         "[Ƒŕîðåý one]",
                         "[Šåţûŕðåý one two]",
+                    }
+                }
+            }
+            dayOfMonthNames{
+                format{
+                    abbreviated{
+                        few{"[{0}ŕð one]"}
+                        one{"[{0}šţ one]"}
+                        other{"[{0}ţĥ one]"}
+                        two{"[{0}ñð one]"}
                     }
                 }
             }
@@ -876,6 +932,10 @@ en_XA{
                 MMMEd{
                     M{"[E, MMM d – E, MMM d 'one' 'two' 'three']"}
                     d{"[E, MMM d – E, MMM d 'one' 'two' 'three']"}
+                }
+                MMMMd{
+                    M{"[MMMM d – MMMM d 'one' 'two' 'three']"}
+                    d{"[MMMM d – d 'one' 'two']"}
                 }
                 MMMd{
                     M{"[MMM d – MMM d 'one' 'two']"}
@@ -1279,14 +1339,19 @@ en_XA{
                 GyMEd{"[E, M/d/y G 'one' 'two']"}
                 GyMMM{"[MMM y G 'one' 'two']"}
                 GyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                GyMMMEddd{"[G y MMM ddd, E 'one' 'two']"}
                 GyMMMd{"[MMM d, y G 'one' 'two']"}
+                GyMMMddd{"[G y MMM ddd 'one' 'two']"}
                 GyMd{"[M/d/y G 'one' 'two']"}
                 M{"[L 'one']"}
                 MEd{"[E, M/d 'one']"}
                 MMM{"[LLL 'one']"}
                 MMMEd{"[E, MMM d 'one' 'two']"}
+                MMMEddd{"[MMM ddd, E 'one' 'two']"}
                 MMMMd{"[MMMM d 'one']"}
+                MMMMddd{"[MMMM ddd 'one' 'two']"}
                 MMMd{"[MMM d 'one']"}
+                MMMddd{"[MMM ddd 'one' 'two']"}
                 Md{"[M/d 'one']"}
                 d{"[d 'one']"}
                 y{"[y G 'one']"}
@@ -1295,8 +1360,10 @@ en_XA{
                 yyyyMEd{"[E, M/d/y G 'one' 'two']"}
                 yyyyMMM{"[MMM y G 'one' 'two']"}
                 yyyyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                yyyyMMMEddd{"[G y MMM ddd, E 'one' 'two']"}
                 yyyyMMMM{"[MMMM y G 'one' 'two']"}
                 yyyyMMMd{"[MMM d, y G 'one' 'two']"}
+                yyyyMMMddd{"[MMM ddd, y G 'one' 'two']"}
                 yyyyMd{"[M/d/y G 'one' 'two']"}
                 yyyyQQQ{"[QQQ y G 'one' 'two']"}
                 yyyyQQQQ{"[QQQQ y G 'one' 'two']"}
@@ -1392,7 +1459,9 @@ en_XA{
                 GyMMM{"[MMM y G 'one' 'two']"}
                 GyMMMEEEEd{"[EEEE, MMM d, y G 'one' 'two' 'three']"}
                 GyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                GyMMMEddd{"[G y MMM ddd, E 'one' 'two']"}
                 GyMMMd{"[MMM d, y G 'one' 'two']"}
+                GyMMMddd{"[G y MMM ddd 'one' 'two']"}
                 GyMd{"[M/d/y GGGGG 'one' 'two']"}
                 M{"[L 'one']"}
                 MEEEEd{"[EEEE, M/d 'one' 'two']"}
@@ -1400,8 +1469,11 @@ en_XA{
                 MMM{"[LLL 'one']"}
                 MMMEEEEd{"[EEEE, MMM d 'one' 'two']"}
                 MMMEd{"[E, MMM d 'one' 'two']"}
+                MMMEddd{"[MMM ddd, E 'one' 'two']"}
                 MMMMd{"[MMMM d 'one']"}
+                MMMMddd{"[MMMM ddd 'one' 'two']"}
                 MMMd{"[MMM d 'one']"}
+                MMMddd{"[MMM ddd 'one' 'two']"}
                 Md{"[M/d 'one']"}
                 d{"[d 'one']"}
                 y{"[y G 'one']"}
@@ -1413,8 +1485,10 @@ en_XA{
                 yyyyMMM{"[MMM y G 'one' 'two']"}
                 yyyyMMMEEEEd{"[EEEE, MMMM d, y G 'one' 'two' 'three']"}
                 yyyyMMMEd{"[E, MMM d, y G 'one' 'two']"}
+                yyyyMMMEddd{"[G y MMM ddd, E 'one' 'two']"}
                 yyyyMMMM{"[MMMM y G 'one' 'two']"}
                 yyyyMMMd{"[MMM d, y G 'one' 'two']"}
+                yyyyMMMddd{"[MMM ddd, y G 'one' 'two']"}
                 yyyyMd{"[M/d/y GGGGG 'one' 'two']"}
                 yyyyQQQ{"[QQQ y G 'one' 'two']"}
                 yyyyQQQQ{"[QQQQ y G 'one' 'two']"}

@@ -3,20 +3,20 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.impl.number;
 
+import android.icu.impl.FormattedStringBuilder;
 import java.text.Format.Field;
 import java.util.Arrays;
 
-import android.icu.impl.FormattedStringBuilder;
-
 /**
- * An implementation of {@link Modifier} that allows for multiple types of fields in the same modifier.
- * Constructed based on the contents of two {@link FormattedStringBuilder} instances (one for the prefix,
- * one for the suffix).
+ * An implementation of {@link Modifier} that allows for multiple types of fields in the same
+ * modifier. Constructed based on the contents of two {@link FormattedStringBuilder} instances (one
+ * for the prefix, one for the suffix).
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class ConstantMultiFieldModifier implements Modifier {
 
-    // NOTE: In Java, these are stored as array pointers. In C++, the FormattedStringBuilder is stored by
+    // NOTE: In Java, these are stored as array pointers. In C++, the FormattedStringBuilder is
+    // stored by
     // value and is treated internally as immutable.
     protected final char[] prefixChars;
     protected final char[] suffixChars;
@@ -103,9 +103,12 @@ public class ConstantMultiFieldModifier implements Modifier {
             return false;
         }
         ConstantMultiFieldModifier _other = (ConstantMultiFieldModifier) other;
-        return Arrays.equals(prefixChars, _other.prefixChars) && Arrays.equals(prefixFields, _other.prefixFields)
-                && Arrays.equals(suffixChars, _other.suffixChars) && Arrays.equals(suffixFields, _other.suffixFields)
-                && overwrite == _other.overwrite && strong == _other.strong;
+        return Arrays.equals(prefixChars, _other.prefixChars)
+                && Arrays.equals(prefixFields, _other.prefixFields)
+                && Arrays.equals(suffixChars, _other.suffixChars)
+                && Arrays.equals(suffixFields, _other.suffixFields)
+                && overwrite == _other.overwrite
+                && strong == _other.strong;
     }
 
     @Override
@@ -113,8 +116,8 @@ public class ConstantMultiFieldModifier implements Modifier {
         FormattedStringBuilder temp = new FormattedStringBuilder();
         apply(temp, 0, 0);
         int prefixLength = getPrefixLength();
-        return String.format("<ConstantMultiFieldModifier prefix:'%s' suffix:'%s'>",
-                temp.subSequence(0, prefixLength),
-                temp.subSequence(prefixLength, temp.length()));
+        return String.format(
+                "<ConstantMultiFieldModifier prefix:'%s' suffix:'%s'>",
+                temp.subSequence(0, prefixLength), temp.subSequence(prefixLength, temp.length()));
     }
 }
