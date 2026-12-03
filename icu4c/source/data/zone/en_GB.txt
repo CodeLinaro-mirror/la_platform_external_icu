@@ -4,9 +4,8 @@
 en_GB{
     %%Parent{"en_001"}
     zoneStrings{
-        "meta:British"{
+        "Europe:London"{
             sd{"BST"}
-            ss{"GMT"}
         }
         "meta:Europe_Central"{
             sd{"CEST"}

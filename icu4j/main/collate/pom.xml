@@ -7,11 +7,16 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.ibm.icu</groupId>
-    <artifactId>icu4j-main</artifactId>
-    <version>79.1</version>
+    <artifactId>icu4j-root</artifactId>
+    <version>78.3</version>
+    <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>collate</artifactId>
+
+  <properties>
+    <icu4j.api.doc.root.dir>${project.basedir}/../..</icu4j.api.doc.root.dir>
+  </properties>
 
   <dependencies>
     <dependency>
@@ -20,7 +25,7 @@
       <version>${project.version}</version>
     </dependency>
 
-    <!-- Test only -->
+    <!-- Test -->
     <dependency>
       <groupId>com.ibm.icu</groupId>
       <artifactId>core</artifactId>
@@ -57,6 +62,8 @@
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
     </dependency>
   </dependencies>
 

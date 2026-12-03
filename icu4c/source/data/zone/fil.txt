@@ -39,14 +39,14 @@ fil{
         "Etc:Unknown"{
             ec{"Di-kilalang Lungsod"}
         }
+        "Europe:Dublin"{
+            ld{"Standard na Oras sa Ireland"}
+        }
         "Europe:Kiev"{
             ec{"Kiev"}
         }
-        "Indian:Chagos"{
-            ec{"Chagos Archipelago"}
-        }
-        "Indian:Kerguelen"{
-            ec{"Kerguelen Islands"}
+        "Europe:London"{
+            ld{"Oras sa Tag-init ng Britain"}
         }
         "Pacific:Enderbury"{
             ec{"Canton Island"}
@@ -54,16 +54,11 @@ fil{
         "Pacific:Honolulu"{
             ec{"Honolulu"}
         }
-        "meta:Acre"{
-            ld{"Acre Summer Time"}
-            lg{"Acre Time"}
-            ls{"Acre Standard Time"}
-        }
         "meta:Afghanistan"{
             ls{"Oras sa Afghanistan"}
         }
         "meta:Africa_Central"{
-            ls{"Central Africa Time"}
+            ls{"Oras sa Gitnang Africa"}
         }
         "meta:Africa_Eastern"{
             ls{"Oras sa Silangang Africa"}
@@ -72,7 +67,7 @@ fil{
             ls{"Oras sa Timog Africa"}
         }
         "meta:Africa_Western"{
-            ls{"West Africa Time"}
+            ls{"Oras sa Kanlurang Africa"}
         }
         "meta:Alaska"{
             ld{"Daylight Time sa Alaska"}
@@ -185,16 +180,12 @@ fil{
             lg{"Oras sa Brasilia"}
             ls{"Standard na Oras sa Brasilia"}
         }
-        "meta:British"{
-            ld{"British Summer Time"}
-            lg{"British Time"}
-        }
         "meta:Brunei"{
             ls{"Oras sa Brunei Darussalam"}
         }
         "meta:Cape_Verde"{
-            ld{"Cape Verde Summer Time"}
-            lg{"Cape Verde Time"}
+            ld{"Oras sa Tag-init ng Cape Verde"}
+            lg{"Oras sa Cape Verde"}
             ls{"Standard na Oras sa Cape Verde"}
         }
         "meta:Chamorro"{
@@ -285,7 +276,7 @@ fil{
             ls{"Oras sa French Guiana"}
         }
         "meta:French_Southern"{
-            ls{"French Southern Territories Time"}
+            ls{"Oras sa Katimugang France at Antartiko"}
         }
         "meta:GMT"{
             ls{"Greenwich Mean Time"}
@@ -304,11 +295,6 @@ fil{
         "meta:Gilbert_Islands"{
             ls{"Oras sa Gilbert Islands"}
         }
-        "meta:Greenland"{
-            ld{"Greenland Summer Time"}
-            lg{"Greenland Time"}
-            ls{"Greenland Standard Time"}
-        }
         "meta:Greenland_Eastern"{
             ld{"Oras sa Tag-init ng Silangang Greenland"}
             lg{"Oras sa Silangang Greenland"}
@@ -326,7 +312,7 @@ fil{
             ls{"Oras sa Guyana"}
         }
         "meta:Hawaii"{
-            ls{"Hawaii Time"}
+            ls{"Standard na Oras sa Hawaii-Aleutian"}
         }
         "meta:Hawaii_Aleutian"{
             ld{"Oras sa Tag-init ng Hawaii-Aleutian"}
@@ -347,7 +333,7 @@ fil{
             ls{"Standard na Oras sa India"}
         }
         "meta:Indian_Ocean"{
-            ls{"Indian Ocean Time"}
+            ls{"Oras sa Indian Ocean"}
         }
         "meta:Indochina"{
             ls{"Oras sa Indochina"}
@@ -366,10 +352,6 @@ fil{
             lg{"Oras sa Iran"}
             ls{"Standard na Oras sa Iran"}
         }
-        "meta:Irish"{
-            ld{"Irish Standard Time"}
-            lg{"Irish Time"}
-        }
         "meta:Irkutsk"{
             ld{"Oras sa Tag-init ng Irkutsk"}
             lg{"Oras sa Irkutsk"}
@@ -386,12 +368,12 @@ fil{
             ls{"Standard na Oras sa Japan"}
         }
         "meta:Kamchatka"{
-            ld{"Kamchatka Summer Time"}
-            lg{"Kamchatka Time"}
-            ls{"Kamchatka Standard Time"}
+            ld{"Summer Time sa Petropavlovsk-Kamchatski"}
+            lg{"Oras sa Petropavlovsk-Kamchatski"}
+            ls{"Standard Time sa Petropavlovsk-Kamchatski"}
         }
         "meta:Kazakhstan"{
-            ls{"Kazakhstan Time"}
+            ls{"Oras ng Kazakhstan"}
         }
         "meta:Kazakhstan_Eastern"{
             ls{"Oras sa Silangang Kazakhstan"}
@@ -441,9 +423,9 @@ fil{
             ls{"Oras sa Marshall Islands"}
         }
         "meta:Mauritius"{
-            ld{"Mauritius Summer Time"}
-            lg{"Mauritius Time"}
-            ls{"Mauritius Standard Time"}
+            ld{"Oras sa Tag-init ng Mauritius"}
+            lg{"Oras sa Mauritius"}
+            ls{"Standard na Oras sa Mauritius"}
         }
         "meta:Mawson"{
             ls{"Oras sa Mawson"}
@@ -554,7 +536,7 @@ fil{
             ls{"Oras sa Pyongyang"}
         }
         "meta:Reunion"{
-            ls{"Réunion Time"}
+            ls{"Oras sa Reunion"}
         }
         "meta:Rothera"{
             ls{"Oras sa Rothera"}
@@ -565,15 +547,17 @@ fil{
             ls{"Standard na Oras sa Sakhalin"}
         }
         "meta:Samara"{
-            ld{"Samara Summer Time"}
-            lg{"Samara Time"}
-            ls{"Samara Standard Time"}
+            ld{"Samara Daylight"}
+            lg{"Oras sa Samara"}
+            ls{"Standard Time sa Samara"}
         }
         "meta:Samoa"{
+            ld{"Daylight Time sa Samoa"}
+            lg{"Oras sa Samoa"}
             ls{"Standard na Oras sa Samoa"}
         }
         "meta:Seychelles"{
-            ls{"Seychelles Time"}
+            ls{"Oras sa Seychelles"}
         }
         "meta:Singapore"{
             ls{"Standard na Oras sa Singapore"}
@@ -612,11 +596,6 @@ fil{
         "meta:Truk"{
             ls{"Oras sa Chuuk"}
         }
-        "meta:Turkey"{
-            ld{"Türkiye Summer Time"}
-            lg{"Türkiye Time"}
-            ls{"Türkiye Standard Time"}
-        }
         "meta:Turkmenistan"{
             ld{"Oras sa Tag-init ng Turkmenistan"}
             lg{"Oras sa Turkmenistan"}
@@ -629,9 +608,6 @@ fil{
             ld{"Oras sa Tag-init ng Uruguay"}
             lg{"Oras sa Uruguay"}
             ls{"Standard na Oras sa Uruguay"}
-        }
-        "meta:Urumqi"{
-            ls{"Ürümqi Time"}
         }
         "meta:Uzbekistan"{
             ld{"Oras sa Tag-init ng Uzbekistan"}

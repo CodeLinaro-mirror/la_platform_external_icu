@@ -418,21 +418,21 @@ ta{
             part-per-1e6{
                 case{
                     ablative{
-                        one{"{0} பார்ட்ஸ்/மில்லியனில்"}
-                        other{"{0} பார்ட்ஸ்/மில்லியனில்"}
+                        one{"{0} பகுதி/மில்லியனில்"}
+                        other{"{0} பகுதிகள்/மில்லியனில்"}
                     }
                     accusative{
-                        one{"{0} பார்ட்ஸ்/மில்லியனை"}
-                        other{"{0} பார்ட்ஸ்/மில்லியனை"}
+                        one{"{0} பகுதி/மில்லியனை"}
+                        other{"{0} பகுதிகள்/மில்லியனை"}
                     }
                     dative{
-                        one{"{0} பார்ட்ஸ்/மில்லியனுக்கு"}
-                        other{"{0} பார்ட்ஸ்/மில்லியனுக்கு"}
+                        one{"{0} பகுதி/மில்லியனுக்கு"}
+                        other{"{0} பகுதிகள்/மில்லியனுக்கு"}
                     }
                 }
-                dnam{"பார்ட்ஸ்/மில்லியன்"}
+                dnam{"பகுதிகள்/மில்லியன்"}
                 one{"{0} பகுதி/மில்லியன்"}
-                other{"{0} பார்ட்ஸ்/மில்லியன்"}
+                other{"{0} பகுதிகள்/மில்லியன்"}
             }
             part-per-1e9{
                 case{
@@ -449,7 +449,8 @@ ta{
                         other{"{0} பார்ட்ஸ்/பில்லியனுக்கு"}
                     }
                 }
-                one{"{0} ppb"}
+                dnam{"பார்ட்ஸ்/பில்லியன்"}
+                one{"{0} பார்ட்ஸ்/பில்லியன்"}
                 other{"{0} பார்ட்ஸ்/பில்லியன்"}
             }
             percent{
@@ -558,7 +559,7 @@ ta{
             }
         }
         coordinate{
-            dnam{"முக்கியத் திசை"}
+            dnam{"கார்டினல் திசை"}
             east{"{0}கிழக்கு"}
             north{"{0}வடக்கு"}
             south{"{0}தெற்கு"}
@@ -866,8 +867,9 @@ ta{
                         other{"{0} மணிநேரத்திற்கு"}
                     }
                 }
-                one{"{0} மணிநேரம்"}
-                other{"{0} மணிநேரம்"}
+                dnam{"மணிநேரம்"}
+                one{"{0} ம."}
+                other{"{0} ம."}
                 per{"{0} / மணிநேரம்"}
             }
             microsecond{
@@ -924,7 +926,7 @@ ta{
                     }
                 }
                 dnam{"நிமிடங்கள்"}
-                one{"{0} நிமிடம்"}
+                one{"{0} நிமி."}
                 other{"{0} நிமிடங்கள்"}
                 per{"{0} / நிமிடம்"}
             }
@@ -1193,7 +1195,7 @@ ta{
             calorie-it{
                 dnam{"கலோரி [IT]"}
                 one{"{0} கலோரி [IT]"}
-                other{"{0} கலோரி [IT]"}
+                other{"{0} கலோரி-IT"}
             }
             electronvolt{
                 dnam{"எலக்ட்ரான்வோல்ட்ஸ்"}
@@ -1456,7 +1458,7 @@ ta{
                     }
                 }
                 dnam{"அச்சுக்கலை எம்"}
-                one{"{0} em"}
+                one{"{0} எம்"}
                 other{"{0} எம்கள்"}
             }
             megapixel{
@@ -1872,7 +1874,7 @@ ta{
             }
             grain{
                 dnam{"கிரைன்கள்"}
-                one{"{0} gr"}
+                one{"{0} கிரைன்"}
                 other{"{0} கிரைன்கள்"}
             }
             gram{
@@ -2772,14 +2774,9 @@ ta{
     }
     unitsNarrow{
         acceleration{
-            g-force{
-                one{"{0}G"}
-                other{"{0}Gs"}
-            }
             meter-per-square-second{
-                dnam{"m/s²"}
-                one{"{0}m/s²"}
-                other{"{0}m/s²"}
+                one{"{0}மீ/வி²"}
+                other{"{0}மீ/வி²"}
             }
         }
         angle{
@@ -2792,12 +2789,13 @@ ta{
                 other{"{0}″"}
             }
             degree{
+                dnam{"டிகி."}
                 one{"{0}°"}
                 other{"{0}°"}
             }
             radian{
-                one{"{0}rad"}
-                other{"{0}rad"}
+                one{"{0}ரேடி."}
+                other{"{0}ரேடி."}
             }
             revolution{
                 one{"{0}சுழற்."}
@@ -2810,11 +2808,13 @@ ta{
                 one{"{0}ட்யூனம்"}
                 other{"{0}ட்யூனம்"}
             }
+            hectare{
+                one{"{0} ha"}
+                other{"{0} ha"}
+            }
             square-centimeter{
-                dnam{"cm²"}
-                one{"{0}cm²"}
-                other{"{0}cm²"}
-                per{"{0}/cm²"}
+                one{"{0}செ.மீ.²"}
+                other{"{0}செ.மீ.²"}
             }
             square-foot{
                 dnam{"ft²"}
@@ -2822,57 +2822,34 @@ ta{
                 other{"{0} ft²"}
             }
             square-inch{
-                dnam{"in²"}
+                dnam{"அங்.²"}
                 one{"{0} in²"}
                 other{"{0} in²"}
-                per{"{0}/in²"}
+            }
+            square-kilometer{
+                dnam{"km²"}
+                one{"{0} km²"}
+                other{"{0} km²"}
+                per{"{0}/km²"}
             }
             square-meter{
-                per{"{0}/m²"}
+                one{"{0} m²"}
+                other{"{0} m²"}
             }
             square-mile{
                 dnam{"mi²"}
                 one{"{0} mi²"}
                 other{"{0} mi²"}
+                per{"{0}/mi²"}
             }
             square-yard{
-                dnam{"yd²"}
-                one{"{0}yd²"}
-                other{"{0}yd²"}
+                dnam{"யா²"}
+                one{"{0}யா²"}
+                other{"{0}யா²"}
             }
         }
         compound{
-            1024p1{"Ki{0}"}
-            1024p2{"Mi{0}"}
-            1024p3{"Gi{0}"}
-            1024p4{"Ti{0}"}
-            1024p5{"Pi{0}"}
-            1024p6{"Ei{0}"}
-            1024p7{"Zi{0}"}
-            1024p8{"Yi{0}"}
-            10p-1{"d{0}"}
-            10p-12{"p{0}"}
-            10p-15{"f{0}"}
-            10p-18{"a{0}"}
-            10p-2{"c{0}"}
-            10p-21{"z{0}"}
-            10p-24{"y{0}"}
-            10p-27{"r{0}"}
-            10p-3{"m{0}"}
-            10p-30{"q{0}"}
-            10p-9{"n{0}"}
-            10p1{"da{0}"}
-            10p12{"T{0}"}
-            10p15{"P{0}"}
-            10p18{"E{0}"}
-            10p2{"h{0}"}
-            10p21{"Z{0}"}
-            10p24{"Y{0}"}
-            10p27{"R{0}"}
-            10p3{"k{0}"}
-            10p30{"Q{0}"}
-            10p6{"M{0}"}
-            10p9{"G{0}"}
+            10p-6{"மை.{0}"}
         }
         concentr{
             item{
@@ -2881,45 +2858,40 @@ ta{
             }
             karat{
                 dnam{"காரட்"}
-                one{"{0}kt"}
-                other{"{0}kt"}
+                one{"{0}கார."}
+                other{"{0}கார."}
             }
             katal{
-                dnam{"kat"}
-                one{"{0} kat"}
-                other{"{0} kat"}
+                dnam{"கட்"}
             }
             milligram-ofglucose-per-deciliter{
-                dnam{"mg/dL"}
-                one{"{0}mg/dL"}
-                other{"{0}mg/dL"}
+                one{"{0}மிகி/டெ"}
+                other{"{0}மிகி/டெ"}
             }
             millimole-per-liter{
-                dnam{"mmol/L"}
-                one{"{0}mmol/L"}
-                other{"{0}mmol/L"}
+                one{"{0}மிமோ/லி"}
+                other{"{0}மிமோ/லி"}
             }
             mole{
                 one{"{0}மோல்"}
                 other{"{0}மோல்"}
             }
             ofglucose{
-                one{"{0} Glc"}
-                other{"{0} Glc"}
+                dnam{"Glc"}
             }
             part{
+                dnam{"பகுதி"}
                 one{"{0} பகுதி"}
                 other{"{0} பகுதி"}
             }
             part-per-1e6{
-                dnam{"ppm"}
-                one{"{0}ppm"}
-                other{"{0}ppm"}
+                one{"{0}ப./மி."}
+                other{"{0}ப./மி."}
             }
             part-per-1e9{
-                dnam{"ppb"}
-                one{"{0}ppb"}
-                other{"{0}ppb"}
+                dnam{"பா/பி"}
+                one{"{0} பா/பி"}
+                other{"{0} பா/பி"}
             }
             percent{
                 dnam{"%"}
@@ -2933,19 +2905,16 @@ ta{
         }
         consumption{
             liter-per-100-kilometer{
-                dnam{"L/100km"}
-                one{"{0}L/100km"}
-                other{"{0}L/100km"}
+                one{"{0}லி./100கி.மீ"}
+                other{"{0}லி./100கி.மீ"}
             }
             liter-per-kilometer{
-                dnam{"L/km"}
-                one{"{0}L/km"}
-                other{"{0}L/km"}
+                one{"{0}லி./கி.மீ."}
+                other{"{0}லி./கி.மீ."}
             }
             mile-per-gallon{
-                dnam{"mpg"}
-                one{"{0}mpg"}
-                other{"{0}mpg"}
+                one{"{0}மை./கே."}
+                other{"{0}மை./கே."}
             }
             mile-per-gallon-imperial{
                 dnam{"mpg UK"}
@@ -2960,8 +2929,8 @@ ta{
             }
             byte{
                 dnam{"பை."}
-                one{"{0}B"}
-                other{"{0}B"}
+                one{"{0}பை."}
+                other{"{0}பை."}
             }
             gigabit{
                 dnam{"Gb"}
@@ -3023,22 +2992,23 @@ ta{
                 other{"{0}தசா."}
             }
             hour{
-                one{"{0}ம."}
-                other{"{0}ம."}
-                per{"{0} /ம."}
+                dnam{"மணிநேரம்"}
+                one{"{0} ம.நே."}
+                other{"{0} ம.நே."}
             }
             microsecond{
+                dnam{"மை.விநா."}
                 one{"{0}μs"}
                 other{"{0}μs"}
             }
             millisecond{
                 dnam{"மி.வி."}
-                one{"{0}ms"}
-                other{"{0}ms"}
             }
             minute{
-                one{"{0}நி."}
-                other{"{0}நி."}
+                dnam{"நிமி."}
+                one{"{0} நிமி."}
+                other{"{0} நிமி."}
+                per{"{0}/நிமி."}
             }
             month{
                 dnam{"மா"}
@@ -3046,13 +3016,13 @@ ta{
                 other{"{0} மா"}
             }
             nanosecond{
-                dnam{"ns"}
-                one{"{0} ns"}
-                other{"{0} ns"}
+                dnam{"நா.செ."}
+                one{"{0}நா.செ."}
+                other{"{0}நா.செ."}
             }
             night{
-                one{"{0}இரவு"}
-                other{"{0}இரவுகள்"}
+                one{"{0} இ"}
+                other{"{0} இ"}
             }
             quarter{
                 dnam{"கா."}
@@ -3078,14 +3048,13 @@ ta{
         }
         electric{
             ampere{
-                dnam{"amp"}
-                one{"{0}A"}
-                other{"{0}A"}
+                one{"{0}ஆம்."}
+                other{"{0}ஆம்."}
             }
             milliampere{
                 dnam{"mA"}
-                one{"{0}mA"}
-                other{"{0}mA"}
+                one{"{0}மி.ஆ."}
+                other{"{0}மி.ஆ."}
             }
             ohm{
                 dnam{"ஓம்"}
@@ -3094,8 +3063,8 @@ ta{
             }
             volt{
                 dnam{"வோல்ட்"}
-                one{"{0}V"}
-                other{"{0}V"}
+                one{"{0}வோ."}
+                other{"{0}வோ."}
             }
         }
         energy{
@@ -3104,13 +3073,11 @@ ta{
                 other{"{0}பி.டி.யூ"}
             }
             calorie{
-                dnam{"cal"}
-                one{"{0}cal"}
-                other{"{0}cal"}
+                one{"{0}கலோ."}
+                other{"{0}கலோ."}
             }
             calorie-it{
-                one{"{0} cal-IT"}
-                other{"{0} cal-IT"}
+                dnam{"கலோரி-IT"}
             }
             electronvolt{
                 dnam{"eV"}
@@ -3118,15 +3085,27 @@ ta{
                 other{"{0}eV"}
             }
             foodcalorie{
-                dnam{"Cal"}
-                one{"{0}Cal"}
-                other{"{0}Cal"}
+                one{"{0}கலோ."}
+                other{"{0}கலோ."}
+            }
+            joule{
+                one{"{0} J"}
+                other{"{0} J"}
+            }
+            kilocalorie{
+                dnam{"kcal"}
+                one{"{0} kcal"}
+                other{"{0} kcal"}
             }
             kilojoule{
                 dnam{"kJ"}
+                one{"{0} kJ"}
+                other{"{0} kJ"}
             }
             kilowatt-hour{
                 dnam{"kWh"}
+                one{"{0} kWh"}
+                other{"{0} kWh"}
             }
             therm-us{
                 one{"{0}யூஎஸ் தெ."}
@@ -3135,9 +3114,9 @@ ta{
         }
         force{
             kilowatt-hour-per-100-kilometer{
-                dnam{"kWh/100km"}
-                one{"{0}kWh/100km"}
-                other{"{0}kWh/100km"}
+                dnam{"கி.வா.ம./100கி.மி."}
+                one{"{0}கி.வா.ம./100கி.மி."}
+                other{"{0}கி.வா.ம./100கி.மி."}
             }
             newton{
                 dnam{"N"}
@@ -3145,9 +3124,31 @@ ta{
                 other{"{0}N"}
             }
             pound-force{
-                dnam{"lbf"}
-                one{"{0}lbf"}
-                other{"{0}lbf"}
+                dnam{"ப.வி"}
+                one{"{0}ப.வி"}
+                other{"{0}ப.வி"}
+            }
+        }
+        frequency{
+            gigahertz{
+                dnam{"GHz"}
+                one{"{0} GHz"}
+                other{"{0} GHz"}
+            }
+            hertz{
+                dnam{"Hz"}
+                one{"{0} Hz"}
+                other{"{0} Hz"}
+            }
+            kilohertz{
+                dnam{"kHz"}
+                one{"{0} kHz"}
+                other{"{0} kHz"}
+            }
+            megahertz{
+                dnam{"MHz"}
+                one{"{0} MHz"}
+                other{"{0} MHz"}
             }
         }
         graphics{
@@ -3156,35 +3157,47 @@ ta{
                 other{"{0}புள்ளி"}
             }
             dot-per-centimeter{
-                dnam{"dpcm"}
-                one{"{0}dpcm"}
-                other{"{0}dpcm"}
+                one{"{0}பு/செ.மீ"}
+                other{"{0}பு/செ.மீ"}
+            }
+            dot-per-inch{
+                dnam{"dpi"}
+                one{"{0} dpi"}
+                other{"{0} dpi"}
             }
             em{
-                dnam{"em"}
-                one{"{0}em"}
-                other{"{0}em"}
+                one{"{0}எம்"}
+                other{"{0}எம்"}
             }
             megapixel{
                 dnam{"MP"}
+                one{"{0} MP"}
+                other{"{0} MP"}
             }
             pixel{
-                dnam{"px"}
-                one{"{0}px"}
-                other{"{0}px"}
+                one{"{0}பிக்"}
+                other{"{0}பிக்"}
+            }
+            pixel-per-centimeter{
+                dnam{"ppcm"}
+                one{"{0} ppcm"}
+                other{"{0} ppcm"}
+            }
+            pixel-per-inch{
+                dnam{"ppi"}
+                one{"{0} ppi"}
+                other{"{0} ppi"}
             }
         }
         length{
-            centimeter{
-                dnam{"cm"}
-                one{"{0}cm"}
-                other{"{0}cm"}
-                per{"{0}/cm"}
+            astronomical-unit{
+                dnam{"au"}
+                one{"{0} au"}
+                other{"{0} au"}
             }
-            decimeter{
-                dnam{"dm"}
-                one{"{0} dm"}
-                other{"{0} dm"}
+            centimeter{
+                one{"{0}செ.மீ."}
+                other{"{0}செ.மீ."}
             }
             earth-radius{
                 one{"{0}R⊕"}
@@ -3194,89 +3207,76 @@ ta{
                 one{"{0}ஃபே."}
                 other{"{0}ஃபே."}
             }
-            foot{
-                one{"{0}′"}
-                other{"{0}′"}
-            }
             furlong{
                 one{"{0}பர்"}
                 other{"{0}பர்"}
             }
             inch{
-                dnam{"in"}
+                dnam{"அங்."}
                 one{"{0}″"}
                 other{"{0}″"}
-                per{"{0}/in"}
             }
             kilometer{
-                dnam{"km"}
-                one{"{0} km"}
-                other{"{0}km"}
-                per{"{0}/km"}
+                one{"{0}கி.மீ."}
+                other{"{0}கி.மீ."}
             }
             light-year{
-                dnam{"ly"}
-                one{"{0}ly"}
-                other{"{0}ly"}
+                dnam{"ஒ.ஆ."}
             }
             meter{
-                dnam{"m"}
-                one{"{0}m"}
-                other{"{0}m"}
-                per{"{0}/m"}
+                one{"{0}மீ."}
+                other{"{0}மீ."}
+            }
+            micrometer{
+                dnam{"μm"}
+                one{"{0} μm"}
+                other{"{0} μm"}
             }
             mile{
                 dnam{"mi"}
-            }
-            mile-scandinavian{
-                dnam{"smi"}
-                one{"{0}smi"}
-                other{"{0}smi"}
+                one{"{0} mi"}
+                other{"{0} mi"}
             }
             millimeter{
-                dnam{"mm"}
-                one{"{0}mm"}
-                other{"{0}mm"}
+                one{"{0}மி.மீ."}
+                other{"{0}மி.மீ."}
             }
             nanometer{
-                dnam{"nm"}
-                one{"{0}nm"}
-                other{"{0}nm"}
+                one{"{0}நா.மீ."}
+                other{"{0}நா.மீ."}
             }
-            picometer{
-                dnam{"pm"}
-                one{"{0}pm"}
-                other{"{0}pm"}
+            nautical-mile{
+                dnam{"nmi"}
+                one{"{0} nmi"}
+                other{"{0} nmi"}
+            }
+            parsec{
+                one{"{0} pc"}
+                other{"{0} pc"}
             }
             point{
-                dnam{"pts"}
-                one{"{0}pt"}
-                other{"{0}pt"}
+                one{"{0}அ.பு."}
+                other{"{0}அ.பு."}
             }
             solar-radius{
                 dnam{"R☉"}
                 one{"{0}R☉"}
                 other{"{0}R☉"}
             }
-            yard{
-                dnam{"yd"}
-                one{"{0}yd"}
-                other{"{0}yd"}
-            }
         }
         light{
             candela{
-                dnam{"cd"}
-                one{"{0}cd"}
-                other{"{0}cd"}
+                dnam{"கே."}
             }
             lumen{
                 dnam{"lm"}
+                one{"{0} lm"}
+                other{"{0} lm"}
             }
             lux{
                 dnam{"லக்."}
-                one{"{0}lx"}
-                other{"{0}lx"}
+                one{"{0}லக்."}
+                other{"{0}லக்."}
             }
             solar-luminosity{
                 dnam{"L☉"}
@@ -3286,13 +3286,13 @@ ta{
         }
         mass{
             carat{
-                one{"{0}CD"}
-                other{"{0}CD"}
+                one{"{0}கேர."}
+                other{"{0}கேர."}
             }
             dalton{
-                dnam{"Da"}
-                one{"{0}Da"}
-                other{"{0}Da"}
+                dnam{"டா."}
+                one{"{0}டா."}
+                other{"{0}டா."}
             }
             earth-mass{
                 dnam{"M⊕"}
@@ -3300,31 +3300,39 @@ ta{
                 other{"{0}M⊕"}
             }
             grain{
-                dnam{"gr"}
-                one{"{0}gr"}
-                other{"{0}gr"}
+                one{"{0}கிரைன்"}
+                other{"{0}கிரைன்"}
             }
             gram{
                 dnam{"கிராம்"}
-                one{"{0}g"}
-                other{"{0}g"}
-                per{"{0}/g"}
             }
             kilogram{
-                one{"{0}kg"}
-                other{"{0}kg"}
+                dnam{"kg"}
+                one{"{0}கி.கி."}
+                other{"{0}கி.கி."}
+                per{"{0}/kg"}
+            }
+            microgram{
+                dnam{"μg"}
+                one{"{0} μg"}
+                other{"{0} μg"}
+            }
+            milligram{
+                dnam{"mg"}
+                one{"{0} mg"}
+                other{"{0} mg"}
             }
             ounce{
-                dnam{"oz"}
-                per{"{0}/oz"}
+                one{"{0} oz"}
+                other{"{0} oz"}
             }
             ounce-troy{
-                dnam{"oz t"}
-                one{"{0}oz t"}
-                other{"{0}oz t"}
+                one{"{0}அவு. டி."}
+                other{"{0}அவு. டி."}
             }
             pound{
                 dnam{"lb"}
+                per{"{0}/lb"}
             }
             solar-mass{
                 dnam{"M☉"}
@@ -3336,9 +3344,39 @@ ta{
                 other{"{0}டன்"}
             }
             tonne{
-                dnam{"t"}
-                one{"{0}t"}
-                other{"{0}t"}
+                one{"{0}ட."}
+                other{"{0}ட."}
+            }
+        }
+        power{
+            gigawatt{
+                dnam{"GW"}
+                one{"{0} GW"}
+                other{"{0} GW"}
+            }
+            horsepower{
+                dnam{"hp"}
+                one{"{0} hp"}
+                other{"{0} hp"}
+            }
+            kilowatt{
+                dnam{"kW"}
+                one{"{0} kW"}
+                other{"{0} kW"}
+            }
+            megawatt{
+                dnam{"MW"}
+                one{"{0} MW"}
+                other{"{0} MW"}
+            }
+            milliwatt{
+                dnam{"mW"}
+                one{"{0} mW"}
+                other{"{0} mW"}
+            }
+            watt{
+                one{"{0} W"}
+                other{"{0} W"}
             }
         }
         pressure{
@@ -3350,58 +3388,87 @@ ta{
                 one{"{0}பார்"}
                 other{"{0}பார்"}
             }
+            hectopascal{
+                dnam{"hPa"}
+                one{"{0} hPa"}
+                other{"{0} hPa"}
+            }
             inch-ofhg{
-                dnam{"″ Hg"}
+                dnam{"பா. அங்."}
                 one{"{0}″ Hg"}
                 other{"{0}″ Hg"}
             }
+            kilopascal{
+                dnam{"kPa"}
+                one{"{0} kPa"}
+                other{"{0} kPa"}
+            }
+            megapascal{
+                dnam{"MPa"}
+                one{"{0} MPa"}
+                other{"{0} MPa"}
+            }
             millibar{
-                dnam{"mbar"}
                 one{"{0} mb"}
                 other{"{0} mb"}
             }
+            millimeter-ofhg{
+                dnam{"mmHg"}
+                one{"{0} mmHg"}
+                other{"{0} mmHg"}
+            }
+            pascal{
+                dnam{"Pa"}
+                one{"{0} Pa"}
+                other{"{0} Pa"}
+            }
         }
         speed{
+            beaufort{
+                dnam{"Bft"}
+                one{"B {0}"}
+                other{"B {0}"}
+            }
             kilometer-per-hour{
-                dnam{"km/hr"}
-                one{"{0}km/h"}
-                other{"{0}km/h"}
+                dnam{"கி.மீ./ம."}
+                one{"{0}கி.மீ./ம."}
+                other{"{0}கி.மீ./ம."}
             }
             knot{
-                dnam{"kn"}
-                one{"{0}kn"}
-                other{"{0}kn"}
+                one{"{0}நா."}
+                other{"{0}நா."}
             }
             light-speed{
                 one{"{0}ஒ.வே"}
                 other{"{0}ஒ.வே"}
             }
-            meter-per-second{
-                dnam{"m/s"}
-                one{"{0}m/s"}
-                other{"{0}m/s"}
-            }
-            mile-per-hour{
-                dnam{"mi/hr"}
-                one{"{0}mph"}
-                other{"{0}mph"}
-            }
         }
         temperature{
+            celsius{
+                dnam{"°C"}
+                one{"{0}°C"}
+                other{"{0}°C"}
+            }
             fahrenheit{
+                dnam{"°F"}
                 one{"{0}°"}
                 other{"{0}°"}
+            }
+            kelvin{
+                dnam{"K"}
+                one{"{0} K"}
+                other{"{0} K"}
             }
         }
         torque{
             newton-meter{
+                dnam{"N⋅m"}
                 one{"{0}N⋅m"}
                 other{"{0}N⋅m"}
             }
             pound-force-foot{
-                dnam{"lbf⋅ft"}
-                one{"{0}lbf⋅ft"}
-                other{"{0}lbf⋅ft"}
+                one{"{0}ப.அடி"}
+                other{"{0}ப.அடி"}
             }
         }
         volume{
@@ -3410,9 +3477,9 @@ ta{
                 other{"{0}ஏக். அடி"}
             }
             barrel{
-                dnam{"bbl"}
-                one{"{0}bbl"}
-                other{"{0}bbl"}
+                dnam{"பீப்."}
+                one{"{0}பீப்."}
+                other{"{0}பீப்."}
             }
             bushel{
                 dnam{"புசல்"}
@@ -3420,58 +3487,53 @@ ta{
                 other{"{0}புச."}
             }
             centiliter{
-                dnam{"cL"}
-                one{"{0}cL"}
-                other{"{0}cL"}
+                one{"{0}செ.லி."}
+                other{"{0}செ.லி."}
             }
             cubic-centimeter{
-                dnam{"cm³"}
-                one{"{0}cm³"}
-                other{"{0}cm³"}
-                per{"{0}/cm³"}
+                one{"{0}செ.மீ.³"}
+                other{"{0}செ.மீ.³"}
             }
             cubic-foot{
-                dnam{"ft³"}
-                one{"{0}ft³"}
-                other{"{0}ft³"}
+                one{"{0}அடி³"}
+                other{"{0}அடி³"}
             }
             cubic-inch{
-                dnam{"in³"}
-                one{"{0}in³"}
-                other{"{0}in³"}
+                one{"{0}அங்.³"}
+                other{"{0}அங்.³"}
             }
             cubic-kilometer{
-                dnam{"km³"}
-                one{"{0}km³"}
-                other{"{0}km³"}
+                one{"{0} க.கி.மீ."}
+                other{"{0} க.கி.மீ."}
             }
             cubic-meter{
-                dnam{"m³"}
-                one{"{0}m³"}
-                other{"{0}m³"}
-                per{"{0}/m³"}
+                one{"{0}மீ³"}
+                other{"{0}மீ³"}
+            }
+            cubic-mile{
+                dnam{"mi³"}
+                one{"{0} mi³"}
+                other{"{0} mi³"}
             }
             cubic-yard{
-                dnam{"yd³"}
-                one{"{0}yd³"}
-                other{"{0}yd³"}
+                one{"{0}யா.³"}
+                other{"{0}யா.³"}
             }
             cup{
                 one{"{0}கோ."}
                 other{"{0}கோ."}
             }
             cup-metric{
-                dnam{"mcup"}
+                one{"{0} mc"}
+                other{"{0} mc"}
             }
             deciliter{
-                dnam{"dL"}
-                one{"{0}dL"}
-                other{"{0}dL"}
+                one{"{0}டெ.லி."}
+                other{"{0}டெ.லி."}
             }
             dessert-spoon{
-                dnam{"dsp"}
-                one{"{0}dsp"}
-                other{"{0}dsp"}
+                one{"{0}இ.க."}
+                other{"{0}இ.க."}
             }
             dessert-spoon-imperial{
                 one{"{0}இ.க. இ."}
@@ -3487,7 +3549,6 @@ ta{
                 other{"{0}துளி"}
             }
             fluid-ounce{
-                dnam{"fl oz"}
                 one{"{0}தி.அவு."}
                 other{"{0}தி.அவு."}
             }
@@ -3504,9 +3565,8 @@ ta{
                 other{"{0}கே.இம்."}
             }
             hectoliter{
-                dnam{"hL"}
-                one{"{0}hL"}
-                other{"{0}hL"}
+                one{"{0}ஹெ.லி."}
+                other{"{0}ஹெ.லி."}
             }
             jigger{
                 one{"{0}ஜிக."}
@@ -3514,19 +3574,16 @@ ta{
             }
             liter{
                 dnam{"லி."}
-                one{"{0}L"}
-                other{"{0}L"}
-                per{"{0}/L"}
+                one{"{0}லி."}
+                other{"{0}லி."}
             }
             megaliter{
-                dnam{"ML"}
-                one{"{0}ML"}
-                other{"{0}ML"}
+                one{"{0}மெ.லி."}
+                other{"{0}மெ.லி."}
             }
             milliliter{
-                dnam{"mL"}
-                one{"{0}mL"}
-                other{"{0}mL"}
+                one{"{0}மிலி"}
+                other{"{0}மிலி"}
             }
             pinch{
                 one{"{0}சிட்டி"}
@@ -3538,27 +3595,24 @@ ta{
                 other{"{0}பின்."}
             }
             pint-metric{
-                one{"{0}mpt"}
-                other{"{0}mpt"}
+                one{"{0}மெ.பி."}
+                other{"{0}மெ.பி."}
             }
             quart{
-                dnam{"qt"}
-                one{"{0}qt"}
-                other{"{0}qt"}
+                one{"{0}குவா."}
+                other{"{0}குவா."}
             }
             quart-imperial{
                 one{"{0}கு. இம்."}
                 other{"{0}கு. இம்."}
             }
             tablespoon{
-                dnam{"Tbsp"}
-                one{"{0}Tbsp"}
-                other{"{0}Tbsp"}
+                one{"{0}மே.க."}
+                other{"{0}மே.க."}
             }
             teaspoon{
-                dnam{"tsp"}
-                one{"{0}tsp"}
-                other{"{0}tsp"}
+                one{"{0}தே.க."}
+                other{"{0}தே.க."}
             }
         }
     }
@@ -3566,12 +3620,13 @@ ta{
         acceleration{
             g-force{
                 dnam{"ஜி-ஃபோர்ஸ்"}
-                one{"{0} G"}
-                other{"{0} G"}
+                one{"{0} ஜி.ஃபோ."}
+                other{"{0} ஜி.ஃபோ."}
             }
             meter-per-square-second{
-                one{"{0} m/s²"}
-                other{"{0} m/s²"}
+                dnam{"மீ/வி²"}
+                one{"{0} மீ/வி²"}
+                other{"{0} மீ/வி²"}
             }
         }
         angle{
@@ -3587,13 +3642,13 @@ ta{
             }
             degree{
                 dnam{"டிகிரி"}
-                one{"{0} டிகிரி"}
-                other{"{0} டிகிரி"}
+                one{"{0} டிகி."}
+                other{"{0} டிகி."}
             }
             radian{
                 dnam{"ரேடி."}
-                one{"{0} rad"}
-                other{"{0} rad"}
+                one{"{0} ரேடி."}
+                other{"{0} ரேடி."}
             }
             revolution{
                 dnam{"சுழற்."}
@@ -3614,10 +3669,14 @@ ta{
             }
             hectare{
                 dnam{"ஹெக்டேர்"}
+                one{"{0} ha"}
+                other{"{0} ha"}
             }
             square-centimeter{
-                one{"{0} cm²"}
-                other{"{0} cm²"}
+                dnam{"செ.மீ.²"}
+                one{"{0} செ.மீ.²"}
+                other{"{0} செ.மீ.²"}
+                per{"{0}/செ.மீ.²"}
             }
             square-foot{
                 dnam{"சதுர அடி"}
@@ -3626,11 +3685,19 @@ ta{
             }
             square-inch{
                 dnam{"அங்குலங்கள்²"}
-                one{"{0} in²"}
-                other{"{0} in²"}
+                one{"{0} அங்.²"}
+                other{"{0} அங்.²"}
+                per{"{0}/அங்.²"}
+            }
+            square-kilometer{
+                one{"{0} km²"}
+                other{"{0} km²"}
             }
             square-meter{
                 dnam{"மீட்டர்கள்²"}
+                one{"{0} m²"}
+                other{"{0} m²"}
+                per{"{0}/மீ²"}
             }
             square-mile{
                 dnam{"சதுர மைல்கள்"}
@@ -3639,9 +3706,42 @@ ta{
             }
             square-yard{
                 dnam{"யார்டுகள்²"}
-                one{"{0} yd²"}
-                other{"{0} yd²"}
+                one{"{0} யா²"}
+                other{"{0} யா.²"}
             }
+        }
+        compound{
+            1024p1{"கிபி{0}"}
+            1024p2{"மெபி{0}"}
+            1024p3{"ஜிபி{0}"}
+            1024p4{"டெபி{0}"}
+            1024p5{"பெபி{0}"}
+            1024p6{"ஈ.{0}"}
+            1024p7{"சி.{0}"}
+            1024p8{"யி.{0}"}
+            10p-1{"டெ.{0}"}
+            10p-12{"பி.{0}"}
+            10p-15{"பெ.{0}"}
+            10p-18{"அட்.{0}"}
+            10p-2{"செ.{0}"}
+            10p-21{"ஜெப்.{0}"}
+            10p-24{"யொ.{0}"}
+            10p-27{"ரோன்.{0}"}
+            10p-3{"மி.{0}"}
+            10p-30{"குவெக்.{0}"}
+            10p-9{"நா.{0}"}
+            10p1{"டெக்.{0}"}
+            10p12{"டெரா{0}"}
+            10p15{"பெட்.{0}"}
+            10p18{"எ.{0}"}
+            10p2{"ஹெ.{0}"}
+            10p21{"ஜெ.{0}"}
+            10p24{"யா.{0}"}
+            10p27{"ரோ.{0}"}
+            10p3{"கி.{0}"}
+            10p30{"கு.{0}"}
+            10p6{"மெ.{0}"}
+            10p9{"ஜி.{0}"}
         }
         concentr{
             item{
@@ -3651,20 +3751,23 @@ ta{
             }
             karat{
                 dnam{"கார."}
-                one{"{0} kt"}
-                other{"{0} kt"}
+                one{"{0} கார."}
+                other{"{0} கார."}
             }
             katal{
+                dnam{"கட்"}
                 one{"{0} kat"}
                 other{"{0} kat"}
             }
             milligram-ofglucose-per-deciliter{
-                one{"{0} mg/dL"}
-                other{"{0} mg/dL"}
+                dnam{"மி.கி./டெ.லி."}
+                one{"{0} மி.கி./டெ.லி."}
+                other{"{0} மி.கி./டெ.லி."}
             }
             millimole-per-liter{
-                one{"{0} mmol/L"}
-                other{"{0} mmol/L"}
+                dnam{"மி.மோ./லி."}
+                one{"{0} மி.மோ./லி."}
+                other{"{0} மி.மோ./லி."}
             }
             mole{
                 dnam{"மோல்"}
@@ -3682,12 +3785,14 @@ ta{
                 other{"{0} பகுதி"}
             }
             part-per-1e6{
-                dnam{"பார்ட்ஸ்/மில்லியன்"}
-                one{"{0} ppm"}
-                other{"{0} ppm"}
+                dnam{"ப./மி."}
+                one{"{0} ப./மி."}
+                other{"{0} ப./மி."}
             }
             part-per-1e9{
                 dnam{"பார்ட்ஸ்/பில்லியன்"}
+                one{"{0} பார்ட்ஸ்/பில்லியன்"}
+                other{"{0} ppb"}
             }
             percent{
                 dnam{"சதவீதம்"}
@@ -3701,22 +3806,24 @@ ta{
         }
         consumption{
             liter-per-100-kilometer{
-                one{"{0} L/100 km"}
-                other{"{0} L/100km"}
+                dnam{"லி./100கி.மீ"}
+                one{"{0} லி./100கி.மீ"}
+                other{"{0} லி./100கி.மீ"}
             }
             liter-per-kilometer{
-                one{"{0} L/km"}
-                other{"{0} L/km"}
+                dnam{"லி./கி.மீ."}
+                one{"{0} லி./கி.மீ."}
+                other{"{0} லி./கி.மீ."}
             }
             mile-per-gallon{
                 dnam{"மை./கே."}
-                one{"{0} mpg"}
-                other{"{0} mpg"}
+                one{"{0} மை./கே."}
+                other{"{0} மை./கே."}
             }
             mile-per-gallon-imperial{
                 dnam{"மை./இம். கே."}
-                one{"{0} mpg Imp."}
-                other{"{0} mpg Imp."}
+                one{"{0} மை./இம். கே."}
+                other{"{0} மை./இம். கே."}
             }
         }
         coordinate{
@@ -3734,14 +3841,26 @@ ta{
             }
             byte{
                 dnam{"பைட்"}
-                one{"{0} பைட்"}
-                other{"{0} பைட்"}
+                one{"{0} பை."}
+                other{"{0} பை."}
             }
             gigabit{
                 dnam{"கி.பிட்"}
             }
+            gigabyte{
+                dnam{"கி.பைட்"}
+            }
             kilobit{
                 dnam{"கிலோ பிட்"}
+            }
+            kilobyte{
+                dnam{"கி.பை."}
+            }
+            megabit{
+                dnam{"மெ.பிட்."}
+            }
+            megabyte{
+                dnam{"மெ.பை."}
             }
             terabit{
                 dnam{"டெ.பி."}
@@ -3768,15 +3887,15 @@ ta{
                 dnam{"மணிநேரம்"}
                 one{"{0} ம."}
                 other{"{0} ம."}
-                per{"{0} /ம."}
+                per{"{0} /ம.நே"}
             }
             microsecond{
                 dnam{"μsecs"}
             }
             millisecond{
                 dnam{"மில்லிவிநாடி"}
-                one{"{0} ms"}
-                other{"{0} ms"}
+                one{"{0} மி.வி."}
+                other{"{0} மி.வி."}
             }
             minute{
                 dnam{"நிமி."}
@@ -3792,8 +3911,8 @@ ta{
             }
             nanosecond{
                 dnam{"நானோசெகண்டுகள்"}
-                one{"{0} ns"}
-                other{"{0} ns"}
+                one{"{0} நா.செ."}
+                other{"{0} நா.செ."}
             }
             night{
                 dnam{"இரவுகள்"}
@@ -3828,22 +3947,22 @@ ta{
         }
         electric{
             ampere{
-                dnam{"amps"}
-                one{"{0} A"}
-                other{"{0} A"}
+                dnam{"ஆம்ப்."}
+                one{"{0} ஆம்."}
+                other{"{0} ஆம்."}
             }
             milliampere{
                 dnam{"மில்லி ஆம்ப்ஸ்"}
-                one{"{0} mA"}
-                other{"{0} mA"}
+                one{"{0} மி.ஆ."}
+                other{"{0} மி.ஆ."}
             }
             ohm{
                 dnam{"ஓம்ஸ்"}
             }
             volt{
                 dnam{"வோ."}
-                one{"{0} V"}
-                other{"{0} V"}
+                one{"{0} வோ."}
+                other{"{0} வோ."}
             }
         }
         energy{
@@ -3853,8 +3972,9 @@ ta{
                 other{"{0} பி.டி.யூ"}
             }
             calorie{
-                one{"{0} cal"}
-                other{"{0} cal"}
+                dnam{"கலோ."}
+                one{"{0} கலோ."}
+                other{"{0} கலோ."}
             }
             calorie-it{
                 dnam{"கலோரி-IT"}
@@ -3865,15 +3985,28 @@ ta{
                 dnam{"எலக்ட்ரான்வோல்ட்"}
             }
             foodcalorie{
-                dnam{"Cal"}
-                one{"{0} Cal"}
-                other{"{0} Cal"}
+                dnam{"கலோ."}
+                one{"{0} கலோ."}
+                other{"{0} கலோ."}
             }
             joule{
                 dnam{"ஜூல்"}
+                one{"{0} J"}
+                other{"{0} J"}
+            }
+            kilocalorie{
+                one{"{0} kcal"}
+                other{"{0} kcal"}
             }
             kilojoule{
                 dnam{"கிலோஜூல்"}
+                one{"{0} kJ"}
+                other{"{0} kJ"}
+            }
+            kilowatt-hour{
+                dnam{"கி.வா-ம.நே."}
+                one{"{0} kWh"}
+                other{"{0} kWh"}
             }
             therm-us{
                 dnam{"யூஎஸ் தெர்ம்"}
@@ -3883,16 +4016,37 @@ ta{
         }
         force{
             kilowatt-hour-per-100-kilometer{
-                one{"{0} kWh/100km"}
-                other{"{0} kWh/100km"}
+                dnam{"கி.வா-ம.நே./100கி.மி."}
+                one{"{0} கி.வா-ம.நே./100கி.மி."}
+                other{"{0} கி.வா-ம.நே./100கி.மி."}
             }
             newton{
                 dnam{"நியூட்டன்"}
+                one{"{0} N"}
+                other{"{0} N"}
             }
             pound-force{
                 dnam{"பவுண்ட் விசை"}
-                one{"{0} lbf"}
-                other{"{0} lbf"}
+                one{"{0} ப.வி"}
+                other{"{0} ப.வி"}
+            }
+        }
+        frequency{
+            gigahertz{
+                one{"{0} GHz"}
+                other{"{0} GHz"}
+            }
+            hertz{
+                one{"{0} Hz"}
+                other{"{0} Hz"}
+            }
+            kilohertz{
+                one{"{0} kHz"}
+                other{"{0} kHz"}
+            }
+            megahertz{
+                one{"{0} MHz"}
+                other{"{0} MHz"}
             }
         }
         graphics{
@@ -3902,9 +4056,9 @@ ta{
                 other{"{0} புள்ளி"}
             }
             dot-per-centimeter{
-                dnam{"dpcm"}
-                one{"{0} dpcm"}
-                other{"{0} dpcm"}
+                dnam{"பு / செ.மீ"}
+                one{"{0} பு / செ.மீ"}
+                other{"{0} பு / செ.மீ"}
             }
             dot-per-inch{
                 dnam{"dpi"}
@@ -3912,26 +4066,44 @@ ta{
                 other{"{0} dpi"}
             }
             em{
-                one{"{0} em"}
-                other{"{0} em"}
+                dnam{"எம்"}
+                one{"{0} எம்"}
+                other{"{0} எம்"}
             }
             megapixel{
                 dnam{"மெகாபிக்சல்கள்"}
+                one{"{0} MP"}
+                other{"{0} MP"}
             }
             pixel{
                 dnam{"பிக்"}
-                one{"{0} px"}
-                other{"{0} px"}
+                one{"{0} பிக்"}
+                other{"{0} பிக்"}
+            }
+            pixel-per-centimeter{
+                one{"{0} ppcm"}
+                other{"{0} ppcm"}
+            }
+            pixel-per-inch{
+                one{"{0} ppi"}
+                other{"{0} ppi"}
             }
         }
         length{
+            astronomical-unit{
+                one{"{0} au"}
+                other{"{0} au"}
+            }
             centimeter{
-                one{"{0} cm"}
-                other{"{0} cm"}
+                dnam{"செ.மீ."}
+                one{"{0} செ.மீ."}
+                other{"{0} செ.மீ."}
+                per{"{0}/செ.மீ."}
             }
             decimeter{
-                one{"{0} dm"}
-                other{"{0} dm"}
+                dnam{"டெ.மீ"}
+                one{"{0} டெ.மீ"}
+                other{"{0} டெ.மீ"}
             }
             fathom{
                 dnam{"ஃபே."}
@@ -3951,69 +4123,92 @@ ta{
             }
             inch{
                 dnam{"அங்குலங்கள்"}
+                per{"{0}/அங்."}
             }
             kilometer{
-                one{"{0} km"}
-                other{"{0} km"}
+                dnam{"கி.மீ."}
+                one{"{0} கி.மீ."}
+                other{"{0} கி.மீ."}
+                per{"{0}/கி.மீ."}
             }
             light-year{
                 dnam{"ஒளி ஆண்டுகள்"}
-                one{"{0} ly"}
-                other{"{0} ly"}
+                one{"{0} ஒ.ஆ."}
+                other{"{0} ஒ.ஆ."}
             }
             meter{
-                dnam{"m"}
-                one{"{0} m"}
-                other{"{0} m"}
+                dnam{"மீ."}
+                one{"{0} மீ."}
+                other{"{0} மீ."}
+                per{"{0}/மீ."}
+            }
+            micrometer{
+                one{"{0} μm"}
+                other{"{0} μm"}
             }
             mile{
                 dnam{"மைல்கள்"}
+                one{"{0} mi"}
+                other{"{0} mi"}
             }
             mile-scandinavian{
-                one{"{0} smi"}
-                other{"{0} smi"}
+                dnam{"ஸ்.மை."}
+                one{"{0} ஸ்.மை."}
+                other{"{0} ஸ்.மை."}
             }
             millimeter{
-                one{"{0} mm"}
-                other{"{0} mm"}
+                dnam{"மி.மீ."}
+                one{"{0} மி.மீ."}
+                other{"{0} மி.மீ."}
             }
             nanometer{
-                one{"{0} nm"}
-                other{"{0} nm"}
+                dnam{"நா.மீ."}
+                one{"{0} நா.மீ."}
+                other{"{0} நா.மீ."}
+            }
+            nautical-mile{
+                one{"{0} nmi"}
+                other{"{0} nmi"}
             }
             parsec{
                 dnam{"பு.நொ."}
+                one{"{0} pc"}
+                other{"{0} pc"}
             }
             picometer{
-                one{"{0} pm"}
-                other{"{0} pm"}
+                dnam{"பை.மீ"}
+                one{"{0} பை.மீ."}
+                other{"{0} பை.மீ."}
             }
             point{
-                one{"{0} pt"}
-                other{"{0} pt"}
+                dnam{"அ.பு."}
+                one{"{0} அ.பு."}
+                other{"{0} அ.பு."}
             }
             solar-radius{
                 dnam{"சூரிய ஆரம்"}
             }
             yard{
                 dnam{"கெஜ."}
-                one{"{0} yd"}
-                other{"{0} yd"}
+                one{"{0} கெஜ."}
+                other{"{0} கெஜ."}
             }
         }
         light{
             candela{
                 dnam{"கேண்ட."}
-                one{"{0} cd"}
-                other{"{0} cd"}
+                one{"{0} கே."}
+                other{"{0} கே."}
             }
             lumen{
-                dnam{"லூமன்"}
+                dnam{"லூம."}
+                one{"{0} lm"}
+                other{"{0} lm"}
             }
             lux{
                 dnam{"லக்ஸ்"}
-                one{"{0} lx"}
-                other{"{0} lx"}
+                one{"{0} லக்."}
+                other{"{0} லக்."}
             }
             solar-luminosity{
                 dnam{"சூரிய ஒளிர்வுத்தன்மை"}
@@ -4022,36 +4217,55 @@ ta{
         mass{
             carat{
                 dnam{"கேர."}
-                one{"{0} CD"}
-                other{"{0} CD"}
+                one{"{0} கேர."}
+                other{"{0} கேர."}
             }
             dalton{
                 dnam{"டால்ட்டன்ஸ்"}
-                one{"{0} Da"}
-                other{"{0} Da"}
+                one{"{0} டா."}
+                other{"{0} டா."}
             }
             earth-mass{
                 dnam{"புவித் திணிவுகள்"}
             }
             grain{
                 dnam{"கிரைன்"}
-                one{"{0} gr"}
-                other{"{0} gr"}
+                one{"{0} கிரைன்"}
+                other{"{0} கிரைன்"}
             }
             gram{
                 dnam{"கிராம்கள்"}
-                one{"{0} g"}
-                other{"{0} g"}
+                one{"{0} கி."}
+                other{"{0} கி."}
+                per{"{0}/கி."}
+            }
+            kilogram{
+                one{"{0} kg"}
+                other{"{0} kg"}
+            }
+            microgram{
+                one{"{0} μg"}
+                other{"{0} μg"}
+            }
+            milligram{
+                one{"{0} mg"}
+                other{"{0} mg"}
+            }
+            ounce{
+                dnam{"அவு."}
+                one{"{0} oz"}
+                other{"{0} oz"}
+                per{"{0}/அவு."}
             }
             ounce-troy{
                 dnam{"அவு. டி."}
-                one{"{0} oz t"}
-                other{"{0} oz t"}
+                one{"{0} அவு. டி."}
+                other{"{0} அவு. டி."}
             }
             pound{
-                dnam{"பவுண்டுகள்"}
+                dnam{"பவு."}
                 one{"{0} lb"}
-                other{"{0} lb"}
+                other{"{0} பவு."}
             }
             solar-mass{
                 dnam{"சூரியத் திணிவுகள்"}
@@ -4067,13 +4281,36 @@ ta{
                 other{"{0} டன்"}
             }
             tonne{
-                one{"{0} t"}
-                other{"{0} t"}
+                dnam{"ட."}
+                one{"{0} ட."}
+                other{"{0} ட."}
             }
         }
         power{
+            gigawatt{
+                one{"{0} GW"}
+                other{"{0} GW"}
+            }
+            horsepower{
+                one{"{0} hp"}
+                other{"{0} hp"}
+            }
+            kilowatt{
+                one{"{0} kW"}
+                other{"{0} kW"}
+            }
+            megawatt{
+                one{"{0} MW"}
+                other{"{0} MW"}
+            }
+            milliwatt{
+                one{"{0} mW"}
+                other{"{0} mW"}
+            }
             watt{
                 dnam{"வா."}
+                one{"{0} W"}
+                other{"{0} W"}
             }
         }
         pressure{
@@ -4082,21 +4319,51 @@ ta{
                 one{"{0} பார்"}
                 other{"{0} பார்"}
             }
+            hectopascal{
+                one{"{0} hPa"}
+                other{"{0} hPa"}
+            }
+            inch-ofhg{
+                one{"{0} inHg"}
+                other{"{0} inHg"}
+            }
+            kilopascal{
+                one{"{0} kPa"}
+                other{"{0} kPa"}
+            }
+            megapascal{
+                one{"{0} MPa"}
+                other{"{0} MPa"}
+            }
+            millibar{
+                dnam{"மி.பா."}
+                one{"{0} mbar"}
+                other{"{0} mbar"}
+            }
             millimeter-ofhg{
                 dnam{"mmHg"}
                 one{"{0} mmHg"}
                 other{"{0} mmHg"}
             }
+            pascal{
+                one{"{0} Pa"}
+                other{"{0} Pa"}
+            }
         }
         speed{
+            beaufort{
+                one{"B {0}"}
+                other{"B {0}"}
+            }
             kilometer-per-hour{
                 dnam{"கி.மீ./மணிநேரம்"}
-                one{"{0} km/h"}
-                other{"{0} km/h"}
+                one{"{0} கி.மீ./ம.நே."}
+                other{"{0} கி.மீ./ம.நே."}
             }
             knot{
-                one{"{0} kn"}
-                other{"{0} kn"}
+                dnam{"நா."}
+                one{"{0} நா."}
+                other{"{0} நா."}
             }
             light-speed{
                 dnam{"ஒளிவேகம்"}
@@ -4104,18 +4371,39 @@ ta{
                 other{"{0} ஒளிவேகம்"}
             }
             meter-per-second{
-                one{"{0} m/s"}
-                other{"{0} m/s"}
+                dnam{"மீ/வி"}
+                one{"{0} மீ/வி"}
+                other{"{0} மீ/வி"}
             }
             mile-per-hour{
-                one{"{0} mph"}
-                other{"{0} mph"}
+                dnam{"மை/ம.நே."}
+                one{"{0} மை/ம.நே."}
+                other{"{0} மை/ம.நே."}
+            }
+        }
+        temperature{
+            celsius{
+                one{"{0}°C"}
+                other{"{0}°C"}
+            }
+            fahrenheit{
+                one{"{0}°F"}
+                other{"{0}°F"}
+            }
+            kelvin{
+                one{"{0} K"}
+                other{"{0} K"}
             }
         }
         torque{
+            newton-meter{
+                one{"{0} N⋅m"}
+                other{"{0} N⋅m"}
+            }
             pound-force-foot{
-                one{"{0} lbf⋅ft"}
-                other{"{0} lbf⋅ft"}
+                dnam{"ப.அடி"}
+                one{"{0} ப.அடி"}
+                other{"{0} ப.அடி"}
             }
         }
         volume{
@@ -4126,8 +4414,8 @@ ta{
             }
             barrel{
                 dnam{"பீப்பாய்"}
-                one{"{0} bbl"}
-                other{"{0} bbl"}
+                one{"{0} பீப்."}
+                other{"{0} பீப்."}
             }
             bushel{
                 dnam{"புசல்கள்"}
@@ -4135,47 +4423,65 @@ ta{
                 other{"{0} புச."}
             }
             centiliter{
-                one{"{0} cL"}
-                other{"{0} cL"}
+                dnam{"செ.லி."}
+                one{"{0} செ.லி."}
+                other{"{0} செ.லி."}
             }
             cubic-centimeter{
-                one{"{0} cm³"}
-                other{"{0} cm³"}
+                dnam{"செ.மீ.³"}
+                one{"{0} செ.மீ.³"}
+                other{"{0} செ.மீ.³"}
+                per{"{0}/செ.மீ.³"}
             }
             cubic-foot{
                 dnam{"அடி³"}
-                one{"{0} ft³"}
-                other{"{0} ft³"}
+                one{"{0} அடி³"}
+                other{"{0} அடி³"}
             }
             cubic-inch{
-                one{"{0} in³"}
-                other{"{0} in³"}
+                dnam{"அங்.³"}
+                one{"{0} அங்.³"}
+                other{"{0} அங்.³"}
             }
             cubic-kilometer{
-                one{"{0} km³"}
-                other{"{0} km³"}
+                dnam{"கிமீ³"}
+                one{"{0} கிமீ³"}
+                other{"{0} கிமீ³"}
             }
             cubic-meter{
-                one{"{0} m³"}
-                other{"{0} m³"}
+                dnam{"மீ³"}
+                one{"{0} மீ³"}
+                other{"{0} மீ³"}
+                per{"{0}/மீ³"}
+            }
+            cubic-mile{
+                one{"{0} mi³"}
+                other{"{0} mi³"}
             }
             cubic-yard{
-                one{"{0} yd³"}
-                other{"{0} yd³"}
+                dnam{"யா.³"}
+                one{"{0} யா.³"}
+                other{"{0} யா.³"}
             }
             cup{
                 dnam{"கோ."}
                 one{"{0} கோ."}
                 other{"{0} கோ."}
             }
+            cup-metric{
+                dnam{"மெ.கோப்பை"}
+                one{"{0} mc"}
+                other{"{0} mc"}
+            }
             deciliter{
-                one{"{0} dL"}
-                other{"{0} dL"}
+                dnam{"டெ.லி."}
+                one{"{0} டெ.லி."}
+                other{"{0} டெ.லி."}
             }
             dessert-spoon{
                 dnam{"இ.க."}
-                one{"{0} dsp"}
-                other{"{0} dsp"}
+                one{"{0} இ.க."}
+                other{"{0} இ.க."}
             }
             dessert-spoon-imperial{
                 dnam{"இ.க. இம்பீ."}
@@ -4193,7 +4499,7 @@ ta{
                 other{"{0} துளி"}
             }
             fluid-ounce{
-                dnam{"fl oz"}
+                dnam{"தி. அவு."}
                 one{"{0} தி. அவு."}
                 other{"{0} தி. அவு."}
             }
@@ -4215,8 +4521,9 @@ ta{
                 per{"{0}/கேல. இம்."}
             }
             hectoliter{
-                one{"{0} hL"}
-                other{"{0} hL"}
+                dnam{"ஹெ.லி."}
+                one{"{0} ஹெ.லி."}
+                other{"{0} ஹெ.லி."}
             }
             jigger{
                 dnam{"ஜிக."}
@@ -4225,17 +4532,19 @@ ta{
             }
             liter{
                 dnam{"லிட்டர்கள்"}
-                one{"{0} L"}
-                other{"{0} L"}
-                per{"{0}/L"}
+                one{"{0} லி."}
+                other{"{0} லி."}
+                per{"{0}/லி."}
             }
             megaliter{
-                one{"{0} ML"}
-                other{"{0} ML"}
+                dnam{"மெ.லி."}
+                one{"{0} மெ.லி."}
+                other{"{0} மெ.லி."}
             }
             milliliter{
-                one{"{0} mL"}
-                other{"{0} mL"}
+                dnam{"மிலி"}
+                one{"{0} மிலி"}
+                other{"{0} மிலி"}
             }
             pinch{
                 dnam{"சிட்டி"}
@@ -4247,9 +4556,15 @@ ta{
                 one{"{0} பின்."}
                 other{"{0} பின்."}
             }
+            pint-metric{
+                dnam{"மெ.பி."}
+                one{"{0} மெ.பி."}
+                other{"{0} மெ.பி."}
+            }
             quart{
-                one{"{0} qt"}
-                other{"{0} qt"}
+                dnam{"குவாட்."}
+                one{"{0} குவாட்."}
+                other{"{0} குவாட்."}
             }
             quart-imperial{
                 dnam{"குவாட். இம்பீ."}
@@ -4257,13 +4572,14 @@ ta{
                 other{"{0} குவாட். இம்பீ."}
             }
             tablespoon{
-                dnam{"Tbsp"}
-                one{"{0} Tbsp"}
-                other{"{0} Tbsp"}
+                dnam{"மே.க."}
+                one{"{0} மே.க."}
+                other{"{0} மே.க."}
             }
             teaspoon{
-                one{"{0} tsp"}
-                other{"{0} tsp"}
+                dnam{"தே.க."}
+                one{"{0} தே.க."}
+                other{"{0} தே.க."}
             }
         }
     }

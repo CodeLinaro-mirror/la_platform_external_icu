@@ -14,7 +14,6 @@ bn_IN{
                 currencyFormat%alphaNextToNumber{"¤ #,##,##0.00"}
             }
         }
-        default{"latn"}
         latn{
             patterns{
                 accountingFormat{"¤#,##,##0.00;(¤#,##,##0.00)"}

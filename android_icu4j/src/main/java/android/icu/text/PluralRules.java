@@ -10,16 +10,6 @@
 
 package android.icu.text;
 
-import android.icu.impl.PluralRulesLoader;
-import android.icu.impl.StandardPlural;
-import android.icu.impl.number.DecimalQuantity;
-import android.icu.impl.number.DecimalQuantity_DualStorageBCD;
-import android.icu.impl.number.range.StandardPluralRanges;
-import android.icu.number.FormattedNumber;
-import android.icu.number.FormattedNumberRange;
-import android.icu.number.NumberFormatter;
-import android.icu.util.Output;
-import android.icu.util.ULocale;
 import java.io.IOException;
 import java.io.NotSerializableException;
 import java.io.ObjectInputStream;
@@ -38,54 +28,71 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import android.icu.impl.PluralRulesLoader;
+import android.icu.impl.StandardPlural;
+import android.icu.impl.number.DecimalQuantity;
+import android.icu.impl.number.DecimalQuantity_DualStorageBCD;
+import android.icu.impl.number.range.StandardPluralRanges;
+import android.icu.number.FormattedNumber;
+import android.icu.number.FormattedNumberRange;
+import android.icu.number.NumberFormatter;
+import android.icu.util.Output;
+import android.icu.util.ULocale;
+
 /**
+ * <p>
  * Defines rules for mapping non-negative numeric values onto a small set of keywords.
- *
- * <p>Rules are constructed from a text description, consisting of a series of keywords and
- * conditions. The {@link #select} method examines each condition in order and returns the keyword
- * for the first condition that matches the number. If none match, {@link #KEYWORD_OTHER} is
- * returned.
- *
- * <p>A PluralRules object is immutable. It contains caches for sample values, but those are
- * synchronized.
- *
- * <p>PluralRules is Serializable so that it can be used in formatters, which are serializable.
- *
- * <p>For more information, details, and tips for writing rules, see the <a
+ * </p>
+ * <p>
+ * Rules are constructed from a text description, consisting of a series of keywords and conditions. The {@link #select}
+ * method examines each condition in order and returns the keyword for the first condition that matches the number. If
+ * none match, {@link #KEYWORD_OTHER} is returned.
+ * </p>
+ * <p>
+ * A PluralRules object is immutable. It contains caches for sample values, but those are synchronized.
+ * <p>
+ * PluralRules is Serializable so that it can be used in formatters, which are serializable.
+ * </p>
+ * <p>
+ * For more information, details, and tips for writing rules, see the <a
  * href="https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules">LDML spec,
  * Part 3.5 Language Plural Rules</a>
- *
- * <p>Examples:
+ * </p>
+ * <p>
+ * Examples:
+ * </p>
  *
  * <pre>
  * &quot;one: n is 1; few: n in 2..4&quot;
  * </pre>
- *
- * <p>This defines two rules, for 'one' and 'few'. The condition for 'one' is "n is 1" which means
- * that the number must be equal to 1 for this condition to pass. The condition for 'few' is "n in
- * 2..4" which means that the number must be between 2 and 4 inclusive - and be an integer - for
- * this condition to pass. All other numbers are assigned the keyword "other" by the default rule.
+ * <p>
+ * This defines two rules, for 'one' and 'few'. The condition for 'one' is "n is 1" which means that the number must be
+ * equal to 1 for this condition to pass. The condition for 'few' is "n in 2..4" which means that the number must be
+ * between 2 and 4 inclusive - and be an integer - for this condition to pass. All other numbers are assigned the
+ * keyword "other" by the default rule.
+ * </p>
  *
  * <pre>
  * &quot;zero: n is 0; one: n is 1; zero: n mod 100 in 1..19&quot;
  * </pre>
- *
- * <p>This illustrates that the same keyword can be defined multiple times. Each rule is examined in
- * order, and the first keyword whose condition passes is the one returned. Also notes that a
- * modulus is applied to n in the last rule. Thus its condition holds for 119, 219, 319...
+ * <p>
+ * This illustrates that the same keyword can be defined multiple times. Each rule is examined in order, and the first
+ * keyword whose condition passes is the one returned. Also notes that a modulus is applied to n in the last rule. Thus
+ * its condition holds for 119, 219, 319...
+ * </p>
  *
  * <pre>
  * &quot;one: n is 1; few: n mod 10 in 2..4 and n mod 100 not in 12..14&quot;
  * </pre>
- *
- * <p>This illustrates conjunction and negation. The condition for 'few' has two parts, both of
- * which must be met: "n mod 10 in 2..4" and "n mod 100 not in 12..14". The first part applies a
- * modulus to n before the test as in the previous example. The second part applies a different
- * modulus and also uses negation, thus it matches all numbers <i>not</i> in 12, 13, 14, 112, 113,
- * 114, 212, 213, 214...
- *
- * <p>Syntax:
- *
+ * <p>
+ * This illustrates conjunction and negation. The condition for 'few' has two parts, both of which must be met:
+ * "n mod 10 in 2..4" and "n mod 100 not in 12..14". The first part applies a modulus to n before the test as in the
+ * previous example. The second part applies a different modulus and also uses negation, thus it matches all numbers
+ * <i>not</i> in 12, 13, 14, 112, 113, 114, 212, 213, 214...
+ * </p>
+ * <p>
+ * Syntax:
+ * </p>
  * <pre>
  * rules         = rule (';' rule)*
  * rule          = keyword ':' condition
@@ -102,21 +109,20 @@ import java.util.regex.Pattern;
  * digit         = 0|1|2|3|4|5|6|7|8|9
  * range         = value'..'value
  * </pre>
- *
- * <p>Each <b>not</b> term inverts the meaning; however, there should not be more than one of them.
- *
- * <p>The i, f, t, and v values are defined as follows:
- *
+ * <p>Each <b>not</b> term inverts the meaning; however, there should not be more than one of them.</p>
+ * <p>
+ * The i, f, t, and v values are defined as follows:
+ * </p>
  * <ul>
- *   <li>i to be the integer digits.
- *   <li>f to be the visible decimal digits, as an integer.
- *   <li>t to be the visible decimal digits—without trailing zeros—as an integer.
- *   <li>v to be the number of visible fraction digits.
- *   <li>j is defined to only match integers. That is j is 3 fails if v != 0 (eg for 3.1 or 3.0).
+ * <li>i to be the integer digits.</li>
+ * <li>f to be the visible decimal digits, as an integer.</li>
+ * <li>t to be the visible decimal digits—without trailing zeros—as an integer.</li>
+ * <li>v to be the number of visible fraction digits.</li>
+ * <li>j is defined to only match integers. That is j is 3 fails if v != 0 (eg for 3.1 or 3.0).</li>
  * </ul>
- *
- * <p>Examples are in the following table:
- *
+ * <p>
+ * Examples are in the following table:
+ * </p>
  * <table border='1' style="border-collapse:collapse">
  * <tbody>
  * <tr>
@@ -157,13 +163,14 @@ import java.util.regex.Pattern;
  * </tr>
  * </tbody>
  * </table>
- *
- * <p>An "identifier" is a sequence of characters that do not have the Unicode Pattern_Syntax or
- * Pattern_White_Space properties.
- *
- * <p>The difference between 'in' and 'within' is that 'in' only includes integers in the specified
- * range, while 'within' includes all values. Using 'within' with a range_list consisting entirely
- * of values is the same as using 'in' (it's not an error).
+ * <p>
+ * An "identifier" is a sequence of characters that do not have the Unicode Pattern_Syntax or Pattern_White_Space
+ * properties.
+ * <p>
+ * The difference between 'in' and 'within' is that 'in' only includes integers in the specified range, while 'within'
+ * includes all values. Using 'within' with a range_list consisting entirely of values is the same as using 'in' (it's
+ * not an error).
+ * </p>
  */
 public class PluralRules implements Serializable {
 
@@ -187,30 +194,31 @@ public class PluralRules implements Serializable {
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
-    public abstract static class Factory {
+    public static abstract class Factory {
         /**
          * Sole constructor
-         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // original deprecated declaration
         @Deprecated
-        protected Factory() {}
+        protected Factory() {
+        }
 
         /**
-         * Provides access to the predefined <code>PluralRules</code> for a given locale and the
-         * plural type.
+         * Provides access to the predefined <code>PluralRules</code> for a given locale and the plural type.
          *
-         * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>.
-         * For these predefined rules, see CLDR page at
+         * <p>
+         * ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>. For these predefined
+         * rules, see CLDR page at
          * https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html
          *
-         * @param locale The locale for which a <code>PluralRules</code> object is returned.
-         * @param type The plural type (e.g., cardinal or ordinal).
-         * @return The predefined <code>PluralRules</code> object for this locale. If there's no
-         *     predefined rules for this locale, the rules for the closest parent in the locale
-         *     hierarchy that has one will be returned. The final fallback always returns the
-         *     default rules.
+         * @param locale
+         *            The locale for which a <code>PluralRules</code> object is returned.
+         * @param type
+         *            The plural type (e.g., cardinal or ordinal).
+         * @return The predefined <code>PluralRules</code> object for this locale. If there's no predefined rules for
+         *         this locale, the rules for the closest parent in the locale hierarchy that has one will be returned.
+         *         The final fallback always returns the default rules.
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // original deprecated declaration
@@ -219,7 +227,6 @@ public class PluralRules implements Serializable {
 
         /**
          * Utility for getting CARDINAL rules.
-         *
          * @param locale the locale
          * @return plural rules.
          * @deprecated This API is ICU internal only.
@@ -240,16 +247,17 @@ public class PluralRules implements Serializable {
         public abstract ULocale[] getAvailableULocales();
 
         /**
-         * Returns the 'functionally equivalent' locale with respect to plural rules. Calling
-         * PluralRules.forLocale with the functionally equivalent locale, and with the provided
-         * locale, returns rules that behave the same. <br>
-         * All locales with the same functionally equivalent locale have plural rules that behave
-         * the same. This is not exhaustive; there may be other locales whose plural rules behave
-         * the same that do not have the same equivalent locale.
+         * Returns the 'functionally equivalent' locale with respect to plural rules. Calling PluralRules.forLocale with
+         * the functionally equivalent locale, and with the provided locale, returns rules that behave the same. <br>
+         * All locales with the same functionally equivalent locale have plural rules that behave the same. This is not
+         * exhaustive; there may be other locales whose plural rules behave the same that do not have the same equivalent
+         * locale.
          *
-         * @param locale the locale to check
-         * @param isAvailable if not null and of length &gt; 0, this will hold 'true' at index 0 if
-         *     locale is directly defined (without fallback) as having plural rules
+         * @param locale
+         *            the locale to check
+         * @param isAvailable
+         *            if not null and of length &gt; 0, this will hold 'true' at index 0 if locale is directly defined
+         *            (without fallback) as having plural rules
          * @return the functionally-equivalent locale
          * @deprecated This API is ICU internal only.
          */
@@ -259,7 +267,6 @@ public class PluralRules implements Serializable {
 
         /**
          * Returns the default factory.
-         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // original deprecated declaration
@@ -270,14 +277,12 @@ public class PluralRules implements Serializable {
 
         /**
          * Returns whether or not there are overrides.
-         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public abstract boolean hasOverride(ULocale locale);
     }
-
     // Standard keywords.
 
     /**
@@ -306,26 +311,27 @@ public class PluralRules implements Serializable {
     public static final String KEYWORD_MANY = "many";
 
     /**
-     * Common name for the default plural form. This name is returned for values to which no other
-     * form in the rule applies. It can additionally be assigned rules of its own.
+     * Common name for the default plural form.  This name is returned
+     * for values to which no other form in the rule applies.  It
+     * can additionally be assigned rules of its own.
      */
     public static final String KEYWORD_OTHER = "other";
 
     /**
-     * Value returned by {@link #getUniqueKeywordValue} when there is no unique value to return.
+     * Value returned by {@link #getUniqueKeywordValue} when there is no
+     * unique value to return.
      */
     public static final double NO_UNIQUE_VALUE = -0.00123456777;
 
     /**
-     * Value returned by {@link #getUniqueKeywordDecimalQuantityValue} when there is no unique value
-     * to return.
-     *
+     * Value returned by {@link #getUniqueKeywordDecimalQuantityValue} when there is no
+     * unique value to return.
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
     public static final DecimalQuantity NO_UNIQUE_VALUE_DECIMAL_QUANTITY =
-            new DecimalQuantity_DualStorageBCD(-0.00123456777);
+        new DecimalQuantity_DualStorageBCD(-0.00123456777);
 
     /**
      * Type of plurals and PluralRules.
@@ -344,50 +350,51 @@ public class PluralRules implements Serializable {
     /*
      * The default constraint that is always satisfied.
      */
-    private static final Constraint NO_CONSTRAINT =
-            new Constraint() {
-                private static final long serialVersionUID = 9163464945387899416L;
+    private static final Constraint NO_CONSTRAINT = new Constraint() {
+        private static final long serialVersionUID = 9163464945387899416L;
 
-                @Override
-                public boolean isFulfilled(IFixedDecimal n) {
-                    return true;
-                }
+        @Override
+        public boolean isFulfilled(IFixedDecimal n) {
+            return true;
+        }
 
-                @Override
-                public boolean isLimited(SampleType sampleType) {
-                    return false;
-                }
+        @Override
+        public boolean isLimited(SampleType sampleType) {
+            return false;
+        }
 
-                @Override
-                public String toString() {
-                    return "";
-                }
-            };
+        @Override
+        public String toString() {
+            return "";
+        }
+    };
 
-    /** */
+    /**
+     *
+     */
     private static final Rule DEFAULT_RULE = new Rule("other", NO_CONSTRAINT, null, null);
 
     /**
      * Parses a plural rules description and returns a PluralRules.
-     *
      * @param description the rule description.
-     * @throws ParseException if the description cannot be parsed. The exception index is typically
-     *     not set, it will be -1.
+     * @throws ParseException if the description cannot be parsed.
+     *    The exception index is typically not set, it will be -1.
      */
-    public static PluralRules parseDescription(String description) throws ParseException {
+    public static PluralRules parseDescription(String description)
+            throws ParseException {
         return newInternal(description, null);
     }
 
     /**
-     * Creates a PluralRules from a description if it is parsable, otherwise returns null.
-     *
+     * Creates a PluralRules from a description if it is parsable,
+     * otherwise returns null.
      * @param description the rule description.
      * @return the PluralRules
      */
     public static PluralRules createRules(String description) {
         try {
             return parseDescription(description);
-        } catch (Exception e) {
+        } catch(Exception e) {
             return null;
         }
     }
@@ -401,15 +408,16 @@ public class PluralRules implements Serializable {
             throws ParseException {
         description = description.trim();
         return description.length() == 0
-                ? DEFAULT
-                : new PluralRules(parseRuleChain(description), ranges);
+            ? DEFAULT
+            : new PluralRules(parseRuleChain(description), ranges);
     }
 
     /**
-     * The default rules that accept any number and return {@link #KEYWORD_OTHER}.
+     * The default rules that accept any number and return
+     * {@link #KEYWORD_OTHER}.
      */
-    public static final PluralRules DEFAULT =
-            new PluralRules(new RuleList().addRule(DEFAULT_RULE), StandardPluralRanges.DEFAULT);
+    public static final PluralRules DEFAULT = new PluralRules(
+        new RuleList().addRule(DEFAULT_RULE), StandardPluralRanges.DEFAULT);
 
     /**
      * @deprecated This API is ICU internal only.
@@ -472,8 +480,8 @@ public class PluralRules implements Serializable {
         w,
 
         /**
-         * Suppressed exponent for scientific notation (exponent needed in scientific notation to
-         * approximate i).
+         * Suppressed exponent for scientific notation (exponent needed in
+         * scientific notation to approximate i).
          *
          * @deprecated This API is ICU internal only.
          */
@@ -482,11 +490,11 @@ public class PluralRules implements Serializable {
         e,
 
         /**
-         * This operand is currently treated as an alias for {@code PLURAL_OPERAND_E}. In the
-         * future, it will represent:
+         * This operand is currently treated as an alias for {@code PLURAL_OPERAND_E}.
+         * In the future, it will represent:
          *
-         * <p>Suppressed exponent for compact notation (exponent needed in compact notation to
-         * approximate i).
+         * Suppressed exponent for compact notation (exponent needed in
+         * compact notation to approximate i).
          *
          * @deprecated This API is ICU internal only.
          */
@@ -497,11 +505,11 @@ public class PluralRules implements Serializable {
         /**
          * THIS OPERAND IS DEPRECATED AND HAS BEEN REMOVED FROM THE SPEC.
          *
-         * <p>Returns the integer value, but will fail if the number has fraction digits. That is,
-         * using "j" instead of "i" is like implicitly adding "v is 0".
+         * <p>Returns the integer value, but will fail if the number has fraction digits.
+         * That is, using "j" instead of "i" is like implicitly adding "v is 0".
          *
-         * <p>For example, "j is 3" is equivalent to "i is 3 and v is 0": it matches "3" but not
-         * "3.1" or "3.0".
+         * <p>For example, "j is 3" is equivalent to "i is 3 and v is 0": it matches
+         * "3" but not "3.1" or "3.0".
          *
          * @deprecated This API is ICU internal only.
          */
@@ -519,8 +527,8 @@ public class PluralRules implements Serializable {
     @Deprecated
     public static interface IFixedDecimal {
         /**
-         * Returns the value corresponding to the specified operand (n, i, f, t, v, or w). If the
-         * operand is 'n', returns a double; otherwise, returns an integer.
+         * Returns the value corresponding to the specified operand (n, i, f, t, v, or w).
+         * If the operand is 'n', returns a double; otherwise, returns an integer.
          *
          * @deprecated This API is ICU internal only.
          */
@@ -544,7 +552,6 @@ public class PluralRules implements Serializable {
 
         /**
          * Whether the number has no nonzero fraction digits.
-         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -557,8 +564,7 @@ public class PluralRules implements Serializable {
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
-    public static class FixedDecimal extends Number
-            implements Comparable<FixedDecimal>, IFixedDecimal {
+    public static class FixedDecimal extends Number implements Comparable<FixedDecimal>, IFixedDecimal {
         private static final long serialVersionUID = -4756200506571685661L;
 
         @android.annotation.Hide // original deprecated declaration
@@ -671,14 +677,14 @@ public class PluralRules implements Serializable {
             return baseFactor;
         }
 
-        static final long MAX = (long) 1E18;
+        static final long MAX = (long)1E18;
 
         /**
          * @deprecated This API is ICU internal only.
          * @param n is the original number
          * @param v number of digits to the right of the decimal place. e.g 1.00 = 2 25. = 0
-         * @param f Corresponds to f in the plural rules grammar. The digits to the right of the
-         *     decimal place as an integer. e.g 1.10 = 10
+         * @param f Corresponds to f in the plural rules grammar.
+         *   The digits to the right of the decimal place as an integer. e.g 1.10 = 10
          * @param e Suppressed exponent for scientific notation
          * @param c Currently: an alias for param {@code e}
          */
@@ -704,8 +710,7 @@ public class PluralRules implements Serializable {
             //            }
             //            double fraction = intValue + (fractionalDigits / (double) visiblePower);
             //            if (fraction != source) {
-            //                double diff = Math.abs(fraction - source)/(Math.abs(fraction) +
-            // Math.abs(source));
+            //                double diff = Math.abs(fraction - source)/(Math.abs(fraction) + Math.abs(source));
             //                if (diff > 0.00000001d) {
             //                    throw new IllegalArgumentException();
             //                }
@@ -716,7 +721,7 @@ public class PluralRules implements Serializable {
             } else {
                 long fdwtz = f;
                 int trimmedCount = v;
-                while ((fdwtz % 10) == 0) {
+                while ((fdwtz%10) == 0) {
                     fdwtz /= 10;
                     --trimmedCount;
                 }
@@ -750,7 +755,7 @@ public class PluralRules implements Serializable {
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public static FixedDecimal createWithExponent(double n, int v, int e) {
-            return new FixedDecimal(n, v, getFractionalDigits(n, v), e);
+            return new FixedDecimal(n,v,getFractionalDigits(n, v), e);
         }
 
         /**
@@ -759,7 +764,7 @@ public class PluralRules implements Serializable {
         @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public FixedDecimal(double n, int v) {
-            this(n, v, getFractionalDigits(n, v));
+            this(n,v,getFractionalDigits(n, v));
         }
 
         private static int getFractionalDigits(double n, int v) {
@@ -790,17 +795,16 @@ public class PluralRules implements Serializable {
         @android.annotation.Hide // original deprecated declaration
         @Deprecated
         public FixedDecimal(long n) {
-            this(n, 0);
+            this(n,0);
         }
 
         private static final long MAX_INTEGER_PART = 1000000000;
-
         /**
-         * Return a guess as to the number of decimals that would be displayed. This is only a
-         * guess; callers should always supply the decimals explicitly if possible. Currently, it is
-         * up to 6 decimals (without trailing zeros). Returns 0 for infinities and nans.
-         *
+         * Return a guess as to the number of decimals that would be displayed. This is only a guess; callers should
+         * always supply the decimals explicitly if possible. Currently, it is up to 6 decimals (without trailing zeros).
+         * Returns 0 for infinities and nans.
          * @deprecated This API is ICU internal only.
+         *
          */
         @android.annotation.Hide // original deprecated declaration
         @Deprecated
@@ -816,7 +820,7 @@ public class PluralRules implements Serializable {
                 return 0;
             }
             if (n < MAX_INTEGER_PART) {
-                long temp = (long) (n * 1000000) % 1000000; // get 6 decimals
+                long temp = (long)(n * 1000000) % 1000000; // get 6 decimals
                 for (int mask = 10, digits = 6; digits > 0; mask *= 10, --digits) {
                     if ((temp % mask) != 0) {
                         return digits;
@@ -836,7 +840,7 @@ public class PluralRules implements Serializable {
                 if (numFractionDigits < 0) {
                     return 0;
                 }
-                for (int i = ePos - 1; numFractionDigits > 0; --i) {
+                for (int i=ePos-1; numFractionDigits > 0; --i) {
                     if (buf.charAt(i) != '0') {
                         break;
                     }
@@ -844,6 +848,29 @@ public class PluralRules implements Serializable {
                 }
                 return numFractionDigits;
             }
+        }
+
+        /**
+         * @deprecated This API is ICU internal only
+         */
+        @android.annotation.Hide // draft / provisional / internal are hidden on Android
+        @Deprecated
+        private FixedDecimal (FixedDecimal other) {
+            // Ugly, but necessary, because constructors must only call other
+            // constructors in the first line of the body, and
+            // FixedDecimal(String) was refactored to support exponents.
+            this.source = other.source;
+            this.visibleDecimalDigitCount = other.visibleDecimalDigitCount;
+            this.visibleDecimalDigitCountWithoutTrailingZeros =
+                    other.visibleDecimalDigitCountWithoutTrailingZeros;
+            this.decimalDigits = other.decimalDigits;
+            this.decimalDigitsWithoutTrailingZeros =
+                    other.decimalDigitsWithoutTrailingZeros;
+            this.integerValue = other.integerValue;
+            this.hasIntegerValue = other.hasIntegerValue;
+            this.isNegative = other.isNegative;
+            this.exponent = other.exponent;
+            this.baseFactor = other.baseFactor;
         }
 
         /**
@@ -855,25 +882,16 @@ public class PluralRules implements Serializable {
         @Override
         @Deprecated
         public double getPluralOperand(Operand operand) {
-            switch (operand) {
-                case n:
-                    return (exponent == 0 ? source : source * Math.pow(10, exponent));
-                case i:
-                    return intValue();
-                case f:
-                    return decimalDigits;
-                case t:
-                    return decimalDigitsWithoutTrailingZeros;
-                case v:
-                    return visibleDecimalDigitCount;
-                case w:
-                    return visibleDecimalDigitCountWithoutTrailingZeros;
-                case e:
-                    return exponent;
-                case c:
-                    return exponent;
-                default:
-                    return doubleValue();
+            switch(operand) {
+            case n: return (exponent == 0 ? source : source * Math.pow(10, exponent));
+            case i: return intValue();
+            case f: return decimalDigits;
+            case t: return decimalDigitsWithoutTrailingZeros;
+            case v: return visibleDecimalDigitCount;
+            case w: return visibleDecimalDigitCountWithoutTrailingZeros;
+            case e: return exponent;
+            case c: return exponent;
+            default: return doubleValue();
             }
         }
 
@@ -888,7 +906,6 @@ public class PluralRules implements Serializable {
 
         /**
          * We're not going to care about NaN.
-         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // original deprecated declaration
@@ -929,10 +946,8 @@ public class PluralRules implements Serializable {
             if (!(arg0 instanceof FixedDecimal)) {
                 return false;
             }
-            FixedDecimal other = (FixedDecimal) arg0;
-            return source == other.source
-                    && visibleDecimalDigitCount == other.visibleDecimalDigitCount
-                    && decimalDigits == other.decimalDigits
+            FixedDecimal other = (FixedDecimal)arg0;
+            return source == other.source && visibleDecimalDigitCount == other.visibleDecimalDigitCount && decimalDigits == other.decimalDigits
                     && exponent == other.exponent;
         }
 
@@ -943,7 +958,7 @@ public class PluralRules implements Serializable {
         @Override
         public int hashCode() {
             // TODO Auto-generated method stub
-            return (int) (decimalDigits + 37 * (visibleDecimalDigitCount + (int) (37 * source)));
+            return (int)(decimalDigits + 37 * (visibleDecimalDigitCount + (int)(37 * source)));
         }
 
         /**
@@ -953,8 +968,7 @@ public class PluralRules implements Serializable {
         @Deprecated
         @Override
         public String toString() {
-            String baseString =
-                    String.format(Locale.ROOT, "%." + visibleDecimalDigitCount + "f", source);
+            String baseString = String.format(Locale.ROOT, "%." + visibleDecimalDigitCount + "f", source);
             if (exponent != 0) {
                 return baseString + "e" + exponent;
             } else {
@@ -1016,11 +1030,14 @@ public class PluralRules implements Serializable {
             return (isNegative ? -source : source) * Math.pow(10, exponent);
         }
 
-        private void writeObject(ObjectOutputStream out) throws IOException {
+        private void writeObject(
+                ObjectOutputStream out)
+                        throws IOException {
             throw new NotSerializableException();
         }
 
-        private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        private void readObject(ObjectInputStream in
+                ) throws IOException, ClassNotFoundException {
             throw new NotSerializableException();
         }
 
@@ -1051,7 +1068,6 @@ public class PluralRules implements Serializable {
 
     /**
      * Selection parameter for either integer-only or decimal-only.
-     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
@@ -1072,9 +1088,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * A range of DecimalQuantity representing PluralRules samples that includes all values with the
-     * same visibleFractionDigitCount.
-     *
+     * A range of DecimalQuantity representing PluralRules samples that includes
+     * all values with the same visibleFractionDigitCount.
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
@@ -1084,31 +1099,26 @@ public class PluralRules implements Serializable {
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final DecimalQuantity start;
-
+        @Deprecated
+        public final DecimalQuantity start;
         /**
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final DecimalQuantity end;
-
+        @Deprecated
+        public final DecimalQuantity end;
         /**
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         public DecimalQuantitySamplesRange(DecimalQuantity start, DecimalQuantity end) {
-            if (start.getPluralOperand(Operand.v) != end.getPluralOperand(Operand.v)) {
-                throw new IllegalArgumentException(
-                        "Ranges must have the same number of visible decimals: "
-                                + start
-                                + "~"
-                                + end);
+            if (start.getPluralOperand(Operand.v)!= end.getPluralOperand(Operand.v)) {
+                throw new IllegalArgumentException("Ranges must have the same number of visible decimals: " + start + "~" + end);
             }
             this.start = start;
             this.end = end;
         }
-
         /**
          * @deprecated This API is ICU internal only.
          */
@@ -1121,9 +1131,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * A list of DecimalQuantity representing PluralRules that includes all values with the same
-     * visibleFractionDigitCount.
-     *
+     * A list of DecimalQuantity representing PluralRules that includes all
+     * values with the same visibleFractionDigitCount.
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
@@ -1133,34 +1142,31 @@ public class PluralRules implements Serializable {
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final SampleType sampleType;
-
+        @Deprecated
+        public final SampleType sampleType;
         /**
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Set<DecimalQuantitySamplesRange> samples;
-
+        @Deprecated
+        public final Set<DecimalQuantitySamplesRange> samples;
         /**
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final boolean bounded;
-
+        @Deprecated
+        public final boolean bounded;
         /**
          * The samples must be immutable.
-         *
          * @param sampleType
          * @param samples
          */
-        private DecimalQuantitySamples(
-                SampleType sampleType, Set<DecimalQuantitySamplesRange> samples, boolean bounded) {
+        private DecimalQuantitySamples(SampleType sampleType, Set<DecimalQuantitySamplesRange> samples, boolean bounded) {
             super();
             this.sampleType = sampleType;
             this.samples = samples;
             this.bounded = bounded;
         }
-
         /*
          * Parse a list of the form described in CLDR. The source must be trimmed.
          */
@@ -1175,8 +1181,7 @@ public class PluralRules implements Serializable {
             } else if (source.startsWith("decimal")) {
                 sampleType2 = SampleType.DECIMAL;
             } else {
-                throw new IllegalArgumentException(
-                        "Samples must start with 'integer' or 'decimal'");
+                throw new IllegalArgumentException("Samples must start with 'integer' or 'decimal'");
             }
             source = source.substring(7).trim(); // remove both
 
@@ -1187,43 +1192,38 @@ public class PluralRules implements Serializable {
                     continue;
                 }
                 if (haveBound) {
-                    throw new IllegalArgumentException(
-                            "Can only have … at the end of samples: " + range);
+                    throw new IllegalArgumentException("Can only have … at the end of samples: " + range);
                 }
                 String[] rangeParts = TILDE_SEPARATED.split(range, 0);
                 switch (rangeParts.length) {
-                    case 1:
-                        DecimalQuantity sample =
-                                DecimalQuantity_DualStorageBCD.fromExponentString(rangeParts[0]);
-                        checkDecimal(sampleType2, sample);
-                        samples2.add(new DecimalQuantitySamplesRange(sample, sample));
-                        break;
-                    case 2:
-                        DecimalQuantity start =
-                                DecimalQuantity_DualStorageBCD.fromExponentString(rangeParts[0]);
-                        DecimalQuantity end =
-                                DecimalQuantity_DualStorageBCD.fromExponentString(rangeParts[1]);
-                        checkDecimal(sampleType2, start);
-                        checkDecimal(sampleType2, end);
-                        samples2.add(new DecimalQuantitySamplesRange(start, end));
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Ill-formed number range: " + range);
+                case 1:
+                    DecimalQuantity sample =
+                        DecimalQuantity_DualStorageBCD.fromExponentString(rangeParts[0]);
+                    checkDecimal(sampleType2, sample);
+                    samples2.add(new DecimalQuantitySamplesRange(sample, sample));
+                    break;
+                case 2:
+                    DecimalQuantity start =
+                            DecimalQuantity_DualStorageBCD.fromExponentString(rangeParts[0]);
+                    DecimalQuantity end =
+                            DecimalQuantity_DualStorageBCD.fromExponentString(rangeParts[1]);
+                    checkDecimal(sampleType2, start);
+                    checkDecimal(sampleType2, end);
+                    samples2.add(new DecimalQuantitySamplesRange(start, end));
+                    break;
+                default: throw new IllegalArgumentException("Ill-formed number range: " + range);
                 }
             }
-            return new DecimalQuantitySamples(
-                    sampleType2, Collections.unmodifiableSet(samples2), bounded2);
+            return new DecimalQuantitySamples(sampleType2, Collections.unmodifiableSet(samples2), bounded2);
         }
 
         private static void checkDecimal(SampleType sampleType2, DecimalQuantity sample) {
-            // TODO(CLDR-15452): Remove the need for the fallback check for exponent notation
-            // integers classified
+            // TODO(CLDR-15452): Remove the need for the fallback check for exponent notation integers classified
             // as "@decimal" type samples, if/when changes are made to
             // resolve https://unicode-org.atlassian.net/browse/CLDR-15452
             if ((sampleType2 == SampleType.INTEGER && sample.getPluralOperand(Operand.v) != 0)
-                    || (sampleType2 == SampleType.DECIMAL
-                            && sample.getPluralOperand(Operand.v) == 0
-                            && sample.getPluralOperand(Operand.e) == 0)) {
+                    || (sampleType2 == SampleType.DECIMAL && sample.getPluralOperand(Operand.v) == 0
+                        && sample.getPluralOperand(Operand.e) == 0)) {
                 throw new IllegalArgumentException("Ill-formed number range: " + sample);
             }
         }
@@ -1243,8 +1243,7 @@ public class PluralRules implements Serializable {
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
-        public Collection<DecimalQuantity> addDecimalQuantitySamples(
-                Collection<DecimalQuantity> result) {
+        public Collection<DecimalQuantity> addDecimalQuantitySamples(Collection<DecimalQuantity> result) {
             addSamples(null, result);
             return result;
         }
@@ -1254,8 +1253,7 @@ public class PluralRules implements Serializable {
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
-        public void addSamples(
-                Collection<Double> doubleResult, Collection<DecimalQuantity> dqResult) {
+        public void addSamples(Collection<Double> doubleResult, Collection<DecimalQuantity> dqResult) {
             if ((doubleResult == null && dqResult == null)
                     || (doubleResult != null && dqResult != null)) {
                 return;
@@ -1274,13 +1272,10 @@ public class PluralRules implements Serializable {
                         double dblValue = dq.toDouble();
                         // Hack Alert: don't return any decimal samples with integer values that
                         //    originated from a format with trailing decimals.
-                        //    This API is returning doubles, which can't distinguish having
-                        // displayed
+                        //    This API is returning doubles, which can't distinguish having displayed
                         //    zeros to the right of the decimal.
-                        //    This results in test failures with values mapping back to a different
-                        // keyword.
-                        if (!(dblValue == Math.floor(dblValue))
-                                && dq.getPluralOperand(Operand.v) > 0) {
+                        //    This results in test failures with values mapping back to a different keyword.
+                        if (!(dblValue == Math.floor(dblValue)) && dq.getPluralOperand(Operand.v) > 0) {
                             doubleResult.add(dblValue);
                         }
                     } else {
@@ -1305,9 +1300,7 @@ public class PluralRules implements Serializable {
         @Deprecated
         @Override
         public String toString() {
-            StringBuilder b =
-                    new StringBuilder("@")
-                            .append(sampleType.toString().toLowerCase(Locale.ENGLISH));
+            StringBuilder b = new StringBuilder("@").append(sampleType.toString().toLowerCase(Locale.ENGLISH));
             boolean first = true;
             for (DecimalQuantitySamplesRange item : samples) {
                 if (first) {
@@ -1363,11 +1356,8 @@ public class PluralRules implements Serializable {
     }
 
     static class SimpleTokenizer {
-        static final UnicodeSet BREAK_AND_IGNORE =
-                new UnicodeSet(0x09, 0x0a, 0x0c, 0x0d, 0x20, 0x20).freeze();
-        static final UnicodeSet BREAK_AND_KEEP =
-                new UnicodeSet('!', '!', '%', '%', ',', ',', '.', '.', '=', '=').freeze();
-
+        static final UnicodeSet BREAK_AND_IGNORE = new UnicodeSet(0x09, 0x0a, 0x0c, 0x0d, 0x20, 0x20).freeze();
+        static final UnicodeSet BREAK_AND_KEEP = new UnicodeSet('!', '!', '%', '%', ',', ',', '.', '.', '=', '=').freeze();
         static String[] split(String source) {
             int last = -1;
             List<String> result = new ArrayList<>();
@@ -1375,14 +1365,14 @@ public class PluralRules implements Serializable {
                 char ch = source.charAt(i);
                 if (BREAK_AND_IGNORE.contains(ch)) {
                     if (last >= 0) {
-                        result.add(source.substring(last, i));
+                        result.add(source.substring(last,i));
                         last = -1;
                     }
                 } else if (BREAK_AND_KEEP.contains(ch)) {
                     if (last >= 0) {
-                        result.add(source.substring(last, i));
+                        result.add(source.substring(last,i));
                     }
-                    result.add(source.substring(i, i + 1));
+                    result.add(source.substring(i,i+1));
                     last = -1;
                 } else if (last < 0) {
                     last = i;
@@ -1420,7 +1410,8 @@ public class PluralRules implements Serializable {
      * digit :           0|1|2|3|4|5|6|7|8|9
      * range :           value'..'value
      */
-    private static Constraint parseConstraint(String description) throws ParseException {
+    private static Constraint parseConstraint(String description)
+            throws ParseException {
 
         Constraint result = null;
         String[] or_together = OR_SEPARATED.split(description, 0);
@@ -1550,14 +1541,14 @@ public class PluralRules implements Serializable {
                     }
 
                     newConstraint =
-                            new RangeConstraint(
-                                    mod, inRange, operand, integersOnly, lowBound, highBound, vals);
+                            new RangeConstraint(mod, inRange, operand, integersOnly, lowBound, highBound, vals);
                 }
 
                 if (andConstraint == null) {
                     andConstraint = newConstraint;
                 } else {
-                    andConstraint = new AndConstraint(andConstraint, newConstraint);
+                    andConstraint = new AndConstraint(andConstraint,
+                            newConstraint);
                 }
             }
 
@@ -1578,15 +1569,18 @@ public class PluralRules implements Serializable {
     static final Pattern TILDE_SEPARATED = Pattern.compile("\\s*~\\s*");
     static final Pattern SEMI_SEPARATED = Pattern.compile("\\s*;\\s*");
 
+
     /* Returns a parse exception wrapping the token and context strings. */
     private static ParseException unexpected(String token, String context) {
-        return new ParseException("unexpected token '" + token + "' in '" + context + "'", -1);
+        return new ParseException("unexpected token '" + token +
+                "' in '" + context + "'", -1);
     }
 
     /*
      * Returns the token at x if available, else throws a parse exception.
      */
-    private static String nextToken(String[] tokens, int x, String context) throws ParseException {
+    private static String nextToken(String[] tokens, int x, String context)
+            throws ParseException {
         if (x < tokens.length) {
             return tokens[x];
         }
@@ -1607,39 +1601,38 @@ public class PluralRules implements Serializable {
 
         int x = description.indexOf(':');
         if (x == -1) {
-            throw new ParseException("missing ':' in rule description '" + description + "'", 0);
+            throw new ParseException("missing ':' in rule description '" +
+                    description + "'", 0);
         }
 
         String keyword = description.substring(0, x).trim();
         if (!isValidKeyword(keyword)) {
-            throw new ParseException("keyword '" + keyword + " is not valid", 0);
+            throw new ParseException("keyword '" + keyword +
+                    " is not valid", 0);
         }
 
-        description = description.substring(x + 1).trim();
+        description = description.substring(x+1).trim();
         String[] constraintOrSamples = AT_SEPARATED.split(description, 0);
         boolean sampleFailure = false;
         DecimalQuantitySamples integerSamples = null, decimalSamples = null;
         switch (constraintOrSamples.length) {
-            case 1:
-                break;
-            case 2:
-                integerSamples = DecimalQuantitySamples.parse(constraintOrSamples[1]);
-                if (integerSamples.sampleType == SampleType.DECIMAL) {
-                    decimalSamples = integerSamples;
-                    integerSamples = null;
-                }
-                break;
-            case 3:
-                integerSamples = DecimalQuantitySamples.parse(constraintOrSamples[1]);
-                decimalSamples = DecimalQuantitySamples.parse(constraintOrSamples[2]);
-                if (integerSamples.sampleType != SampleType.INTEGER
-                        || decimalSamples.sampleType != SampleType.DECIMAL) {
-                    throw new IllegalArgumentException(
-                            "Must have @integer then @decimal in " + description);
-                }
-                break;
-            default:
-                throw new IllegalArgumentException("Too many samples in " + description);
+        case 1: break;
+        case 2:
+            integerSamples = DecimalQuantitySamples.parse(constraintOrSamples[1]);
+            if (integerSamples.sampleType == SampleType.DECIMAL) {
+                decimalSamples = integerSamples;
+                integerSamples = null;
+            }
+            break;
+        case 3:
+            integerSamples = DecimalQuantitySamples.parse(constraintOrSamples[1]);
+            decimalSamples = DecimalQuantitySamples.parse(constraintOrSamples[2]);
+            if (integerSamples.sampleType != SampleType.INTEGER || decimalSamples.sampleType != SampleType.DECIMAL) {
+                throw new IllegalArgumentException("Must have @integer then @decimal in " + description);
+            }
+            break;
+        default:
+            throw new IllegalArgumentException("Too many samples in " + description);
         }
         if (sampleFailure) {
             throw new IllegalArgumentException("Ill-formed samples—'@' characters.");
@@ -1648,8 +1641,7 @@ public class PluralRules implements Serializable {
         // 'other' is special, and must have no rules; all other keywords must have rules.
         boolean isOther = keyword.equals("other");
         if (isOther != (constraintOrSamples[0].length() == 0)) {
-            throw new IllegalArgumentException(
-                    "The keyword 'other' must have no constraints, just samples.");
+            throw new IllegalArgumentException("The keyword 'other' must have no constraints, just samples.");
         }
 
         Constraint constraint;
@@ -1661,22 +1653,23 @@ public class PluralRules implements Serializable {
         return new Rule(keyword, constraint, integerSamples, decimalSamples);
     }
 
+
     /*
      * Syntax:
      * rules : rule
      *         rule ';' rules
      */
-    private static RuleList parseRuleChain(String description) throws ParseException {
+    private static RuleList parseRuleChain(String description)
+            throws ParseException {
         RuleList result = new RuleList();
         // remove trailing ;
         if (description.endsWith(";")) {
-            description = description.substring(0, description.length() - 1);
+            description = description.substring(0,description.length()-1);
         }
         String[] rules = SEMI_SEPARATED.split(description, 0);
         for (int i = 0; i < rules.length; ++i) {
             Rule rule = parseRule(rules[i].trim());
-            result.hasExplicitBoundingInfo |=
-                    rule.integerSamples != null || rule.decimalSamples != null;
+            result.hasExplicitBoundingInfo |= rule.integerSamples != null || rule.decimalSamples != null;
             result.addRule(rule);
         }
         return result.finish();
@@ -1698,14 +1691,8 @@ public class PluralRules implements Serializable {
         private final long[] range_list;
         private final Operand operand;
 
-        RangeConstraint(
-                int mod,
-                boolean inRange,
-                Operand operand,
-                boolean integersOnly,
-                double lowBound,
-                double highBound,
-                long[] vals) {
+        RangeConstraint(int mod, boolean inRange, Operand operand, boolean integersOnly,
+                double lowBound, double highBound, long[] vals) {
             this.mod = mod;
             this.inRange = inRange;
             this.integersOnly = integersOnly;
@@ -1718,18 +1705,18 @@ public class PluralRules implements Serializable {
         @Override
         public boolean isFulfilled(IFixedDecimal number) {
             double n = number.getPluralOperand(operand);
-            if ((integersOnly && (n - (long) n) != 0.0
+            if ((integersOnly && (n - (long)n) != 0.0
                     || operand == Operand.j && number.getPluralOperand(Operand.v) != 0)) {
                 return !inRange;
             }
             if (mod != 0) {
-                n = n % mod; // java % handles double numerator the way we want
+                n = n % mod;    // java % handles double numerator the way we want
             }
             boolean test = n >= lowerBound && n <= upperBound;
             if (test && range_list != null) {
                 test = false;
                 for (int i = 0; !test && i < range_list.length; i += 2) {
-                    test = n >= range_list[i] && n <= range_list[i + 1];
+                    test = n >= range_list[i] && n <= range_list[i+1];
                 }
             }
             return inRange == test;
@@ -1739,25 +1726,20 @@ public class PluralRules implements Serializable {
         public boolean isLimited(SampleType sampleType) {
             boolean valueIsZero = lowerBound == upperBound && lowerBound == 0d;
             boolean hasDecimals =
-                    (operand == Operand.v
-                                    || operand == Operand.w
-                                    || operand == Operand.f
-                                    || operand == Operand.t)
-                            && inRange != valueIsZero; // either NOT f = zero or f = non-zero
+                    (operand == Operand.v || operand == Operand.w || operand == Operand.f || operand == Operand.t)
+                    && inRange != valueIsZero; // either NOT f = zero or f = non-zero
             switch (sampleType) {
-                case INTEGER:
-                    return hasDecimals // will be empty
-                            || (operand == Operand.n
-                                            || operand == Operand.i
-                                            || operand == Operand.j)
-                                    && mod == 0
-                                    && inRange;
+            case INTEGER:
+                return hasDecimals // will be empty
+                        || (operand == Operand.n || operand == Operand.i || operand == Operand.j)
+                        && mod == 0
+                        && inRange;
 
-                case DECIMAL:
-                    return (!hasDecimals || operand == Operand.n || operand == Operand.j)
-                            && (integersOnly || lowerBound == upperBound)
-                            && mod == 0
-                            && inRange;
+            case DECIMAL:
+                return  (!hasDecimals || operand == Operand.n || operand == Operand.j)
+                        && (integersOnly || lowerBound == upperBound)
+                        && mod == 0
+                        && inRange;
             }
             return false;
         }
@@ -1771,14 +1753,13 @@ public class PluralRules implements Serializable {
             }
             boolean isList = lowerBound != upperBound;
             result.append(
-                    !isList
-                            ? (inRange ? " = " : " != ")
-                            : integersOnly
-                                    ? (inRange ? " = " : " != ")
-                                    : (inRange ? " within " : " not within "));
+                    !isList ? (inRange ? " = " : " != ")
+                            : integersOnly ? (inRange ? " = " : " != ")
+                                    : (inRange ? " within " : " not within ")
+                    );
             if (range_list != null) {
                 for (int i = 0; i < range_list.length; i += 2) {
-                    addRange(result, range_list[i], range_list[i + 1], i != 0);
+                    addRange(result, range_list[i], range_list[i+1], i != 0);
                 }
             } else {
                 addRange(result, lowerBound, upperBound, false);
@@ -1804,7 +1785,8 @@ public class PluralRules implements Serializable {
     }
 
     /* Convenience base class for and/or constraints. */
-    private abstract static class BinaryConstraint implements Constraint, Serializable {
+    private static abstract class BinaryConstraint implements Constraint,
+    Serializable {
         private static final long serialVersionUID = 1;
         protected final Constraint a;
         protected final Constraint b;
@@ -1825,14 +1807,16 @@ public class PluralRules implements Serializable {
 
         @Override
         public boolean isFulfilled(IFixedDecimal n) {
-            return a.isFulfilled(n) && b.isFulfilled(n);
+            return a.isFulfilled(n)
+                    && b.isFulfilled(n);
         }
 
         @Override
         public boolean isLimited(SampleType sampleType) {
             // we ignore the case where both a and b are unlimited but no values
             // satisfy both-- we still consider this 'unlimited'
-            return a.isLimited(sampleType) || b.isLimited(sampleType);
+            return a.isLimited(sampleType)
+                    || b.isLimited(sampleType);
         }
 
         @Override
@@ -1851,12 +1835,14 @@ public class PluralRules implements Serializable {
 
         @Override
         public boolean isFulfilled(IFixedDecimal n) {
-            return a.isFulfilled(n) || b.isFulfilled(n);
+            return a.isFulfilled(n)
+                    || b.isFulfilled(n);
         }
 
         @Override
         public boolean isLimited(SampleType sampleType) {
-            return a.isLimited(sampleType) && b.isLimited(sampleType);
+            return a.isLimited(sampleType)
+                    && b.isLimited(sampleType);
         }
 
         @Override
@@ -1878,11 +1864,7 @@ public class PluralRules implements Serializable {
         private final DecimalQuantitySamples integerSamples;
         private final DecimalQuantitySamples decimalSamples;
 
-        public Rule(
-                String keyword,
-                Constraint constraint,
-                DecimalQuantitySamples integerSamples,
-                DecimalQuantitySamples decimalSamples) {
+        public Rule(String keyword, Constraint constraint, DecimalQuantitySamples integerSamples, DecimalQuantitySamples decimalSamples) {
             this.keyword = keyword;
             this.constraint = constraint;
             this.integerSamples = integerSamples;
@@ -1891,14 +1873,12 @@ public class PluralRules implements Serializable {
 
         @SuppressWarnings("unused")
         public Rule and(Constraint c) {
-            return new Rule(
-                    keyword, new AndConstraint(constraint, c), integerSamples, decimalSamples);
+            return new Rule(keyword, new AndConstraint(constraint, c), integerSamples, decimalSamples);
         }
 
         @SuppressWarnings("unused")
         public Rule or(Constraint c) {
-            return new Rule(
-                    keyword, new OrConstraint(constraint, c), integerSamples, decimalSamples);
+            return new Rule(keyword, new OrConstraint(constraint, c), integerSamples, decimalSamples);
         }
 
         public String getKeyword() {
@@ -1915,9 +1895,7 @@ public class PluralRules implements Serializable {
 
         @Override
         public String toString() {
-            return keyword
-                    + ": "
-                    + constraint.toString()
+            return keyword + ": " + constraint.toString()
                     + (integerSamples == null ? "" : " " + integerSamples.toString())
                     + (decimalSamples == null ? "" : " " + decimalSamples.toString());
         }
@@ -1954,7 +1932,7 @@ public class PluralRules implements Serializable {
         public RuleList finish() throws ParseException {
             // make sure that 'other' is present, and at the end.
             Rule otherRule = null;
-            for (Iterator<Rule> it = rules.iterator(); it.hasNext(); ) {
+            for (Iterator<Rule> it = rules.iterator(); it.hasNext();) {
                 Rule rule = it.next();
                 if ("other".equals(rule.getKeyword())) {
                     otherRule = rule;
@@ -1991,7 +1969,7 @@ public class PluralRules implements Serializable {
                 result.add(rule.getKeyword());
             }
             // since we have explict 'other', we don't need this.
-            // result.add(KEYWORD_OTHER);
+            //result.add(KEYWORD_OTHER);
             return result;
         }
 
@@ -2052,9 +2030,7 @@ public class PluralRules implements Serializable {
         public DecimalQuantitySamples getDecimalSamples(String keyword, SampleType sampleType) {
             for (Rule rule : rules) {
                 if (rule.getKeyword().equals(keyword)) {
-                    return sampleType == SampleType.INTEGER
-                            ? rule.integerSamples
-                            : rule.decimalSamples;
+                    return sampleType == SampleType.INTEGER ? rule.integerSamples : rule.decimalSamples;
                 }
             }
             return null;
@@ -2062,8 +2038,7 @@ public class PluralRules implements Serializable {
     }
 
     @SuppressWarnings("unused")
-    private boolean addConditional(
-            Set<IFixedDecimal> toAddTo, Set<IFixedDecimal> others, double trial) {
+    private boolean addConditional(Set<IFixedDecimal> toAddTo, Set<IFixedDecimal> others, double trial) {
         boolean added;
         IFixedDecimal toAdd = new FixedDecimal(trial);
         if (!toAddTo.contains(toAdd) && !others.contains(toAdd)) {
@@ -2075,79 +2050,91 @@ public class PluralRules implements Serializable {
         return added;
     }
 
+
+
     // -------------------------------------------------------------------------
     // Static class methods.
     // -------------------------------------------------------------------------
 
     /**
      * Provides access to the predefined cardinal-number <code>PluralRules</code> for a given
-     * locale. Same as forLocale(locale, PluralType.CARDINAL).
+     * locale.
+     * Same as forLocale(locale, PluralType.CARDINAL).
      *
-     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>. For
-     * these predefined rules, see CLDR page at
+     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>.
+     * For these predefined rules, see CLDR page at
      * https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html
      *
-     * @param locale The locale for which a <code>PluralRules</code> object is returned.
-     * @return The predefined <code>PluralRules</code> object for this locale. If there's no
-     *     predefined rules for this locale, the rules for the closest parent in the locale
-     *     hierarchy that has one will be returned. The final fallback always returns the default
-     *     rules.
+     * @param locale The locale for which a <code>PluralRules</code> object is
+     *   returned.
+     * @return The predefined <code>PluralRules</code> object for this locale.
+     *   If there's no predefined rules for this locale, the rules
+     *   for the closest parent in the locale hierarchy that has one will
+     *   be returned.  The final fallback always returns the default
+     *   rules.
      */
     public static PluralRules forLocale(ULocale locale) {
         return Factory.getDefaultFactory().forLocale(locale, PluralType.CARDINAL);
     }
 
     /**
-     * Provides access to the predefined cardinal-number <code>PluralRules</code> for a given {@link
-     * java.util.Locale}. Same as forLocale(locale, PluralType.CARDINAL).
+     * Provides access to the predefined cardinal-number <code>PluralRules</code> for a given
+     * {@link java.util.Locale}.
+     * Same as forLocale(locale, PluralType.CARDINAL).
      *
-     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>. For
-     * these predefined rules, see CLDR page at
+     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>.
+     * For these predefined rules, see CLDR page at
      * https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html
      *
-     * @param locale The locale for which a <code>PluralRules</code> object is returned.
-     * @return The predefined <code>PluralRules</code> object for this locale. If there's no
-     *     predefined rules for this locale, the rules for the closest parent in the locale
-     *     hierarchy that has one will be returned. The final fallback always returns the default
-     *     rules.
+     * @param locale The locale for which a <code>PluralRules</code> object is
+     *   returned.
+     * @return The predefined <code>PluralRules</code> object for this locale.
+     *   If there's no predefined rules for this locale, the rules
+     *   for the closest parent in the locale hierarchy that has one will
+     *   be returned.  The final fallback always returns the default
+     *   rules.
      */
     public static PluralRules forLocale(Locale locale) {
         return forLocale(ULocale.forLocale(locale));
     }
 
     /**
-     * Provides access to the predefined <code>PluralRules</code> for a given locale and the plural
-     * type.
+     * Provides access to the predefined <code>PluralRules</code> for a given
+     * locale and the plural type.
      *
-     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>. For
-     * these predefined rules, see CLDR page at
+     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>.
+     * For these predefined rules, see CLDR page at
      * https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html
      *
-     * @param locale The locale for which a <code>PluralRules</code> object is returned.
+     * @param locale The locale for which a <code>PluralRules</code> object is
+     *   returned.
      * @param type The plural type (e.g., cardinal or ordinal).
-     * @return The predefined <code>PluralRules</code> object for this locale. If there's no
-     *     predefined rules for this locale, the rules for the closest parent in the locale
-     *     hierarchy that has one will be returned. The final fallback always returns the default
-     *     rules.
+     * @return The predefined <code>PluralRules</code> object for this locale.
+     *   If there's no predefined rules for this locale, the rules
+     *   for the closest parent in the locale hierarchy that has one will
+     *   be returned.  The final fallback always returns the default
+     *   rules.
      */
     public static PluralRules forLocale(ULocale locale, PluralType type) {
         return Factory.getDefaultFactory().forLocale(locale, type);
     }
 
     /**
-     * Provides access to the predefined <code>PluralRules</code> for a given {@link
-     * java.util.Locale} and the plural type.
+     * Provides access to the predefined <code>PluralRules</code> for a given
+     * {@link java.util.Locale} and the plural type.
      *
-     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>. For
-     * these predefined rules, see CLDR page at
+     * <p>ICU defines plural rules for many locales based on CLDR <i>Language Plural Rules</i>.
+     * For these predefined rules, see CLDR page at
      * https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/language_plural_rules.html
      *
-     * @param locale The locale for which a <code>PluralRules</code> object is returned.
+     * @param locale The locale for which a <code>PluralRules</code> object is
+     *   returned.
      * @param type The plural type (e.g., cardinal or ordinal).
-     * @return The predefined <code>PluralRules</code> object for this locale. If there's no
-     *     predefined rules for this locale, the rules for the closest parent in the locale
-     *     hierarchy that has one will be returned. The final fallback always returns the default
-     *     rules.
+     * @return The predefined <code>PluralRules</code> object for this locale.
+     *   If there's no predefined rules for this locale, the rules
+     *   for the closest parent in the locale hierarchy that has one will
+     *   be returned.  The final fallback always returns the default
+     *   rules.
      */
     public static PluralRules forLocale(Locale locale, PluralType type) {
         return forLocale(ULocale.forLocale(locale), type);
@@ -2181,8 +2168,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Given a floating-point number, returns the keyword of the first rule that applies to the
-     * number.
+     * Given a floating-point number, returns the keyword of the first rule
+     * that applies to the number.
      *
      * @param number The number for which the rule has to be determined.
      * @return The keyword of the selected rule.
@@ -2192,10 +2179,12 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Given a formatted number, returns the keyword of the first rule that applies to the number.
+     * Given a formatted number, returns the keyword of the first rule that
+     * applies to the number.
      *
-     * <p>A FormattedNumber allows you to specify an exponent or trailing zeros, which can affect
-     * the plural category. To get a FormattedNumber, see {@link NumberFormatter}.
+     * A FormattedNumber allows you to specify an exponent or trailing zeros,
+     * which can affect the plural category. To get a FormattedNumber, see
+     * {@link NumberFormatter}.
      *
      * @param number The number for which the rule has to be determined.
      * @return The keyword of the selected rule.
@@ -2205,32 +2194,34 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Given a formatted number range, returns the overall plural form of the range. For example,
-     * "3-5" returns "other" in English.
+     * Given a formatted number range, returns the overall plural form of the
+     * range. For example, "3-5" returns "other" in English.
      *
-     * <p>To get a FormattedNumberRange, see {@link android.icu.number.NumberRangeFormatter}.
+     * To get a FormattedNumberRange, see {@link android.icu.number.NumberRangeFormatter}.
      *
-     * <p>This method only works if PluralRules was created with a locale. If it was created from
-     * PluralRules.createRules(), or if it was deserialized, this method throws
+     * This method only works if PluralRules was created with a locale. If it was created
+     * from PluralRules.createRules(), or if it was deserialized, this method throws
      * UnsupportedOperationException.
      *
-     * @param range The number range onto which the rules will be applied.
-     * @return The keyword of the selected rule.
+     * @param range  The number range onto which the rules will be applied.
+     * @return       The keyword of the selected rule.
      * @throws UnsupportedOperationException If called on an instance without plural ranges data.
      */
     public String select(FormattedNumberRange range) {
         if (standardPluralRanges == null) {
-            throw new UnsupportedOperationException(
-                    "Plural ranges are unavailable on this instance");
+            throw new UnsupportedOperationException("Plural ranges are unavailable on this instance");
         }
-        StandardPlural form1 = StandardPlural.fromString(select(range.getFirstFixedDecimal()));
-        StandardPlural form2 = StandardPlural.fromString(select(range.getSecondFixedDecimal()));
+        StandardPlural form1 = StandardPlural.fromString(
+            select(range.getFirstFixedDecimal()));
+        StandardPlural form2 = StandardPlural.fromString(
+            select(range.getSecondFixedDecimal()));
         StandardPlural result = standardPluralRanges.resolve(form1, form2);
         return result.getKeyword();
     }
 
     /**
-     * Given a number, returns the keyword of the first rule that applies to the number.
+     * Given a number, returns the keyword of the first rule that applies to
+     * the number.
      *
      * @param number The number for which the rule has to be determined.
      * @return The keyword of the selected rule.
@@ -2243,7 +2234,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Given a number information, returns the keyword of the first rule that applies to the number.
+     * Given a number information, returns the keyword of the first rule that applies to
+     * the number.
      *
      * @param number The number information for which the rule has to be determined.
      * @return The keyword of the selected rule.
@@ -2269,8 +2261,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns a set of all rule keywords used in this <code>PluralRules</code> object. The rule
-     * "other" is always present by default.
+     * Returns a set of all rule keywords used in this <code>PluralRules</code>
+     * object.  The rule "other" is always present by default.
      *
      * @return The set of keywords.
      */
@@ -2279,8 +2271,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns the unique value that this keyword matches, or {@link #NO_UNIQUE_VALUE} if the
-     * keyword matches multiple values or is not defined for this PluralRules.
+     * Returns the unique value that this keyword matches, or {@link #NO_UNIQUE_VALUE}
+     * if the keyword matches multiple values or is not defined for this PluralRules.
      *
      * @param keyword the keyword to check for a unique value
      * @return The unique value for the keyword, or NO_UNIQUE_VALUE.
@@ -2295,8 +2287,8 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns the unique value that this keyword matches, or {@link #NO_UNIQUE_VALUE} if the
-     * keyword matches multiple values or is not defined for this PluralRules.
+     * Returns the unique value that this keyword matches, or {@link #NO_UNIQUE_VALUE}
+     * if the keyword matches multiple values or is not defined for this PluralRules.
      *
      * @param keyword the keyword to check for a unique value
      * @deprecated This API is ICU internal only.
@@ -2312,12 +2304,12 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns all the values that trigger this keyword, or null if the number of such values is
-     * unlimited.
+     * Returns all the values that trigger this keyword, or null if the number of such
+     * values is unlimited.
      *
      * @param keyword the keyword
-     * @return the values that trigger this keyword, or null. The returned collection is immutable.
-     *     It will be empty if the keyword is not defined.
+     * @return the values that trigger this keyword, or null.  The returned collection
+     * is immutable. It will be empty if the keyword is not defined.
      */
     public Collection<Double> getAllKeywordValues(String keyword) {
         Collection<DecimalQuantity> samples = getAllKeywordDecimalQuantityValues(keyword);
@@ -2333,12 +2325,13 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns all the values that trigger this keyword, or null if the number of such values is
-     * unlimited.
+     * Returns all the values that trigger this keyword, or null if the number of such
+     * values is unlimited.
      *
      * @param keyword the keyword
-     * @return the values that trigger this keyword, or null. The returned collection is immutable.
-     *     It will be empty if the keyword is not defined.
+     * @return the values that trigger this keyword, or null.  The returned collection
+     * is immutable. It will be empty if the keyword is not defined.
+     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -2348,13 +2341,14 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns all the values that trigger this keyword, or null if the number of such values is
-     * unlimited.
+     * Returns all the values that trigger this keyword, or null if the number of such
+     * values is unlimited.
      *
      * @param keyword the keyword
      * @param type the type of samples requested, INTEGER or DECIMAL
-     * @return the values that trigger this keyword, or null. The returned collection is immutable.
-     *     It will be empty if the keyword is not defined.
+     * @return the values that trigger this keyword, or null.  The returned collection
+     * is immutable. It will be empty if the keyword is not defined.
+     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // original deprecated declaration
@@ -2367,9 +2361,10 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns a list of integer values for which select() would return that keyword, or null if the
-     * keyword is not defined. The returned collection is unmodifiable. The returned list is not
-     * complete, and there might be additional values that would return the keyword.
+     * Returns a list of integer values for which select() would return that keyword,
+     * or null if the keyword is not defined. The returned collection is unmodifiable.
+     * The returned list is not complete, and there might be additional values that
+     * would return the keyword.
      *
      * @param keyword the keyword to test
      * @return a list of values matching the keyword.
@@ -2379,9 +2374,10 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns a list of integer values for which select() would return that keyword, or null if the
-     * keyword is not defined. The returned collection is unmodifiable. The returned list is not
-     * complete, and there might be additional values that would return the keyword.
+     * Returns a list of integer values for which select() would return that keyword,
+     * or null if the keyword is not defined. The returned collection is unmodifiable.
+     * The returned list is not complete, and there might be additional values that
+     * would return the keyword.
      *
      * @param keyword the keyword to test
      * @return a list of values matching the keyword.
@@ -2389,15 +2385,17 @@ public class PluralRules implements Serializable {
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public Collection<DecimalQuantity> getDecimalQuantitySamples(String keyword) {
+  public Collection<DecimalQuantity> getDecimalQuantitySamples(String keyword) {
         return getDecimalQuantitySamples(keyword, SampleType.INTEGER);
     }
 
     /**
-     * Returns a list of values for which select() would return that keyword, or null if the keyword
-     * is not defined. The returned collection is unmodifiable. The returned list is not complete,
-     * and there might be additional values that would return the keyword. The keyword might be
-     * defined, and yet have an empty set of samples, IF there are samples for the other sampleType.
+     * Returns a list of values for which select() would return that keyword,
+     * or null if the keyword is not defined.
+     * The returned collection is unmodifiable.
+     * The returned list is not complete, and there might be additional values that
+     * would return the keyword. The keyword might be defined, and yet have an empty set of samples,
+     * IF there are samples for the other sampleType.
      *
      * @param keyword the keyword to test
      * @param sampleType the type of samples requested, INTEGER or DECIMAL
@@ -2412,7 +2410,7 @@ public class PluralRules implements Serializable {
             return null;
         } else {
             Collection<Double> result = new LinkedHashSet<>();
-            for (DecimalQuantity dq : samples) {
+            for (DecimalQuantity dq: samples) {
                 result.add(dq.toDouble());
             }
             return result;
@@ -2420,10 +2418,12 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns a list of values for which select() would return that keyword, or null if the keyword
-     * is not defined. The returned collection is unmodifiable. The returned list is not complete,
-     * and there might be additional values that would return the keyword. The keyword might be
-     * defined, and yet have an empty set of samples, IF there are samples for the other sampleType.
+     * Returns a list of values for which select() would return that keyword,
+     * or null if the keyword is not defined.
+     * The returned collection is unmodifiable.
+     * The returned list is not complete, and there might be additional values that
+     * would return the keyword. The keyword might be defined, and yet have an empty set of samples,
+     * IF there are samples for the other sampleType.
      *
      * @param keyword the keyword to test
      * @param sampleType the type of samples requested, INTEGER or DECIMAL
@@ -2432,8 +2432,7 @@ public class PluralRules implements Serializable {
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public Collection<DecimalQuantity> getDecimalQuantitySamples(
-            String keyword, SampleType sampleType) {
+    public Collection<DecimalQuantity> getDecimalQuantitySamples(String keyword, SampleType sampleType) {
         if (!keywords.contains(keyword)) {
             return null;
         }
@@ -2441,8 +2440,7 @@ public class PluralRules implements Serializable {
 
         if (rules.hasExplicitBoundingInfo) {
             DecimalQuantitySamples samples = rules.getDecimalSamples(keyword, sampleType);
-            return samples == null
-                    ? Collections.unmodifiableSet(result)
+            return samples == null ? Collections.unmodifiableSet(result)
                     : Collections.unmodifiableCollection(samples.addDecimalQuantitySamples(result));
         }
 
@@ -2450,41 +2448,30 @@ public class PluralRules implements Serializable {
         int maxCount = isLimited(keyword, sampleType) ? Integer.MAX_VALUE : 20;
 
         switch (sampleType) {
-            case INTEGER:
-                for (int i = 0; i < 200; ++i) {
-                    if (!addSample(
-                            keyword, new DecimalQuantity_DualStorageBCD(i), maxCount, result)) {
-                        break;
-                    }
+        case INTEGER:
+            for (int i = 0; i < 200; ++i) {
+                if (!addSample(keyword, new DecimalQuantity_DualStorageBCD(i), maxCount, result)) {
+                    break;
                 }
-                addSample(
-                        keyword,
-                        new DecimalQuantity_DualStorageBCD(1000000),
-                        maxCount,
-                        result); // hack for Welsh
-                break;
-            case DECIMAL:
-                for (int i = 0; i < 2000; ++i) {
-                    DecimalQuantity_DualStorageBCD nextSample =
-                            new DecimalQuantity_DualStorageBCD(i);
-                    nextSample.adjustMagnitude(-1);
-                    if (!addSample(keyword, nextSample, maxCount, result)) {
-                        break;
-                    }
+            }
+            addSample(keyword, new DecimalQuantity_DualStorageBCD(1000000), maxCount, result); // hack for Welsh
+            break;
+        case DECIMAL:
+            for (int i = 0; i < 2000; ++i) {
+                DecimalQuantity_DualStorageBCD nextSample = new DecimalQuantity_DualStorageBCD(i);
+                nextSample.adjustMagnitude(-1);
+                if (!addSample(keyword, nextSample, maxCount, result)) {
+                    break;
                 }
-                addSample(
-                        keyword,
-                        DecimalQuantity_DualStorageBCD.fromExponentString("1000000.0"),
-                        maxCount,
-                        result); // hack for Welsh
-                break;
+            }
+            addSample(keyword, DecimalQuantity_DualStorageBCD.fromExponentString("1000000.0"), maxCount, result); // hack for Welsh
+            break;
         }
 
         return result.size() == 0 ? null : Collections.unmodifiableSet(result);
     }
 
-    private boolean addSample(
-            String keyword, DecimalQuantity sample, int maxCount, Set<DecimalQuantity> result) {
+    private boolean addSample(String keyword, DecimalQuantity sample, int maxCount, Set<DecimalQuantity> result) {
         String selectedKeyword = select(sample);
         if (selectedKeyword.equals(keyword)) {
             result.add(sample);
@@ -2496,10 +2483,11 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns a list of values for which select() would return that keyword, or null if the keyword
-     * is not defined or no samples are available. The returned collection is unmodifiable. The
-     * returned list is not complete, and there might be additional values that would return the
-     * keyword.
+     * Returns a list of values for which select() would return that keyword,
+     * or null if the keyword is not defined or no samples are available.
+     * The returned collection is unmodifiable.
+     * The returned list is not complete, and there might be additional values that
+     * would return the keyword.
      *
      * @param keyword the keyword to test
      * @param sampleType the type of samples requested, INTEGER or DECIMAL
@@ -2514,7 +2502,6 @@ public class PluralRules implements Serializable {
 
     /**
      * Returns the set of locales for which PluralRules are known.
-     *
      * @return the set of locales for which PluralRules are known, as a list
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -2523,16 +2510,18 @@ public class PluralRules implements Serializable {
     }
 
     /**
-     * Returns the 'functionally equivalent' locale with respect to plural rules. Calling
-     * PluralRules.forLocale with the functionally equivalent locale, and with the provided locale,
-     * returns rules that behave the same. <br>
-     * All locales with the same functionally equivalent locale have plural rules that behave the
-     * same. This is not exhaustive; there may be other locales whose plural rules behave the same
+     * Returns the 'functionally equivalent' locale with respect to
+     * plural rules.  Calling PluralRules.forLocale with the functionally equivalent
+     * locale, and with the provided locale, returns rules that behave the same.
+     * <br>
+     * All locales with the same functionally equivalent locale have
+     * plural rules that behave the same.  This is not exhaustive;
+     * there may be other locales whose plural rules behave the same
      * that do not have the same equivalent locale.
      *
      * @param locale the locale to check
-     * @param isAvailable if not null and of length &gt; 0, this will hold 'true' at index 0 if
-     *     locale is directly defined (without fallback) as having plural rules
+     * @param isAvailable if not null and of length &gt; 0, this will hold 'true' at
+     * index 0 if locale is directly defined (without fallback) as having plural rules
      * @return the functionally-equivalent locale
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -2553,12 +2542,11 @@ public class PluralRules implements Serializable {
      */
     @Override
     public boolean equals(Object rhs) {
-        return rhs instanceof PluralRules && equals((PluralRules) rhs);
+        return rhs instanceof PluralRules && equals((PluralRules)rhs);
     }
 
     /**
      * Returns true if rhs is equal to this.
-     *
      * @param rhs the PluralRules to compare to.
      * @return true if this and rhs are equal.
      */
@@ -2578,14 +2566,12 @@ public class PluralRules implements Serializable {
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         INVALID,
         /**
-         * The keyword is valid, but unused (it is covered by the explicit values, OR has no values
-         * for the given {@link SampleType}).
+         * The keyword is valid, but unused (it is covered by the explicit values, OR has no values for the given {@link SampleType}).
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         SUPPRESSED,
         /**
-         * The keyword is valid, used, and has a single possible value (before considering explicit
-         * values).
+         * The keyword is valid, used, and has a single possible value (before considering explicit values).
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         UNIQUE,
@@ -2604,44 +2590,43 @@ public class PluralRules implements Serializable {
     /**
      * Find the status for the keyword, given a certain set of explicit values.
      *
-     * @param keyword the particular keyword (call rules.getKeywords() to get the valid ones)
-     * @param offset the offset used, or 0.0d if not. Internally, the offset is subtracted from each
-     *     explicit value before checking against the keyword values.
-     * @param explicits a set of {@code DecimalQuantity}s that are used explicitly (eg [=0],
-     *     "[=1]"). May be empty or null.
-     * @param uniqueValue If non null, set to the unique value.
+     * @param keyword
+     *            the particular keyword (call rules.getKeywords() to get the valid ones)
+     * @param offset
+     *            the offset used, or 0.0d if not. Internally, the offset is subtracted from each explicit value before
+     *            checking against the keyword values.
+     * @param explicits
+     *            a set of {@code DecimalQuantity}s that are used explicitly (eg [=0], "[=1]"). May be empty or null.
+     * @param uniqueValue
+     *            If non null, set to the unique value.
      * @return the KeywordStatus
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
-    public KeywordStatus getKeywordStatus(
-            String keyword,
-            int offset,
-            Set<DecimalQuantity> explicits,
+    public KeywordStatus getKeywordStatus(String keyword, int offset, Set<DecimalQuantity> explicits,
             Output<DecimalQuantity> uniqueValue) {
         return getKeywordStatus(keyword, offset, explicits, uniqueValue, SampleType.INTEGER);
     }
-
     /**
      * Find the status for the keyword, given a certain set of explicit values.
      *
-     * @param keyword the particular keyword (call rules.getKeywords() to get the valid ones)
-     * @param offset the offset used, or 0.0d if not. Internally, the offset is subtracted from each
-     *     explicit value before checking against the keyword values.
-     * @param explicits a set of {@code DecimalQuantity}s that are used explicitly (eg [=0],
-     *     "[=1]"). May be empty or null.
-     * @param sampleType request KeywordStatus relative to INTEGER or DECIMAL values
-     * @param uniqueValue If non null, set to the unique value.
+     * @param keyword
+     *            the particular keyword (call rules.getKeywords() to get the valid ones)
+     * @param offset
+     *            the offset used, or 0.0d if not. Internally, the offset is subtracted from each explicit value before
+     *            checking against the keyword values.
+     * @param explicits
+     *            a set of {@code DecimalQuantity}s that are used explicitly (eg [=0], "[=1]"). May be empty or null.
+     * @param sampleType
+     *            request KeywordStatus relative to INTEGER or DECIMAL values
+     * @param uniqueValue
+     *            If non null, set to the unique value.
      * @return the KeywordStatus
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public KeywordStatus getKeywordStatus(
-            String keyword,
-            int offset,
-            Set<DecimalQuantity> explicits,
-            Output<DecimalQuantity> uniqueValue,
-            SampleType sampleType) {
+    public KeywordStatus getKeywordStatus(String keyword, int offset,
+            Set<DecimalQuantity> explicits, Output<DecimalQuantity> uniqueValue, SampleType sampleType) {
         if (uniqueValue != null) {
             uniqueValue.value = null;
         }
@@ -2680,8 +2665,7 @@ public class PluralRules implements Serializable {
         for (DecimalQuantity explicit : explicits) {
             BigDecimal explicitBd = explicit.toBigDecimal();
             BigDecimal valToRemoveBd = explicitBd.subtract(new BigDecimal(offset));
-            DecimalQuantity_DualStorageBCD valToRemove =
-                    new DecimalQuantity_DualStorageBCD(valToRemoveBd);
+            DecimalQuantity_DualStorageBCD valToRemove = new DecimalQuantity_DualStorageBCD(valToRemoveBd);
             subtractedSet.remove(valToRemove);
         }
         if (subtractedSet.size() == 0) {
@@ -2704,11 +2688,14 @@ public class PluralRules implements Serializable {
         return rules.getRules(keyword);
     }
 
-    private void writeObject(ObjectOutputStream out) throws IOException {
+    private void writeObject(
+            ObjectOutputStream out)
+                    throws IOException {
         throw new NotSerializableException();
     }
 
-    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream in
+            ) throws IOException, ClassNotFoundException {
         throw new NotSerializableException();
     }
 

@@ -15,7 +15,7 @@ en_CA{
         MF{"Saint Martin"}
         PM{"Saint-Pierre-et-Miquelon"}
         PS{"Palestine"}
-        SH{"Saint Helena, Ascension & Tristan da Cunha"}
+        SH{"Saint Helena"}
         SJ{"Svalbard and Jan Mayen"}
         ST{"São Tomé and Príncipe"}
         TC{"Turks and Caicos Islands"}
@@ -24,8 +24,5 @@ en_CA{
         VC{"Saint Vincent and the Grenadines"}
         VI{"US Virgin Islands"}
         WF{"Wallis and Futuna"}
-    }
-    Countries%short{
-        SH{"Saint Helena"}
     }
 }

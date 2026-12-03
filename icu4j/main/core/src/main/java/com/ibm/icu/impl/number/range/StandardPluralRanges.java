@@ -2,6 +2,10 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package com.ibm.icu.impl.number.range;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.ibm.icu.impl.ICUData;
 import com.ibm.icu.impl.ICUResourceBundle;
 import com.ibm.icu.impl.StandardPlural;
@@ -9,19 +13,26 @@ import com.ibm.icu.impl.UResource;
 import com.ibm.icu.util.ULocale;
 import com.ibm.icu.util.UResourceBundle;
 import com.ibm.icu.util.UResourceTypeMismatchException;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * @author sffc
+ *
  */
 public class StandardPluralRanges {
 
     StandardPlural[] flatTriples;
     int numTriples = 0;
 
+    /**
+     * An immutable map from language codes to set IDs.
+     * Pre-computed and cached in Java since it is used as a cache key for PluralRules.
+     */
+    private static volatile Map<String, String> languageToSet;
+
     /** An empty StandardPluralRanges instance. */
     public static final StandardPluralRanges DEFAULT = new StandardPluralRanges();
+
+    ////////////////////
 
     private static final class PluralRangeSetsDataSink extends UResource.Sink {
 
@@ -43,28 +54,21 @@ public class StandardPluralRanges {
         }
     }
 
-    /**
-     * Holds the language-to-set map, loaded once from ICU resource bundles. Uses the holder class
-     * idiom (JLS 12.4.2) for thread-safe lazy initialization without synchronization on the read
-     * path.
-     */
-    private static final class LanguageToSetHolder {
-        static final Map<String, String> LANGUAGE_TO_SET;
-
-        static {
+    private static Map<String, String> getLanguageToSet() {
+        Map<String, String> candidate = languageToSet;
+        if (candidate == null) {
             Map<String, String> map = new HashMap<String, String>();
             PluralRangeSetsDataSink sink = new PluralRangeSetsDataSink(map);
-            ICUResourceBundle resource =
-                    (ICUResourceBundle)
-                            UResourceBundle.getBundleInstance(
-                                    ICUData.ICU_BASE_NAME, "pluralRanges");
+            ICUResourceBundle resource = (ICUResourceBundle)
+                UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, "pluralRanges");
             resource.getAllItemsWithFallback("locales", sink);
-            LANGUAGE_TO_SET = Map.copyOf(map);
+            candidate = Collections.unmodifiableMap(map);
         }
-    }
-
-    private static Map<String, String> getLanguageToSet() {
-        return LanguageToSetHolder.LANGUAGE_TO_SET;
+        // Check if another thread set languageToSet in the mean time
+        if (languageToSet == null) {
+            languageToSet = candidate;
+        }
+        return languageToSet;
     }
 
     private static final class PluralRangesDataSink extends UResource.Sink {
@@ -83,7 +87,7 @@ public class StandardPluralRanges {
                 UResource.Array pluralFormsArray = value.getArray();
                 if (pluralFormsArray.getSize() != 3) {
                     throw new UResourceTypeMismatchException(
-                            "Expected 3 elements in pluralRanges.txt array");
+                        "Expected 3 elements in pluralRanges.txt array");
                 }
                 pluralFormsArray.getValue(0, value);
                 StandardPlural first = StandardPlural.fromString(value.getString());
@@ -96,12 +100,12 @@ public class StandardPluralRanges {
         }
     }
 
-    private static void getPluralRangesData(String set, StandardPluralRanges out) {
+    private static void getPluralRangesData(
+            String set,
+            StandardPluralRanges out) {
         StringBuilder sb = new StringBuilder();
         ICUResourceBundle resource;
-        resource =
-                (ICUResourceBundle)
-                        UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, "pluralRanges");
+        resource = (ICUResourceBundle) UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, "pluralRanges");
         sb.setLength(0);
         sb.append("rules/");
         sb.append(set);
@@ -109,6 +113,8 @@ public class StandardPluralRanges {
         PluralRangesDataSink sink = new PluralRangesDataSink(out);
         resource.getAllItemsWithFallback(key, sink);
     }
+
+    ////////////////////
 
     /** Create a StandardPluralRanges based on locale. */
     public static StandardPluralRanges forLocale(ULocale locale) {
@@ -131,11 +137,11 @@ public class StandardPluralRanges {
         return getLanguageToSet().get(locale.getLanguage());
     }
 
-    private StandardPluralRanges() {}
+    private StandardPluralRanges() {
+    }
 
     /** Used for data loading. */
-    private void addPluralRange(
-            StandardPlural first, StandardPlural second, StandardPlural result) {
+    private void addPluralRange(StandardPlural first, StandardPlural second, StandardPlural result) {
         flatTriples[3 * numTriples] = first;
         flatTriples[3 * numTriples + 1] = second;
         flatTriples[3 * numTriples + 2] = result;
@@ -144,7 +150,7 @@ public class StandardPluralRanges {
 
     /** Used for data loading. */
     private void setCapacity(int length) {
-        flatTriples = new StandardPlural[length * 3];
+        flatTriples = new StandardPlural[length*3];
     }
 
     public StandardPlural resolve(StandardPlural first, StandardPlural second) {
@@ -156,4 +162,5 @@ public class StandardPluralRanges {
         // Default fallback
         return StandardPlural.OTHER;
     }
+
 }

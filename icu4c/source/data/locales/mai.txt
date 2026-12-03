@@ -24,11 +24,6 @@ mai{
         native{"deva"}
     }
     calendar{
-        buddhist{
-            availableFormats{
-                yyyyMd{"dd--MM-y G"}
-            }
-        }
         generic{
             DateTimePatterns{
                 "h:mm:ss a zzzz",
@@ -38,7 +33,7 @@ mai{
                 "G EEEE, d MMMM y",
                 "G d MMMM y",
                 "G d MMM y",
-                "G y-MM-dd",
+                "G d/M/y",
                 "{1}, {0}",
                 "{1}, {0}",
                 "{1}, {0}",
@@ -120,8 +115,6 @@ mai{
                 yMMM{"MMM y"}
                 yMMMEd{"E, d MMM y"}
                 yMMMM{"MMMM y"}
-                yMMMMEd{"E, d MMMM y"}
-                yMMMMd{"d MMMM y"}
                 yMMMd{"d MMM y"}
                 yMd{"d/M/y"}
                 yQQQ{"QQQ y"}

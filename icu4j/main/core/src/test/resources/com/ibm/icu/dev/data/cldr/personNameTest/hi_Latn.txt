@@ -1,5 +1,5 @@
 # Test data for Person Name Data
-#  Copyright © 1991-2026 Unicode, Inc.
+#  Copyright © 1991-2025 Unicode, Inc.
 #  For terms of use, see http://www.unicode.org/copyright.html
 #  SPDX-License-Identifier: Unicode-3.0
 #  CLDR data files are interpreted according to the LDML specification (http://unicode.org/reports/tr35/)
@@ -320,57 +320,57 @@ endName
 name ; title; Shree
 name ; given; Lalit
 name ; given-informal; Lakhan
-name ; given2; Kumar
-name ; surname-core; Bharti
+name ; given2; Kumaar
+name ; surname-core; Bharati
 name ; generation; Jr
 name ; credentials; MP
 name ; locale; hi_Latn_AQ
 
-expectedResult; Bharti Shree Lalit Kumar Jr, MP
+expectedResult; Bharati Shree Lalit Kumaar Jr, MP
 
 parameters; surnameFirst; long; referring; formal
 
-expectedResult; Shree Lalit Kumar Bharti Jr, MP
+expectedResult; Shree Lalit Kumaar Bharati Jr, MP
 
 parameters; givenFirst; long; referring; formal
 
-expectedResult; Bharti Lalit K. Jr, MP
+expectedResult; Bharati Lalit K. Jr, MP
 
 parameters; surnameFirst; medium; referring; formal
 
-expectedResult; Lalit K. Bharti Jr, MP
+expectedResult; Lalit K. Bharati Jr, MP
 
 parameters; givenFirst; medium; referring; formal
 
-expectedResult; Bharti, Lalit Kumar
+expectedResult; Bharati, Lalit Kumaar
 
 parameters; sorting; long; referring; formal
 
-expectedResult; Bharti, Lalit K.
+expectedResult; Bharati, Lalit K.
 
 parameters; sorting; medium; referring; formal
 
-expectedResult; Bharti, Lakhan
+expectedResult; Bharati, Lakhan
 
 parameters; sorting; long; referring; informal
 parameters; sorting; medium; referring; informal
 parameters; sorting; short; referring; informal
 
-expectedResult; Bharti Lakhan
+expectedResult; Bharati Lakhan
 
 parameters; surnameFirst; long; referring; informal
 parameters; surnameFirst; medium; referring; informal
 
-expectedResult; Lakhan Bharti
+expectedResult; Lakhan Bharati
 
 parameters; givenFirst; long; referring; informal
 parameters; givenFirst; medium; referring; informal
 
-expectedResult; Bharti, L.K.
+expectedResult; Bharati, L.K.
 
 parameters; sorting; short; referring; formal
 
-expectedResult; Shree Bharti
+expectedResult; Shree Bharati
 
 parameters; givenFirst; long; addressing; formal
 parameters; givenFirst; medium; addressing; formal
@@ -379,15 +379,15 @@ parameters; surnameFirst; long; addressing; formal
 parameters; surnameFirst; medium; addressing; formal
 parameters; surnameFirst; short; addressing; formal
 
-expectedResult; Bharti L.K.
+expectedResult; Bharati L.K.
 
 parameters; surnameFirst; short; referring; formal
 
-expectedResult; L.K. Bharti
+expectedResult; L.K. Bharati
 
 parameters; givenFirst; short; referring; formal
 
-expectedResult; Bharti L.
+expectedResult; Bharati L.
 
 parameters; surnameFirst; short; referring; informal
 

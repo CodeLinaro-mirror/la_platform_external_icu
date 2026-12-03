@@ -17,7 +17,21 @@
 #include "cstring.h"
 #include "cmemory.h"
 
-static NumberFormatTestTuple::Numberformattesttuple_EnumConversion gRoundingEnum[] = {
+static NumberFormatTestTuple emptyObject;
+
+static NumberFormatTestTuple *gNullPtr = &emptyObject;
+
+#define FIELD_OFFSET(fieldName) ((int32_t) (((char *) &gNullPtr->fieldName) - ((char *) gNullPtr)))
+#define FIELD_FLAG_OFFSET(fieldName) ((int32_t) (((char *) &gNullPtr->fieldName##Flag) - ((char *) gNullPtr)))
+
+#define FIELD_INIT(fieldName, fieldType) {#fieldName, FIELD_OFFSET(fieldName), FIELD_FLAG_OFFSET(fieldName), fieldType}
+
+struct Numberformattesttuple_EnumConversion {
+    const char *str;
+    int32_t value;
+};
+
+static Numberformattesttuple_EnumConversion gRoundingEnum[] = {
     {"ceiling", DecimalFormat::kRoundCeiling},
     {"floor", DecimalFormat::kRoundFloor},
     {"down", DecimalFormat::kRoundDown},
@@ -30,17 +44,17 @@ static NumberFormatTestTuple::Numberformattesttuple_EnumConversion gRoundingEnum
     {"halfCeiling", DecimalFormat::kRoundHalfCeiling},
     {"halfFloor", DecimalFormat::kRoundHalfFloor}};
 
-static NumberFormatTestTuple::Numberformattesttuple_EnumConversion gCurrencyUsageEnum[] = {
+static Numberformattesttuple_EnumConversion gCurrencyUsageEnum[] = {
     {"standard", UCURR_USAGE_STANDARD},
     {"cash", UCURR_USAGE_CASH}};
 
-static NumberFormatTestTuple::Numberformattesttuple_EnumConversion gPadPositionEnum[] = {
+static Numberformattesttuple_EnumConversion gPadPositionEnum[] = {
     {"beforePrefix", DecimalFormat::kPadBeforePrefix},
     {"afterPrefix", DecimalFormat::kPadAfterPrefix},
     {"beforeSuffix", DecimalFormat::kPadBeforeSuffix},
     {"afterSuffix", DecimalFormat::kPadAfterSuffix}};
 
-static NumberFormatTestTuple::Numberformattesttuple_EnumConversion gFormatStyleEnum[] = {
+static Numberformattesttuple_EnumConversion gFormatStyleEnum[] = {
     {"patternDecimal", UNUM_PATTERN_DECIMAL},
     {"decimal", UNUM_DECIMAL},
     {"currency", UNUM_CURRENCY},
@@ -58,7 +72,7 @@ static NumberFormatTestTuple::Numberformattesttuple_EnumConversion gFormatStyleE
     {"default", UNUM_DEFAULT},
     {"ignore", UNUM_IGNORE}};
 
-int32_t NumberFormatTestTuple::toEnum(
+static int32_t toEnum(
         const Numberformattesttuple_EnumConversion *table,
         int32_t tableLength,
         const UnicodeString &str,
@@ -80,7 +94,7 @@ int32_t NumberFormatTestTuple::toEnum(
     return 0;
 }
 
-void NumberFormatTestTuple::fromEnum(
+static void fromEnum(
         const Numberformattesttuple_EnumConversion *table,
         int32_t tableLength,
         int32_t val,
@@ -92,17 +106,17 @@ void NumberFormatTestTuple::fromEnum(
     }
 }
 
-void NumberFormatTestTuple::identVal(
+static void identVal(
         const UnicodeString &str, void *strPtr, UErrorCode & /*status*/) {
     *static_cast<UnicodeString *>(strPtr) = str;
 }
  
-void NumberFormatTestTuple::identStr(
+static void identStr(
         const void *strPtr, UnicodeString &appendTo) {
     appendTo.append(*static_cast<const UnicodeString *>(strPtr));
 }
 
-void NumberFormatTestTuple::strToLocale(
+static void strToLocale(
         const UnicodeString &str, void *localePtr, UErrorCode &status) {
     if (U_FAILURE(status)) {
         return;
@@ -112,14 +126,14 @@ void NumberFormatTestTuple::strToLocale(
     *static_cast<Locale *>(localePtr) = Locale(localeStr.data());
 }
 
-void NumberFormatTestTuple::localeToStr(
+static void localeToStr(
         const void *localePtr, UnicodeString &appendTo) {
     appendTo.append(
             UnicodeString(
                     static_cast<const Locale *>(localePtr)->getName()));
 }
 
-void NumberFormatTestTuple::strToInt(
+static void strToInt(
         const UnicodeString &str, void *intPtr, UErrorCode &status) {
     if (U_FAILURE(status)) {
         return;
@@ -148,7 +162,7 @@ void NumberFormatTestTuple::strToInt(
     *static_cast<int32_t *>(intPtr) = signedValue;
 }
 
-void NumberFormatTestTuple::intToStr(
+static void intToStr(
         const void *intPtr, UnicodeString &appendTo) {
     char16_t buffer[20];
     // int64_t such that all int32_t values can be negated
@@ -164,7 +178,7 @@ void NumberFormatTestTuple::intToStr(
     appendTo.append(buffer, 0, len);
 }
 
-void NumberFormatTestTuple::strToDouble(
+static void strToDouble(
         const UnicodeString &str, void *doublePtr, UErrorCode &status) {
     if (U_FAILURE(status)) {
         return;
@@ -177,7 +191,7 @@ void NumberFormatTestTuple::strToDouble(
     *static_cast<double *>(doublePtr) = atof(buffer.data());
 }
 
-void NumberFormatTestTuple::doubleToStr(
+static void doubleToStr(
         const void *doublePtr, UnicodeString &appendTo) {
     char buffer[256];
     double x = *static_cast<const double *>(doublePtr);
@@ -185,14 +199,14 @@ void NumberFormatTestTuple::doubleToStr(
     appendTo.append(buffer);
 }
 
-void NumberFormatTestTuple::strToERounding(
+static void strToERounding(
         const UnicodeString &str, void *roundPtr, UErrorCode &status) {
     int32_t val = toEnum(
             gRoundingEnum, UPRV_LENGTHOF(gRoundingEnum), str, status);
     *static_cast<DecimalFormat::ERoundingMode*>(roundPtr) = static_cast<DecimalFormat::ERoundingMode>(val);
 }
 
-void NumberFormatTestTuple::eRoundingToStr(
+static void eRoundingToStr(
         const void *roundPtr, UnicodeString &appendTo) {
     DecimalFormat::ERoundingMode rounding = 
             *static_cast<const DecimalFormat::ERoundingMode *>(roundPtr);
@@ -203,14 +217,14 @@ void NumberFormatTestTuple::eRoundingToStr(
             appendTo);
 }
 
-void NumberFormatTestTuple::strToCurrencyUsage(
+static void strToCurrencyUsage(
         const UnicodeString &str, void *currencyUsagePtr, UErrorCode &status) {
     int32_t val = toEnum(
             gCurrencyUsageEnum, UPRV_LENGTHOF(gCurrencyUsageEnum), str, status);
     *static_cast<UCurrencyUsage*>(currencyUsagePtr) = static_cast<UCurrencyUsage>(val);
 }
 
-void NumberFormatTestTuple::currencyUsageToStr(
+static void currencyUsageToStr(
         const void *currencyUsagePtr, UnicodeString &appendTo) {
     UCurrencyUsage currencyUsage = 
             *static_cast<const UCurrencyUsage *>(currencyUsagePtr);
@@ -221,7 +235,7 @@ void NumberFormatTestTuple::currencyUsageToStr(
             appendTo);
 }
 
-void NumberFormatTestTuple::strToEPadPosition(
+static void strToEPadPosition(
         const UnicodeString &str, void *padPositionPtr, UErrorCode &status) {
     int32_t val = toEnum(
             gPadPositionEnum, UPRV_LENGTHOF(gPadPositionEnum), str, status);
@@ -229,7 +243,7 @@ void NumberFormatTestTuple::strToEPadPosition(
             static_cast<DecimalFormat::EPadPosition>(val);
 }
 
-void NumberFormatTestTuple::ePadPositionToStr(
+static void ePadPositionToStr(
         const void *padPositionPtr, UnicodeString &appendTo) {
     DecimalFormat::EPadPosition padPosition = 
             *static_cast<const DecimalFormat::EPadPosition *>(padPositionPtr);
@@ -240,14 +254,14 @@ void NumberFormatTestTuple::ePadPositionToStr(
             appendTo);
 }
 
-void NumberFormatTestTuple::strToFormatStyle(
+static void strToFormatStyle(
         const UnicodeString &str, void *formatStylePtr, UErrorCode &status) {
     int32_t val = toEnum(
             gFormatStyleEnum, UPRV_LENGTHOF(gFormatStyleEnum), str, status);
     *static_cast<UNumberFormatStyle*>(formatStylePtr) = static_cast<UNumberFormatStyle>(val);
 }
 
-void NumberFormatTestTuple::formatStyleToStr(
+static void formatStyleToStr(
         const void *formatStylePtr, UnicodeString &appendTo) {
     UNumberFormatStyle formatStyle = 
             *static_cast<const UNumberFormatStyle *>(formatStylePtr);
@@ -257,6 +271,77 @@ void NumberFormatTestTuple::formatStyleToStr(
             formatStyle,
             appendTo);
 }
+
+struct NumberFormatTestTupleFieldOps {
+    void (*toValue)(const UnicodeString &str, void *valPtr, UErrorCode &);
+    void (*toString)(const void *valPtr, UnicodeString &appendTo);
+};
+
+const NumberFormatTestTupleFieldOps gStrOps = {identVal, identStr};
+const NumberFormatTestTupleFieldOps gIntOps = {strToInt, intToStr};
+const NumberFormatTestTupleFieldOps gLocaleOps = {strToLocale, localeToStr};
+const NumberFormatTestTupleFieldOps gDoubleOps = {strToDouble, doubleToStr};
+const NumberFormatTestTupleFieldOps gERoundingOps = {strToERounding, eRoundingToStr};
+const NumberFormatTestTupleFieldOps gCurrencyUsageOps = {strToCurrencyUsage, currencyUsageToStr};
+const NumberFormatTestTupleFieldOps gEPadPositionOps = {strToEPadPosition, ePadPositionToStr};
+const NumberFormatTestTupleFieldOps gFormatStyleOps = {strToFormatStyle, formatStyleToStr};
+
+struct NumberFormatTestTupleFieldData {
+    const char *name;
+    int32_t offset;
+    int32_t flagOffset;
+    const NumberFormatTestTupleFieldOps *ops;
+};
+
+// Order must correspond to ENumberFormatTestTupleField
+const NumberFormatTestTupleFieldData gFieldData[] = {
+    FIELD_INIT(locale, &gLocaleOps),
+    FIELD_INIT(currency, &gStrOps),
+    FIELD_INIT(pattern, &gStrOps),
+    FIELD_INIT(format, &gStrOps),
+    FIELD_INIT(output, &gStrOps),
+    FIELD_INIT(comment, &gStrOps),
+    FIELD_INIT(minIntegerDigits, &gIntOps),
+    FIELD_INIT(maxIntegerDigits, &gIntOps),
+    FIELD_INIT(minFractionDigits, &gIntOps),
+    FIELD_INIT(maxFractionDigits, &gIntOps),
+    FIELD_INIT(minGroupingDigits, &gIntOps),
+    FIELD_INIT(breaks, &gStrOps),
+    FIELD_INIT(useSigDigits, &gIntOps),
+    FIELD_INIT(minSigDigits, &gIntOps),
+    FIELD_INIT(maxSigDigits, &gIntOps),
+    FIELD_INIT(useGrouping, &gIntOps),
+    FIELD_INIT(multiplier, &gIntOps),
+    FIELD_INIT(roundingIncrement, &gDoubleOps),
+    FIELD_INIT(formatWidth, &gIntOps),
+    FIELD_INIT(padCharacter, &gStrOps),
+    FIELD_INIT(useScientific, &gIntOps),
+    FIELD_INIT(grouping, &gIntOps),
+    FIELD_INIT(grouping2, &gIntOps),
+    FIELD_INIT(roundingMode, &gERoundingOps),
+    FIELD_INIT(currencyUsage, &gCurrencyUsageOps),
+    FIELD_INIT(minimumExponentDigits, &gIntOps),
+    FIELD_INIT(exponentSignAlwaysShown, &gIntOps),
+    FIELD_INIT(decimalSeparatorAlwaysShown, &gIntOps),
+    FIELD_INIT(padPosition, &gEPadPositionOps),
+    FIELD_INIT(positivePrefix, &gStrOps),
+    FIELD_INIT(positiveSuffix, &gStrOps),
+    FIELD_INIT(negativePrefix, &gStrOps),
+    FIELD_INIT(negativeSuffix, &gStrOps),
+    FIELD_INIT(signAlwaysShown, &gIntOps),
+    FIELD_INIT(localizedPattern, &gStrOps),
+    FIELD_INIT(toPattern, &gStrOps),
+    FIELD_INIT(toLocalizedPattern, &gStrOps),
+    FIELD_INIT(style, &gFormatStyleOps),
+    FIELD_INIT(parse, &gStrOps),
+    FIELD_INIT(lenient, &gIntOps),
+    FIELD_INIT(plural, &gStrOps),
+    FIELD_INIT(parseIntegerOnly, &gIntOps),
+    FIELD_INIT(decimalPatternMatchRequired, &gIntOps),
+    FIELD_INIT(parseNoExponent, &gIntOps),
+    FIELD_INIT(parseCaseSensitive, &gIntOps),
+    FIELD_INIT(outputCurrency, &gStrOps)
+};
 
 UBool
 NumberFormatTestTuple::setField(
@@ -324,7 +409,7 @@ NumberFormatTestTuple::toString(
 
 ENumberFormatTestTupleField
 NumberFormatTestTuple::getFieldByName(
-        const UnicodeString &name) const {
+        const UnicodeString &name) {
     CharString buffer;
     UErrorCode status = U_ZERO_ERROR;
     buffer.appendInvariantChars(name, status);
@@ -346,22 +431,24 @@ NumberFormatTestTuple::getFieldByName(
 
 const void *
 NumberFormatTestTuple::getFieldAddress(int32_t fieldId) const {
-    return gFieldData[fieldId].fieldPtr;
+    return reinterpret_cast<const char *>(this) + gFieldData[fieldId].offset;
 }
 
 void *
 NumberFormatTestTuple::getMutableFieldAddress(int32_t fieldId) {
-    return gFieldData[fieldId].fieldPtr;
+    return reinterpret_cast<char *>(this) + gFieldData[fieldId].offset;
 }
 
 void 
 NumberFormatTestTuple::setFlag(int32_t fieldId, UBool value) {
-    gFieldData[fieldId].flag = value;
+    void *flagAddr = reinterpret_cast<char *>(this) + gFieldData[fieldId].flagOffset;
+    *static_cast<UBool *>(flagAddr) = value;
 }
 
 UBool
 NumberFormatTestTuple::isFlag(int32_t fieldId) const {
-    return gFieldData[fieldId].flag;
+    const void *flagAddr = reinterpret_cast<const char *>(this) + gFieldData[fieldId].flagOffset;
+    return *static_cast<const UBool *>(flagAddr);
 }
 
 #endif /* !UCONFIG_NO_FORMATTING */

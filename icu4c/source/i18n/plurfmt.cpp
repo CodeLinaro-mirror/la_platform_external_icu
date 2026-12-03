@@ -38,18 +38,27 @@ static const char16_t OTHER_STRING[] = {
 UOBJECT_DEFINE_RTTI_IMPLEMENTATION(PluralFormat)
 
 PluralFormat::PluralFormat(UErrorCode& status)
-        : PluralFormat(Locale::getDefault(), status)
-{
+        : locale(Locale::getDefault()),
+          msgPattern(status),
+          numberFormat(nullptr),
+          offset(0) {
+    init(nullptr, UPLURAL_TYPE_CARDINAL, status);
 }
 
 PluralFormat::PluralFormat(const Locale& loc, UErrorCode& status)
-        : PluralFormat(loc, UPLURAL_TYPE_CARDINAL, status)
-{
+        : locale(loc),
+          msgPattern(status),
+          numberFormat(nullptr),
+          offset(0) {
+    init(nullptr, UPLURAL_TYPE_CARDINAL, status);
 }
 
 PluralFormat::PluralFormat(const PluralRules& rules, UErrorCode& status)
-        : PluralFormat(Locale::getDefault(), rules, status)
-{
+        : locale(Locale::getDefault()),
+          msgPattern(status),
+          numberFormat(nullptr),
+          offset(0) {
+    init(&rules, UPLURAL_TYPE_COUNT, status);
 }
 
 PluralFormat::PluralFormat(const Locale& loc,
@@ -74,22 +83,34 @@ PluralFormat::PluralFormat(const Locale& loc,
 
 PluralFormat::PluralFormat(const UnicodeString& pat,
                            UErrorCode& status)
-        : PluralFormat(Locale::getDefault(), pat, status)
-{
+        : locale(Locale::getDefault()),
+          msgPattern(status),
+          numberFormat(nullptr),
+          offset(0) {
+    init(nullptr, UPLURAL_TYPE_CARDINAL, status);
+    applyPattern(pat, status);
 }
 
 PluralFormat::PluralFormat(const Locale& loc,
                            const UnicodeString& pat,
                            UErrorCode& status)
-        : PluralFormat(loc, UPLURAL_TYPE_CARDINAL, pat, status)
-{
+        : locale(loc),
+          msgPattern(status),
+          numberFormat(nullptr),
+          offset(0) {
+    init(nullptr, UPLURAL_TYPE_CARDINAL, status);
+    applyPattern(pat, status);
 }
 
 PluralFormat::PluralFormat(const PluralRules& rules,
                            const UnicodeString& pat,
                            UErrorCode& status)
-        : PluralFormat(Locale::getDefault(), rules, pat, status)
-{
+        : locale(Locale::getDefault()),
+          msgPattern(status),
+          numberFormat(nullptr),
+          offset(0) {
+    init(&rules, UPLURAL_TYPE_COUNT, status);
+    applyPattern(pat, status);
 }
 
 PluralFormat::PluralFormat(const Locale& loc,
@@ -131,7 +152,7 @@ PluralFormat::copyObjects(const PluralFormat& other) {
     delete numberFormat;
     delete pluralRulesWrapper.pluralRules;
     if (other.numberFormat == nullptr) {
-        numberFormat = nullptr;
+        numberFormat = NumberFormat::createInstance(locale, status);
     } else {
         numberFormat = other.numberFormat->clone();
     }
@@ -163,19 +184,7 @@ PluralFormat::init(const PluralRules* rules, UPluralType type, UErrorCode& statu
         }
     }
 
-    initializeNumberFormat(status);
-}
-
-void
-PluralFormat::initializeNumberFormat(UErrorCode& status) {
-    if (U_SUCCESS(status) && numberFormat == nullptr
-        && (msgPattern.countParts() == 0 || msgPattern.getPatternString().indexOf(u'#') >= 0))
-    {
-        // The pattern may need to format a number later.
-        // Let's cache this expensive to use number format.
-        numberFormat = NumberFormat::createInstance(locale, status);
-    }
-    // either we failed, we use the existing one, or the pattern doesn't format a number.
+    numberFormat= NumberFormat::createInstance(locale, status);
 }
 
 void
@@ -187,7 +196,6 @@ PluralFormat::applyPattern(const UnicodeString& newPattern, UErrorCode& status) 
         return;
     }
     offset = msgPattern.getPluralOffset(0);
-    initializeNumberFormat(status);
 }
 
 UnicodeString&
@@ -262,24 +270,22 @@ PluralFormat::format(const Formattable& numberObject, double number,
         data.quantity.setToDouble(numberMinusOffset);
     }
     UnicodeString numberString;
-    if (numberFormat != nullptr) {
-        auto *decFmt = dynamic_cast<DecimalFormat *>(numberFormat);
-        if(decFmt != nullptr) {
-            const number::LocalizedNumberFormatter* lnf = decFmt->toNumberFormatter(status);
-            if (U_FAILURE(status)) {
-                return appendTo;
-            }
-            lnf->formatImpl(&data, status); // mutates &data
-            if (U_FAILURE(status)) {
-                return appendTo;
-            }
-            numberString = data.getStringRef().toUnicodeString();
+    auto *decFmt = dynamic_cast<DecimalFormat *>(numberFormat);
+    if(decFmt != nullptr) {
+        const number::LocalizedNumberFormatter* lnf = decFmt->toNumberFormatter(status);
+        if (U_FAILURE(status)) {
+            return appendTo;
+        }
+        lnf->formatImpl(&data, status); // mutates &data
+        if (U_FAILURE(status)) {
+            return appendTo;
+        }
+        numberString = data.getStringRef().toUnicodeString();
+    } else {
+        if (offset == 0) {
+            numberFormat->format(numberObject, numberString, status);
         } else {
-            if (offset == 0) {
-                numberFormat->format(numberObject, numberString, status);
-            } else {
-                numberFormat->format(numberMinusOffset, numberString, status);
-            }
+            numberFormat->format(numberMinusOffset, numberString, status);
         }
     }
 
@@ -335,7 +341,6 @@ PluralFormat::setLocale(const Locale& loc, UErrorCode& status) {
     numberFormat = nullptr;
     pluralRulesWrapper.reset();
     init(nullptr, UPLURAL_TYPE_CARDINAL, status);
-    initializeNumberFormat(status);
 }
 
 void
@@ -343,18 +348,12 @@ PluralFormat::setNumberFormat(const NumberFormat* format, UErrorCode& status) {
     if (U_FAILURE(status)) {
         return;
     }
-    if (format == nullptr) {
+    NumberFormat* nf = format->clone();
+    if (nf != nullptr) {
         delete numberFormat;
-        numberFormat = nullptr;
-    }
-    else {
-        NumberFormat* nf = format->clone();
-        if (nf != nullptr) {
-            delete numberFormat;
-            numberFormat = nf;
-        } else {
-            status = U_MEMORY_ALLOCATION_ERROR;
-        }
+        numberFormat = nf;
+    } else {
+        status = U_MEMORY_ALLOCATION_ERROR;
     }
 }
 

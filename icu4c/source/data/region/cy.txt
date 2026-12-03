@@ -121,7 +121,7 @@ cy{
         GD{"Grenada"}
         GE{"Georgia"}
         GF{"Guyane Ffrengig"}
-        GG{"Guernsey"}
+        GG{"Ynys y Garn"}
         GH{"Ghana"}
         GI{"Gibraltar"}
         GL{"Yr Ynys Las"}

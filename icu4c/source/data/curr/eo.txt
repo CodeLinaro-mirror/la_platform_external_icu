@@ -625,7 +625,7 @@ eo{
         }
         XXX{
             "¤",
-            "nekonata valuto",
+            "nekonata monunuo",
         }
         YER{
             "YER",
@@ -1276,8 +1276,8 @@ eo{
             other{"pacifikaj frankoj"}
         }
         XXX{
-            one{"(nekonata valuto)"}
-            other{"(nekonata valuto)"}
+            one{"(nekunata monunuo)"}
+            other{"(nekonata monunuo)"}
         }
         YER{
             one{"jemena rialo"}

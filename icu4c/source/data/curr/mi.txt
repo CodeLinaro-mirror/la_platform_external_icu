@@ -1087,7 +1087,7 @@ mi{
             other{"tāra Karapīana Rāwhiti"}
         }
         XCG{
-            other{"guilder Karapīana"}
+            other{"Guilder Karapīana"}
         }
         XOF{
             other{"franc CFA Āwherika ki te Uru"}
@@ -1108,7 +1108,7 @@ mi{
             other{"kwacha Tāmipia"}
         }
         ZWG{
-            other{"kōura Timuwawe"}
+            other{"Kino Tāone o Timuwawe"}
         }
     }
 }

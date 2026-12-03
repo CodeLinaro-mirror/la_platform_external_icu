@@ -83,7 +83,6 @@ def main():
   shutil.copytree(os.path.join(icu_dir, 'icu4j'), icu4j_build_dir, symlinks=True)
   print('Copying ICU tools source code ...')
   shutil.copytree(os.path.join(icu_dir, 'tools'), icu_tools_build_dir, symlinks=True)
-  shutil.copy(os.path.join(icu_dir, 'pom.xml'), build_dir)
 
   # Step 3a from cldr-icu.md: Copy latest relevant CLDR dtds to ICU
   print('Copying CLDR DTDs...')
@@ -129,7 +128,7 @@ def main():
   # This step comes from: tools/cldr/cldr-to-icu/README.md
   print('Installing ICU4J tools ...')
   os.chdir(build_dir)
-  subprocess.check_call(['mvn', 'clean', 'install', '-DskipTests', '-DskipITs'])
+  subprocess.check_call(['mvn', 'clean', 'install', '-f', 'icu4j', '-DskipTests', '-DskipITs'])
   # 4. Build the CLDR library
   print('Installing CLDR tools ...')
   os.chdir(cldr_build_dir)

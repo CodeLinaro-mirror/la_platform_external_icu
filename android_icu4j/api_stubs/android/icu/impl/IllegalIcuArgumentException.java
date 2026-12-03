@@ -11,6 +11,7 @@ package android.icu.impl;
 
 /**
  * @author markdavis
+ *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class IllegalIcuArgumentException extends IllegalArgumentException {
@@ -33,4 +34,5 @@ public class IllegalIcuArgumentException extends IllegalArgumentException {
     public synchronized IllegalIcuArgumentException initCause(Throwable cause) {
         return (IllegalIcuArgumentException) super.initCause(cause);
     }
+
 }

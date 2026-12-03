@@ -8,23 +8,26 @@
  *******************************************************************************
  */
 
-/*
- * Port From: ICU4C v1.8.1 : format : IntlTestDateFormatAPI Source File:
- * $ICU4CRoot/source/test/intltest/dtfmapts.cpp
- */
+/**
+ * Port From:   ICU4C v1.8.1 : format : IntlTestDateFormatAPI
+ * Source File: $ICU4CRoot/source/test/intltest/dtfmapts.cpp
+ **/
+
 package android.icu.dev.test.format;
+
+import java.text.FieldPosition;
+import java.text.ParsePosition;
+import java.util.Date;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
 
 import android.icu.dev.test.CoreTestFmwk;
 import android.icu.text.DateFormat;
 import android.icu.text.DecimalFormat;
 import android.icu.text.NumberFormat;
 import android.icu.text.SimpleDateFormat;
-import java.text.FieldPosition;
-import java.text.ParsePosition;
-import java.util.Date;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 import android.icu.testsharding.MainTestShard;
 
 /*
@@ -36,8 +39,9 @@ import android.icu.testsharding.MainTestShard;
 @RunWith(JUnit4.class)
 public class IntlTestDateFormatAPIC extends CoreTestFmwk {
     /**
-     * Test hiding of parse() and format() APIs in the Format hierarchy. We test the entire
-     * hierarchy, even though this test is located in the DateFormat API test.
+     * Test hiding of parse() and format() APIs in the Format hierarchy.
+     * We test the entire hierarchy, even though this test is located in
+     * the DateFormat API test.
      */
     @Test
     public void TestNameHiding() {
@@ -109,15 +113,15 @@ public class IntlTestDateFormatAPIC extends CoreTestFmwk {
             Number obj = fmt.parse(str, ppos);
             try {
                 obj = fmt.parse(str);
-                if (obj == null) {
-                    errln("FAIL: The format object could not parse the string : " + str);
+                if(obj==null){
+                    errln("FAIL: The format object could not parse the string : "+str);
                 }
             } catch (java.text.ParseException pe) {
                 System.out.println(pe);
             }
         }
 
-        // ICU4J have not the classes ChoiceFormat and MessageFormat
+        //ICU4J have not the classes ChoiceFormat and MessageFormat
         /*
         // ChoiceFormat calling Format & NumberFormat API
         {

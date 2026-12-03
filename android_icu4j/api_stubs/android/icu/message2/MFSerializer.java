@@ -4,12 +4,15 @@
 
 package android.icu.message2;
 
+import java.util.List;
+import java.util.Map;
+
 import android.icu.message2.MFDataModel.Attribute;
 import android.icu.message2.MFDataModel.CatchallKey;
 import android.icu.message2.MFDataModel.Declaration;
 import android.icu.message2.MFDataModel.Expression;
-import android.icu.message2.MFDataModel.FunctionExpression;
 import android.icu.message2.MFDataModel.FunctionRef;
+import android.icu.message2.MFDataModel.FunctionExpression;
 import android.icu.message2.MFDataModel.InputDeclaration;
 import android.icu.message2.MFDataModel.Literal;
 import android.icu.message2.MFDataModel.LiteralExpression;
@@ -26,12 +29,10 @@ import android.icu.message2.MFDataModel.StringPart;
 import android.icu.message2.MFDataModel.VariableExpression;
 import android.icu.message2.MFDataModel.VariableRef;
 import android.icu.message2.MFDataModel.Variant;
-import java.util.List;
-import java.util.Map;
 
 /**
- * This class serializes a MessageFormat 2 data model {@link MFDataModel.Message} to a string, with
- * the proper MessageFormat 2 syntax.
+ * This class serializes a MessageFormat 2 data model {@link MFDataModel.Message} to a string,
+ * with the proper MessageFormat 2 syntax.
  *
  * @deprecated This API is for technology preview only.
  */
@@ -52,11 +53,12 @@ public class MFSerializer {
     /**
      * Method converting the {@link MFDataModel.Message} to a string in MessageFormat 2 syntax.
      *
-     * <p>The result is not necessarily identical with the original string parsed to generate the
-     * data model. But is is functionally equivalent.
+     * <p>The result is not necessarily identical with the original string parsed to generate
+     * the data model. But is is functionally equivalent.</p>
      *
      * @param message the data model message to serialize
      * @return the serialized message, in MessageFormat 2 syntax
+     *
      * @deprecated This API is for technology preview only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android

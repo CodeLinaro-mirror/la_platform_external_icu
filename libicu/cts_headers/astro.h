@@ -366,7 +366,7 @@ public:
    * For use with {@link #getMoonTime getMoonTime}
    * @internal
    */
-  static constexpr double NEW_MOON = { 0.0 };
+  static MoonAge NEW_MOON();
 
   /**
    * Find the next or previous time at which the Moon's ecliptic

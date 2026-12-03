@@ -61,7 +61,7 @@ U_CDECL_BEGIN
  * @see u_getUnicodeVersion
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-#define U_UNICODE_VERSION "18.0"
+#define U_UNICODE_VERSION "17.0"
 
 /**
  * @addtogroup icu4c ICU4C
@@ -2002,23 +2002,6 @@ enum UBlockCode {
     /** \xrefitem stable "Stable" "Stable List" ICU 78 */
     UBLOCK_TOLONG_SIKI = 346, /*[11DB0]*/
 
-    // New blocks in Unicode 18.0.0
-
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_ARCHAIC_CUNEIFORM_NUMERALS = 347, /*[12550]*/
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_BENGALI_SUPPLEMENT = 348, /*[11DF0]*/
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_JURCHEN = 349, /*[18E00]*/
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_JURCHEN_RADICALS = 350, /*[191A0]*/
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED = 351, /*[1DB00]*/
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_MUSICAL_SYMBOLS_SUPPLEMENT = 352, /*[1D250]*/
-    /** \xrefitem stable "Stable" "Stable List" ICU 79 */
-    UBLOCK_SEAL = 353, /*[3D000]*/
-
 #ifndef U_HIDE_DEPRECATED_API
     /**
      * One more than the highest normal UBlockCode value.
@@ -2026,7 +2009,7 @@ enum UBlockCode {
      *
      * \xrefitem deprecated "Deprecated" "Deprecated List" ICU 58 The numeric value may change over time, see ICU ticket #12420.
      */
-    UBLOCK_COUNT = 354,
+    UBLOCK_COUNT = 347,
 #endif  // U_HIDE_DEPRECATED_API
 
     /** \xrefitem stable "Stable" "Stable List" ICU 2.0 */
@@ -2324,17 +2307,6 @@ typedef enum UJoiningGroup {
     U_JG_KASHMIRI_YEH,  /**< \xrefitem stable "Stable" "Stable List" ICU 76 */
 
     U_JG_THIN_NOON,  /**< \xrefitem stable "Stable" "Stable List" ICU 78 */
-
-    U_JG_CROWN_AIN,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_BEH,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_FEH,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_HAH,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_HEH,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_KAF,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_MEEM,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_SAD,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_SEEN,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
-    U_JG_CROWN_TAH,  /**< \xrefitem stable "Stable" "Stable List" ICU 79 */
 
 #ifndef U_HIDE_DEPRECATED_API
     /**
@@ -2811,15 +2783,6 @@ typedef enum UIndicConjunctBreak {
     U_INCB_EXTEND,
     /** \xrefitem stable "Stable" "Stable List" ICU 76 */
     U_INCB_LINKER,
-#ifndef U_HIDE_INTERNAL_API
-    /**
-     * One more than the highest normal UIndicConjunctBreak value.
-     * The highest value is available via u_getIntPropertyMaxValue(UCHAR_INDIC_CONJUNCT_BREAK).
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. The numeric value may change over time, see ICU ticket #12420.
-     */
-    U_INTERNAL_INCB_COUNT
-#endif  // U_HIDE_INTERNAL_API
 } UIndicConjunctBreak;
 
 /**

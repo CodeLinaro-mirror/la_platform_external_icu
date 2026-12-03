@@ -116,7 +116,6 @@ tok{
         Java{"sitelen Sowa"}
         Jpan{"sitelen Nijon"}
         Khmr{"sitelen Kame"}
-        Kore{"sitelen Koli"}
         Latn{"sitelen Lasina"}
         Mymr{"sitelen Mijama"}
         Telu{"sitelen Teluku"}
@@ -135,11 +134,9 @@ tok{
     }
     Types{
         calendar{
-            buddhist{"nasin tenpo Puta"}
             japanese{"nasin tenpo Nijon"}
         }
         calendar%core{
-            buddhist{"nasin Puta"}
             japanese{"nasin Nijon"}
         }
         collation{

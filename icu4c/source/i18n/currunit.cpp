@@ -103,7 +103,7 @@ CurrencyUnit::CurrencyUnit() : MeasureUnit() {
     initCurrency(simpleIsoCode);
 }
 
-CurrencyUnit& CurrencyUnit::operator=(const CurrencyUnit& other) U_LIFETIME_BOUND {
+CurrencyUnit& CurrencyUnit::operator=(const CurrencyUnit& other) {
     if (this == &other) {
         return *this;
     }

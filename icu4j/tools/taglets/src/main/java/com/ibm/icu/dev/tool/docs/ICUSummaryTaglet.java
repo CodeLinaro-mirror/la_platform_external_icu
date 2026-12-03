@@ -3,8 +3,9 @@
 
 package com.ibm.icu.dev.tool.docs;
 
-import com.sun.source.doctree.DocTree;
 import javax.lang.model.element.Element;
+
+import com.sun.source.doctree.DocTree;
 
 public class ICUSummaryTaglet extends ICUTaglet {
     private static ICUTaglet singleton;

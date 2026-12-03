@@ -7,9 +7,9 @@ package android.icu.segmenter;
 import android.icu.text.BreakIterator;
 
 /**
- * An interface that defines APIs for segmentation in terms of segments and boundaries, and enforces
- * immutable stateless iteration over the segmentation result yielded from an input {@code
- * CharSequence}.
+ * An interface that defines APIs for segmentation in terms of segments and boundaries, and
+ * enforces immutable stateless iteration over the segmentation result yielded from an input
+ * {@code CharSequence}.
  *
  * <p>{@code Segmenter} is designed to be a followup to the {@code BreakIterator} in providing
  * segmentation functionality. {@code Segmenter} provides immutable iteration, higher level
@@ -29,16 +29,16 @@ import android.icu.text.BreakIterator;
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public interface Segmenter {
 
-    /**
-     * Returns a {@link Segments} object that encapsulates the segmentation of the input {@code
-     * CharSequence}. The {@code Segments} object, in turn, provides the main APIs to support
-     * traversal over the resulting segments and boundaries via the Java {@code Stream} abstraction.
-     *
-     * @param s input {@code CharSequence} on which segmentation is performed. The input must not be
-     *     modified while using the resulting {@code Segments} object.
-     * @return A {@code Segments} object with APIs to access the results of segmentation, including
-     *     APIs that return {@code Stream}s of the segments and boundaries.
-     */
-    @android.annotation.Hide // draft / provisional / internal are hidden on Android
-    Segments segment(CharSequence s);
+  /**
+   * Returns a {@link Segments} object that encapsulates the segmentation of the input
+   * {@code CharSequence}. The {@code Segments} object, in turn, provides the main APIs to support
+   * traversal over the resulting segments and boundaries via the Java {@code Stream} abstraction.
+   * @param s input {@code CharSequence} on which segmentation is performed. The input must not be
+   *     modified while using the resulting {@code Segments} object.
+   * @return A {@code Segments} object with APIs to access the results of segmentation, including
+   *     APIs that return {@code Stream}s of the segments and boundaries.
+   */
+  @android.annotation.Hide // draft / provisional / internal are hidden on Android
+Segments segment(CharSequence s);
+
 }

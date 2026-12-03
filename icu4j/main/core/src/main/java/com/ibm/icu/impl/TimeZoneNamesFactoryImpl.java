@@ -9,10 +9,13 @@
 package com.ibm.icu.impl;
 
 import com.ibm.icu.text.TimeZoneNames;
+import com.ibm.icu.text.TimeZoneNames.Factory;
 import com.ibm.icu.util.ULocale;
 
-/** The implementation class of <code>TimeZoneNames.Factory</code> */
-public class TimeZoneNamesFactoryImpl extends TimeZoneNames.Factory {
+/**
+ * The implementation class of <code>TimeZoneNames.Factory</code>
+ */
+public class TimeZoneNamesFactoryImpl extends Factory {
 
     /* (non-Javadoc)
      * @see com.ibm.icu.text.TimeZoneNames.Factory#getTimeZoneNames(com.ibm.icu.util.ULocale)
@@ -21,4 +24,5 @@ public class TimeZoneNamesFactoryImpl extends TimeZoneNames.Factory {
     public TimeZoneNames getTimeZoneNames(ULocale locale) {
         return new TimeZoneNamesImpl(locale);
     }
+
 }

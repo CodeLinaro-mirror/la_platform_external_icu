@@ -5,22 +5,22 @@ jv{
     Countries{
         001{"Donya"}
         002{"Afrika"}
-        003{"Amerika Lor"}
-        005{"Amerika Kidul"}
-        009{"Oseania"}
+        003{"Amérika Lor"}
+        005{"Amérika Kidul"}
+        009{"Oséania"}
         011{"Afrika Kulon"}
-        013{"Amerika Tengah"}
-        014{"Afrika Wetan"}
+        013{"Amérika Tengah"}
+        014{"Afrika Wétan"}
         015{"Afrika Lor"}
-        017{"Afrika Tengah"}
+        017{"Afrika Sisih Tengah"}
         018{"Afrika Sisih Kidul"}
-        019{"Amerika"}
-        021{"Amerika Sisih Lor"}
+        019{"Amérika"}
+        021{"Amérika Sisih Lor"}
         029{"Karibia"}
-        030{"Asia Wetan"}
+        030{"Asia Wétan"}
         034{"Asia Kidul"}
-        035{"Asia Kidul-wetan"}
-        039{"Eropa Sisih Kidul"}
+        035{"Asia Kidul-wétan"}
+        039{"Éropah Kidul"}
         053{"Australasia"}
         054{"Melanesia"}
         057{"Daerah Mikronesia"}
@@ -28,59 +28,59 @@ jv{
         142{"Asia"}
         143{"Asia Tengah"}
         145{"Asia Kulon"}
-        150{"Eropah"}
-        151{"Eropa Sisih Wetan"}
-        154{"Eropa Sisih Lor"}
-        155{"Eropa Sisih Kulon"}
-        202{"Afrika Sub-Sahara"}
-        419{"Amerika Latin"}
+        150{"Éropah"}
+        151{"Éropah Wétan"}
+        154{"Éropah Lor"}
+        155{"Éropah Kulon"}
+        202{"Afrika Kidule Sahara"}
+        419{"Amérika Latin"}
         AC{"Pulo Ascension"}
-        AD{"Andorra"}
-        AE{"Uni Emirat Arab"}
+        AD{"Andora"}
+        AE{"Uni Émirat Arab"}
         AF{"Afganistan"}
         AG{"Antigua lan Barbuda"}
         AI{"Anguilla"}
-        AL{"Albania"}
-        AM{"Armenia"}
+        AL{"Albani"}
+        AM{"Arménia"}
         AO{"Angola"}
         AQ{"Antartika"}
-        AR{"Argentina"}
+        AR{"Argèntina"}
         AS{"Samoa Amerika"}
-        AT{"Austria"}
-        AU{"Australia"}
+        AT{"Ostenrik"}
+        AU{"Ostrali"}
         AW{"Aruba"}
-        AX{"Kapuloan Aland"}
+        AX{"Kapuloan Alan"}
         AZ{"Azerbaijan"}
-        BA{"Bosnia & Herzegovina"}
-        BB{"Barbados"}
-        BD{"Bangladesh"}
-        BE{"Belgia"}
+        BA{"Bosnia lan Hèrségovina"}
+        BB{"Barbadhos"}
+        BD{"Banggaladésa"}
+        BE{"Bèlgi"}
         BF{"Burkina Faso"}
-        BG{"Bulgaria"}
+        BG{"Bulgari"}
         BH{"Bahrain"}
         BI{"Burundi"}
-        BJ{"Benin"}
-        BL{"Santo Bartlemi"}
+        BJ{"Bénin"}
+        BL{"Saint Barthélémi"}
         BM{"Bermuda"}
-        BN{"Brunei"}
+        BN{"Brunéi"}
         BO{"Bolivia"}
         BQ{"Karibia Walanda"}
         BR{"Brasil"}
         BS{"Bahama"}
         BT{"Bhutan"}
-        BV{"Pulo Bouvet"}
+        BV{"Pulo Bovèt"}
         BW{"Botswana"}
-        BY{"Belarusia"}
-        BZ{"Belize"}
+        BY{"Bélarus"}
+        BZ{"Bélisé"}
         CA{"Kanada"}
         CC{"Kapuloan Cocos (Keeling)"}
         CD{"Kongo - Kinshasa"}
-        CF{"Republik Afrika Tengah"}
-        CG{"Kongo - Brazzaville"}
-        CH{"Swiss"}
-        CI{"Pante Gadhing"}
+        CF{"Républik Afrika Tengah"}
+        CG{"Kongo - Brassaville"}
+        CH{"Switserlan"}
+        CI{"Pasisir Gadhing"}
         CK{"Kapuloan Cook"}
-        CL{"Chili"}
+        CL{"Cilé"}
         CM{"Kamerun"}
         CN{"Tyongkok"}
         CO{"Kolombia"}
@@ -88,50 +88,50 @@ jv{
         CQ{"Sark"}
         CR{"Kosta Rika"}
         CU{"Kuba"}
-        CV{"Tanjung Verde"}
-        CW{"Curaçao"}
+        CV{"Pongol Verdé"}
+        CW{"Kurasao"}
         CX{"Pulo Natal"}
         CY{"Siprus"}
-        CZ{"Ceko"}
-        DE{"Jerman"}
+        CZ{"Céko"}
+        DE{"Jérman"}
         DG{"Diego Garcia"}
-        DJ{"Djibouti"}
-        DK{"Denmark"}
+        DJ{"Jibuti"}
+        DK{"Dhènemarken"}
         DM{"Dominika"}
-        DO{"Republik Dominika"}
-        DZ{"Aljazair"}
-        EA{"Ceuta & Melilla"}
-        EC{"Ekuador"}
-        EE{"Estonia"}
+        DO{"Républik Dominika"}
+        DZ{"Aljasair"}
+        EA{"Séuta lan Melila"}
+        EC{"Ékuadhor"}
+        EE{"Éstonia"}
         EG{"Mesir"}
         EH{"Sahara Kulon"}
-        ER{"Eritrea"}
-        ES{"Spanyol"}
-        ET{"Ethiopia"}
-        EU{"Uni Eropah"}
-        EZ{"Zona Euro"}
-        FI{"Finlandia"}
+        ER{"Éritréa"}
+        ES{"Sepanyol"}
+        ET{"Étiopia"}
+        EU{"Uni Éropah"}
+        EZ{"Zona Éuro"}
+        FI{"Finlan"}
         FJ{"Fiji"}
         FK{"Kapuloan Falkland (Islas Malvinas)"}
-        FM{"Mikronesia"}
+        FM{"Féderasi Mikronésia"}
         FO{"Kapuloan Faro"}
         FR{"Prancis"}
         GA{"Gabon"}
-        GB{"Britania Raya"}
-        GD{"Grenada"}
-        GE{"Georgia"}
+        GB{"Karajan Manunggal"}
+        GD{"Grénada"}
+        GE{"Géorgia"}
         GF{"Guyana Prancis"}
-        GG{"Guernsey"}
+        GG{"Guernsei"}
         GH{"Ghana"}
         GI{"Gibraltar"}
         GL{"Greenland"}
         GM{"Gambia"}
         GN{"Guinea"}
-        GP{"Guadeloupe"}
-        GQ{"Guinea Khatulistiwa"}
-        GR{"Yunani"}
+        GP{"Guadélup"}
+        GQ{"Guinéa Katulistiwa"}
+        GR{"Grikenlan"}
         GS{"Georgia Kidul lan Kapuloan Sandwich Kidul"}
-        GT{"Guatemala"}
+        GT{"Guatémala"}
         GU{"Guam"}
         GW{"Guinea-Bissau"}
         GY{"Guyana"}
@@ -140,76 +140,76 @@ jv{
         HN{"Honduras"}
         HR{"Kroasia"}
         HT{"Haiti"}
-        HU{"Hungaria"}
-        IC{"Kapuloan Kanaria"}
-        ID{"Indonesia"}
-        IE{"Republik Irlandia"}
-        IL{"Israel"}
-        IM{"Isle of Man"}
-        IN{"India"}
+        HU{"Honggari"}
+        IC{"Kapuloan Kanari"}
+        ID{"Indonésia"}
+        IE{"Républik Irlan"}
+        IL{"Israèl"}
+        IM{"Pulo Man"}
+        IN{"Indhia"}
         IO{"Wilayah Inggris ing Segara Hindia"}
         IQ{"Irak"}
         IR{"Iran"}
-        IS{"Islandia"}
-        IT{"Italia"}
+        IS{"Èslan"}
+        IT{"Itali"}
         JE{"Jersey"}
         JM{"Jamaika"}
         JO{"Yordania"}
         JP{"Jepang"}
-        KE{"Kenya"}
+        KE{"Kénya"}
         KG{"Kirgistan"}
         KH{"Kamboja"}
         KI{"Kiribati"}
         KM{"Komoro"}
-        KN{"St. Kitts & Nevis"}
+        KN{"Saint Kits lan Nèvis"}
         KP{"Korea Lor"}
-        KR{"Korea Kidul"}
+        KR{"Koréa Kidul"}
         KW{"Kuwait"}
-        KY{"Kapuloan Cayman"}
-        KZ{"Kazakhstan"}
+        KY{"Kapuloan Kéman"}
+        KZ{"Kasakstan"}
         LA{"Laos"}
-        LB{"Lebanon"}
+        LB{"Libanon"}
         LC{"Santa Lusia"}
-        LI{"Liechtenstein"}
+        LI{"Liktenstén"}
         LK{"Sri Lanka"}
-        LR{"Liberia"}
-        LS{"Lesotho"}
-        LT{"Lithuania"}
+        LR{"Libèria"}
+        LS{"Lésotho"}
+        LT{"Litowen"}
         LU{"Luksemburg"}
         LV{"Latvia"}
         LY{"Libya"}
         MA{"Maroko"}
         MC{"Monako"}
         MD{"Moldova"}
-        ME{"Montenegro"}
+        ME{"Montenégro"}
         MF{"Santa Martin"}
         MG{"Madagaskar"}
         MH{"Kapuloan Marshall"}
-        MK{"Makedonia Lor"}
+        MK{"Républik Makédonia Lor"}
         ML{"Mali"}
         MM{"Myanmar (Burma)"}
         MN{"Mongolia"}
-        MO{"Makau"}
+        MO{"Macau"}
         MP{"Kapuloan Mariana Lor"}
         MQ{"Martinik"}
         MR{"Mauritania"}
-        MS{"Montserrat"}
+        MS{"Monsérat"}
         MT{"Malta"}
         MU{"Mauritius"}
-        MV{"Maladewa"}
+        MV{"Maladéwa"}
         MW{"Malawi"}
-        MX{"Meksiko"}
+        MX{"Mèksiko"}
         MY{"Malaysia"}
-        MZ{"Mozambik"}
+        MZ{"Mosambik"}
         NA{"Namibia"}
-        NC{"Kaledonia Anyar"}
-        NE{"Niger"}
+        NC{"Kalédonia Anyar"}
+        NE{"Nigér"}
         NF{"Pulo Norfolk"}
-        NG{"Nigeria"}
+        NG{"Nigéria"}
         NI{"Nikaragua"}
         NL{"Walanda"}
-        NO{"Norwegia"}
-        NP{"Nepal"}
+        NO{"Nurwègen"}
+        NP{"Népal"}
         NR{"Nauru"}
         NU{"Niue"}
         NZ{"Selandia Anyar"}
@@ -218,100 +218,99 @@ jv{
         PE{"Peru"}
         PF{"Polinesia Prancis"}
         PG{"Papua Nugini"}
-        PH{"Filipina"}
+        PH{"Pilipina"}
         PK{"Pakistan"}
-        PL{"Polandia"}
-        PM{"Saint Pierre lan Miquelon"}
+        PL{"Polen"}
+        PM{"Saint Pièr lan Mikuélon"}
         PN{"Kapuloan Pitcairn"}
-        PR{"Puerto Riko"}
-        PS{"Palestina"}
+        PR{"Puèrto Riko"}
+        PS{"Palèstina"}
         PT{"Portugal"}
         PW{"Palau"}
         PY{"Paraguay"}
-        QA{"Qatar"}
+        QA{"Katar"}
         QO{"Oseania Paling Njaba"}
         RE{"Réunion"}
-        RO{"Rumania"}
-        RS{"Serbia"}
+        RO{"Ruméni"}
+        RS{"Sèrbi"}
         RU{"Rusia"}
         RW{"Rwanda"}
         SA{"Arab Saudi"}
-        SB{"Kapuloan Solomon"}
-        SC{"Seychelles"}
+        SB{"Kapuloan Suleman"}
+        SC{"Sésèl"}
         SD{"Sudan"}
-        SE{"Swedia"}
+        SE{"Swèdhen"}
         SG{"Singapura"}
-        SH{"Saint Helena, Ascension, lan Tristan da Cunha"}
-        SI{"Slovenia"}
+        SH{"Saint Héléna"}
+        SI{"Slovénia"}
         SJ{"Svalbard lan Jan Mayen"}
-        SK{"Slowakia"}
-        SL{"Siera Leone"}
+        SK{"Slowak"}
+        SL{"Siéra Léoné"}
         SM{"San Marino"}
-        SN{"Senegal"}
+        SN{"Sénégal"}
         SO{"Somalia"}
         SR{"Suriname"}
         SS{"Sudan Kidul"}
         ST{"Sao Tomé lan Principé"}
-        SV{"El Salvador"}
-        SX{"Sint Maarten"}
+        SV{"Èl Salvador"}
+        SX{"Sint Martén"}
         SY{"Suriah"}
-        SZ{"Eswatini"}
+        SZ{"Swasiland"}
         TA{"Tristan da Cunha"}
-        TC{"Kapuloan Turks lan Caicos"}
+        TC{"Turks lan Kapuloan Kaikos"}
         TD{"Chad"}
         TF{"Wilayah Prancis nang Kutub Kidul"}
         TG{"Togo"}
-        TH{"Thailand"}
+        TH{"Tanah Thai"}
         TJ{"Tajikistan"}
         TK{"Tokelau"}
         TL{"Timor Leste"}
-        TM{"Turkmenistan"}
+        TM{"Turkménistan"}
         TN{"Tunisia"}
         TO{"Tonga"}
         TR{"Turki"}
         TT{"Trinidad lan Tobago"}
         TV{"Tuvalu"}
         TW{"Taiwan"}
-        TZ{"Tanzania"}
-        UA{"Ukraina"}
+        TZ{"Tansania"}
+        UA{"Ukrania"}
         UG{"Uganda"}
         UM{"Kapuloan AS Paling Njaba"}
-        UN{"Sarekat Bangsa-Bangsa"}
-        US{"Amerika Serikat"}
+        UN{"Pasarékatan Bangsa-Bangsa"}
+        US{"Amérika Sarékat"}
         UY{"Uruguay"}
-        UZ{"Uzbekistan"}
+        UZ{"Usbèkistan"}
         VA{"Kutha Vatikan"}
-        VC{"Saint Vincent & Grenadines"}
-        VE{"Venezuela"}
-        VG{"Kapuloan Virgin Britania Raya"}
-        VI{"Kapuloan Virgin Amerika Serikat"}
-        VN{"Vietnam"}
+        VC{"Saint Vinsen lan Grénadin"}
+        VE{"Vénésuéla"}
+        VG{"Kapuloan Virgin Britania"}
+        VI{"Kapuloan Virgin Amérika"}
+        VN{"Viètnam"}
         VU{"Vanuatu"}
         WF{"Wallis lan Futuna"}
         WS{"Samoa"}
         XA{"Logat Semu"}
-        XB{"Bidi Semu"}
+        XB{"Rong Arah Semu"}
         XK{"Kosovo"}
         YE{"Yaman"}
         YT{"Mayotte"}
         ZA{"Afrika Kidul"}
-        ZM{"Zambia"}
-        ZW{"Zimbabwe"}
+        ZM{"Sambia"}
+        ZW{"Simbabwe"}
         ZZ{"Daerah Ora Dikenali"}
     }
     Countries%chagos{
         IO{"Kapuloan Chagos"}
     }
     Countries%short{
-        GB{"Inggris Raya"}
+        GB{"KM"}
         US{"AS"}
     }
     Countries%variant{
-        CD{"Republik Demokratik Kongo"}
-        CG{"Republik Kongo"}
-        CZ{"Republik Ceko"}
-        NZ{"Aotearoa Selandia Anyar"}
-        SZ{"Swaziland"}
-        TL{"Timor Timur"}
+        CD{"Républik Dhémokratik Kongo"}
+        CG{"Républik Kongo"}
+        CZ{"Républik Céko"}
+        SZ{"(Swasiland)"}
+        TL{"Timor Wétan"}
     }
 }

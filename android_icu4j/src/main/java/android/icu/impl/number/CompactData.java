@@ -3,6 +3,10 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.impl.number;
 
+import java.util.Arrays;
+import java.util.Map;
+import java.util.Set;
+
 import android.icu.impl.ICUData;
 import android.icu.impl.ICUResourceBundle;
 import android.icu.impl.StandardPlural;
@@ -12,18 +16,16 @@ import android.icu.text.PluralRules;
 import android.icu.util.ICUException;
 import android.icu.util.ULocale;
 import android.icu.util.UResourceBundle;
-import java.util.Arrays;
-import java.util.Map;
-import java.util.Set;
 
-/** Datatype for compact notation data. Includes logic for data loading. */
+/**
+ * Datatype for compact notation data. Includes logic for data loading.
+ */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class CompactData implements MultiplierProducer {
 
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public enum CompactType {
-        DECIMAL,
-        CURRENCY
+        DECIMAL, CURRENCY
     }
 
     // A dummy object used when a "0" compact decimal entry is encountered. This is necessary
@@ -45,12 +47,14 @@ public class CompactData implements MultiplierProducer {
     }
 
     public void populate(
-            ULocale locale, String nsName, CompactStyle compactStyle, CompactType compactType) {
+            ULocale locale,
+            String nsName,
+            CompactStyle compactStyle,
+            CompactType compactType) {
         assert isEmpty;
         CompactDataSink sink = new CompactDataSink(this);
-        ICUResourceBundle rb =
-                (ICUResourceBundle)
-                        UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, locale);
+        ICUResourceBundle rb = (ICUResourceBundle) UResourceBundle
+                .getBundleInstance(ICUData.ICU_BASE_NAME, locale);
 
         boolean nsIsLatn = nsName.equals("latn");
         boolean compactIsShort = compactStyle == CompactStyle.SHORT;
@@ -80,7 +84,10 @@ public class CompactData implements MultiplierProducer {
 
     /** Produces a string like "NumberElements/latn/patternsShort/decimalFormat". */
     private static void getResourceBundleKey(
-            String nsName, CompactStyle compactStyle, CompactType compactType, StringBuilder sb) {
+            String nsName,
+            CompactStyle compactStyle,
+            CompactType compactType,
+            StringBuilder sb) {
         sb.setLength(0);
         sb.append("NumberElements/");
         sb.append(nsName);
@@ -91,8 +98,8 @@ public class CompactData implements MultiplierProducer {
     /** Java-only method used by CLDR tooling. */
     public void populate(Map<String, Map<String, String>> powersToPluralsToPatterns) {
         assert isEmpty;
-        for (Map.Entry<String, Map<String, String>> magnitudeEntry :
-                powersToPluralsToPatterns.entrySet()) {
+        for (Map.Entry<String, Map<String, String>> magnitudeEntry : powersToPluralsToPatterns
+                .entrySet()) {
             byte magnitude = (byte) (magnitudeEntry.getKey().length() - 1);
             for (Map.Entry<String, String> pluralEntry : magnitudeEntry.getValue().entrySet()) {
                 String pluralString = pluralEntry.getKey().toString();
@@ -123,7 +130,6 @@ public class CompactData implements MultiplierProducer {
         return multipliers[magnitude];
     }
 
-    @SuppressWarnings("ReferenceEquality")
     public String getPattern(int magnitude, PluralRules rules, DecimalQuantity dq) {
         if (magnitude < 0) {
             return null;

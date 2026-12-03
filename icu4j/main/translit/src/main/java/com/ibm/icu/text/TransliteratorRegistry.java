@@ -1,25 +1,17 @@
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
 /*
- **********************************************************************
- *   Copyright (c) 2001-2016, International Business Machines
- *   Corporation and others.  All Rights Reserved.
- **********************************************************************
- *   Date        Name        Description
- *   08/19/2001  aliu        Creation.
- **********************************************************************
- */
+**********************************************************************
+*   Copyright (c) 2001-2016, International Business Machines
+*   Corporation and others.  All Rights Reserved.
+**********************************************************************
+*   Date        Name        Description
+*   08/19/2001  aliu        Creation.
+**********************************************************************
+*/
 
 package com.ibm.icu.text;
 
-import com.ibm.icu.impl.ICUData;
-import com.ibm.icu.impl.ICUResourceBundle;
-import com.ibm.icu.impl.LocaleUtility;
-import com.ibm.icu.impl.Utility;
-import com.ibm.icu.lang.UScript;
-import com.ibm.icu.text.RuleBasedTransliterator.Data;
-import com.ibm.icu.util.CaseInsensitiveString;
-import com.ibm.icu.util.UResourceBundle;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,33 +28,47 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
+import com.ibm.icu.impl.ICUData;
+import com.ibm.icu.impl.ICUResourceBundle;
+import com.ibm.icu.impl.LocaleUtility;
+import com.ibm.icu.impl.Utility;
+import com.ibm.icu.lang.UScript;
+import com.ibm.icu.text.RuleBasedTransliterator.Data;
+import com.ibm.icu.util.CaseInsensitiveString;
+import com.ibm.icu.util.UResourceBundle;
+
 class TransliteratorRegistry {
 
     // char constants
-    private static final char LOCALE_SEP = '_';
+    private static final char LOCALE_SEP  = '_';
 
     // String constants
     private static final String NO_VARIANT = ""; // empty string
     private static final String ANY = "Any";
 
     /**
-     * Dynamic registry mapping full IDs to Entry objects. This contains both public and internal
-     * entities. The visibility is controlled by whether an entry is listed in availableIDs and
+     * Dynamic registry mapping full IDs to Entry objects.  This
+     * contains both public and internal entities.  The visibility is
+     * controlled by whether an entry is listed in availableIDs and
      * specDAG or not.
      *
-     * <p>Keys are CaseInsensitiveString objects. Values are objects of class Class (subclass of
-     * Transliterator), RuleBasedTransliterator.Data, Transliterator.Factory, or one of the entry
-     * classes defined here (AliasEntry or ResourceEntry).
+     * Keys are CaseInsensitiveString objects.
+     * Values are objects of class Class (subclass of Transliterator),
+     * RuleBasedTransliterator.Data, Transliterator.Factory, or one
+     * of the entry classes defined here (AliasEntry or ResourceEntry).
      */
     private final Map<CaseInsensitiveString, Object[]> registry;
 
     /**
-     * DAG of visible IDs by spec. Hashtable: source => (Hashtable: target => (Vector: variant)) The
-     * Vector of variants is never empty. For a source-target with no variant, the special variant
-     * NO_VARIANT (the empty string) is stored in slot zero of the UVector.
+     * DAG of visible IDs by spec.  Hashtable: source => (Hashtable:
+     * target => (Vector: variant)) The Vector of variants is never
+     * empty.  For a source-target with no variant, the special
+     * variant NO_VARIANT (the empty string) is stored in slot zero of
+     * the UVector.
      *
-     * <p>Keys are CaseInsensitiveString objects. Values are Hashtable of (CaseInsensitiveString ->
-     * Vector of CaseInsensitiveString)
+     * Keys are CaseInsensitiveString objects.
+     * Values are Hashtable of (CaseInsensitiveString -> Vector of
+     * CaseInsensitiveString)
      */
     private final Map<
                     CaseInsensitiveString, Map<CaseInsensitiveString, List<CaseInsensitiveString>>>
@@ -70,35 +76,38 @@ class TransliteratorRegistry {
 
     /** Vector of public full IDs (CaseInsensitiveString objects). */
     private final Set<CaseInsensitiveString> availableIDs;
-
     /**
      * CaseInsensitiveString refers to the key here, and thus according to the API doc of
-     * WeakHashMap, the value needs to be a WeakReference. We currently can't use
-     * `CaseInsensitiveString` as the key because IDEnumeration returns unfolded string, and we need
-     * to preserve the unfolded value of CaseInsensitiveString.
+     * WeakHashMap, the value needs to be a WeakReference.
+     * We currently can't use `CaseInsensitiveString` as the key because IDEnumeration
+     * returns unfolded string, and we need to preserve the unfolded value of CaseInsensitiveString.
      */
     private final Map<String, WeakReference<CaseInsensitiveString>> stvStringPool;
 
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
     // class Spec
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
 
     /**
-     * A Spec is a string specifying either a source or a target. In more general terms, it may also
-     * specify a variant, but we only use the Spec class for sources and targets.
+     * A Spec is a string specifying either a source or a target.  In more
+     * general terms, it may also specify a variant, but we only use the
+     * Spec class for sources and targets.
      *
-     * <p>A Spec may be a locale or a script. If it is a locale, it has a fallback chain that goes
-     * xx_YY_ZZZ -> xx_YY -> xx -> ssss, where ssss is the script mapping of xx_YY_ZZZ. The Spec API
-     * methods hasFallback(), next(), and reset() iterate over this fallback sequence.
+     * A Spec may be a locale or a script.  If it is a locale, it has a
+     * fallback chain that goes xx_YY_ZZZ -> xx_YY -> xx -> ssss, where
+     * ssss is the script mapping of xx_YY_ZZZ.  The Spec API methods
+     * hasFallback(), next(), and reset() iterate over this fallback
+     * sequence.
      *
-     * <p>The Spec class canonicalizes itself, so the locale is put into canonical form, or the
-     * script is transformed from an abbreviation to a full name.
+     * The Spec class canonicalizes itself, so the locale is put into
+     * canonical form, or the script is transformed from an abbreviation
+     * to a full name.
      */
     static class Spec {
 
-        private String top; // top spec
-        private String spec; // current spec
-        private String nextSpec; // next spec
+        private String top;        // top spec
+        private String spec;       // current spec
+        private String nextSpec;   // next spec
         private String scriptName; // script name equivalent of top, if != top
         private boolean isSpecLocale; // true if spec is a locale
         private boolean isNextLocale; // true if nextSpec is a locale
@@ -108,7 +117,7 @@ class TransliteratorRegistry {
             top = theSpec;
             spec = null;
             scriptName = null;
-            try {
+            try{
                 // Canonicalize script name.  If top is a script name then
                 // script != UScript.INVALID_CODE.
                 int script = UScript.getCodeFromName(top);
@@ -128,20 +137,18 @@ class TransliteratorRegistry {
                 // If 'top' is not a script name, try a locale lookup
                 if (script == UScript.INVALID_CODE) {
                     Locale toploc = LocaleUtility.getLocaleFromName(top);
-                    res =
-                            (ICUResourceBundle)
-                                    UResourceBundle.getBundleInstance(
-                                            ICUData.ICU_TRANSLIT_BASE_NAME, toploc);
+                    res  = (ICUResourceBundle)UResourceBundle.getBundleInstance(ICUData.ICU_TRANSLIT_BASE_NAME,toploc);
                     // Make sure we got the bundle we wanted; otherwise, don't use it
-                    if (res != null
-                            && LocaleUtility.isFallbackOf(res.getULocale().toString(), top)) {
+                    if (res!=null && LocaleUtility.isFallbackOf(res.getULocale().toString(), top)) {
                         isSpecLocale = true;
                     }
                 }
-            } catch (MissingResourceException e) {
+            }catch(MissingResourceException e){
+                ///CLOVER:OFF
                 // The constructor is called from multiple private methods
                 //  that protects an invalid scriptName
                 scriptName = null;
+                ///CLOVER:ON
             }
             // assert(spec != top);
             reset();
@@ -202,12 +209,15 @@ class TransliteratorRegistry {
         }
 
         /**
-         * Return the ResourceBundle for this spec, at the current level of iteration. The level of
-         * iteration goes from aa_BB_CCC to aa_BB to aa. If the bundle does not correspond to the
-         * current level of iteration, return null. If isLocale() is false, always return null.
+         * Return the ResourceBundle for this spec, at the current
+         * level of iteration.  The level of iteration goes from
+         * aa_BB_CCC to aa_BB to aa.  If the bundle does not
+         * correspond to the current level of iteration, return null.
+         * If isLocale() is false, always return null.
          */
         public ResourceBundle getBundle() {
-            if (res != null && res.getULocale().toString().equals(spec)) {
+            if (res != null &&
+                res.getULocale().toString().equals(spec)) {
                 return res;
             }
             return null;
@@ -218,15 +228,14 @@ class TransliteratorRegistry {
         }
     }
 
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
     // Entry classes
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
 
     static class ResourceEntry {
         private final Supplier<String> resourceSupplier;
         public final int direction;
         private String resource;
-
         public ResourceEntry(String n, int d) {
             resource = n;
             direction = d;
@@ -258,7 +267,6 @@ class TransliteratorRegistry {
     static class LocaleEntry {
         public String rule;
         public int direction;
-
         public LocaleEntry(String r, int d) {
             rule = r;
             direction = d;
@@ -267,7 +275,6 @@ class TransliteratorRegistry {
 
     static class AliasEntry {
         public String alias;
-
         public AliasEntry(String a) {
             alias = a;
         }
@@ -279,11 +286,9 @@ class TransliteratorRegistry {
         private List<Data> dataVector;
         private UnicodeSet compoundFilter;
 
-        public CompoundRBTEntry(
-                String theID,
-                List<String> theIDBlockVector,
-                List<Data> theDataVector,
-                UnicodeSet theCompoundFilter) {
+        public CompoundRBTEntry(String theID, List<String> theIDBlockVector,
+                                List<Data> theDataVector,
+                                UnicodeSet theCompoundFilter) {
             ID = theID;
             idBlockVector = theIDBlockVector;
             dataVector = theDataVector;
@@ -303,8 +308,7 @@ class TransliteratorRegistry {
                 }
                 if (i < dataVector.size()) {
                     Data data = dataVector.get(i);
-                    transliterators.add(
-                            new RuleBasedTransliterator("%Pass" + passNumber++, data, null));
+                    transliterators.add(new RuleBasedTransliterator("%Pass" + passNumber++, data, null));
                 }
             }
 
@@ -317,9 +321,9 @@ class TransliteratorRegistry {
         }
     }
 
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
     // class TransliteratorRegistry: Basic public API
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
 
     public TransliteratorRegistry() {
         registry = new ConcurrentHashMap<>();
@@ -329,68 +333,89 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Given a simple ID (forward direction, no inline filter, not compound) attempt to instantiate
-     * it from the registry. Return 0 on failure.
+     * Given a simple ID (forward direction, no inline filter, not
+     * compound) attempt to instantiate it from the registry.  Return
+     * 0 on failure.
      *
-     * <p>Return a non-empty aliasReturn value if the ID points to an alias. We cannot instantiate
-     * it ourselves because the alias may contain filters or compounds, which we do not understand.
-     * Caller should make aliasReturn empty before calling.
+     * Return a non-empty aliasReturn value if the ID points to an alias.
+     * We cannot instantiate it ourselves because the alias may contain
+     * filters or compounds, which we do not understand.  Caller should
+     * make aliasReturn empty before calling.
      */
-    public Transliterator get(String ID, StringBuilder aliasReturn) {
+    public Transliterator get(String ID,
+                              StringBuilder aliasReturn) {
         Object[] entry = find(ID);
-        return (entry == null) ? null : instantiateEntry(ID, entry, aliasReturn);
+        return (entry == null) ? null
+            : instantiateEntry(ID, entry, aliasReturn);
     }
 
     /**
-     * Register a class. This adds an entry to the dynamic store, or replaces an existing entry. Any
-     * entry in the underlying static locale resource store is masked.
+     * Register a class.  This adds an entry to the
+     * dynamic store, or replaces an existing entry.  Any entry in the
+     * underlying static locale resource store is masked.
      */
-    public void put(
-            String ID, Class<? extends Transliterator> transliteratorSubclass, boolean visible) {
+    public void put(String ID,
+                    Class<? extends Transliterator> transliteratorSubclass,
+                    boolean visible) {
         registerEntry(ID, transliteratorSubclass, visible);
     }
 
     /**
-     * Register an ID and a factory function pointer. This adds an entry to the dynamic store, or
-     * replaces an existing entry. Any entry in the underlying static locale resource store is
-     * masked.
+     * Register an ID and a factory function pointer.  This adds an
+     * entry to the dynamic store, or replaces an existing entry.  Any
+     * entry in the underlying static locale resource store is masked.
      */
-    public void put(String ID, Transliterator.Factory factory, boolean visible) {
+    public void put(String ID,
+                    Transliterator.Factory factory,
+                    boolean visible) {
         registerEntry(ID, factory, visible);
     }
 
     /**
-     * Register an ID and a resource name. This adds an entry to the dynamic store, or replaces an
-     * existing entry. Any entry in the underlying static locale resource store is masked.
+     * Register an ID and a resource name.  This adds an entry to the
+     * dynamic store, or replaces an existing entry.  Any entry in the
+     * underlying static locale resource store is masked.
      */
-    public void put(String ID, String resourceName, int dir, boolean visible) {
+    public void put(String ID,
+                    String resourceName,
+                    int dir,
+                    boolean visible) {
         registerEntry(ID, new ResourceEntry(resourceName, dir), visible);
     }
 
-    void put(String ID, Supplier<String> resourceSupplier, int dir, boolean visible) {
+    void put(String ID,
+            Supplier<String> resourceSupplier,
+            int dir,
+            boolean visible) {
         registerEntry(ID, new ResourceEntry(resourceSupplier, dir), visible);
     }
 
     /**
-     * Register an ID and an alias ID. This adds an entry to the dynamic store, or replaces an
-     * existing entry. Any entry in the underlying static locale resource store is masked.
+     * Register an ID and an alias ID.  This adds an entry to the
+     * dynamic store, or replaces an existing entry.  Any entry in the
+     * underlying static locale resource store is masked.
      */
-    public void put(String ID, String alias, boolean visible) {
+    public void put(String ID,
+                    String alias,
+                    boolean visible) {
         registerEntry(ID, new AliasEntry(alias), visible);
     }
 
     /**
-     * Register an ID and a Transliterator object. This adds an entry to the dynamic store, or
-     * replaces an existing entry. Any entry in the underlying static locale resource store is
-     * masked.
+     * Register an ID and a Transliterator object.  This adds an entry
+     * to the dynamic store, or replaces an existing entry.  Any entry
+     * in the underlying static locale resource store is masked.
      */
-    public void put(String ID, Transliterator trans, boolean visible) {
+    public void put(String ID,
+                    Transliterator trans,
+                    boolean visible) {
         registerEntry(ID, trans, visible);
     }
 
     /**
-     * Unregister an ID. This removes an entry from the dynamic store if there is one. The static
-     * locale resource store is unaffected.
+     * Unregister an ID.  This removes an entry from the dynamic store
+     * if there is one.  The static locale resource store is
+     * unaffected.
      */
     public void remove(String ID) {
         String[] stv = TransliteratorIDParser.IDtoSTV(ID);
@@ -401,16 +426,15 @@ class TransliteratorRegistry {
         availableIDs.remove(new CaseInsensitiveString(id));
     }
 
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
     // class TransliteratorRegistry: Public ID and spec management
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
 
     /**
-     * An internal class that adapts an enumeration over CaseInsensitiveStrings to an enumeration
-     * over Strings.
+     * An internal class that adapts an enumeration over
+     * CaseInsensitiveStrings to an enumeration over Strings.
      */
-    @SuppressWarnings(
-            "JdkObsolete") // Because it is used to implement public methods returning `Enumeration`
+    @SuppressWarnings("JdkObsolete") // Because it is used to implement public methods returning `Enumeration`
     private static class IDEnumeration implements Enumeration<String> {
         Enumeration<CaseInsensitiveString> en;
 
@@ -430,7 +454,8 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Returns an enumeration over the programmatic names of visible registered transliterators.
+     * Returns an enumeration over the programmatic names of visible
+     * registered transliterators.
      *
      * @return An <code>Enumeration</code> over <code>String</code> objects
      */
@@ -450,7 +475,8 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Returns an enumeration over visible target names for the given source.
+     * Returns an enumeration over visible target names for the given
+     * source.
      *
      * @return An <code>Enumeration</code> over <code>String</code> objects
      */
@@ -464,7 +490,8 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Returns an enumeration over visible variant names for the given source and target.
+     * Returns an enumeration over visible variant names for the given
+     * source and target.
      *
      * @return An <code>Enumeration</code> over <code>String</code> objects
      */
@@ -482,13 +509,18 @@ class TransliteratorRegistry {
         return new IDEnumeration(Collections.enumeration(variants));
     }
 
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
     // class TransliteratorRegistry: internal
-    // ----------------------------------------------------------------------
+    //----------------------------------------------------------------------
 
-    /** Convenience method. Calls 6-arg registerEntry(). */
-    private void registerEntry(
-            String source, String target, String variant, Object entry, boolean visible) {
+    /**
+     * Convenience method.  Calls 6-arg registerEntry().
+     */
+    private void registerEntry(String source,
+                               String target,
+                               String variant,
+                               Object entry,
+                               boolean visible) {
         String s = source;
         if (s.length() == 0) {
             s = ANY;
@@ -497,8 +529,12 @@ class TransliteratorRegistry {
         registerEntry(ID, s, target, variant, entry, visible);
     }
 
-    /** Convenience method. Calls 6-arg registerEntry(). */
-    private void registerEntry(String ID, Object entry, boolean visible) {
+    /**
+     * Convenience method.  Calls 6-arg registerEntry().
+     */
+    private void registerEntry(String ID,
+                               Object entry,
+                               boolean visible) {
         String[] stv = TransliteratorIDParser.IDtoSTV(ID);
         // Only need to do this if ID.indexOf('-') < 0
         String id = TransliteratorIDParser.STVtoID(stv[0], stv[1], stv[2]);
@@ -509,23 +545,23 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Register an entry object (adopted) with the given ID, source, target, and variant strings.
+     * Register an entry object (adopted) with the given ID, source,
+     * target, and variant strings.
      */
-    private void registerEntry(
-            String ID,
-            String source,
-            String target,
-            String variant,
-            Object entry,
-            boolean visible) {
+    private void registerEntry(String ID,
+                               String source,
+                               String target,
+                               String variant,
+                               Object entry,
+                               boolean visible) {
         CaseInsensitiveString ciID = new CaseInsensitiveString(ID);
         Object[] arrayOfObj;
 
         // Store the entry within an array so it can be modified later
         if (entry instanceof Object[]) {
-            arrayOfObj = (Object[]) entry;
+            arrayOfObj = (Object[])entry;
         } else {
-            arrayOfObj = new Object[] {entry};
+            arrayOfObj = new Object[] { entry };
         }
 
         registry.put(ciID, arrayOfObj);
@@ -539,11 +575,14 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Register a source-target/variant in the specDAG. Variant may be empty, but source and target
-     * must not be. If variant is empty then the special variant NO_VARIANT is stored in slot zero
-     * of the UVector of variants.
+     * Register a source-target/variant in the specDAG.  Variant may be
+     * empty, but source and target must not be.  If variant is empty then
+     * the special variant NO_VARIANT is stored in slot zero of the
+     * UVector of variants.
      */
-    private void registerSTV(String source, String target, String variant) {
+    private void registerSTV(String source,
+                             String target,
+                             String variant) {
         // assert(source.length() > 0);
         // assert(target.length() > 0);
         CaseInsensitiveString cisrc = toInternedSTVString(source);
@@ -565,8 +604,12 @@ class TransliteratorRegistry {
         }
     }
 
-    /** Remove a source-target/variant from the specDAG. */
-    private void removeSTV(String source, String target, String variant) {
+    /**
+     * Remove a source-target/variant from the specDAG.
+     */
+    private void removeSTV(String source,
+                           String target,
+                           String variant) {
         // assert(source.length() > 0);
         // assert(target.length() > 0);
         CaseInsensitiveString cisrc = new CaseInsensitiveString(source);
@@ -592,29 +635,41 @@ class TransliteratorRegistry {
     private static final boolean DEBUG = false;
 
     /**
-     * Attempt to find a source-target/variant in the dynamic registry store. Return 0 on failure.
+     * Attempt to find a source-target/variant in the dynamic registry
+     * store.  Return 0 on failure.
      */
-    private Object[] findInDynamicStore(Spec src, Spec trg, String variant) {
+    private Object[] findInDynamicStore(Spec src,
+                                      Spec trg,
+                                      String variant) {
         String ID = TransliteratorIDParser.STVtoID(src.get(), trg.get(), variant);
+        ///CLOVER:OFF
         if (DEBUG) {
-            System.out.println("TransliteratorRegistry.findInDynamicStore:" + ID);
+            System.out.println("TransliteratorRegistry.findInDynamicStore:" +
+                               ID);
         }
+        ///CLOVER:ON
         return registry.get(new CaseInsensitiveString(ID));
     }
 
     /**
-     * Attempt to find a source-target/variant in the static locale resource store. Do not perform
-     * fallback. Return 0 on failure.
+     * Attempt to find a source-target/variant in the static locale
+     * resource store.  Do not perform fallback.  Return 0 on failure.
      *
-     * <p>On success, create a new entry object, register it in the dynamic store, and return a
-     * pointer to it, but do not make it public -- just because someone requested something, we do
-     * not expand the available ID list (or spec DAG).
+     * On success, create a new entry object, register it in the dynamic
+     * store, and return a pointer to it, but do not make it public --
+     * just because someone requested something, we do not expand the
+     * available ID list (or spec DAG).
      */
-    private Object[] findInStaticStore(Spec src, Spec trg, String variant) {
+    private Object[] findInStaticStore(Spec src,
+                                     Spec trg,
+                                     String variant) {
+        ///CLOVER:OFF
         if (DEBUG) {
             String ID = TransliteratorIDParser.STVtoID(src.get(), trg.get(), variant);
-            System.out.println("TransliteratorRegistry.findInStaticStore:" + ID);
+            System.out.println("TransliteratorRegistry.findInStaticStore:" +
+                               ID);
         }
+        ///CLOVER:ON
         Object[] entry = null;
         if (src.isLocale()) {
             entry = findInBundle(src, trg, variant, Transliterator.FORWARD);
@@ -632,16 +687,19 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Attempt to find an entry in a single resource bundle. This is a one-sided lookup.
-     * findInStaticStore() performs up to two such lookups, one for the source, and one for the
-     * target.
+     * Attempt to find an entry in a single resource bundle.  This is
+     * a one-sided lookup.  findInStaticStore() performs up to two such
+     * lookups, one for the source, and one for the target.
      *
-     * <p>Do not perform fallback. Return 0 on failure.
+     * Do not perform fallback.  Return 0 on failure.
      *
-     * <p>On success, create a new Entry object, populate it, and return it. The caller owns the
-     * returned object.
+     * On success, create a new Entry object, populate it, and return it.
+     * The caller owns the returned object.
      */
-    private Object[] findInBundle(Spec specToOpen, Spec specToFind, String variant, int direction) {
+    private Object[] findInBundle(Spec specToOpen,
+                                  Spec specToFind,
+                                  String variant,
+                                  int direction) {
         // assert(specToOpen.isLocale());
         ResourceBundle res = specToOpen.getBundle();
 
@@ -651,17 +709,15 @@ class TransliteratorRegistry {
             return null;
         }
 
-        for (int pass = 0; pass < 2; ++pass) {
+        for (int pass=0; pass<2; ++pass) {
             StringBuilder tag = new StringBuilder();
             // First try either TransliteratorTo_xxx or
             // TransliterateFrom_xxx, then try the bidirectional
             // Transliterate_xxx.  This precedence order is arbitrary
             // but must be consistent and documented.
             if (pass == 0) {
-                tag.append(
-                        direction == Transliterator.FORWARD
-                                ? "TransliterateTo"
-                                : "TransliterateFrom");
+                tag.append(direction == Transliterator.FORWARD ?
+                           "TransliterateTo" : "TransliterateFrom");
             } else {
                 tag.append("Transliterate");
             }
@@ -677,7 +733,7 @@ class TransliteratorRegistry {
                 // assert(subres.length % 2 == 0);
                 int i = 0;
                 if (variant.length() != 0) {
-                    for (i = 0; i < subres.length; i += 2) {
+                    for (i=0; i<subres.length; i+= 2) {
                         if (subres[i].equalsIgnoreCase(variant)) {
                             break;
                         }
@@ -697,11 +753,13 @@ class TransliteratorRegistry {
                     // the direction is the value passed in to this
                     // function.
                     int dir = (pass == 0) ? Transliterator.FORWARD : direction;
-                    return new Object[] {new LocaleEntry(subres[i + 1], dir)};
+                    return new Object[] { new LocaleEntry(subres[i+1], dir) };
                 }
 
             } catch (MissingResourceException e) {
+                ///CLOVER:OFF
                 if (DEBUG) System.out.println("missing resource: " + e);
+                ///CLOVER:ON
             }
         }
 
@@ -710,29 +768,38 @@ class TransliteratorRegistry {
         return null;
     }
 
-    /** Convenience method. Calls 3-arg find(). */
+    /**
+     * Convenience method.  Calls 3-arg find().
+     */
     private Object[] find(String ID) {
         String[] stv = TransliteratorIDParser.IDtoSTV(ID);
         return find(stv[0], stv[1], stv[2]);
     }
 
     /**
-     * Top-level find method. Attempt to find a source-target/variant in either the dynamic or the
-     * static (locale resource) store. Perform fallback.
+     * Top-level find method.  Attempt to find a source-target/variant in
+     * either the dynamic or the static (locale resource) store.  Perform
+     * fallback.
      *
-     * <p>Lookup sequence for ss_SS_SSS-tt_TT_TTT/v:
+     * Lookup sequence for ss_SS_SSS-tt_TT_TTT/v:
      *
-     * <p>ss_SS_SSS-tt_TT_TTT/v -- in hashtable ss_SS_SSS-tt_TT_TTT/v -- in ss_SS_SSS (no fallback)
+     *   ss_SS_SSS-tt_TT_TTT/v -- in hashtable
+     *   ss_SS_SSS-tt_TT_TTT/v -- in ss_SS_SSS (no fallback)
      *
-     * <p>repeat with t = tt_TT_TTT, tt_TT, tt, and tscript
+     *     repeat with t = tt_TT_TTT, tt_TT, tt, and tscript
      *
-     * <p>ss_SS_SSS-t/* ss_SS-t/* ss-t/* sscript-t/*
+     *     ss_SS_SSS-t/*
+     *     ss_SS-t/*
+     *     ss-t/*
+     *     sscript-t/*
      *
-     * <p>Here * matches the first variant listed.
+     * Here * matches the first variant listed.
      *
-     * <p>Caller does NOT own returned object. Return 0 on failure.
+     * Caller does NOT own returned object.  Return 0 on failure.
      */
-    private Object[] find(String source, String target, String variant) {
+    private Object[] find(String source,
+                          String target,
+                          String variant) {
 
         Spec src = new Spec(source);
         Spec trg = new Spec(target);
@@ -753,9 +820,9 @@ class TransliteratorRegistry {
             }
         }
 
-        for (; ; ) {
+        for (;;) {
             src.reset();
-            for (; ; ) {
+            for (;;) {
                 // Seek match in hashtable
                 entry = findInDynamicStore(src, trg, NO_VARIANT);
                 if (entry != null) {
@@ -782,17 +849,21 @@ class TransliteratorRegistry {
     }
 
     /**
-     * Given an Entry object, instantiate it. Caller owns result. Return 0 on failure.
+     * Given an Entry object, instantiate it.  Caller owns result.  Return
+     * 0 on failure.
      *
-     * <p>Return a non-empty aliasReturn value if the ID points to an alias. We cannot instantiate
-     * it ourselves because the alias may contain filters or compounds, which we do not understand.
-     * Caller should make aliasReturn empty before calling.
+     * Return a non-empty aliasReturn value if the ID points to an alias.
+     * We cannot instantiate it ourselves because the alias may contain
+     * filters or compounds, which we do not understand.  Caller should
+     * make aliasReturn empty before calling.
      *
-     * <p>The entry object is assumed to reside in the dynamic store. It may be modified.
+     * The entry object is assumed to reside in the dynamic store.  It may be
+     * modified.
      */
     @SuppressWarnings("rawtypes")
-    private Transliterator instantiateEntry(
-            String ID, Object[] entryWrapper, StringBuilder aliasReturn) {
+    private Transliterator instantiateEntry(String ID,
+                                            Object[] entryWrapper,
+                                            StringBuilder aliasReturn) {
         // We actually modify the entry object in some cases.  If it
         // is a string, we may partially parse it and turn it into a
         // more processed precursor.  This makes the next
@@ -801,7 +872,7 @@ class TransliteratorRegistry {
         // For this reason, the entry object is an Object[] of length
         // 1.
 
-        for (; ; ) {
+        for (;;) {
             Object entry = entryWrapper[0];
 
             if (entry instanceof RuleBasedTransliterator.Data) {
@@ -811,8 +882,7 @@ class TransliteratorRegistry {
                 try {
                     return (Transliterator) ((Class) entry).newInstance();
                 } catch (InstantiationException e) {
-                } catch (IllegalAccessException e2) {
-                }
+                } catch (IllegalAccessException e2) {}
                 return null;
             } else if (entry instanceof AliasEntry) {
                 aliasReturn.append(((AliasEntry) entry).alias);
@@ -863,47 +933,52 @@ class TransliteratorRegistry {
                 // No idBlock, no data -- this is just an
                 // alias for Null
                 entryWrapper[0] = new AliasEntry(NullTransliterator._ID);
-            } else if (parser.idBlockVector.size() == 0 && parser.dataVector.size() == 1) {
+            }
+            else if (parser.idBlockVector.size() == 0 && parser.dataVector.size() == 1) {
                 // No idBlock, data != 0 -- this is an
                 // ordinary RBT_DATA
                 entryWrapper[0] = parser.dataVector.get(0);
-            } else if (parser.idBlockVector.size() == 1 && parser.dataVector.size() == 0) {
+            }
+            else if (parser.idBlockVector.size() == 1 && parser.dataVector.size() == 0) {
                 // idBlock, no data -- this is an alias.  The ID has
                 // been munged from reverse into forward mode, if
                 // necessary, so instantiate the ID in the forward
                 // direction.
                 if (parser.compoundFilter != null) {
-                    entryWrapper[0] =
-                            new AliasEntry(
-                                    parser.compoundFilter.toPattern(false)
-                                            + ";"
-                                            + parser.idBlockVector.get(0));
+                    entryWrapper[0] = new AliasEntry(parser.compoundFilter.toPattern(false) + ";"
+                            + parser.idBlockVector.get(0));
                 } else {
                     entryWrapper[0] = new AliasEntry(parser.idBlockVector.get(0));
                 }
-            } else {
-                entryWrapper[0] =
-                        new CompoundRBTEntry(
-                                ID, parser.idBlockVector, parser.dataVector, parser.compoundFilter);
+            }
+            else {
+                entryWrapper[0] = new CompoundRBTEntry(ID, parser.idBlockVector, parser.dataVector,
+                        parser.compoundFilter);
             }
         }
     }
 
+
     private CaseInsensitiveString toInternedSTVString(String key) {
         AtomicReference<CaseInsensitiveString> ref = new AtomicReference<>();
-        stvStringPool.compute(
-                key,
-                (k, holder) -> {
-                    CaseInsensitiveString newValue;
-                    if (holder == null || (newValue = holder.get()) == null) {
-                        newValue = new CaseInsensitiveString(k);
-                        holder = new WeakReference<>(newValue);
-                    }
-                    ref.set(newValue);
-                    return holder;
-                });
+        stvStringPool.compute(key, (k, v) -> {
+            WeakReference<CaseInsensitiveString> holder = v;
+            CaseInsensitiveString newValue;
+            if (holder == null) {
+                newValue = new CaseInsensitiveString(k);
+                holder = new WeakReference<>(newValue);
+            } else {
+                newValue = holder.get();
+                if (newValue == null) {
+                    newValue = new CaseInsensitiveString(k);
+                    holder = new WeakReference<>(newValue);
+                }
+            }
+            ref.set(newValue);
+            return holder;
+        });
         return ref.get();
     }
 }
 
-// eof
+//eof

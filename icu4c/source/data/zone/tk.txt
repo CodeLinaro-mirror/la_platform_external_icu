@@ -79,7 +79,7 @@ tk{
             ec{"Naýrobi"}
         }
         "Africa:Ndjamena"{
-            ec{"Njamena"}
+            ec{"Jamena"}
         }
         "Africa:Niamey"{
             ec{"Niameý"}
@@ -103,7 +103,7 @@ tk{
             ec{"Adak adasy"}
         }
         "America:Anchorage"{
-            ec{"Ankorij"}
+            ec{"Ankoridž"}
         }
         "America:Anguilla"{
             ec{"Angilýa"}
@@ -286,7 +286,7 @@ tk{
             ec{"Žužuý"}
         }
         "America:Juneau"{
-            ec{"Juno"}
+            ec{"Džuno"}
         }
         "America:Kentucky:Monticello"{
             ec{"Montisello, Kentuki"}
@@ -500,6 +500,9 @@ tk{
         }
         "Asia:Brunei"{
             ec{"Bruneý"}
+        }
+        "Asia:Calcutta"{
+            ec{"Kalkutta"}
         }
         "Asia:Chita"{
             ec{"Çita"}
@@ -735,6 +738,9 @@ tk{
         "Europe:Copenhagen"{
             ec{"Kopengagen"}
         }
+        "Europe:Dublin"{
+            ld{"Irlandiýa standart wagty"}
+        }
         "Europe:Guernsey"{
             ec{"Gernsi"}
         }
@@ -758,6 +764,9 @@ tk{
         }
         "Europe:Ljubljana"{
             ec{"Lýublýana"}
+        }
+        "Europe:London"{
+            ld{"Beýik Britaniýa tomusky wagty"}
         }
         "Europe:Luxembourg"{
             ec{"Lýuksemburg"}
@@ -983,7 +992,6 @@ tk{
         "meta:Anadyr"{
             ld{"Anadyr tomusky wagty"}
             lg{"Anadyr wagty"}
-            ls{"Anadyr standart wagty"}
         }
         "meta:Apia"{
             ld{"Apia tomusky wagty"}
@@ -1060,10 +1068,6 @@ tk{
             ld{"Braziliýa tomusky wagty"}
             lg{"Braziliýa wagty"}
             ls{"Braziliýa standart wagty"}
-        }
-        "meta:British"{
-            ld{"Beýik Britaniýa tomusky wagty"}
-            lg{"Beýik Britaniýa wagty"}
         }
         "meta:Brunei"{
             ls{"Bruneý-Darussalam wagty"}
@@ -1180,11 +1184,6 @@ tk{
         "meta:Gilbert_Islands"{
             ls{"Gilbert adalary wagty"}
         }
-        "meta:Greenland"{
-            ld{"Grenlandiýa tomusky wagty"}
-            lg{"Grenlandiýa wagty"}
-            ls{"Grenlandiýa standart wagty"}
-        }
         "meta:Greenland_Eastern"{
             ld{"Gündogar Grenlandiýa tomusky wagty"}
             lg{"Gündogar Grenlandiýa wagty"}
@@ -1202,7 +1201,7 @@ tk{
             ls{"Gaýana wagty"}
         }
         "meta:Hawaii"{
-            ls{"Gawaý standart wagty"}
+            ls{"Gawaý-Aleut standart wagty"}
         }
         "meta:Hawaii_Aleutian"{
             ld{"Gawaý-Aleut tomusky wagty"}
@@ -1242,10 +1241,6 @@ tk{
             lg{"Eýran wagty"}
             ls{"Eýran standart wagty"}
         }
-        "meta:Irish"{
-            ld{"Irlandiýa standart wagty"}
-            lg{"Irlandiýa wagty"}
-        }
         "meta:Irkutsk"{
             ld{"Irkutsk tomusky wagty"}
             lg{"Irkutsk wagty"}
@@ -1262,9 +1257,8 @@ tk{
             ls{"Ýaponiýa standart wagty"}
         }
         "meta:Kamchatka"{
-            ld{"Petropawlowsk-Kamçatskiý tomusky wagty"}
-            lg{"Petropawlowsk-Kamçatskiý wagty"}
-            ls{"Petropawlowsk-Kamçatskiý standart wagty"}
+            ld{"Kamçatka tomusky wagty"}
+            lg{"Petropavlowsk-Kamçatskiý wagty"}
         }
         "meta:Kazakhstan"{
             ls{"Gazagystan wagty"}
@@ -1443,9 +1437,10 @@ tk{
         "meta:Samara"{
             ld{"Samara tomusky wagty"}
             lg{"Samara wagty"}
-            ls{"Samara standart wagty"}
         }
         "meta:Samoa"{
+            ld{"Samoa tomusky wagty"}
+            lg{"Samoa wagty"}
             ls{"Samoa standart wagty"}
         }
         "meta:Seychelles"{
@@ -1488,11 +1483,6 @@ tk{
         "meta:Truk"{
             ls{"Çuuk wagty"}
         }
-        "meta:Turkey"{
-            ld{"Türkiýe tomusky wagty"}
-            lg{"Türkiýe wagty"}
-            ls{"Türkiýe standart wagty"}
-        }
         "meta:Turkmenistan"{
             ld{"Türkmenistan tomusky wagty"}
             lg{"Türkmenistan wagty"}
@@ -1505,9 +1495,6 @@ tk{
             ld{"Urugwaý tomusky wagty"}
             lg{"Urugwaý wagty"}
             ls{"Urugwaý standart wagty"}
-        }
-        "meta:Urumqi"{
-            ls{"Urumçi wagty"}
         }
         "meta:Uzbekistan"{
             ld{"Özbegistan tomusky wagty"}

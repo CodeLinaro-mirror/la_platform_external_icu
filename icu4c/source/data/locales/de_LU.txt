@@ -4,8 +4,9 @@
 de_LU{
     calendar{
         gregorian{
-            availableFormats{
-                h{"h a"}
+            AmPmMarkersNarrow{
+                "vorm.",
+                "nachm.",
             }
         }
     }

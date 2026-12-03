@@ -51,10 +51,13 @@ static const char
 // For convenience
 # define cp1047_to_8859(c) cp1047_8859_1[c]
 
+// Our app's name
+std::string prog;
+
 /**
  * Give the usual 1-line documentation and exit
  */
-void usage(const std::string& prog) {
+void usage() {
   fprintf(stderr, "%s: usage: %s infile.cpp outfile.cpp\n", prog.c_str(), prog.c_str());
 }
 
@@ -62,7 +65,7 @@ void usage(const std::string& prog) {
  * Delete the output file (if any)
  * We want to delete even if we didn't generate, because it might be stale.
  */
-int cleanup(const std::string& prog, const std::string &outfile) {
+int cleanup(const std::string &outfile) {
   const char *outstr = outfile.c_str();
   if(outstr && *outstr) {
     int rc = std::remove(outstr);
@@ -361,7 +364,7 @@ bool fixLine(int /*no*/, std::string &linestr) {
  * @param outfile
  * @return 1 on err, 0 otherwise
  */
-int convert(const std::string& prog, const std::string &infile, const std::string &outfile) {
+int convert(const std::string &infile, const std::string &outfile) {
   fprintf(stderr, "escapesrc: %s -> %s\n", infile.c_str(), outfile.c_str());
 
   std::ifstream inf;
@@ -370,7 +373,7 @@ int convert(const std::string& prog, const std::string &infile, const std::strin
 
   if(!inf.is_open()) {
     fprintf(stderr, "%s: could not open input file %s\n", prog.c_str(), infile.c_str());
-    cleanup(prog, outfile);
+    cleanup(outfile);
     return 1;
   }
 
@@ -402,7 +405,7 @@ int convert(const std::string& prog, const std::string &infile, const std::strin
 fail:
   outf.close();
   fprintf(stderr, "%s:%d: Fixup failed by %s\n", infile.c_str(), no, prog.c_str());
-  cleanup(prog, outfile);
+  cleanup(outfile);
   return 1;
 }
 
@@ -410,15 +413,15 @@ fail:
  * Main function
  */
 int main(int argc, const char *argv[]) {
-  std::string prog(argv[0]);
+  prog = argv[0];
 
   if(argc != 3) {
-    usage(prog);
+    usage();
     return 1;
   }
 
   std::string infile = argv[1];
   std::string outfile = argv[2];
 
-  return convert(prog, infile, outfile);
+  return convert(infile, outfile);
 }

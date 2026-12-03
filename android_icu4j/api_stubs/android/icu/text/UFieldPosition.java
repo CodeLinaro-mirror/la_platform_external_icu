@@ -14,7 +14,6 @@ import java.text.Format.Field;
 
 /**
  * Adds the ability to get the decimal digits
- *
  * @deprecated This API is ICU internal only.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
@@ -64,7 +63,7 @@ public class UFieldPosition extends FieldPosition {
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public void setFractionDigits(int countVisibleFractionDigits, long fractionDigits) {
+    public void setFractionDigits(int countVisibleFractionDigits, long fractionDigits ) {
         this.countVisibleFractionDigits = countVisibleFractionDigits;
         this.fractionDigits = fractionDigits;
     }

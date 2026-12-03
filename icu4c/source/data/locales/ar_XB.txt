@@ -344,16 +344,14 @@ ar_XB{
                 "GGGGGyMd",
             }
             appendItems{
-                Date-Timezone{"{0} {1}"}
                 Day{"{0} ({2}: {1})"}
-                Day-Of-Week{"{1}, {0}"}
+                Day-Of-Week{"{0} {1}"}
                 Era{"{0} {1}"}
                 Hour{"{0} ({2}: {1})"}
                 Minute{"{0} ({2}: {1})"}
                 Month{"{0} ({2}: {1})"}
                 Quarter{"{0} ({2}: {1})"}
                 Second{"{0} ({2}: {1})"}
-                Time-Day-Of-Week{"{1}, {0}"}
                 Timezone{"{0} {1}"}
                 Week{"{0} ({2}: {1})"}
                 Year{"{0} {1}"}
@@ -377,9 +375,7 @@ ar_XB{
                 GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
-                GyMMMEddd{"E, MMM ddd, y G"}
                 GyMMMd{"MMM d, y G"}
-                GyMMMddd{"MMM ddd, y G"}
                 GyMd{"M/d/y G"}
                 H{"HH"}
                 Hm{"HH:mm"}
@@ -389,11 +385,8 @@ ar_XB{
                 MEd{"E, M/d"}
                 MMM{"LLL"}
                 MMMEd{"E, MMM d"}
-                MMMEddd{"E, MMM ddd"}
                 MMMMd{"MMMM d"}
-                MMMMddd{"MMMM ddd"}
                 MMMd{"MMM d"}
-                MMMddd{"MMM ddd"}
                 Md{"M/d"}
                 d{"d"}
                 h{"h a"}
@@ -407,23 +400,11 @@ ar_XB{
                 yyyyMEd{"E, M/d/y G"}
                 yyyyMMM{"MMM y G"}
                 yyyyMMMEd{"E, MMM d, y G"}
-                yyyyMMMEddd{"E, MMM ddd, y G"}
                 yyyyMMMM{"MMMM y G"}
                 yyyyMMMd{"MMM d, y G"}
-                yyyyMMMddd{"MMM ddd, y G"}
                 yyyyMd{"M/d/y G"}
                 yyyyQQQ{"QQQ y G"}
                 yyyyQQQQ{"QQQQ y G"}
-            }
-            dayOfMonthNames{
-                format{
-                    abbreviated{
-                        few{"{0}؜‮rd‬؜"}
-                        one{"{0}؜‮st‬؜"}
-                        other{"{0}؜‮th‬؜"}
-                        two{"{0}؜‮nd‬؜"}
-                    }
-                }
             }
             intervalFormats{
                 Bh{
@@ -500,10 +481,6 @@ ar_XB{
                 MMMEd{
                     M{"E, MMM d – E, MMM d"}
                     d{"E, MMM d – E, MMM d"}
-                }
-                MMMMd{
-                    M{"MMMM d – MMMM d"}
-                    d{"MMMM d – d"}
                 }
                 MMMd{
                     M{"MMM d – MMM d"}
@@ -627,16 +604,14 @@ ar_XB{
                 "yyMd",
             }
             appendItems{
-                Date-Timezone{"{0} {1}"}
                 Day{"{0} ({2}: {1})"}
-                Day-Of-Week{"{1}, {0}"}
+                Day-Of-Week{"{0} {1}"}
                 Era{"{0} {1}"}
                 Hour{"{0} ({2}: {1})"}
                 Minute{"{0} ({2}: {1})"}
                 Month{"{0} ({2}: {1})"}
                 Quarter{"{0} ({2}: {1})"}
                 Second{"{0} ({2}: {1})"}
-                Time-Day-Of-Week{"{1}, {0}"}
                 Timezone{"{0} {1}"}
                 Week{"{0} ({2}: {1})"}
                 Year{"{0} {1}"}
@@ -660,14 +635,7 @@ ar_XB{
                 GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
-                GyMMMEddd{"E, MMM ddd, y G"}
-                GyMMMM{"MMMM y G"}
-                GyMMMMEd{"E, MMMM d, y G"}
-                GyMMMMEddd{"E, MMMM ddd, y G"}
-                GyMMMMd{"MMMM d, y G"}
-                GyMMMMddd{"MMMM ddd, y G"}
                 GyMMMd{"MMM d, y G"}
-                GyMMMddd{"MMM ddd, y G"}
                 GyMd{"M/d/y G"}
                 H{"HH"}
                 Hm{"HH:mm"}
@@ -679,17 +647,12 @@ ar_XB{
                 MEd{"E, M/d"}
                 MMM{"LLL"}
                 MMMEd{"E, MMM d"}
-                MMMEddd{"E, MMM ddd"}
-                MMMMEd{"E, MMMM d"}
-                MMMMEddd{"E, MMMM ddd"}
                 MMMMW{
                     one{"'؜‮week‬؜' W '؜‮of‬؜' MMMM"}
                     other{"'؜‮week‬؜' W '؜‮of‬؜' MMMM"}
                 }
                 MMMMd{"MMMM d"}
-                MMMMddd{"MMMM ddd"}
                 MMMd{"MMM d"}
-                MMMddd{"MMM ddd"}
                 Md{"M/d"}
                 d{"d"}
                 h{"h a"}
@@ -704,14 +667,8 @@ ar_XB{
                 yMEd{"E, M/d/y"}
                 yMMM{"MMM y"}
                 yMMMEd{"E, MMM d, y"}
-                yMMMEddd{"E, MMM ddd, y"}
                 yMMMM{"MMMM y"}
-                yMMMMEd{"E, MMMM d, y"}
-                yMMMMEddd{"E, MMMM ddd, y"}
-                yMMMMd{"MMMM d, y"}
-                yMMMMddd{"MMMM ddd, y"}
                 yMMMd{"MMM d, y"}
-                yMMMddd{"MMM ddd, y"}
                 yMd{"M/d/y"}
                 yQQQ{"QQQ y"}
                 yQQQQ{"QQQQ y"}
@@ -719,9 +676,6 @@ ar_XB{
                     one{"'؜‮week‬؜' w '؜‮of‬؜' Y"}
                     other{"'؜‮week‬؜' w '؜‮of‬؜' Y"}
                 }
-                yy{"’yy"}
-                yyMMM{"MMM ’yy"}
-                yyMMMd{"MMM d, ’yy"}
             }
             dayNames{
                 format{
@@ -780,16 +734,6 @@ ar_XB{
                         "؜‮Thursday‬؜",
                         "؜‮Friday‬؜",
                         "؜‮Saturday‬؜",
-                    }
-                }
-            }
-            dayOfMonthNames{
-                format{
-                    abbreviated{
-                        few{"{0}؜‮rd‬؜"}
-                        one{"{0}؜‮st‬؜"}
-                        other{"{0}؜‮th‬؜"}
-                        two{"{0}؜‮nd‬؜"}
                     }
                 }
             }
@@ -932,10 +876,6 @@ ar_XB{
                 MMMEd{
                     M{"E, MMM d – E, MMM d"}
                     d{"E, MMM d – E, MMM d"}
-                }
-                MMMMd{
-                    M{"MMMM d – MMMM d"}
-                    d{"MMMM d – d"}
                 }
                 MMMd{
                     M{"MMM d – MMM d"}
@@ -1339,19 +1279,14 @@ ar_XB{
                 GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
-                GyMMMEddd{"G y MMM ddd, E"}
                 GyMMMd{"MMM d, y G"}
-                GyMMMddd{"G y MMM ddd"}
                 GyMd{"M/d/y G"}
                 M{"L"}
                 MEd{"E, M/d"}
                 MMM{"LLL"}
                 MMMEd{"E, MMM d"}
-                MMMEddd{"MMM ddd, E"}
                 MMMMd{"MMMM d"}
-                MMMMddd{"MMMM ddd"}
                 MMMd{"MMM d"}
-                MMMddd{"MMM ddd"}
                 Md{"M/d"}
                 d{"d"}
                 y{"y G"}
@@ -1360,10 +1295,8 @@ ar_XB{
                 yyyyMEd{"E, M/d/y G"}
                 yyyyMMM{"MMM y G"}
                 yyyyMMMEd{"E, MMM d, y G"}
-                yyyyMMMEddd{"G y MMM ddd, E"}
                 yyyyMMMM{"MMMM y G"}
                 yyyyMMMd{"MMM d, y G"}
-                yyyyMMMddd{"MMM ddd, y G"}
                 yyyyMd{"M/d/y G"}
                 yyyyQQQ{"QQQ y G"}
                 yyyyQQQQ{"QQQQ y G"}
@@ -1459,9 +1392,7 @@ ar_XB{
                 GyMMM{"MMM y G"}
                 GyMMMEEEEd{"EEEE, MMM d, y G"}
                 GyMMMEd{"E, MMM d, y G"}
-                GyMMMEddd{"G y MMM ddd, E"}
                 GyMMMd{"MMM d, y G"}
-                GyMMMddd{"G y MMM ddd"}
                 GyMd{"M/d/y GGGGG"}
                 M{"L"}
                 MEEEEd{"EEEE, M/d"}
@@ -1469,11 +1400,8 @@ ar_XB{
                 MMM{"LLL"}
                 MMMEEEEd{"EEEE, MMM d"}
                 MMMEd{"E, MMM d"}
-                MMMEddd{"MMM ddd, E"}
                 MMMMd{"MMMM d"}
-                MMMMddd{"MMMM ddd"}
                 MMMd{"MMM d"}
-                MMMddd{"MMM ddd"}
                 Md{"M/d"}
                 d{"d"}
                 y{"y G"}
@@ -1485,10 +1413,8 @@ ar_XB{
                 yyyyMMM{"MMM y G"}
                 yyyyMMMEEEEd{"EEEE, MMMM d, y G"}
                 yyyyMMMEd{"E, MMM d, y G"}
-                yyyyMMMEddd{"G y MMM ddd, E"}
                 yyyyMMMM{"MMMM y G"}
                 yyyyMMMd{"MMM d, y G"}
-                yyyyMMMddd{"MMM ddd, y G"}
                 yyyyMd{"M/d/y GGGGG"}
                 yyyyQQQ{"QQQ y G"}
                 yyyyQQQQ{"QQQQ y G"}

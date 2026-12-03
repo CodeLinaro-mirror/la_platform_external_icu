@@ -8,6 +8,7 @@ import com.ibm.icu.text.DecimalFormatSymbols;
 
 /**
  * @author sffc
+ *
  */
 public class InfinityMatcher extends SymbolMatcher {
 

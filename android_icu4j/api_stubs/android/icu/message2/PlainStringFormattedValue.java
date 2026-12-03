@@ -4,14 +4,16 @@
 
 package android.icu.message2;
 
-import android.icu.text.ConstrainedFieldPosition;
-import android.icu.text.FormattedValue;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.text.AttributedCharacterIterator;
 
+import android.icu.text.ConstrainedFieldPosition;
+import android.icu.text.FormattedValue;
+
 /**
- * Very-very rough implementation of FormattedValue, packaging a string. Expect it to change.
+ * Very-very rough implementation of FormattedValue, packaging a string.
+ * Expect it to change.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class PlainStringFormattedValue implements FormattedValue {
@@ -74,7 +76,7 @@ public class PlainStringFormattedValue implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * <p>{@inheritDoc}
+     * {@inheritDoc}
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override
@@ -85,7 +87,7 @@ public class PlainStringFormattedValue implements FormattedValue {
     /**
      * Not yet implemented.
      *
-     * <p>{@inheritDoc}
+     * {@inheritDoc}
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Override

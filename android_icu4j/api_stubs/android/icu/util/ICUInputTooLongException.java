@@ -4,8 +4,9 @@
 package android.icu.util;
 
 /**
- * The input is impractically long for an operation. It is rejected because it may lead to problems
- * such as excessive processing time, stack depth, or heap memory requirements.
+ * The input is impractically long for an operation.
+ * It is rejected because it may lead to problems such as excessive
+ * processing time, stack depth, or heap memory requirements.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class ICUInputTooLongException extends ICUException {
@@ -14,7 +15,8 @@ public class ICUInputTooLongException extends ICUException {
     /**
      * Default constructor.
      */
-    public ICUInputTooLongException() {}
+    public ICUInputTooLongException() {
+    }
 
     /**
      * Constructor.
