@@ -19,7 +19,8 @@ public class ICUException extends RuntimeException {
     /**
      * Default constructor.
      */
-    public ICUException() {}
+    public ICUException() {
+    }
 
     /**
      * Constructor.

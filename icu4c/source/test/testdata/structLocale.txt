@@ -5643,7 +5643,6 @@ structLocale:table(nofallback){
         dak{""}
         dar{""}
         dav{""}
-        day{""}
         de{""}
         del{""}
         den{""}
@@ -5651,7 +5650,6 @@ structLocale:table(nofallback){
         din{""}
         dje{""}
         doi{""}
-        dra{""}
         dsb{""}
         dtp{""}
         dua{""}
@@ -5685,7 +5683,6 @@ structLocale:table(nofallback){
         fi{""}
         fil{""}
         fit{""}
-        fiu{""}
         fj{""}
         fo{""}
         fon{""}
@@ -5706,7 +5703,6 @@ structLocale:table(nofallback){
         gba{""}
         gbz{""}
         gd{""}
-        gem{""}
         gez{""}
         gil{""}
         gl{""}
@@ -5735,7 +5731,6 @@ structLocale:table(nofallback){
         hi{""}
         hif{""}
         hil{""}
-        him{""}
         hit{""}
         hmn{""}
         ho{""}
@@ -5754,15 +5749,10 @@ structLocale:table(nofallback){
         ie{""}
         ig{""}
         ii{""}
-        ijo{""}
         ik{""}
         ilo{""}
-        inc{""}
-        ine{""}
         inh{""}
         io{""}
-        ira{""}
-        iro{""}
         is{""}
         it{""}
         iu{""}
@@ -5782,7 +5772,6 @@ structLocale:table(nofallback){
         kac{""}
         kaj{""}
         kam{""}
-        kar{""}
         kaw{""}
         kbd{""}
         kbl{""}
@@ -5794,7 +5783,6 @@ structLocale:table(nofallback){
         kg{""}
         kgp{""}
         kha{""}
-        khi{""}
         kho{""}
         khq{""}
         khw{""}
@@ -5818,7 +5806,6 @@ structLocale:table(nofallback){
         kri{""}
         krj{""}
         krl{""}
-        kro{""}
         kru{""}
         ks{""}
         ksb{""}
@@ -5868,7 +5855,6 @@ structLocale:table(nofallback){
         mai{""}
         mak{""}
         man{""}
-        map{""}
         mas{""}
         mde{""}
         mdf{""}
@@ -5887,12 +5873,10 @@ structLocale:table(nofallback){
         min{""}
         mis{""}
         mk{""}
-        mkh{""}
         ml{""}
         mn{""}
         mnc{""}
         mni{""}
-        mno{""}
         moh{""}
         mos{""}
         mr{""}
@@ -5901,19 +5885,15 @@ structLocale:table(nofallback){
         mt{""}
         mua{""}
         mul{""}
-        mun{""}
         mus{""}
         mwl{""}
         mwr{""}
         mwv{""}
         my{""}
         mye{""}
-        myn{""}
         myv{""}
         mzn{""}
         na{""}
-        nah{""}
-        nai{""}
         nan{""}
         nap{""}
         naq{""}
@@ -5924,7 +5904,6 @@ structLocale:table(nofallback){
         new{""}
         ng{""}
         nia{""}
-        nic{""}
         niu{""}
         njo{""}
         nl{""}
@@ -5938,7 +5917,6 @@ structLocale:table(nofallback){
         nqo{""}
         nr{""}
         nso{""}
-        nub{""}
         nus{""}
         nv{""}
         nwc{""}
@@ -5954,9 +5932,7 @@ structLocale:table(nofallback){
         os{""}
         osa{""}
         ota{""}
-        oto{""}
         pa{""}
-        paa{""}
         pag{""}
         pal{""}
         pam{""}
@@ -5968,14 +5944,12 @@ structLocale:table(nofallback){
         pdt{""}
         peo{""}
         pfl{""}
-        phi{""}
         phn{""}
         pi{""}
         pl{""}
         pms{""}
         pnt{""}
         pon{""}
-        pra{""}
         prg{""}
         pro{""}
         ps{""}
@@ -5991,9 +5965,9 @@ structLocale:table(nofallback){
         rm{""}
         rn{""}
         ro{""}
-        roa{""}
         rof{""}
         rom{""}
+        root{""}
         rtm{""}
         ru{""}
         rue{""}
@@ -6004,8 +5978,6 @@ structLocale:table(nofallback){
         sa{""}
         sad{""}
         sah{""}
-        sai{""}
-        sal{""}
         sam{""}
         saq{""}
         sas{""}
@@ -6024,27 +5996,22 @@ structLocale:table(nofallback){
         seh{""}
         sei{""}
         sel{""}
-        sem{""}
         ses{""}
         sg{""}
         sga{""}
-        sgn{""}
         sgs{""}
+        sh{""}
         shi{""}
         shn{""}
         shu{""}
         si{""}
         sid{""}
-        sio{""}
-        sit{""}
         sk{""}
         sl{""}
-        sla{""}
         sli{""}
         sly{""}
         sm{""}
         sma{""}
-        smi{""}
         smj{""}
         smn{""}
         sms{""}
@@ -6052,13 +6019,11 @@ structLocale:table(nofallback){
         snk{""}
         so{""}
         sog{""}
-        son{""}
         sq{""}
         sr{""}
         srn{""}
         srr{""}
         ss{""}
-        ssa{""}
         ssy{""}
         st{""}
         stq{""}
@@ -6073,7 +6038,6 @@ structLocale:table(nofallback){
         syr{""}
         szl{""}
         ta{""}
-        tai{""}
         tcy{""}
         te{""}
         tem{""}
@@ -6106,8 +6070,6 @@ structLocale:table(nofallback){
         tt{""}
         ttt{""}
         tum{""}
-        tup{""}
-        tut{""}
         tvl{""}
         tw{""}
         twq{""}
@@ -6136,12 +6098,10 @@ structLocale:table(nofallback){
         vun{""}
         wa{""}
         wae{""}
-        wak{""}
         wal{""}
         war{""}
         was{""}
         wbp{""}
-        wen{""}
         wo{""}
         wuu{""}
         xal{""}
@@ -6155,7 +6115,6 @@ structLocale:table(nofallback){
         ybb{""}
         yi{""}
         yo{""}
-        ypk{""}
         yrl{""}
         yue{""}
         za{""}
@@ -6165,7 +6124,6 @@ structLocale:table(nofallback){
         zen{""}
         zgh{""}
         zh{""}
-        znd{""}
         zu{""}
         zun{""}
         zxx{""}
@@ -57009,7 +56967,6 @@ structLocale:table(nofallback){
                 "A2",
             }
             appendItems{
-                Date-Timezone{"{0} {1}"}
                 Day{"{0} ({2}: {1})"}
                 Day-Of-Week{"{0} {1}"}
                 Era{"{1} {0}"}
@@ -57018,7 +56975,6 @@ structLocale:table(nofallback){
                 Month{"{0} ({2}: {1})"}
                 Quarter{"{0} ({2}: {1})"}
                 Second{"{0} ({2}: {1})"}
-                Time-Day-Of-Week{"{1} {0}"}
                 Timezone{"{0} {1}"}
                 Week{"{0} ({2}: {1})"}
                 Year{"{1} {0}"}
@@ -57037,18 +56993,6 @@ structLocale:table(nofallback){
                 yyMMMd{""}
                 yyMd{""}
                 yyQQQQ{""}
-            }
-            dayOfMonthNames{
-                format{
-                    abbreviated{
-                        few{""}
-                        many{""}
-                        one{""}
-                        other{""}
-                        two{""}
-                        zero{""}
-                    }
-                }
             }
             intervalFormats{
                 Bh{
@@ -57356,7 +57300,6 @@ structLocale:table(nofallback){
             NoonMarkerAbbr{""}
             NoonMarkerNarrow{""}
             appendItems{
-                Date-Timezone{"{0} {1}"}
                 Day{"{0} ({2}: {1})"}
                 Day-Of-Week{"{0} {1}"}
                 Era{"{0} {1}"}
@@ -57365,7 +57308,6 @@ structLocale:table(nofallback){
                 Month{"{0} ({2}: {1})"}
                 Quarter{"{0} ({2}: {1})"}
                 Second{"{0} ({2}: {1})"}
-                Time-Day-Of-Week{"{1} {0}"}
                 Timezone{"{0} {1}"}
                 Week{"{0} ({2}: {1})"}
                 Year{"{0} {1}"}
@@ -57463,18 +57405,6 @@ structLocale:table(nofallback){
                         "",
                         "",
                         "",
-                    }
-                }
-            }
-            dayOfMonthNames{
-                format{
-                    abbreviated{
-                        few{""}
-                        many{""}
-                        one{""}
-                        other{""}
-                        two{""}
-                        zero{""}
                     }
                 }
             }
@@ -67618,6 +67548,33 @@ structLocale:table(nofallback){
             ss{""}
             ec{""}
         }
+        "Asia:Riyadh87"{
+            ld{""}
+            lg{""}
+            ls{""}
+            sd{""}
+            sg{""}
+            ss{""}
+            ec{""}
+        }
+        "Asia:Riyadh88"{
+            ld{""}
+            lg{""}
+            ls{""}
+            sd{""}
+            sg{""}
+            ss{""}
+            ec{""}
+        }
+        "Asia:Riyadh89"{
+            ld{""}
+            lg{""}
+            ls{""}
+            sd{""}
+            sg{""}
+            ss{""}
+            ec{""}
+        }
         "Asia:Saigon"{
             ld{""}
             lg{""}
@@ -69563,6 +69520,33 @@ structLocale:table(nofallback){
             ec{""}
         }
         "Mexico:General"{
+            ld{""}
+            lg{""}
+            ls{""}
+            sd{""}
+            sg{""}
+            ss{""}
+            ec{""}
+        }
+        "Mideast:Riyadh87"{
+            ld{""}
+            lg{""}
+            ls{""}
+            sd{""}
+            sg{""}
+            ss{""}
+            ec{""}
+        }
+        "Mideast:Riyadh88"{
+            ld{""}
+            lg{""}
+            ls{""}
+            sd{""}
+            sg{""}
+            ss{""}
+            ec{""}
+        }
+        "Mideast:Riyadh89"{
             ld{""}
             lg{""}
             ls{""}

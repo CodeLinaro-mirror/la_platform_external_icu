@@ -9,18 +9,17 @@
 
 package com.ibm.icu.impl.duration;
 
-import com.ibm.icu.impl.duration.impl.PeriodFormatterDataService;
-import com.ibm.icu.impl.duration.impl.ResourceBasedPeriodFormatterDataService;
 import java.util.Collection;
 
-/** An implementation of PeriodFormatterService that constructs a BasicPeriodFormatterFactory. */
-public class BasicPeriodFormatterService implements PeriodFormatterService {
-    private static final class DefaultHolder {
-        static final BasicPeriodFormatterService SERVICE =
-                new BasicPeriodFormatterService(
-                        ResourceBasedPeriodFormatterDataService.getInstance());
-    }
+import com.ibm.icu.impl.duration.impl.PeriodFormatterDataService;
+import com.ibm.icu.impl.duration.impl.ResourceBasedPeriodFormatterDataService;
 
+/**
+ * An implementation of PeriodFormatterService that constructs a
+ * BasicPeriodFormatterFactory.
+ */
+public class BasicPeriodFormatterService implements PeriodFormatterService {
+    private static BasicPeriodFormatterService instance;
     private PeriodFormatterDataService ds;
 
     /**
@@ -29,11 +28,17 @@ public class BasicPeriodFormatterService implements PeriodFormatterService {
      * @return an BasicPeriodFormatterService
      */
     public static BasicPeriodFormatterService getInstance() {
-        return DefaultHolder.SERVICE;
+        if (instance == null) {
+            PeriodFormatterDataService ds = ResourceBasedPeriodFormatterDataService
+                    .getInstance();
+            instance = new BasicPeriodFormatterService(ds);
+        }
+        return instance;
     }
 
     /**
-     * Construct a BasicPeriodFormatterService using the given PeriodFormatterDataService.
+     * Construct a BasicPeriodFormatterService using the given
+     * PeriodFormatterDataService.
      *
      * @param ds the data service to use
      */

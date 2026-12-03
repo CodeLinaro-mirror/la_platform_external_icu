@@ -6,11 +6,13 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.ibm.icu.impl.StringSegment;
 import org.junit.Test;
+
+import com.ibm.icu.impl.StringSegment;
 
 /**
  * @author sffc
+ *
  */
 public class StringSegmentTest {
     static final String SAMPLE_STRING = "📻 radio 📻";

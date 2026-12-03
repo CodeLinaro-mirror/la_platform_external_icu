@@ -8,11 +8,6 @@
  */
 package com.ibm.icu.impl;
 
-import com.ibm.icu.impl.number.range.StandardPluralRanges;
-import com.ibm.icu.text.PluralRules;
-import com.ibm.icu.text.PluralRules.PluralType;
-import com.ibm.icu.util.ULocale;
-import com.ibm.icu.util.UResourceBundle;
 import java.text.ParseException;
 import java.util.Collections;
 import java.util.HashMap;
@@ -22,37 +17,47 @@ import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.concurrent.ConcurrentHashMap;
 
-/** Loader for plural rules data. */
+import com.ibm.icu.impl.number.range.StandardPluralRanges;
+import com.ibm.icu.text.PluralRules;
+import com.ibm.icu.text.PluralRules.PluralType;
+import com.ibm.icu.util.ULocale;
+import com.ibm.icu.util.UResourceBundle;
+
+/**
+ * Loader for plural rules data.
+ */
 public class PluralRulesLoader extends PluralRules.Factory {
-    // Key is rules set + ranges set.
-    private final ConcurrentHashMap<String, PluralRules> pluralRulesCache;
+    // Key is rules set + ranges set
+    private final Map<String, PluralRules> pluralRulesCache;
     // lazy init, use getLocaleIdToRulesIdMap to access
-    private volatile Map<String, String> localeIdToCardinalRulesId;
-    private volatile Map<String, String> localeIdToOrdinalRulesId;
-    private volatile Map<String, ULocale> rulesIdToEquivalentULocale;
+    private Map<String, String> localeIdToCardinalRulesId;
+    private Map<String, String> localeIdToOrdinalRulesId;
+    private Map<String, ULocale> rulesIdToEquivalentULocale;
 
-    // Dedicated sentinel for ConcurrentHashMap (which doesn't allow null values).
-    // Must not be PluralRules.DEFAULT, which newInternal() can return for empty descriptions.
-    private static final PluralRules NULL_RULES = PluralRules.createRules("other: ");
 
-    /** Access through singleton. */
+    /**
+     * Access through singleton.
+     */
     private PluralRulesLoader() {
-        pluralRulesCache = new ConcurrentHashMap<>();
+        pluralRulesCache = new HashMap<String, PluralRules>();
     }
 
-    /** Returns the locales for which we have plurals data. Utility for testing. */
+    /**
+     * Returns the locales for which we have plurals data. Utility for testing.
+     */
     public ULocale[] getAvailableULocales() {
         Set<String> keys = getLocaleIdToRulesIdMap(PluralType.CARDINAL).keySet();
         Set<ULocale> locales = new LinkedHashSet<ULocale>(keys.size());
-        for (Iterator<String> iter = keys.iterator(); iter.hasNext(); ) {
+        for (Iterator<String> iter = keys.iterator(); iter.hasNext();) {
             locales.add(ULocale.createCanonical(iter.next()));
         }
         return locales.toArray(new ULocale[0]);
     }
 
-    /** Returns the functionally equivalent locale. */
+    /**
+     * Returns the functionally equivalent locale.
+     */
     public ULocale getFunctionalEquivalent(ULocale locale, boolean[] isAvailable) {
         if (isAvailable != null && isAvailable.length > 0) {
             String localeId = ULocale.canonicalize(locale.getBaseName());
@@ -65,7 +70,8 @@ public class PluralRulesLoader extends PluralRules.Factory {
             return ULocale.ROOT; // ultimate fallback
         }
 
-        ULocale result = getRulesIdToEquivalentULocaleMap().get(rulesId);
+        ULocale result = getRulesIdToEquivalentULocaleMap().get(
+                rulesId);
         if (result == null) {
             return ULocale.ROOT; // ultimate fallback
         }
@@ -73,30 +79,33 @@ public class PluralRulesLoader extends PluralRules.Factory {
         return result;
     }
 
-    /** Returns the lazily-constructed map. */
+    /**
+     * Returns the lazily-constructed map.
+     */
     private Map<String, String> getLocaleIdToRulesIdMap(PluralType type) {
         checkBuildRulesIdMaps();
         return (type == PluralType.CARDINAL) ? localeIdToCardinalRulesId : localeIdToOrdinalRulesId;
     }
 
-    /** Returns the lazily-constructed map. */
+    /**
+     * Returns the lazily-constructed map.
+     */
     private Map<String, ULocale> getRulesIdToEquivalentULocaleMap() {
         checkBuildRulesIdMaps();
         return rulesIdToEquivalentULocale;
     }
 
     /**
-     * Lazily constructs the localeIdToRulesId and rulesIdToEquivalentULocale maps if necessary.
-     * These exactly reflect the contents of the locales resource in plurals.res.
+     * Lazily constructs the localeIdToRulesId and rulesIdToEquivalentULocale
+     * maps if necessary. These exactly reflect the contents of the locales
+     * resource in plurals.res.
      */
     private void checkBuildRulesIdMaps() {
-        if (localeIdToCardinalRulesId != null) {
-            return;
-        }
+        boolean haveMap;
         synchronized (this) {
-            if (localeIdToCardinalRulesId != null) {
-                return;
-            }
+            haveMap = localeIdToCardinalRulesId != null;
+        }
+        if (!haveMap) {
             Map<String, String> tempLocaleIdToCardinalRulesId;
             Map<String, String> tempLocaleIdToOrdinalRulesId;
             Map<String, ULocale> tempRulesIdToEquivalentULocale;
@@ -137,16 +146,20 @@ public class PluralRulesLoader extends PluralRules.Factory {
                 tempRulesIdToEquivalentULocale = Collections.emptyMap();
             }
 
-            rulesIdToEquivalentULocale = tempRulesIdToEquivalentULocale;
-            localeIdToOrdinalRulesId = tempLocaleIdToOrdinalRulesId;
-            // Write cardinal last: it's the flag field read by the fast path
-            localeIdToCardinalRulesId = tempLocaleIdToCardinalRulesId;
+            synchronized(this) {
+                if (localeIdToCardinalRulesId == null) {
+                    localeIdToCardinalRulesId = tempLocaleIdToCardinalRulesId;
+                    localeIdToOrdinalRulesId = tempLocaleIdToOrdinalRulesId;
+                    rulesIdToEquivalentULocale = tempRulesIdToEquivalentULocale;
+                }
+            }
         }
     }
 
     /**
-     * Gets the rulesId from the locale,with locale fallback. If there is no rulesId, return null.
-     * The rulesId might be the empty string if the rule is the default rule.
+     * Gets the rulesId from the locale,with locale fallback. If there is no
+     * rulesId, return null. The rulesId might be the empty string if the rule
+     * is the default rule.
      */
     public String getRulesIdForLocale(ULocale locale, PluralType type) {
         Map<String, String> idMap = getLocaleIdToRulesIdMap(type);
@@ -162,8 +175,10 @@ public class PluralRulesLoader extends PluralRules.Factory {
         return rulesId;
     }
 
-    /** Gets the rule from the rulesId. If there is no rule for this rulesId, return null. */
-    @SuppressWarnings("ReferenceEquality")
+    /**
+     * Gets the rule from the rulesId. If there is no rule for this rulesId,
+     * return null.
+     */
     public PluralRules getOrCreateRulesForLocale(ULocale locale, PluralRules.PluralType type) {
         String rulesId = getRulesIdForLocale(locale, type);
         if (rulesId == null || rulesId.trim().length() == 0) {
@@ -171,51 +186,55 @@ public class PluralRulesLoader extends PluralRules.Factory {
         }
         String rangesId = StandardPluralRanges.getSetForLocale(locale);
         String cacheKey = rulesId + "/" + rangesId; // could end with "/null" (this is OK)
-
-        PluralRules rules = pluralRulesCache.get(cacheKey);
-        if (rules != null) {
-            return (rules == NULL_RULES) ? null : rules;
-        }
-
-        // Cache miss: parse the rules
-        PluralRules newRules = null;
-        try {
-            UResourceBundle pluralb = getPluralBundle();
-            UResourceBundle rulesb = pluralb.get("rules");
-            UResourceBundle setb = rulesb.get(rulesId);
-
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < setb.getSize(); ++i) {
-                UResourceBundle b = setb.get(i);
-                if (i > 0) {
-                    sb.append("; ");
-                }
-                sb.append(b.getKey());
-                sb.append(": ");
-                sb.append(b.getString());
+        // synchronize on the map.  release the lock temporarily while we build the rules.
+        PluralRules rules = null;
+        boolean hasRules;  // Separate boolean because stored rules can be null.
+        synchronized (pluralRulesCache) {
+            hasRules = pluralRulesCache.containsKey(cacheKey);
+            if (hasRules) {
+                rules = pluralRulesCache.get(cacheKey);  // can be null
             }
-            StandardPluralRanges ranges = StandardPluralRanges.forSet(rangesId);
-            newRules = PluralRules.newInternal(sb.toString(), ranges);
-        } catch (ParseException e) {
-        } catch (MissingResourceException e) {
         }
+        if (!hasRules) {
+            try {
+                UResourceBundle pluralb = getPluralBundle();
+                UResourceBundle rulesb = pluralb.get("rules");
+                UResourceBundle setb = rulesb.get(rulesId);
 
-        // Store in cache; use sentinel for null since ConcurrentHashMap doesn't allow null values
-        PluralRules toStore = (newRules != null) ? newRules : NULL_RULES;
-        PluralRules existing = pluralRulesCache.putIfAbsent(cacheKey, toStore);
-        if (existing != null) {
-            return (existing == NULL_RULES) ? null : existing;
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < setb.getSize(); ++i) {
+                    UResourceBundle b = setb.get(i);
+                    if (i > 0) {
+                        sb.append("; ");
+                    }
+                    sb.append(b.getKey());
+                    sb.append(": ");
+                    sb.append(b.getString());
+                }
+                StandardPluralRanges ranges = StandardPluralRanges.forSet(rangesId);
+                rules = PluralRules.newInternal(sb.toString(), ranges);
+            } catch (ParseException e) {
+            } catch (MissingResourceException e) {
+            }
+            synchronized (pluralRulesCache) {
+                if (pluralRulesCache.containsKey(cacheKey)) {
+                    rules = pluralRulesCache.get(cacheKey);
+                } else {
+                    pluralRulesCache.put(cacheKey, rules);  // can be null
+                }
+            }
         }
-        return newRules;
+        return rules;
     }
 
     /**
-     * Return the plurals resource. Note MissingResourceException is unchecked, listed here for
-     * clarity. Callers should handle this exception.
+     * Return the plurals resource. Note MissingResourceException is unchecked,
+     * listed here for clarity. Callers should handle this exception.
      */
     public UResourceBundle getPluralBundle() throws MissingResourceException {
         return ICUResourceBundle.getBundleInstance(
-                ICUData.ICU_BASE_NAME, "plurals", ICUResourceBundle.ICU_DATA_CLASS_LOADER, true);
+                ICUData.ICU_BASE_NAME, "plurals",
+                ICUResourceBundle.ICU_DATA_CLASS_LOADER, true);
     }
 
     /**
@@ -230,7 +249,9 @@ public class PluralRulesLoader extends PluralRules.Factory {
         return rules;
     }
 
-    /** The only instance of the loader. */
+    /**
+     * The only instance of the loader.
+     */
     public static final PluralRulesLoader loader = new PluralRulesLoader();
 
     /* (non-Javadoc)

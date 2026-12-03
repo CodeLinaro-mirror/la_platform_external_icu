@@ -49,13 +49,8 @@ public:
     void testDataModelAPI(void);
     // Test the formatting API
     void testFormatterAPI(void);
-    // Test API functions for setting bidi preferences
-    void testBidiAPI(void);
     void testAPI(void);
     void testAPISimple(void);
-    void testOverrideFunctions(void);
-    void testComposeInternalFunctions(void);
-    void testCrasherOnSelect(void);
 
 private:
     void jsonTestsFromFiles(IcuTestErrorCode&);
@@ -69,8 +64,6 @@ private:
     void testGrammarCasesFormatter(IcuTestErrorCode&);
     void testListFormatter(IcuTestErrorCode&);
     void testMessageRefFormatter(IcuTestErrorCode&);
-    void testComplexOptions(IcuTestErrorCode&);
-    void testSingleEvaluation(IcuTestErrorCode&);
 
     // Feature tests
     void testEmptyMessage(message2::TestCase::Builder&, IcuTestErrorCode&);
@@ -108,6 +101,11 @@ U_NAMESPACE_BEGIN
 namespace message2 {
 
 // Custom function classes
+class PersonNameFormatterFactory : public FormatterFactory {
+
+    public:
+    Formatter* createFormatter(const Locale&, UErrorCode&) override;
+};
 
 class Person : public FormattableObject {
     public:
@@ -121,27 +119,10 @@ class Person : public FormattableObject {
     const UnicodeString tagName;
 };
 
-class PersonNameFunction : public Function {
+class PersonNameFormatter : public Formatter {
     public:
-    LocalPointer<FunctionValue> call(const FunctionContext&,
-                                     const FunctionValue&,
-                                     const FunctionOptions&,
-                                     UErrorCode&) const override;
-    virtual ~PersonNameFunction();
-    PersonNameFunction() {}
+    FormattedPlaceholder format(FormattedPlaceholder&&, FunctionOptions&& opts, UErrorCode& errorCode) const override;
 };
-
-class PersonNameValue : public FunctionValue {
-    public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    PersonNameValue();
-    virtual ~PersonNameValue();
-    private:
-    friend class PersonNameFunction;
-
-    UnicodeString formattedString;
-    PersonNameValue(const FunctionValue&, const FunctionOptions&, UErrorCode&);
-}; // class PersonNameValue
 
 class FormattableProperties : public FormattableObject {
     public:
@@ -155,147 +136,52 @@ private:
     const UnicodeString tagName;
 };
 
-class GrammarCasesFunction : public Function {
+class GrammarCasesFormatterFactory : public FormatterFactory {
     public:
-    LocalPointer<FunctionValue> call(const FunctionContext&, const FunctionValue&, const FunctionOptions&, UErrorCode&) const override;
-    static MFFunctionRegistry customRegistry(UErrorCode&);
+    Formatter* createFormatter(const Locale&, UErrorCode&) override;
 };
 
-class GrammarCasesValue : public FunctionValue {
+class GrammarCasesFormatter : public Formatter {
     public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    GrammarCasesValue();
-    virtual ~GrammarCasesValue();
+    FormattedPlaceholder format(FormattedPlaceholder&&, FunctionOptions&& opts, UErrorCode& errorCode) const override;
+    static MFFunctionRegistry customRegistry(UErrorCode&);
     private:
-    friend class GrammarCasesFunction;
-
-    UnicodeString formattedString;
-    GrammarCasesValue(const FunctionValue&, const FunctionOptions&, UErrorCode&);
     void getDativeAndGenitive(const UnicodeString&, UnicodeString& result) const;
-}; // class GrammarCasesValue
-
-class ListFunction : public Function {
-    public:
-    LocalPointer<FunctionValue> call(const FunctionContext&, const FunctionValue&, const FunctionOptions&, UErrorCode&) const override;
-    static MFFunctionRegistry customRegistry(UErrorCode&);
-    ListFunction() {}
-    virtual ~ListFunction();
 };
 
-class ListValue : public FunctionValue {
+class ListFormatterFactory : public FormatterFactory {
     public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    virtual ~ListValue();
+    Formatter* createFormatter(const Locale&, UErrorCode&) override;
+};
+
+class ListFormatter : public Formatter {
+    public:
+    FormattedPlaceholder format(FormattedPlaceholder&&, FunctionOptions&& opts, UErrorCode& errorCode) const override;
+    static MFFunctionRegistry customRegistry(UErrorCode&);
     private:
-    friend class ListFunction;
+    friend class ListFormatterFactory;
+    const Locale& locale;
+    ListFormatter(const Locale& loc) : locale(loc) {}
+};
 
-    UnicodeString formattedString;
-    ListValue(const Locale&,
-              const FunctionValue&,
-              const FunctionOptions&,
-              UErrorCode&);
-}; // class ListValue
-
-class NounValue : public FunctionValue {
+class ResourceManagerFactory : public FormatterFactory {
     public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    NounValue();
-    virtual ~NounValue();
-    private:
-    friend class NounFunction;
+    Formatter* createFormatter(const Locale&, UErrorCode&) override;
+};
 
-    UnicodeString formattedString;
-    NounValue(const FunctionValue&,
-              const FunctionOptions&,
-              UErrorCode&);
-}; // class NounValue
-
-class AdjectiveValue : public FunctionValue {
+class ResourceManager : public Formatter {
     public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    AdjectiveValue();
-    virtual ~AdjectiveValue();
-    private:
-    friend class AdjectiveFunction;
-
-    UnicodeString formattedString;
-    AdjectiveValue(const FunctionValue&,
-                   const FunctionOptions&,
-                   UErrorCode&);
-}; // class AdjectiveValue
-
-
-class ResourceManager : public Function {
-    public:
-    LocalPointer<FunctionValue> call(const FunctionContext&, const FunctionValue&, const FunctionOptions&, UErrorCode&) const override;
+    FormattedPlaceholder format(FormattedPlaceholder&&, FunctionOptions&& opts, UErrorCode& errorCode) const override;
     static MFFunctionRegistry customRegistry(UErrorCode&);
     static Hashtable* properties(UErrorCode&);
     static UnicodeString propertiesAsString(const Hashtable&);
     static Hashtable* parseProperties(const UnicodeString&, UErrorCode&);
-    ResourceManager() {}
-    virtual ~ResourceManager();
-};
 
-class ResourceManagerValue : public FunctionValue {
-    public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    ResourceManagerValue();
-    virtual ~ResourceManagerValue();
     private:
-    friend class ResourceManager;
-
-    UnicodeString formattedString;
-    ResourceManagerValue(const FunctionValue&,
-                         const FunctionOptions&,
-                         UErrorCode&);
-}; // class ResourceManagerValue
-
-class NounFunction : public Function {
-    public:
-    LocalPointer<FunctionValue> call(const FunctionContext&, const FunctionValue&, const FunctionOptions&, UErrorCode&) const override;
-    NounFunction() { }
-    virtual ~NounFunction();
+    friend class ResourceManagerFactory;
+    ResourceManager(const Locale& loc) : locale(loc) {}
+    const Locale& locale;
 };
-
-class AdjectiveFunction : public Function {
-    public:
-    LocalPointer<FunctionValue> call(const FunctionContext&, const FunctionValue&, const FunctionOptions&, UErrorCode&) const override;
-    AdjectiveFunction() { }
-    virtual ~AdjectiveFunction();
-};
-
-class Counter {
-    public:
-    void increment() { value++; }
-    int32_t get() const { return value; }
-    Counter() {}
-    private:
-    int32_t value = 0;
-};
-  
-class CounterFunction : public Function {
-    public:
-    LocalPointer<FunctionValue> call(const FunctionContext&, const FunctionValue&, const FunctionOptions&, UErrorCode&) const override;
-    CounterFunction(UErrorCode& errorCode);
-    virtual ~CounterFunction();
-    private:
-    LocalPointer<Counter> count;  // Number of times the function was called
-};
-
-class CounterFunctionValue : public FunctionValue {
-    public:
-    UnicodeString formatToString(UErrorCode&) const override;
-    CounterFunctionValue();
-    virtual ~CounterFunctionValue();
-    private:
-    friend class CounterFunction;
-    Counter* count;
-
-    CounterFunctionValue(Counter*,
-                         const FunctionValue&,
-                         const FunctionOptions&,
-                         UErrorCode&);
-}; // class ResourceManagerValue
 
 } // namespace message2
 U_NAMESPACE_END

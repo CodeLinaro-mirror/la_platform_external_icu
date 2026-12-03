@@ -189,7 +189,7 @@ eo{
         ML{"Malio"}
         MM{"Birmo"}
         MN{"Mongolujo"}
-        MO{"Makao"}
+        MO{"Makao (SAR de Ĉinujo)"}
         MP{"Nord-Marianoj"}
         MQ{"Martiniko"}
         MR{"Maŭritanio"}
@@ -224,7 +224,7 @@ eo{
         PM{"Sankta Piero kaj Mikelono"}
         PN{"Pitkarna Insulo"}
         PR{"Puertoriko"}
-        PS{"Palestino"}
+        PS{"Palestinaj teritorioj"}
         PT{"Portugalujo"}
         PW{"Palaŭo"}
         PY{"Paragvajo"}
@@ -241,7 +241,7 @@ eo{
         SD{"Sudano"}
         SE{"Svedujo"}
         SG{"Singapuro"}
-        SH{"Sankta Heleno, Ascension kaj Tristan da Cunha"}
+        SH{"Sankta Heleno"}
         SI{"Slovenujo"}
         SJ{"Svalbardo kaj Janmajeno"}
         SK{"Slovakujo"}
@@ -259,7 +259,7 @@ eo{
         TA{"Tristan da Cunha"}
         TC{"Turkoj kaj Kajkoj"}
         TD{"Ĉado"}
-        TF{"Francaj Sudaj kaj Antarktaj Teritorioj"}
+        TF{"Francaj Sudaj Teritorioj"}
         TG{"Togolando"}
         TH{"Tajlando"}
         TJ{"Taĝikujo"}

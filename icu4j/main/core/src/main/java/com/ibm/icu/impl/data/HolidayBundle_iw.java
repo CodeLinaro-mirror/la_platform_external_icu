@@ -13,12 +13,11 @@ import java.util.ListResourceBundle;
 
 public class HolidayBundle_iw extends ListResourceBundle {
 
-    private static final Object[][] fContents = {
-        {"", ""}, // Can't be empty!
+    static private final Object[][] fContents = {
+        {   "", ""  },      // Can't be empty!
     };
 
     @Override
-    public synchronized Object[][] getContents() {
-        return fContents;
-    }
+    public synchronized Object[][] getContents() { return fContents; }
+
 }

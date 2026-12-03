@@ -2,8 +2,9 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package com.ibm.icu.dev.test.perf;
 
-import com.ibm.icu.text.Transliterator;
 import java.util.concurrent.TimeUnit;
+
+import com.ibm.icu.text.Transliterator;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Mode;
@@ -24,4 +25,5 @@ public class TitlecaseTransliteratorPerfTest {
     public String testSentence() {
         return TITLE.transliterate("the quick brown fox jumped over the lazy dog");
     }
+
 }

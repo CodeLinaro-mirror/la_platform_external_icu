@@ -12,9 +12,9 @@ en_IN{
             "$",
             "US Dollar",
         }
-        VES{
-            "VES",
-            "Venezuelan Bolivar",
+        VEF{
+            "VEF",
+            "Venezuelan Bolívar",
         }
         XCG{
             "Cg.",
@@ -55,8 +55,8 @@ en_IN{
             other{"Venezuelan bolívars"}
         }
         VES{
-            one{"Venezuelan bolivar"}
-            other{"Venezuelan bolivars"}
+            one{"Venezuelan Bolívar"}
+            other{"Venezuelan Bolívars"}
         }
         XCG{
             one{"Caribbean Guilder"}

@@ -3,11 +3,6 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.dev.test.util;
 
-import android.icu.dev.test.AbstractTestLog;
-import android.icu.dev.test.TestFmwk;
-import android.icu.impl.locale.XCldrStub.FileUtilities;
-import android.icu.impl.locale.XCldrStub.Splitter;
-import android.icu.util.ICUUncheckedIOException;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -15,7 +10,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class DataDrivenTestHelper {
+import android.icu.dev.test.AbstractTestLog;
+import android.icu.dev.test.TestFmwk;
+import android.icu.impl.locale.XCldrStub.FileUtilities;
+import android.icu.impl.locale.XCldrStub.Splitter;
+import android.icu.util.ICUUncheckedIOException;
+
+abstract public class DataDrivenTestHelper {
 
     public static final List<String> DEBUG_LINE = Collections.singletonList("@debug");
     public static final Splitter SEMICOLON = Splitter.on(';').trimResults();
@@ -39,7 +40,7 @@ public abstract class DataDrivenTestHelper {
                 List<String> components = lines.get(i);
                 String comment = comments.get(i);
                 if (components.isEmpty()) {
-                    if (!comment.isEmpty()) {
+                    if(!comment.isEmpty()) {
                         out.append("# ").append(comment);
                     }
                 } else {
@@ -65,7 +66,8 @@ public abstract class DataDrivenTestHelper {
     }
 
     public DataDrivenTestHelper run(Class<?> classFileIsRelativeTo, String file) {
-        return load(classFileIsRelativeTo, file).test();
+        return load(classFileIsRelativeTo, file)
+            .test();
     }
 
     public boolean isTestLine(List<String> arguments) {
@@ -96,8 +98,7 @@ public abstract class DataDrivenTestHelper {
                 handle(i, breakpoint, comment, arguments);
             } catch (Exception e) {
                 e.printStackTrace();
-                AbstractTestLog.errln(
-                        "Illegal data test file entry (" + i + "): " + arguments + " # " + comment);
+                AbstractTestLog.errln("Illegal data test file entry (" + i + "): " + arguments + " # " + comment);
             }
             breakpoint = false;
         }
@@ -105,7 +106,11 @@ public abstract class DataDrivenTestHelper {
     }
 
     public DataDrivenTestHelper load(Class<?> classFileIsRelativeTo, String file) {
-        try (BufferedReader in = FileUtilities.openFile(classFileIsRelativeTo, file)) {
+        BufferedReader in = null;
+        try {
+            in = FileUtilities.openFile(classFileIsRelativeTo, file);
+            //boolean breakpoint = false;
+
             while (true) {
                 String line = in.readLine();
                 if (line == null) {
@@ -120,8 +125,8 @@ public abstract class DataDrivenTestHelper {
                 String comment = "";
                 String commentBase = "";
                 if (hash >= 0) {
-                    commentBase = line.substring(hash + 1).trim();
-                    line = line.substring(0, hash).trim();
+                    commentBase = line.substring(hash+1).trim();
+                    line = line.substring(0,hash).trim();
                     comment = "# " + commentBase;
                     if (!line.isEmpty()) {
                         comment = "\t" + comment;
@@ -145,6 +150,14 @@ public abstract class DataDrivenTestHelper {
             }
         } catch (IOException e) {
             throw new ICUUncheckedIOException(e);
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e) {
+                    throw new ICUUncheckedIOException(e);
+                }
+            }
         }
         lines = Collections.unmodifiableList(lines); // should do deep unmodifiable...
         comments = Collections.unmodifiableList(comments);
@@ -152,27 +165,17 @@ public abstract class DataDrivenTestHelper {
     }
 
     protected boolean assertEquals(String message, Object expected, Object actual) {
-        return TestFmwk.handleAssert(
-                Objects.equals(expected, actual),
-                message,
-                stringFor(expected),
-                stringFor(actual),
-                null,
-                false);
+        return TestFmwk.handleAssert(Objects.equals(expected, actual), message, stringFor(expected), stringFor(actual), null, false);
     }
 
     private final String stringFor(Object obj) {
-        return obj == null
-                ? "null"
-                : obj instanceof String
-                        ? "\"" + obj + '"'
-                        : obj instanceof Number
-                                ? String.valueOf(obj)
-                                : obj.getClass().getName() + "<" + obj + ">";
+        return obj == null ? "null"
+            : obj instanceof String ? "\"" + obj + '"'
+                : obj instanceof Number ? String.valueOf(obj)
+                    : obj.getClass().getName() + "<" + obj + ">";
     }
 
-    public abstract void handle(
-            int lineNumber, boolean breakpoint, String commentBase, List<String> arguments);
+    abstract public void handle(int lineNumber, boolean breakpoint, String commentBase, List<String> arguments);
 
     public void handleParams(String comment, List<String> arguments) {
         throw new IllegalArgumentException("Unrecognized parameter: " + arguments);

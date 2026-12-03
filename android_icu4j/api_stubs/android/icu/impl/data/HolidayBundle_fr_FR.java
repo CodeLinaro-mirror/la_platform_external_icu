@@ -10,22 +10,23 @@
 
 package android.icu.impl.data;
 
-import android.icu.util.EasterHoliday;
-import android.icu.util.Holiday;
-import android.icu.util.SimpleHoliday;
 import java.util.Calendar;
 import java.util.ListResourceBundle;
 
+import android.icu.util.EasterHoliday;
+import android.icu.util.Holiday;
+import android.icu.util.SimpleHoliday;
+
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class HolidayBundle_fr_FR extends ListResourceBundle {
-    private static final Holiday[] fHolidays = {
+    static private final Holiday[] fHolidays = {
         SimpleHoliday.NEW_YEARS_DAY,
-        new SimpleHoliday(Calendar.MAY, 1, 0, "Labor Day"),
-        new SimpleHoliday(Calendar.MAY, 8, 0, "Victory Day"),
-        new SimpleHoliday(Calendar.JULY, 14, 0, "Bastille Day"),
+        new SimpleHoliday(Calendar.MAY,        1,  0, "Labor Day"),
+        new SimpleHoliday(Calendar.MAY,        8,  0, "Victory Day"),
+        new SimpleHoliday(Calendar.JULY,      14,  0, "Bastille Day"),
         SimpleHoliday.ASSUMPTION,
         SimpleHoliday.ALL_SAINTS_DAY,
-        new SimpleHoliday(Calendar.NOVEMBER, 11, 0, "Armistice Day"),
+        new SimpleHoliday(Calendar.NOVEMBER,  11,  0, "Armistice Day"),
         SimpleHoliday.CHRISTMAS,
 
         // Easter and related holidays
@@ -35,13 +36,9 @@ public class HolidayBundle_fr_FR extends ListResourceBundle {
         EasterHoliday.WHIT_SUNDAY,
         EasterHoliday.WHIT_MONDAY,
     };
-    private static final Object[][] fContents = {
-        {"holidays", fHolidays},
+    static private final Object[][] fContents = {
+        { "holidays",   fHolidays },
     };
-
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
-    public synchronized Object[][] getContents() {
-        return fContents;
-    }
+    public synchronized Object[][] getContents() { return fContents; }
 }

@@ -63,6 +63,12 @@ en{
         "Etc:Unknown"{
             ec{"Unknown Location"}
         }
+        "Europe:Dublin"{
+            ld{"Irish Standard Time"}
+        }
+        "Europe:London"{
+            ld{"British Summer Time"}
+        }
         "Indian:Chagos"{
             ec{"Chagos Archipelago"}
         }
@@ -141,6 +147,11 @@ en{
             sg{"AKT"}
             ss{"AKST"}
         }
+        "meta:Almaty"{
+            ld{"Almaty Summer Time"}
+            lg{"Almaty Time"}
+            ls{"Almaty Standard Time"}
+        }
         "meta:Amazon"{
             ld{"Amazon Summer Time"}
             lg{"Amazon Time"}
@@ -184,9 +195,19 @@ en{
             ls{"Anadyr Standard Time"}
         }
         "meta:Apia"{
-            ld{"West Samoa Daylight Time"}
-            lg{"West Samoa Time"}
-            ls{"West Samoa Standard Time"}
+            ld{"Samoa Daylight Time"}
+            lg{"Samoa Time"}
+            ls{"Samoa Standard Time"}
+        }
+        "meta:Aqtau"{
+            ld{"Aqtau Summer Time"}
+            lg{"Aqtau Time"}
+            ls{"Aqtau Standard Time"}
+        }
+        "meta:Aqtobe"{
+            ld{"Aqtobe Summer Time"}
+            lg{"Aqtobe Time"}
+            ls{"Aqtobe Standard Time"}
         }
         "meta:Arabian"{
             ld{"Arabian Daylight Time"}
@@ -261,10 +282,6 @@ en{
             ld{"Brasilia Summer Time"}
             lg{"Brasilia Time"}
             ls{"Brasilia Standard Time"}
-        }
-        "meta:British"{
-            ld{"British Summer Time"}
-            lg{"British Time"}
         }
         "meta:Brunei"{
             ls{"Brunei Time"}
@@ -365,7 +382,7 @@ en{
             ls{"French Guiana Time"}
         }
         "meta:French_Southern"{
-            ls{"French Southern Territories Time"}
+            ls{"French Southern & Antarctic Time"}
         }
         "meta:GMT"{
             ls{"Greenwich Mean Time"}
@@ -400,6 +417,9 @@ en{
             lg{"West Greenland Time"}
             ls{"West Greenland Standard Time"}
         }
+        "meta:Guam"{
+            ls{"Guam Standard Time"}
+        }
         "meta:Gulf"{
             ls{"Gulf Standard Time"}
         }
@@ -407,7 +427,7 @@ en{
             ls{"Guyana Time"}
         }
         "meta:Hawaii"{
-            ls{"Hawaii Time"}
+            ls{"Hawaii-Aleutian Standard Time"}
             ss{"HST"}
         }
         "meta:Hawaii_Aleutian"{
@@ -450,10 +470,6 @@ en{
             ld{"Iran Daylight Time"}
             lg{"Iran Time"}
             ls{"Iran Standard Time"}
-        }
-        "meta:Irish"{
-            ld{"Irish Standard Time"}
-            lg{"Irish Time"}
         }
         "meta:Irkutsk"{
             ld{"Irkutsk Summer Time"}
@@ -500,6 +516,9 @@ en{
         "meta:Kyrgystan"{
             ls{"Kyrgyzstan Time"}
         }
+        "meta:Lanka"{
+            ls{"Lanka Time"}
+        }
         "meta:Line_Islands"{
             ls{"Line Islands Time"}
         }
@@ -507,6 +526,11 @@ en{
             ld{"Lord Howe Daylight Time"}
             lg{"Lord Howe Time"}
             ls{"Lord Howe Standard Time"}
+        }
+        "meta:Macau"{
+            ld{"Macao Summer Time"}
+            lg{"Macao Time"}
+            ls{"Macao Standard Time"}
         }
         "meta:Magadan"{
             ld{"Magadan Summer Time"}
@@ -585,6 +609,9 @@ en{
             lg{"Fernando de Noronha Time"}
             ls{"Fernando de Noronha Standard Time"}
         }
+        "meta:North_Mariana"{
+            ls{"Northern Mariana Islands Time"}
+        }
         "meta:Novosibirsk"{
             ld{"Novosibirsk Summer Time"}
             lg{"Novosibirsk Time"}
@@ -638,6 +665,11 @@ en{
         "meta:Pyongyang"{
             ls{"North Korea Time"}
         }
+        "meta:Qyzylorda"{
+            ld{"Kyzylorda Summer Time"}
+            lg{"Kyzylorda Time"}
+            ls{"Kyzylorda Standard Time"}
+        }
         "meta:Reunion"{
             ls{"Réunion Time"}
         }
@@ -655,7 +687,9 @@ en{
             ls{"Samara Standard Time"}
         }
         "meta:Samoa"{
-            ls{"American Samoa Time"}
+            ld{"American Samoa Daylight Time"}
+            lg{"American Samoa Time"}
+            ls{"American Samoa Standard Time"}
         }
         "meta:Seychelles"{
             ls{"Seychelles Time"}
@@ -714,9 +748,6 @@ en{
             ld{"Uruguay Summer Time"}
             lg{"Uruguay Time"}
             ls{"Uruguay Standard Time"}
-        }
-        "meta:Urumqi"{
-            ls{"Ürümqi Time"}
         }
         "meta:Uzbekistan"{
             ld{"Uzbekistan Summer Time"}

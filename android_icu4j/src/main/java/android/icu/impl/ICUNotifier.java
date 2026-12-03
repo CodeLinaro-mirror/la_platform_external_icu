@@ -1,7 +1,7 @@
 /* GENERATED SOURCE. DO NOT MODIFY. */
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
-/*
+/**
  *******************************************************************************
  * Copyright (C) 2001-2009, International Business Machines Corporation and    *
  * others. All Rights Reserved.                                                *
@@ -15,16 +15,20 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Abstract implementation of a notification facility. Clients add EventListeners with addListener
- * and remove them with removeListener. Notifiers call notifyChanged when they wish to notify
- * listeners. This queues the listener list on the notification thread, which eventually dequeues
- * the list and calls notifyListener on each listener in the list.
+ * <p>Abstract implementation of a notification facility.  Clients add
+ * EventListeners with addListener and remove them with removeListener.
+ * Notifiers call notifyChanged when they wish to notify listeners.
+ * This queues the listener list on the notification thread, which
+ * eventually dequeues the list and calls notifyListener on each
+ * listener in the list.</p>
  *
- * <p>Subclasses override acceptsListener and notifyListener to add type-safe notification.
- * AcceptsListener should return true if the listener is of the appropriate type; ICUNotifier itself
- * will ensure the listener is non-null and that the identical listener is not already registered
- * with the Notifier. NotifyListener should cast the listener to the appropriate type and call the
- * appropriate method on the listener.
+ * <p>Subclasses override acceptsListener and notifyListener
+ * to add type-safe notification.  AcceptsListener should return
+ * true if the listener is of the appropriate type; ICUNotifier
+ * itself will ensure the listener is non-null and that the
+ * identical listener is not already registered with the Notifier.
+ * NotifyListener should cast the listener to the appropriate
+ * type and call the appropriate method on the listener.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class ICUNotifier {
@@ -33,9 +37,11 @@ public abstract class ICUNotifier {
     private List<EventListener> listeners;
 
     /**
-     * Add a listener to be notified when notifyChanged is called. The listener must not be null.
-     * AcceptsListener must return true for the listener. Attempts to concurrently register the
-     * identical listener more than once will be silently ignored.
+     * Add a listener to be notified when notifyChanged is called.
+     * The listener must not be null. AcceptsListener must return
+     * true for the listener.  Attempts to concurrently
+     * register the identical listener more than once will be
+     * silently ignored.
      */
     public void addListener(EventListener l) {
         if (l == null) {
@@ -63,8 +69,9 @@ public abstract class ICUNotifier {
     }
 
     /**
-     * Stop notifying this listener. The listener must not be null. Attempts to remove a listener
-     * that is not registered will be silently ignored.
+     * Stop notifying this listener.  The listener must
+     * not be null.  Attempts to remove a listener that is
+     * not registered will be silently ignored.
      */
     public void removeListener(EventListener l) {
         if (l == null) {
@@ -88,9 +95,9 @@ public abstract class ICUNotifier {
     }
 
     /**
-     * Queue a notification on the notification thread for the current listeners. When the thread
-     * unqueues the notification, notifyListener is called on each listener from the notification
-     * thread.
+     * Queue a notification on the notification thread for the current
+     * listeners.  When the thread unqueues the notification, notifyListener
+     * is called on each listener from the notification thread.
      */
     public void notifyChanged() {
         synchronized (notifyLock) {
@@ -105,7 +112,9 @@ public abstract class ICUNotifier {
         }
     }
 
-    /** The notification thread. */
+    /**
+     * The notification thread.
+     */
     private static class NotifyThread extends Thread {
         private final ICUNotifier notifier;
         private final List<EventListener[]> queue = new ArrayList<EventListener[]>();
@@ -114,7 +123,9 @@ public abstract class ICUNotifier {
             this.notifier = notifier;
         }
 
-        /** Queue the notification on the thread. */
+        /**
+         * Queue the notification on the thread.
+         */
         public void queue(EventListener[] list) {
             synchronized (this) {
                 queue.add(list);
@@ -123,8 +134,8 @@ public abstract class ICUNotifier {
         }
 
         /**
-         * Wait for a notification to be queued, then notify all listeners listed in the
-         * notification.
+         * Wait for a notification to be queued, then notify all
+         * listeners listed in the notification.
          */
         @Override
         public void run() {
@@ -141,15 +152,21 @@ public abstract class ICUNotifier {
                     for (int i = 0; i < list.length; ++i) {
                         notifier.notifyListener(list[i]);
                     }
-                } catch (InterruptedException e) {
+                }
+                catch (InterruptedException e) {
                 }
             }
         }
     }
 
-    /** Subclasses implement this to return true if the listener is of the appropriate type. */
+    /**
+     * Subclasses implement this to return true if the listener is
+     * of the appropriate type.
+     */
     protected abstract boolean acceptsListener(EventListener l);
 
-    /** Subclasses implement this to notify the listener. */
+    /**
+     * Subclasses implement this to notify the listener.
+     */
     protected abstract void notifyListener(EventListener l);
 }

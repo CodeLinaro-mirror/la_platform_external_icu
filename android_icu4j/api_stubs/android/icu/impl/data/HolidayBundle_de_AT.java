@@ -10,15 +10,16 @@
 
 package android.icu.impl.data;
 
-import android.icu.util.EasterHoliday;
-import android.icu.util.Holiday;
-import android.icu.util.SimpleHoliday;
 import java.util.Calendar;
 import java.util.ListResourceBundle;
 
+import android.icu.util.EasterHoliday;
+import android.icu.util.Holiday;
+import android.icu.util.SimpleHoliday;
+
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class HolidayBundle_de_AT extends ListResourceBundle {
-    private static final Holiday[] fHolidays = {
+    static private final Holiday[] fHolidays = {
         SimpleHoliday.NEW_YEARS_DAY,
         SimpleHoliday.EPIPHANY,
         EasterHoliday.GOOD_FRIDAY,
@@ -33,21 +34,18 @@ public class HolidayBundle_de_AT extends ListResourceBundle {
         SimpleHoliday.IMMACULATE_CONCEPTION,
         SimpleHoliday.CHRISTMAS,
         SimpleHoliday.ST_STEPHENS_DAY,
-        new SimpleHoliday(Calendar.MAY, 1, 0, "National Holiday"),
-        new SimpleHoliday(Calendar.OCTOBER, 31, -Calendar.MONDAY, "National Holiday"),
+
+        new SimpleHoliday(Calendar.MAY,        1,  0,               "National Holiday"),
+        new SimpleHoliday(Calendar.OCTOBER,   31, -Calendar.MONDAY, "National Holiday"),
     };
 
-    private static final Object[][] fContents = {
-        {"holidays", fHolidays},
+    static private final Object[][] fContents = {
+        { "holidays",   fHolidays },
 
         // Only holidays names different from those used in Germany are listed here
-        {"Christmas", "Christtag"},
-        {"New Year's Day", "Neujahrstag"},
+        {   "Christmas",        "Christtag" },
+        {   "New Year's Day",   "Neujahrstag" },
     };
-
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
-    public synchronized Object[][] getContents() {
-        return fContents;
-    }
+    public synchronized Object[][] getContents() { return fContents; }
 }

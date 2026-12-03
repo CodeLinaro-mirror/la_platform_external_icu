@@ -9,6 +9,7 @@ import android.icu.text.UnicodeSet;
 
 /**
  * @author sffc
+ *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class NanMatcher extends SymbolMatcher {
@@ -43,4 +44,5 @@ public class NanMatcher extends SymbolMatcher {
     public String toString() {
         return "<NanMatcher>";
     }
+
 }

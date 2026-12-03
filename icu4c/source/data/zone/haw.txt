@@ -9,7 +9,9 @@ haw{
             ss{"AKST"}
         }
         "meta:Hawaii"{
-            ss{"HST"}
+            sd{"HADT"}
+            sg{"HAT"}
+            ss{"HAST"}
         }
         "meta:Hawaii_Aleutian"{
             sd{"HADT"}

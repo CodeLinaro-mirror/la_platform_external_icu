@@ -10,25 +10,23 @@ import android.icu.text.UnicodeSet;
 import android.icu.util.CodePointMap;
 import android.icu.util.CodePointTrie;
 import android.icu.util.MutableCodePointTrie;
-import java.util.concurrent.atomic.AtomicReferenceArray;
 
 /**
- * Sets and maps for Unicode properties. The methods here return an object per property: A set for
- * each ICU-supported binary property with all code points for which the property is true. A map for
- * each ICU-supported enumerated/catalog/int-valued property which maps all Unicode code points to
- * their values for that property.
+ * Sets and maps for Unicode properties.
+ * The methods here return an object per property:
+ * A set for each ICU-supported binary property with all code points for which the property is true.
+ * A map for each ICU-supported enumerated/catalog/int-valued property
+ * which maps all Unicode code points to their values for that property.
  *
- * <p>For details see the method descriptions. For lookup of property values by code point see class
- * {@link UCharacter}.
+ * <p>For details see the method descriptions.
+ * For lookup of property values by code point see class {@link UCharacter}.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class CharacterProperties {
-    private CharacterProperties() {} // all-static
+    private CharacterProperties() {}  // all-static
 
-    private static final AtomicReferenceArray<UnicodeSet> SETS =
-            new AtomicReferenceArray<>(UProperty.BINARY_LIMIT);
-    private static final AtomicReferenceArray<CodePointMap> MAPS =
-            new AtomicReferenceArray<>(UProperty.INT_LIMIT - UProperty.INT_START);
+    private static final UnicodeSet sets[] = new UnicodeSet[UProperty.BINARY_LIMIT];
+    private static final CodePointMap maps[] = new CodePointMap[UProperty.INT_LIMIT - UProperty.INT_START];
 
     private static UnicodeSet makeSet(int property) {
         UnicodeSet set = new UnicodeSet();
@@ -114,8 +112,8 @@ public final class CharacterProperties {
     }
 
     /**
-     * Returns a frozen UnicodeSet for a binary property. Throws an exception if the property number
-     * is not one for a binary property.
+     * Returns a frozen UnicodeSet for a binary property.
+     * Throws an exception if the property number is not one for a binary property.
      *
      * <p>The returned set contains all code points for which the property is true.
      *
@@ -126,29 +124,27 @@ public final class CharacterProperties {
      */
     public static final UnicodeSet getBinaryPropertySet(int property) {
         if (property < 0 || UProperty.BINARY_LIMIT <= property) {
-            throw new IllegalArgumentException(
-                    "" + property + " is not a constant for a UProperty binary property");
+            throw new IllegalArgumentException("" + property +
+                    " is not a constant for a UProperty binary property");
         }
-        UnicodeSet set = SETS.get(property);
-        if (set == null) {
-            set = makeSet(property);
-            // Race is benign: frozen UnicodeSet is immutable, duplicate computation is harmless
-            if (!SETS.compareAndSet(property, null, set)) {
-                set = SETS.get(property);
+        synchronized(sets) {
+            UnicodeSet set = sets[property];
+            if (set == null) {
+                sets[property] = set = makeSet(property);
             }
+            return set;
         }
-        return set;
     }
 
     /**
-     * Returns an immutable CodePointMap for an enumerated/catalog/int-valued property. Throws an
-     * exception if the property number is not one for an "int property".
+     * Returns an immutable CodePointMap for an enumerated/catalog/int-valued property.
+     * Throws an exception if the property number is not one for an "int property".
      *
-     * <p>The returned object maps all Unicode code points to their values for that property. For
-     * documentation of the integer values see {@link UCharacter#getIntPropertyValue(int, int)}.
+     * <p>The returned object maps all Unicode code points to their values for that property.
+     * For documentation of the integer values see {@link UCharacter#getIntPropertyValue(int, int)}.
      *
-     * <p>The actual type of the returned object differs between properties and may change over
-     * time.
+     * <p>The actual type of the returned object differs between properties
+     * and may change over time.
      *
      * @param property {@link UProperty#INT_START}..{@link UProperty#INT_LIMIT}-1
      * @return the property as a map
@@ -157,18 +153,15 @@ public final class CharacterProperties {
      */
     public static final CodePointMap getIntPropertyMap(int property) {
         if (property < UProperty.INT_START || UProperty.INT_LIMIT <= property) {
-            throw new IllegalArgumentException(
-                    "" + property + " is not a constant for a UProperty int property");
+            throw new IllegalArgumentException("" + property +
+                    " is not a constant for a UProperty int property");
         }
-        int idx = property - UProperty.INT_START;
-        CodePointMap map = MAPS.get(idx);
-        if (map == null) {
-            map = makeMap(property);
-            // Race is benign: CodePointMap is immutable, duplicate computation is harmless
-            if (!MAPS.compareAndSet(idx, null, map)) {
-                map = MAPS.get(idx);
+        synchronized(maps) {
+            CodePointMap map = maps[property - UProperty.INT_START];
+            if (map == null) {
+                maps[property - UProperty.INT_START] = map = makeMap(property);
             }
+            return map;
         }
-        return map;
     }
 }

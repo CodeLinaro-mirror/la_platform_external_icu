@@ -4,11 +4,21 @@
 
 package android.icu.message2;
 
+import java.time.DayOfWeek;
+import java.time.Month;
+import java.time.temporal.Temporal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
 import android.icu.message2.MFDataModel.CatchallKey;
 import android.icu.message2.MFDataModel.Declaration;
 import android.icu.message2.MFDataModel.Expression;
-import android.icu.message2.MFDataModel.FunctionExpression;
 import android.icu.message2.MFDataModel.FunctionRef;
+import android.icu.message2.MFDataModel.FunctionExpression;
 import android.icu.message2.MFDataModel.InputDeclaration;
 import android.icu.message2.MFDataModel.Literal;
 import android.icu.message2.MFDataModel.LiteralExpression;
@@ -23,15 +33,12 @@ import android.icu.message2.MFDataModel.VariableRef;
 import android.icu.message2.MFDataModel.Variant;
 import android.icu.message2.MessageFormatter.BidiIsolation;
 import android.icu.message2.MessageFormatter.ErrorHandlingBehavior;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import android.icu.util.Calendar;
+import android.icu.util.CurrencyAmount;
 
 /**
- * Takes an {@link MFDataModel} and formats it to a {@link String} (and later on we will also
- * implement formatting to a {@code FormattedMessage}).
+ * Takes an {@link MFDataModel} and formats it to a {@link String}
+ * (and later on we will also implement formatting to a {@code FormattedMessage}).
  */
 // TODO: move this in the MessageFormatter?
 class MFDataModelFormatter {
@@ -46,9 +53,8 @@ class MFDataModelFormatter {
     private final BidiIsolation bidiIsolation;
     private final MFDataModel.Message dm;
 
+    private final MFFunctionRegistry standardFunctions;
     private final MFFunctionRegistry customFunctions;
-    private static final MFFunctionRegistry standardFunctions =
-            MFFunctionRegistry.getStandardFunctionsRegistry();
     private static final MFFunctionRegistry EMPTY_REGISTY = MFFunctionRegistry.builder().build();
 
     MFDataModelFormatter(
@@ -58,17 +64,49 @@ class MFDataModelFormatter {
             BidiIsolation bidiIsolation,
             MFFunctionRegistry customFunctionRegistry) {
         this.locale = locale;
-        this.errorHandlingBehavior =
-                errorHandlingBehavior == null
-                        ? ErrorHandlingBehavior.BEST_EFFORT
-                        : errorHandlingBehavior;
-        this.bidiIsolation = bidiIsolation == null ? BidiIsolation.NONE : bidiIsolation;
+        this.errorHandlingBehavior = errorHandlingBehavior == null
+                ? ErrorHandlingBehavior.BEST_EFFORT : errorHandlingBehavior;
+        this.bidiIsolation = bidiIsolation == null
+                ? BidiIsolation.NONE : bidiIsolation;
         this.dm = dm;
         this.customFunctions =
                 customFunctionRegistry == null ? EMPTY_REGISTY : customFunctionRegistry;
+
+        standardFunctions =
+                MFFunctionRegistry.builder()
+                        // Date/time formatting. No selection.
+                        .setFunction("datetime", new DateTimeFunctionFactory("datetime"))
+                        .setFunction("date", new DateTimeFunctionFactory("date"))
+                        .setFunction("time", new DateTimeFunctionFactory("time"))
+                        .setDefaultFunctionNameForType(Date.class, "datetime")
+                        .setDefaultFunctionNameForType(Calendar.class, "datetime")
+                        .setDefaultFunctionNameForType(java.util.Calendar.class, "datetime")
+                        .setDefaultFunctionNameForType(Temporal.class, "datetime")
+                        .setDefaultFunctionNameForType(DayOfWeek.class, "date")
+                        .setDefaultFunctionNameForType(Month.class, "date")
+
+                        // Number formatting and selection
+                        .setFunction("number", new NumberFunctionFactory("number"))
+                        .setFunction("integer", new NumberFunctionFactory("integer"))
+                        .setFunction("currency", new NumberFunctionFactory("currency"))
+                        .setFunction("percent", new NumberFunctionFactory("percent"))
+                        .setFunction("offset", new NumberFunctionFactory("offset"))
+                        .setDefaultFunctionNameForType(Integer.class, "number")
+                        .setDefaultFunctionNameForType(Double.class, "number")
+                        .setDefaultFunctionNameForType(Number.class, "number")
+                        .setDefaultFunctionNameForType(CurrencyAmount.class, "currency")
+
+                        // Function that returns "to string" and selects on string equality
+                        .setFunction("string", new TextFunctionFactory())
+                        .setDefaultFunctionNameForType(String.class, "string")
+                        .setDefaultFunctionNameForType(CharSequence.class, "string")
+
+                        // Register some custom selector
+                        .setFunction("icu:gender", new TextFunctionFactory())
+                        .build();
     }
 
-    String format(Map<String, ?> arguments) {
+    String format(Map<String, Object> arguments) {
         MFDataModel.Pattern patternToRender = null;
         MapWithNfcKeys nfcArguments = new MapWithNfcKeys(arguments);
 
@@ -116,8 +154,7 @@ class MFDataModelFormatter {
         return result.toString();
     }
 
-    private void implementBiDiDefault(
-            StringBuilder result, Directionality msgdir, FormattedPlaceholder formattedExpression) {
+    private void implementBiDiDefault(StringBuilder result, Directionality msgdir, FormattedPlaceholder formattedExpression) {
         String fmt = formattedExpression.getFormattedValue().toString();
         Directionality dir = formattedExpression.getDirectionality();
         boolean isolate = formattedExpression.getIsolate();
@@ -184,9 +221,9 @@ class MFDataModelFormatter {
                     functionName = ((FunctionRef) le.function).name;
                 }
             }
-            FunctionFactory funcFactory = customFunctions.getFunction(functionName);
+            FunctionFactory funcFactory = standardFunctions.getFunction(functionName);
             if (funcFactory == null) {
-                funcFactory = standardFunctions.getFunction(functionName);
+                funcFactory = customFunctions.getFunction(functionName);
             }
             // spec: If selection is supported for `rv`:
             if (funcFactory != null) {
@@ -205,9 +242,7 @@ class MFDataModelFormatter {
         if (res.size() != selectors.size()) {
             fatalFormattingError(
                     "Something went wrong, not enough selector functions, "
-                            + res.size()
-                            + " vs. "
-                            + selectors.size());
+                            + res.size() + " vs. " + selectors.size());
         }
 
         // ====================================
@@ -239,8 +274,7 @@ class MFDataModelFormatter {
             }
             // spec: Let `rv` be the resolved value at index `i` of `res`.
             ResolvedSelector rv = res.get(i);
-            // spec: Let `matches` be the result of calling the method MatchSelectorKeys(`rv`,
-            // `keys`)
+            // spec: Let `matches` be the result of calling the method MatchSelectorKeys(`rv`, `keys`)
             List<String> matches = matchSelectorKeys(rv, keys);
             // spec: Append `matches` as the last element of the list `pref`.
             pref.add(matches);
@@ -389,11 +423,14 @@ class MFDataModelFormatter {
     }
 
     /**
-     * spec: The method MatchSelectorKeys is determined by the implementation. It takes as arguments
-     * a resolved _selector_ value `rv` and a list of string keys `keys`, and returns a list of
-     * string keys in preferential order. The returned list MUST contain only unique elements of the
-     * input list `keys`. The returned list MAY be empty. The most-preferred key is first, with each
-     * successive key appearing in order by decreasing preference.
+     * spec:
+     * The method MatchSelectorKeys is determined by the implementation.
+     * It takes as arguments a resolved _selector_ value `rv` and a list of string keys `keys`,
+     * and returns a list of string keys in preferential order.
+     * The returned list MUST contain only unique elements of the input list `keys`.
+     * The returned list MAY be empty.
+     * The most-preferred key is first,
+     * with each successive key appearing in order by decreasing preference.
      */
     @SuppressWarnings("static-method")
     private List<String> matchSelectorKeys(ResolvedSelector rv, List<String> keys) {
@@ -426,9 +463,9 @@ class MFDataModelFormatter {
                 return null;
             }
             Class<?> clazz = toFormat.getClass();
-            functionName = customFunctions.getDefaultFunctionNameForType(clazz);
+            functionName = standardFunctions.getDefaultFunctionNameForType(clazz);
             if (functionName == null) {
-                functionName = standardFunctions.getDefaultFunctionNameForType(clazz);
+                functionName = customFunctions.getDefaultFunctionNameForType(clazz);
             }
             if (functionName == null) {
                 fatalFormattingError(
@@ -437,15 +474,17 @@ class MFDataModelFormatter {
             }
         }
 
-        FunctionFactory func = customFunctions.getFunction(functionName);
+        FunctionFactory func = standardFunctions.getFunction(functionName);
         if (func == null) {
-            func = standardFunctions.getFunction(functionName);
+            func = customFunctions.getFunction(functionName);
         }
         return func;
     }
 
     private static Object resolveLiteralOrVariable(
-            LiteralOrVariableRef value, MapWithNfcKeys localVars, MapWithNfcKeys arguments) {
+            LiteralOrVariableRef value,
+            MapWithNfcKeys localVars,
+            MapWithNfcKeys arguments) {
         if (value instanceof Literal) {
             String val = ((Literal) value).value;
             // "The resolution of a text or literal MUST resolve to a string."
@@ -466,7 +505,9 @@ class MFDataModelFormatter {
     }
 
     private static MapWithNfcKeys convertOptions(
-            Map<String, Option> options, MapWithNfcKeys localVars, MapWithNfcKeys arguments) {
+            Map<String, Option> options,
+            MapWithNfcKeys localVars,
+            MapWithNfcKeys arguments) {
         MapWithNfcKeys result = new MapWithNfcKeys();
         for (Option option : options.values()) {
             result.put(option.name, resolveLiteralOrVariable(option.value, localVars, arguments));
@@ -525,7 +566,8 @@ class MFDataModelFormatter {
             if (expression == null) {
                 fatalFormattingError("unexpected null expression");
             } else {
-                fatalFormattingError("unknown expression type " + expression.getClass().getName());
+                fatalFormattingError("unknown expression type "
+                        + expression.getClass().getName());
             }
         }
 
@@ -541,8 +583,7 @@ class MFDataModelFormatter {
             if (errorHandlingBehavior == ErrorHandlingBehavior.STRICT) {
                 fatalFormattingError("unable to find function at " + fallbackString);
             }
-            return new FormattedPlaceholder(
-                    expression, new PlainStringFormattedValue(fallbackString));
+            return new FormattedPlaceholder(expression, new PlainStringFormattedValue(fallbackString));
         }
         // TODO 78: hack.
         // How do we pass the error handling policy to formatter / selector functions?
@@ -567,19 +608,17 @@ class MFDataModelFormatter {
             return new FormattedPlaceholder(resExpression, new PlainStringFormattedValue(res));
         }
         // We wrap the result in a ResolvedExpression, but also propagate the direction info
-        return new FormattedPlaceholder(
-                resExpression,
-                new PlainStringFormattedValue(res),
-                resultToWrap.getDirectionality(),
-                resultToWrap.getIsolate());
+        return new FormattedPlaceholder(resExpression, new PlainStringFormattedValue(res),
+                resultToWrap.getDirectionality(), resultToWrap.getIsolate());
     }
 
     static class ResolvedExpression implements Expression {
         final Object argument;
         final String functionName;
-        final Map<String, ?> options;
+        final Map<String, Object> options;
 
-        public ResolvedExpression(Object argument, String functionName, Map<String, ?> options) {
+        public ResolvedExpression(
+                Object argument, String functionName, Map<String, Object> options) {
             this.argument = argument;
             this.functionName = StringUtils.toNfc(functionName);
             this.options = options;
@@ -612,7 +651,7 @@ class MFDataModelFormatter {
                     variables.put(StringUtils.toNfc(name), fmt);
                 } catch (IllegalArgumentException e) {
                     if (this.errorHandlingBehavior == ErrorHandlingBehavior.STRICT) {
-                        throw (e);
+                        throw(e);
                     }
                 } catch (Exception e) {
                     // It's OK to ignore the failure in this context, see comment above.
@@ -644,7 +683,7 @@ class MFDataModelFormatter {
     private static class MapWithNfcKeys {
         private final Map<String, Object> theMap = new HashMap<>();
 
-        Map<String, ?> getMap() {
+        Map<String, Object> getMap() {
             return theMap;
         }
 
@@ -657,10 +696,10 @@ class MFDataModelFormatter {
             theMap.putAll(org.getMap());
         }
 
-        MapWithNfcKeys(Map<String, ?> orgMap) {
+        MapWithNfcKeys(Map<String, Object> orgMap) {
             super();
             if (orgMap != null) {
-                for (Map.Entry<String, ?> e : orgMap.entrySet()) {
+                for (Map.Entry<String, Object> e : orgMap.entrySet()) {
                     this.put(StringUtils.toNfc(e.getKey()), e.getValue());
                 }
             }
@@ -670,7 +709,7 @@ class MFDataModelFormatter {
             return theMap.put(StringUtils.toNfc(key), value);
         }
 
-        public void putAll(Map<? extends String, ?> m) {
+        public void putAll(Map<? extends String, ? extends Object> m) {
             theMap.putAll(m);
         }
 

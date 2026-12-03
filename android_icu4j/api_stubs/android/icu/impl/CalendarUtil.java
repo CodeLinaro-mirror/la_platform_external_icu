@@ -9,20 +9,23 @@
  */
 package android.icu.impl;
 
-import android.icu.util.ULocale;
-import android.icu.util.UResourceBundle;
 import java.util.Locale;
 import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.TreeMap;
 
+import android.icu.util.ULocale;
+import android.icu.util.UResourceBundle;
+
 /**
  * Calendar utilities.
  *
- * <p>Date/time format service classes in android.icu.text packages sometimes need to access
- * calendar internal APIs. But calendar classes are in android.icu.util package, so the package
- * local cannot be used. This class is added in android.icu.impl package for sharing some calendar
- * internal code for calendar and date format.
+ * Date/time format service classes in android.icu.text packages
+ * sometimes need to access calendar internal APIs.  But calendar
+ * classes are in android.icu.util package, so the package local
+ * cannot be used.  This class is added in android.icu.impl
+ * package for sharing some calendar internal code for calendar
+ * and date format.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public final class CalendarUtil {
@@ -30,10 +33,10 @@ public final class CalendarUtil {
     private static final String DEFCAL = "gregorian";
 
     /**
-     * Returns a calendar type for the given locale. When the given locale has calendar keyword, the
-     * value of calendar keyword is returned. Otherwise, the default calendar type for the locale is
-     * returned.
-     *
+     * Returns a calendar type for the given locale.
+     * When the given locale has calendar keyword, the
+     * value of calendar keyword is returned.  Otherwise,
+     * the default calendar type for the locale is returned.
      * @param loc The locale
      * @return Calendar type string, such as "gregorian"
      */
@@ -65,10 +68,8 @@ public final class CalendarUtil {
 
         CalendarPreferences() {
             try {
-                ICUResourceBundle rb =
-                        (ICUResourceBundle)
-                                UResourceBundle.getBundleInstance(
-                                        ICUData.ICU_BASE_NAME, "supplementalData");
+                ICUResourceBundle rb = (ICUResourceBundle)UResourceBundle.getBundleInstance(
+                        ICUData.ICU_BASE_NAME, "supplementalData");
                 rb.getAllItemsWithFallback("calendarPreferenceData", this);
             } catch (MissingResourceException mre) {
                 // Always use "gregorian".

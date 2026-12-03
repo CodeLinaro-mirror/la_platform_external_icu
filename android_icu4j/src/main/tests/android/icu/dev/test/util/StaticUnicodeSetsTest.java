@@ -6,8 +6,9 @@ package android.icu.dev.test.util;
 import static android.icu.impl.StaticUnicodeSets.get;
 import static org.junit.Assert.assertTrue;
 
-import android.icu.impl.StaticUnicodeSets;
 import org.junit.Test;
+
+import android.icu.impl.StaticUnicodeSets.Key;
 import android.icu.testsharding.MainTestShard;
 
 /**
@@ -20,14 +21,14 @@ public class StaticUnicodeSetsTest {
 
     @Test
     public void testFrozen() {
-        for (StaticUnicodeSets.Key key : StaticUnicodeSets.Key.values()) {
+        for (Key key : Key.values()) {
             assertTrue(get(key).isFrozen());
         }
     }
 
     @Test
     public void testNonEmpty() {
-        for (StaticUnicodeSets.Key key : StaticUnicodeSets.Key.values()) {
+        for (Key key : Key.values()) {
             // NOTE: No key EMPTY in Java
             assertTrue(get(key).isFrozen());
         }

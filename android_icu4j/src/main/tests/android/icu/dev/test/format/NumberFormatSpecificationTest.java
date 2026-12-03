@@ -9,19 +9,21 @@
  */
 package android.icu.dev.test.format;
 
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+
 import android.icu.dev.test.CoreTestFmwk;
 import android.icu.text.DecimalFormat;
 import android.icu.text.DecimalFormatSymbols;
 import android.icu.text.NumberFormat;
 import android.icu.util.Currency;
 import android.icu.util.ULocale;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 import android.icu.testsharding.MainTestShard;
 
 /**
  * @author rocketman
+ *
  */
 @MainTestShard
 @RunWith(JUnit4.class)
@@ -46,6 +48,7 @@ public class NumberFormatSpecificationTest extends CoreTestFmwk {
         nf.setMinimumIntegerDigits(4);
         assertEquals("", "34 567,89", format(1234567.89, nf));
         assertEquals("", "0 034,56", format(34.56, nf));
+
     }
 
     @Test
@@ -162,4 +165,6 @@ public class NumberFormatSpecificationTest extends CoreTestFmwk {
     private static String format(double d, NumberFormat nf) {
         return nf.format(d).replace('\u00a0', ' ');
     }
+
+
 }

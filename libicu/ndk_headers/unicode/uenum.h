@@ -117,7 +117,7 @@ uenum_count(UEnumeration* en, UErrorCode* status) __INTRODUCED_IN(31);
  * \xrefitem stable "Stable" "Stable List" ICU 2.2
  */
 U_CAPI const UChar* U_EXPORT2
-uenum_unext(UEnumeration* en U_LIFETIME_BOUND,
+uenum_unext(UEnumeration* en,
             int32_t* resultLength,
             UErrorCode* status) __INTRODUCED_IN(31);
 
@@ -152,7 +152,7 @@ uenum_unext(UEnumeration* en U_LIFETIME_BOUND,
  * \xrefitem stable "Stable" "Stable List" ICU 2.2
  */
 U_CAPI const char* U_EXPORT2
-uenum_next(UEnumeration* en U_LIFETIME_BOUND,
+uenum_next(UEnumeration* en,
            int32_t* resultLength,
            UErrorCode* status) __INTRODUCED_IN(31);
 
@@ -190,9 +190,8 @@ uenum_reset(UEnumeration* en, UErrorCode* status) __INTRODUCED_IN(31);
  * \xrefitem stable "Stable" "Stable List" ICU 50
  */
 U_CAPI UEnumeration* U_EXPORT2
-uenum_openUCharStringsEnumeration(U_LIFETIME_BOUND const UChar* const strings[],
-                                  int32_t count,
-                                  UErrorCode* ec) __INTRODUCED_IN(31);
+uenum_openUCharStringsEnumeration(const UChar* const strings[], int32_t count,
+                                 UErrorCode* ec) __INTRODUCED_IN(31);
 
 
 
@@ -208,8 +207,7 @@ uenum_openUCharStringsEnumeration(U_LIFETIME_BOUND const UChar* const strings[],
  * \xrefitem stable "Stable" "Stable List" ICU 50
  */
 U_CAPI UEnumeration* U_EXPORT2
-uenum_openCharStringsEnumeration(U_LIFETIME_BOUND const char* const strings[],
-                                 int32_t count,
+uenum_openCharStringsEnumeration(const char* const strings[], int32_t count,
                                  UErrorCode* ec) __INTRODUCED_IN(31);
 
 

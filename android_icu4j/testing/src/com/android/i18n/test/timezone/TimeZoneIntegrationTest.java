@@ -52,7 +52,6 @@ import com.android.i18n.timezone.TimeZoneFinder;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -389,10 +388,7 @@ public class TimeZoneIntegrationTest {
         Locale latinLocale = Locale.forLanguageTag("sr-Latn-RS");
         Locale cyrillicLocale = Locale.forLanguageTag("sr-Cyrl-RS");
         Locale noScriptLocale = Locale.forLanguageTag("sr-RS");
-        // CLDR 49 moved Europe/London from metazone GMT to British (which omits LONG_STANDARD
-        // and falls back to "GMT+00:00"); use Atlantic/Reykjavik (canonical zone for GMT) to
-        // continue testing script-specific localized display names.
-        java.util.TimeZone tz = java.util.TimeZone.getTimeZone("Atlantic/Reykjavik");
+        java.util.TimeZone tz = java.util.TimeZone.getTimeZone("Europe/London");
 
         final String latinName = "Srednje vreme po Griniču";
         final String cyrillicName = "Средње време по Гриничу";
@@ -440,12 +436,10 @@ public class TimeZoneIntegrationTest {
 
         final String timeZoneId = "Europe/Dublin";
         final Locale locale = Locale.UK;
-        // 26 Oct 2015 01:00:00 GMT - one day after the start of winter time in
+        // 26 Oct 2015 01:00:00 GMT - one day after the start of "Greenwich Mean Time" in
         // Europe/Dublin in 2015. An arbitrary historical example of winter in Ireland.
-        // CLDR 49 moved Europe/Dublin from metazone GMT to Irish, which omits LONG_STANDARD
-        // (returning null from TimeZoneNames and falling back to "GMT+00:00" in TimeZone).
         final long winterTimeMillis = 1445821200000L;
-        final String winterTimeName = "GMT+00:00";
+        final String winterTimeName = "Greenwich Mean Time";
         final int winterOffsetRawMillis = 0;
         final int winterOffsetDstMillis = 0;
 
@@ -515,12 +509,12 @@ public class TimeZoneIntegrationTest {
         // icu TimeZoneNames
         TimeZoneNames timeZoneNames = TimeZoneNames.getInstance(locale);
         // getDisplayName: date = winterTimeMillis
-        assertNull(timeZoneNames.getDisplayName(
+        assertEquals(winterTimeName, timeZoneNames.getDisplayName(
                 timeZoneId, TimeZoneNames.NameType.LONG_STANDARD, winterTimeMillis));
         assertEquals(summerTimeName, timeZoneNames.getDisplayName(
                 timeZoneId, TimeZoneNames.NameType.LONG_DAYLIGHT, winterTimeMillis));
         // getDisplayName: date = summerTimeMillis
-        assertNull(timeZoneNames.getDisplayName(
+        assertEquals(winterTimeName, timeZoneNames.getDisplayName(
                 timeZoneId, TimeZoneNames.NameType.LONG_STANDARD, summerTimeMillis));
         assertEquals(summerTimeName, timeZoneNames.getDisplayName(
                 timeZoneId, TimeZoneNames.NameType.LONG_DAYLIGHT, summerTimeMillis));

@@ -278,6 +278,7 @@ lo{
                 other{"{0} ແຄລໍລີ່"}
             }
             joule{
+                dnam{"ຈູນ"}
                 other{"{0} ຈູນ"}
             }
             kilojoule{
@@ -458,8 +459,8 @@ lo{
                 other{"{0} ໂຕນ"}
             }
             tonne{
-                dnam{"ເມທຣິກໂຕນ"}
-                other{"{0} ເມທຣິກໂຕນ"}
+                dnam{"ໂຕນ"}
+                other{"{0} ໂຕນ"}
             }
         }
         power{
@@ -703,6 +704,9 @@ lo{
             }
         }
         concentr{
+            ofglucose{
+                dnam{"Glc"}
+            }
             part-per-1e6{
                 dnam{"ppm"}
             }
@@ -746,6 +750,9 @@ lo{
             }
             foodcalorie{
                 other{"{0}ຄລ"}
+            }
+            joule{
+                dnam{"ຈູນ"}
             }
         }
         force{

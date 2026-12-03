@@ -6,7 +6,7 @@
  * Copyright (c) 2007-2009 International Business Machines Corporation and *
  * others.  All rights reserved.                                           *
  ***************************************************************************
- */
+*/
 
 package android.icu.impl;
 
@@ -20,8 +20,6 @@ public interface ICUCache<K, V> {
     public static final Object NULL = new Object();
 
     public void clear();
-
     public void put(K key, V value);
-
     public V get(Object key);
 }

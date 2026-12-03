@@ -8,17 +8,21 @@
  */
 package com.ibm.icu.dev.test;
 
-import com.ibm.icu.impl.UnicodeMap;
 import java.util.List;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 
-/** Moved from UnicodeMapTest */
-@RunWith(JUnit4.class)
+import org.junit.Test;
+
+import com.ibm.icu.impl.UnicodeMap;
+
+/**
+ * Moved from UnicodeMapTest
+ */
 public class UnicodeMapBoilerplateTest extends TestBoilerplate<UnicodeMap<String>> {
 
     private static String[] TEST_VALUES = {"A", "B", "C", "D", "E", "F"};
+
+    public void TestUnicodeMapBoilerplate() throws Exception {
+    }
 
     @Test
     public void test() throws Exception {
@@ -49,4 +53,5 @@ public class UnicodeMapBoilerplateTest extends TestBoilerplate<UnicodeMap<String
         list.add(result);
         return true;
     }
+
 }

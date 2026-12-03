@@ -1,6 +1,6 @@
---- android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2026-10-28 14:55:16.125262236 +0000
-+++ android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2026-10-28 14:55:48.245784153 +0000
-@@ -118,16 +118,8 @@
+--- android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2026-03-19 14:49:00.822362775 +0000
++++ android_icu4j/src/main/java/android/icu/number/NumberFormatterSettings.java	2026-03-19 14:49:22.521540162 +0000
+@@ -124,19 +124,10 @@
       * NumberFormatter.with().unit(Currency.getInstance("USD"))
       * </pre>
       *
@@ -10,14 +10,17 @@
 -     * NumberFormatter.with().unit(NoUnit.PERCENT)
 -     * </pre>
 -     *
-      * <p>See {@link #perUnit} for information on how to format strings like "5 meters per second".
+      * <p>
+      * See {@link #perUnit} for information on how to format strings like "5 meters per second".
       *
--     * <p>The default is to render without units (equivalent to {@link NoUnit#BASE}).
+      * <p>
+-     * The default is to render without units (equivalent to {@link NoUnit#BASE}).
 -     *
-      * <p>If the input usage is correctly set the output unit <b>will change</b> according to {@code
-      * usage}, {@code locale} and {@code unit} value.
-      *
-@@ -135,7 +127,6 @@
+-     * <p>
+      * If the input usage is correctly set the output unit <b>will change</b>
+      * according to {@code usage}, {@code locale} and {@code unit} value.
+      * </p>
+@@ -146,7 +137,6 @@
       * @return The fluent chain.
       * @see MeasureUnit
       * @see Currency

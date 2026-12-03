@@ -142,7 +142,8 @@ u_strHasMoreChar32Than(const UChar *s, int32_t length, int32_t number) __INTRODU
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_strcat(UChar* dst U_LIFETIME_BOUND, const UChar* src) __INTRODUCED_IN(31);
+u_strcat(UChar     *dst, 
+    const UChar     *src) __INTRODUCED_IN(31);
 
 
 
@@ -161,7 +162,9 @@ u_strcat(UChar* dst U_LIFETIME_BOUND, const UChar* src) __INTRODUCED_IN(31);
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_strncat(UChar* dst U_LIFETIME_BOUND, const UChar* src, int32_t n) __INTRODUCED_IN(31);
+u_strncat(UChar     *dst, 
+     const UChar     *src, 
+     int32_t     n) __INTRODUCED_IN(31);
 
 
 
@@ -185,8 +188,8 @@ u_strncat(UChar* dst U_LIFETIME_BOUND, const UChar* src, int32_t n) __INTRODUCED
  * @see u_strFindFirst
  * @see u_strFindLast
  */
-U_CAPI UChar* U_EXPORT2
-u_strstr(const UChar* s U_LIFETIME_BOUND, const UChar* substring) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strstr(const UChar *s, const UChar *substring) __INTRODUCED_IN(31);
 
 
 
@@ -211,11 +214,8 @@ u_strstr(const UChar* s U_LIFETIME_BOUND, const UChar* substring) __INTRODUCED_I
  * @see u_strstr
  * @see u_strFindLast
  */
-U_CAPI UChar* U_EXPORT2
-u_strFindFirst(const UChar* s U_LIFETIME_BOUND,
-               int32_t length,
-               const UChar* substring,
-               int32_t subLength) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strFindFirst(const UChar *s, int32_t length, const UChar *substring, int32_t subLength) __INTRODUCED_IN(31);
 
 
 
@@ -236,8 +236,8 @@ u_strFindFirst(const UChar* s U_LIFETIME_BOUND,
  * @see u_strstr
  * @see u_strFindFirst
  */
-U_CAPI UChar* U_EXPORT2
-u_strchr(const UChar* s U_LIFETIME_BOUND, UChar c) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strchr(const UChar *s, UChar c) __INTRODUCED_IN(31);
 
 
 
@@ -258,8 +258,8 @@ u_strchr(const UChar* s U_LIFETIME_BOUND, UChar c) __INTRODUCED_IN(31);
  * @see u_strstr
  * @see u_strFindFirst
  */
-U_CAPI UChar* U_EXPORT2
-u_strchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strchr32(const UChar *s, UChar32 c) __INTRODUCED_IN(31);
 
 
 
@@ -283,8 +283,8 @@ u_strchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c) __INTRODUCED_IN(31);
  * @see u_strFindFirst
  * @see u_strFindLast
  */
-U_CAPI UChar* U_EXPORT2
-u_strrstr(const UChar* s U_LIFETIME_BOUND, const UChar* substring) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strrstr(const UChar *s, const UChar *substring) __INTRODUCED_IN(31);
 
 
 
@@ -309,11 +309,8 @@ u_strrstr(const UChar* s U_LIFETIME_BOUND, const UChar* substring) __INTRODUCED_
  * @see u_strstr
  * @see u_strFindLast
  */
-U_CAPI UChar* U_EXPORT2
-u_strFindLast(const UChar* s U_LIFETIME_BOUND,
-              int32_t length,
-              const UChar* substring,
-              int32_t subLength) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strFindLast(const UChar *s, int32_t length, const UChar *substring, int32_t subLength) __INTRODUCED_IN(31);
 
 
 
@@ -334,8 +331,8 @@ u_strFindLast(const UChar* s U_LIFETIME_BOUND,
  * @see u_strrstr
  * @see u_strFindLast
  */
-U_CAPI UChar* U_EXPORT2
-u_strrchr(const UChar* s U_LIFETIME_BOUND, UChar c) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strrchr(const UChar *s, UChar c) __INTRODUCED_IN(31);
 
 
 
@@ -356,8 +353,8 @@ u_strrchr(const UChar* s U_LIFETIME_BOUND, UChar c) __INTRODUCED_IN(31);
  * @see u_strrstr
  * @see u_strFindLast
  */
-U_CAPI UChar* U_EXPORT2
-u_strrchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strrchr32(const UChar *s, UChar32 c) __INTRODUCED_IN(31);
 
 
 
@@ -373,8 +370,8 @@ u_strrchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c) __INTRODUCED_IN(31);
  *         characters in <code>matchSet</code>, or NULL if no such character is found.
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-U_CAPI UChar* U_EXPORT2
-u_strpbrk(const UChar* string U_LIFETIME_BOUND, const UChar* matchSet) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strpbrk(const UChar *string, const UChar *matchSet) __INTRODUCED_IN(31);
 
 
 
@@ -439,8 +436,10 @@ u_strspn(const UChar *string, const UChar *matchSet) __INTRODUCED_IN(31);
  *         when there are no more tokens.
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-U_CAPI UChar* U_EXPORT2
-u_strtok_r(UChar* src U_LIFETIME_BOUND, const UChar* delim, UChar** saveState) __INTRODUCED_IN(31);
+U_CAPI UChar * U_EXPORT2
+u_strtok_r(UChar    *src, 
+     const UChar    *delim,
+           UChar   **saveState) __INTRODUCED_IN(31);
 
 
 
@@ -682,7 +681,8 @@ u_memcasecmp(const UChar *s1, const UChar *s2, int32_t length, uint32_t options)
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_strcpy(UChar* dst U_LIFETIME_BOUND, const UChar* src) __INTRODUCED_IN(31);
+u_strcpy(UChar     *dst, 
+    const UChar     *src) __INTRODUCED_IN(31);
 
 
 
@@ -698,7 +698,9 @@ u_strcpy(UChar* dst U_LIFETIME_BOUND, const UChar* src) __INTRODUCED_IN(31);
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_strncpy(UChar* dst U_LIFETIME_BOUND, const UChar* src, int32_t n) __INTRODUCED_IN(31);
+u_strncpy(UChar     *dst, 
+     const UChar     *src, 
+     int32_t     n) __INTRODUCED_IN(31);
 
 
 
@@ -723,7 +725,7 @@ u_strncpy(UChar* dst U_LIFETIME_BOUND, const UChar* src, int32_t n) __INTRODUCED
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_memcpy(UChar* dest U_LIFETIME_BOUND, const UChar* src, int32_t count) __INTRODUCED_IN(31);
+u_memcpy(UChar *dest, const UChar *src, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -736,7 +738,7 @@ u_memcpy(UChar* dest U_LIFETIME_BOUND, const UChar* src, int32_t count) __INTROD
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_memmove(UChar* dest U_LIFETIME_BOUND, const UChar* src, int32_t count) __INTRODUCED_IN(31);
+u_memmove(UChar *dest, const UChar *src, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -750,7 +752,7 @@ u_memmove(UChar* dest U_LIFETIME_BOUND, const UChar* src, int32_t count) __INTRO
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
 U_CAPI UChar* U_EXPORT2
-u_memset(UChar* dest U_LIFETIME_BOUND, UChar c, int32_t count) __INTRODUCED_IN(31);
+u_memset(UChar *dest, UChar c, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -806,7 +808,7 @@ u_memcmpCodePointOrder(const UChar *s1, const UChar *s2, int32_t count) __INTROD
  * @see u_strFindFirst
  */
 U_CAPI UChar* U_EXPORT2
-u_memchr(const UChar* s U_LIFETIME_BOUND, UChar c, int32_t count) __INTRODUCED_IN(31);
+u_memchr(const UChar *s, UChar c, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -828,7 +830,7 @@ u_memchr(const UChar* s U_LIFETIME_BOUND, UChar c, int32_t count) __INTRODUCED_I
  * @see u_strFindFirst
  */
 U_CAPI UChar* U_EXPORT2
-u_memchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c, int32_t count) __INTRODUCED_IN(31);
+u_memchr32(const UChar *s, UChar32 c, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -850,7 +852,7 @@ u_memchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c, int32_t count) __INTRODUC
  * @see u_strFindLast
  */
 U_CAPI UChar* U_EXPORT2
-u_memrchr(const UChar* s U_LIFETIME_BOUND, UChar c, int32_t count) __INTRODUCED_IN(31);
+u_memrchr(const UChar *s, UChar c, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -872,7 +874,7 @@ u_memrchr(const UChar* s U_LIFETIME_BOUND, UChar c, int32_t count) __INTRODUCED_
  * @see u_strFindLast
  */
 U_CAPI UChar* U_EXPORT2
-u_memrchr32(const UChar* s U_LIFETIME_BOUND, UChar32 c, int32_t count) __INTRODUCED_IN(31);
+u_memrchr32(const UChar *s, UChar32 c, int32_t count) __INTRODUCED_IN(31);
 
 
 
@@ -1123,13 +1125,13 @@ u_strFoldCase(UChar *dest, int32_t destCapacity,
  * @see u_strToUTF8WithSub
  * @see u_strFromUTF8
  */
-U_CAPI char* U_EXPORT2
-u_strToUTF8(char* dest U_LIFETIME_BOUND,
+U_CAPI char* U_EXPORT2 
+u_strToUTF8(char *dest,           
             int32_t destCapacity,
-            int32_t* pDestLength,
-            const UChar* src,
+            int32_t *pDestLength,
+            const UChar *src, 
             int32_t srcLength,
-            UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+            UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1156,12 +1158,12 @@ u_strToUTF8(char* dest U_LIFETIME_BOUND,
  * @see u_strFromUTF8Lenient
  */
 U_CAPI UChar* U_EXPORT2
-u_strFromUTF8(UChar* dest U_LIFETIME_BOUND,
+u_strFromUTF8(UChar *dest,             
               int32_t destCapacity,
-              int32_t* pDestLength,
-              const char* src,
+              int32_t *pDestLength,
+              const char *src, 
               int32_t srcLength,
-              UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+              UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1201,14 +1203,13 @@ u_strFromUTF8(UChar* dest U_LIFETIME_BOUND,
  * \xrefitem stable "Stable" "Stable List" ICU 3.6
  */
 U_CAPI char* U_EXPORT2
-u_strToUTF8WithSub(char* dest U_LIFETIME_BOUND,
-                   int32_t destCapacity,
-                   int32_t* pDestLength,
-                   const UChar* src,
-                   int32_t srcLength,
-                   UChar32 subchar,
-                   int32_t* pNumSubstitutions,
-                   UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+u_strToUTF8WithSub(char *dest,
+            int32_t destCapacity,
+            int32_t *pDestLength,
+            const UChar *src,
+            int32_t srcLength,
+            UChar32 subchar, int32_t *pNumSubstitutions,
+            UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1249,14 +1250,13 @@ u_strToUTF8WithSub(char* dest U_LIFETIME_BOUND,
  * \xrefitem stable "Stable" "Stable List" ICU 3.6
  */
 U_CAPI UChar* U_EXPORT2
-u_strFromUTF8WithSub(UChar* dest U_LIFETIME_BOUND,
-                     int32_t destCapacity,
-                     int32_t* pDestLength,
-                     const char* src,
-                     int32_t srcLength,
-                     UChar32 subchar,
-                     int32_t* pNumSubstitutions,
-                     UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+u_strFromUTF8WithSub(UChar *dest,
+              int32_t destCapacity,
+              int32_t *pDestLength,
+              const char *src,
+              int32_t srcLength,
+              UChar32 subchar, int32_t *pNumSubstitutions,
+              UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1311,13 +1311,13 @@ u_strFromUTF8WithSub(UChar* dest U_LIFETIME_BOUND,
  * @see u_strToUTF8WithSub
  * \xrefitem stable "Stable" "Stable List" ICU 3.6
  */
-U_CAPI UChar* U_EXPORT2
-u_strFromUTF8Lenient(UChar* dest U_LIFETIME_BOUND,
+U_CAPI UChar * U_EXPORT2
+u_strFromUTF8Lenient(UChar *dest,
                      int32_t destCapacity,
-                     int32_t* pDestLength,
-                     const char* src,
+                     int32_t *pDestLength,
+                     const char *src,
                      int32_t srcLength,
-                     UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+                     UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1343,13 +1343,13 @@ u_strFromUTF8Lenient(UChar* dest U_LIFETIME_BOUND,
  * @see u_strFromUTF32
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-U_CAPI UChar32* U_EXPORT2
-u_strToUTF32(UChar32* dest U_LIFETIME_BOUND,
-             int32_t destCapacity,
-             int32_t* pDestLength,
-             const UChar* src,
-             int32_t srcLength,
-             UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+U_CAPI UChar32* U_EXPORT2 
+u_strToUTF32(UChar32 *dest, 
+             int32_t  destCapacity,
+             int32_t  *pDestLength,
+             const UChar *src, 
+             int32_t  srcLength,
+             UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1375,13 +1375,13 @@ u_strToUTF32(UChar32* dest U_LIFETIME_BOUND,
  * @see u_strToUTF32
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-U_CAPI UChar* U_EXPORT2
-u_strFromUTF32(UChar* dest U_LIFETIME_BOUND,
-               int32_t destCapacity,
-               int32_t* pDestLength,
-               const UChar32* src,
+U_CAPI UChar* U_EXPORT2 
+u_strFromUTF32(UChar   *dest,
+               int32_t destCapacity, 
+               int32_t *pDestLength,
+               const UChar32 *src,
                int32_t srcLength,
-               UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+               UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1421,14 +1421,13 @@ u_strFromUTF32(UChar* dest U_LIFETIME_BOUND,
  * \xrefitem stable "Stable" "Stable List" ICU 4.2
  */
 U_CAPI UChar32* U_EXPORT2
-u_strToUTF32WithSub(UChar32* dest U_LIFETIME_BOUND,
-                    int32_t destCapacity,
-                    int32_t* pDestLength,
-                    const UChar* src,
-                    int32_t srcLength,
-                    UChar32 subchar,
-                    int32_t* pNumSubstitutions,
-                    UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+u_strToUTF32WithSub(UChar32 *dest,
+             int32_t destCapacity,
+             int32_t *pDestLength,
+             const UChar *src,
+             int32_t srcLength,
+             UChar32 subchar, int32_t *pNumSubstitutions,
+             UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -1468,14 +1467,13 @@ u_strToUTF32WithSub(UChar32* dest U_LIFETIME_BOUND,
  * \xrefitem stable "Stable" "Stable List" ICU 4.2
  */
 U_CAPI UChar* U_EXPORT2
-u_strFromUTF32WithSub(UChar* dest U_LIFETIME_BOUND,
-                      int32_t destCapacity,
-                      int32_t* pDestLength,
-                      const UChar32* src,
-                      int32_t srcLength,
-                      UChar32 subchar,
-                      int32_t* pNumSubstitutions,
-                      UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+u_strFromUTF32WithSub(UChar *dest,
+               int32_t destCapacity,
+               int32_t *pDestLength,
+               const UChar32 *src,
+               int32_t srcLength,
+               UChar32 subchar, int32_t *pNumSubstitutions,
+               UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 

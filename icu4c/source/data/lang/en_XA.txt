@@ -65,7 +65,6 @@ en_XA{
         ang{"[Öļð Éñĝļîšĥ one two]"}
         ann{"[Öƀöļö one]"}
         anp{"[Åñĝîķå one]"}
-        apw{"[Ŵéšţéŕñ Åþåçĥé one two]"}
         ar{"[Åŕåƀîç one]"}
         ar_001{"[Ṁöðéŕñ Šţåñðåŕð Åŕåƀîç one two three]"}
         arc{"[Åŕåɱåîç one two]"}
@@ -381,7 +380,6 @@ en_XA{
         lil{"[Ļîļļööéţ one two]"}
         liv{"[Ļîṽöñîåñ one two]"}
         lkt{"[Ļåķöţå one]"}
-        lld{"[Ļåðîñ one]"}
         lmo{"[Ļöɱƀåŕð one two]"}
         ln{"[Ļîñĝåļå one two]"}
         lo{"[Ļåö one]"}
@@ -422,7 +420,6 @@ en_XA{
         mh{"[Ṁåŕšĥåļļéšé one two]"}
         mi{"[Ṁāöŕî one]"}
         mic{"[Ṁî'ķɱåŵ one two]"}
-        mid{"[Ṁåñðåîç one two]"}
         min{"[Ṁîñåñĝķåƀåû one two]"}
         mk{"[Ṁåçéðöñîåñ one two]"}
         ml{"[Ṁåļåýåļåɱ one two]"}
@@ -465,7 +462,6 @@ en_XA{
         nmg{"[Ķŵåšîö one]"}
         nn{"[Ñöŕŵéĝîåñ Ñýñöŕšķ one two three]"}
         nnh{"[Ñĝîéɱƀööñ one two]"}
-        nnp{"[Ŵåñçĥö one]"}
         no{"[Ñöŕŵéĝîåñ one two]"}
         nog{"[Ñöĝåî one]"}
         non{"[Öļð Ñöŕšé one two]"}
@@ -525,7 +521,6 @@ en_XA{
         raj{"[Ŕåĵåšţĥåñî one two]"}
         rap{"[Ŕåþåñûî one two]"}
         rar{"[Ŕåŕöţöñĝåñ one two]"}
-        rej{"[Ŕéĵåñĝ one]"}
         rgn{"[Ŕöɱåĝñöļ one two]"}
         rhg{"[Ŕöĥîñĝýå one two]"}
         rif{"[Ŕîƒƒîåñ one two]"}
@@ -573,9 +568,6 @@ en_XA{
         shu{"[Çĥåðîåñ Åŕåƀîç one two]"}
         si{"[Šîñĥåļå one two]"}
         sid{"[Šîðåɱö one]"}
-        sjd{"[Ķîļðîñ Šåɱî one two]"}
-        sje{"[Þîţé Šåɱî one two]"}
-        sju{"[Ûɱé Šåɱî one two]"}
         sk{"[Šļöṽåķ one]"}
         sl{"[Šļöṽéñîåñ one two]"}
         slh{"[Šöûţĥéŕñ Ļûšĥööţšééð one two three]"}
@@ -897,7 +889,6 @@ en_XA{
         Ougr{"[Öļð Ûýĝĥûŕ one two]"}
         Palm{"[Þåļɱýŕéñé one two]"}
         Pauc{"[Þåû Çîñ Ĥåû one two]"}
-        Pcun{"[Þŕöţö‐Çûñéîƒöŕɱ one two three]"}
         Perm{"[Öļð Þéŕɱîç one two]"}
         Phag{"[Þĥåĝš‐þå one two]"}
         Phli{"[Îñšçŕîþţîöñåļ Þåĥļåṽî one two three]"}
@@ -915,7 +906,6 @@ en_XA{
         Sara{"[Šåŕåţî one]"}
         Sarb{"[Öļð Šöûţĥ Åŕåƀîåñ one two three]"}
         Saur{"[Šöûŕåšĥţŕå one two]"}
-        Seal{"[Šéåļ one]"}
         Sgnw{"[ŠîĝñŴŕîţîñĝ one two]"}
         Shaw{"[Šĥåṽîåñ one two]"}
         Shrd{"[Šĥåŕåðå one two]"}
@@ -1053,11 +1043,6 @@ en_XA{
             no{"[Šöŕţ Ñöŕɱåļ Çåšé Öŕðéŕ one two three]"}
             upper{"[Šöŕţ Ûþþéŕçåšé Ƒîŕšţ one two three]"}
         }
-        colCaseFirst%core{
-            lower{"[Ļöŵéŕçåšé one two]"}
-            no{"[Ļöŵéŕçåšé one two]"}
-            upper{"[Ûþþéŕçåšé one two]"}
-        }
         colCaseLevel{
             no{"[Šöŕţ Çåšé Îñšéñšîţîṽé one two three]"}
             yes{"[Šöŕţ Çåšé Šéñšîţîṽé one two three]"}
@@ -1077,26 +1062,12 @@ en_XA{
             space{"[Ŵĥîţéšþåçé one two]"}
             symbol{"[Šýɱƀöļ one]"}
         }
-        colReorder%core{
-            currency{"[Çûŕŕéñçý one two]"}
-            digit{"[Ðîĝîţš one]"}
-            punct{"[Þûñçţûåţîöñ one two]"}
-            space{"[Ŵĥîţéšþåçé one two]"}
-            symbol{"[Šýɱƀöļ one]"}
-        }
         colStrength{
             identical{"[Šöŕţ Åļļ one two]"}
             primary{"[Šöŕţ Ɓåšé Ļéţţéŕš Öñļý one two three]"}
             quaternary{"[Šöŕţ Åççéñţš⁄Çåšé⁄Ŵîðţĥ⁄Ķåñå one two three four]"}
             secondary{"[Šöŕţ Åççéñţš one two]"}
             tertiary{"[Šöŕţ Åççéñţš⁄Çåšé⁄Ŵîðţĥ one two three]"}
-        }
-        colStrength%core{
-            identical{"[Åļļ one]"}
-            primary{"[Ɓåšé Ļéţţéŕš Öñļý one two three]"}
-            quaternary{"[Ɓåšé، Åççéñţš، Çåšé، Ṽåŕîåñţš، Ķåñå one two three four]"}
-            secondary{"[Ɓåšé، Åççéñţš one two]"}
-            tertiary{"[Ɓåšé، Åççéñţš، Çåšé، Ṽåŕîåñţš one two three four]"}
         }
         collation{
             compat{"[Þŕéṽîöûš Šöŕţ Öŕðéŕ، ƒöŕ çöɱþåţîƀîļîţý one two three four five]"}
@@ -1180,16 +1151,12 @@ en_XA{
             hybrid{"[Ĥýƀŕîð one]"}
         }
         hc{
-            c12{"[①② Ĥöûŕ Šýšţéɱ one two]"}
-            c24{"[②④ Ĥöûŕ Šýšţéɱ one two]"}
             h11{"[①② Ĥöûŕ Šýšţéɱ (⓪–①①) one two three]"}
             h12{"[①② Ĥöûŕ Šýšţéɱ (①–①②) one two three]"}
             h23{"[②④ Ĥöûŕ Šýšţéɱ (⓪–②③) one two three]"}
             h24{"[②④ Ĥöûŕ Šýšţéɱ (①–②④) one two three]"}
         }
         hc%core{
-            c12{"[①② one]"}
-            c24{"[②④ one]"}
             h11{"[①② (⓪–①①) one two]"}
             h12{"[①② (①–①②) one two]"}
             h23{"[②④ (⓪–②③) one two]"}

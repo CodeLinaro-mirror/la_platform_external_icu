@@ -5,14 +5,10 @@
 export MAVEN_ARGS='--no-transfer-progress'
 
 # Version update!
-# WARNING: `artifact_version` must match the version in the current `pom.xml`
-# files, including the `-SNAPSHOT` if it is there.
-# Should match what this command shows:
-#   mvn help:evaluate -Dexpression=project.version -q -DforceStdout
-export artifact_version='79.1'
-export github_rel_version='79.1'
-export api_report_version='79'
-export api_report_prev_version='78'
+export artifact_version='78.3'
+export github_rel_version='78.3'
+export api_report_version='78'
+export api_report_prev_version='77'
 export out_dir=target
 
 function checkThatJdk8IsNotDefault() {
@@ -25,6 +21,7 @@ function checkThatJdk8IsNotDefault() {
     echo "The default JDK is newer than JDK 8, all good!"
     javac -version
   fi
+
 }
 
 # Copy the icu artifacts from the local maven repo to the lib folder,

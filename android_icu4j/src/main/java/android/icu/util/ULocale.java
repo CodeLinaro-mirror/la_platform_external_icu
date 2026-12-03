@@ -10,6 +10,25 @@
 
 package android.icu.util;
 
+import java.io.Serializable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.MissingResourceException;
+import java.util.Objects;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
 import android.icu.impl.CacheBase;
 import android.icu.impl.ICUData;
 import android.icu.impl.ICUResourceBundle;
@@ -33,118 +52,104 @@ import android.icu.impl.locale.UnicodeLocaleExtension;
 import android.icu.lang.UScript;
 import android.icu.text.LocaleDisplayNames;
 import android.icu.text.LocaleDisplayNames.DialectHandling;
-import java.io.Serializable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.MissingResourceException;
-import java.util.Objects;
-import java.util.Set;
-import java.util.TreeMap;
-import java.util.TreeSet;
-
 /**
  * <strong>[icu enhancement]</strong> ICU's replacement for {@link java.util.Locale}.&nbsp;Methods, fields, and other functionality specific to ICU are labeled '<strong>[icu]</strong>'.
  *
- * <p>A class analogous to {@link java.util.Locale} that provides additional support for ICU
- * protocol. In ICU 3.0 this class is enhanced to support RFC 3066 language identifiers.
+ * A class analogous to {@link java.util.Locale} that provides additional
+ * support for ICU protocol.  In ICU 3.0 this class is enhanced to support
+ * RFC 3066 language identifiers.
  *
- * <p>Many classes and services in ICU follow a factory idiom, in which a factory method or object
- * responds to a client request with an object. The request includes a locale (the <i>requested</i>
- * locale), and the returned object is constructed using data for that locale. The system may lack
- * data for the requested locale, in which case the locale fallback mechanism will be invoked until
- * a populated locale is found (the <i>valid</i> locale). Furthermore, even when a populated locale
- * is found (the <i>valid</i> locale), further fallback may be required to reach a locale containing
- * the specific data required by the service (the <i>actual</i> locale).
+ * <p>Many classes and services in ICU follow a factory idiom, in
+ * which a factory method or object responds to a client request with
+ * an object.  The request includes a locale (the <i>requested</i>
+ * locale), and the returned object is constructed using data for that
+ * locale.  The system may lack data for the requested locale, in
+ * which case the locale fallback mechanism will be invoked until a
+ * populated locale is found (the <i>valid</i> locale).  Furthermore,
+ * even when a populated locale is found (the <i>valid</i> locale),
+ * further fallback may be required to reach a locale containing the
+ * specific data required by the service (the <i>actual</i> locale).
  *
  * <p>ULocale performs <b>'normalization'</b> and <b>'canonicalization'</b> of locale ids.
  * Normalization 'cleans up' ICU locale ids as follows:
- *
  * <ul>
- *   <li>language, script, country, variant, and keywords are properly cased<br>
- *       (lower, title, upper, upper, and lower case respectively)
- *   <li>hyphens used as separators are converted to underscores
- *   <li>three-letter language and country ids are converted to two-letter equivalents where
- *       available
- *   <li>surrounding spaces are removed from keywords and values
- *   <li>if there are multiple keywords, they are put in sorted order
+ * <li>language, script, country, variant, and keywords are properly cased<br>
+ * (lower, title, upper, upper, and lower case respectively)</li>
+ * <li>hyphens used as separators are converted to underscores</li>
+ * <li>three-letter language and country ids are converted to two-letter
+ * equivalents where available</li>
+ * <li>surrounding spaces are removed from keywords and values</li>
+ * <li>if there are multiple keywords, they are put in sorted order</li>
  * </ul>
- *
  * Canonicalization additionally performs the following:
- *
  * <ul>
- *   <li>POSIX ids are converted to ICU format IDs
- *   <li>Legacy language tags (marked as “Type: grandfathered” in BCP 47) are converted to ICU
- *       standard form
+ * <li>POSIX ids are converted to ICU format IDs</li>
+ * <li>Legacy language tags (marked as “Type: grandfathered” in BCP 47)
+ * are converted to ICU standard form</li>
  * </ul>
+ * All ULocale constructors automatically normalize the locale id.  To handle
+ * POSIX ids, <code>canonicalize</code> can be called to convert the id
+ * to canonical form, or the <code>canonicalInstance</code> factory method
+ * can be called.
  *
- * All ULocale constructors automatically normalize the locale id. To handle POSIX ids, <code>
- * canonicalize</code> can be called to convert the id to canonical form, or the <code>
- * canonicalInstance</code> factory method can be called.
+ * <p>This class provides selectors {@link #VALID_LOCALE} and {@link
+ * #ACTUAL_LOCALE} intended for use in methods named
+ * {@code getLocale()}.  These methods exist in several ICU classes,
+ * including {@link android.icu.util.Calendar}, {@link
+ * android.icu.util.Currency}, {@link android.icu.text.UFormat},
+ * {@link android.icu.text.BreakIterator},
+ * {@link android.icu.text.Collator},
+ * {@link android.icu.text.DateFormatSymbols}, and {@link
+ * android.icu.text.DecimalFormatSymbols} and their subclasses, if
+ * any. Once an object of one of these classes has been created,
+ * {@code getLocale()} may be called on it to determine the valid and
+ * actual locale arrived at during the object's construction.
  *
- * <p>This class provides selectors {@link #VALID_LOCALE} and {@link #ACTUAL_LOCALE} intended for
- * use in methods named {@code getLocale()}. These methods exist in several ICU classes, including
- * {@link android.icu.util.Calendar}, {@link android.icu.util.Currency}, {@link
- * android.icu.text.UFormat}, {@link android.icu.text.BreakIterator}, {@link
- * android.icu.text.Collator}, {@link android.icu.text.DateFormatSymbols}, and {@link
- * android.icu.text.DecimalFormatSymbols} and their subclasses, if any. Once an object of one of
- * these classes has been created, {@code getLocale()} may be called on it to determine the valid
- * and actual locale arrived at during the object's construction.
- *
- * <p>Note: The <i>actual</i> locale is returned correctly, but the <i>valid</i> locale is not, in
- * most cases.
+ * <p>Note: The <i>actual</i> locale is returned correctly, but the <i>valid</i>
+ * locale is not, in most cases.
  *
  * @see java.util.Locale
  * @author weiv
  * @author Alan Liu
  * @author Ram Viswanadha
  */
-@SuppressWarnings("javadoc") // android.icu.text.Collator is in another project
+@SuppressWarnings("javadoc")    // android.icu.text.Collator is in another project
 public final class ULocale implements Serializable, Comparable<ULocale>, Cloneable {
     // using serialver from jdk1.4.2_05
     private static final long serialVersionUID = 3715177670352309217L;
 
-    private static final CacheBase<String, String, Void> nameCache =
-            new SoftCache<String, String, Void>() {
-                @Override
-                protected String createInstance(String tmpLocaleID, Void unused) {
-                    return new LocaleIDParser(tmpLocaleID).getName();
-                }
-            };
+    private static CacheBase<String, String, Void> nameCache = new SoftCache<String, String, Void>() {
+        @Override
+        protected String createInstance(String tmpLocaleID, Void unused) {
+            return new LocaleIDParser(tmpLocaleID).getName();
+        }
+    };
 
     /**
      * Types for {@link ULocale#getAvailableLocalesByType}
      */
     public static enum AvailableType {
         /**
-         * Locales that return data when passed to ICU APIs, but not including legacy or alias
-         * locales.
+         * Locales that return data when passed to ICU APIs,
+         * but not including legacy or alias locales.
          */
         DEFAULT,
 
         /**
-         * Legacy or alias locales that return data when passed to ICU APIs. Examples of supported
-         * legacy or alias locales:
+         * Legacy or alias locales that return data when passed to ICU APIs.
+         * Examples of supported legacy or alias locales:
          *
          * <ul>
-         *   <li>iw (alias to he)
-         *   <li>mo (alias to ro)
-         *   <li>zh_CN (alias to zh_Hans_CN)
-         *   <li>sr_BA (alias to sr_Cyrl_BA)
-         *   <li>ars (alias to ar_SA)
+         * <li>iw (alias to he)
+         * <li>mo (alias to ro)
+         * <li>zh_CN (alias to zh_Hans_CN)
+         * <li>sr_BA (alias to sr_Cyrl_BA)
+         * <li>ars (alias to ar_SA)
          * </ul>
          *
-         * The locales in this set are disjoint from the ones in DEFAULT. To get both sets at the
-         * same time, use WITH_LEGACY_ALIASES.
+         * The locales in this set are disjoint from the ones in
+         * DEFAULT. To get both sets at the same time, use
+         * WITH_LEGACY_ALIASES.
          */
         ONLY_LEGACY_ALIASES,
 
@@ -189,6 +194,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      */
     public static final ULocale CHINESE = new ULocale("zh", Locale.CHINESE);
 
+
     // Special note about static initializer for
     //   - SIMPLIFIED_CHINESE
     //   - TRADTIONAL_CHINESE
@@ -215,6 +221,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      * Useful constant for language.
      */
     public static final ULocale SIMPLIFIED_CHINESE = new ULocale("zh_Hans");
+
 
     /**
      * Useful constant for language.
@@ -281,11 +288,13 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      */
     public static final ULocale CANADA_FRENCH = new ULocale("fr_CA", Locale.CANADA_FRENCH);
 
-    /** Handy constant. */
+    /**
+     * Handy constant.
+     */
     private static final String EMPTY_STRING = "";
 
     // Used in both ULocale and LocaleIDParser, so moved up here.
-    private static final char UNDERSCORE = '_';
+    private static final char UNDERSCORE            = '_';
 
     // default empty locale
     private static final Locale EMPTY_LOCALE = new Locale("", "");
@@ -299,8 +308,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     public static final ULocale ROOT = new ULocale("", EMPTY_LOCALE);
 
     /**
-     * Enum for locale categories. These locale categories are used to get/set the default locale
-     * for the specific functionality represented by the category.
+     * Enum for locale categories. These locale categories are used to get/set the default locale for
+     * the specific functionality represented by the category.
      */
     public enum Category {
         /**
@@ -308,68 +317,72 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
          */
         DISPLAY,
         /**
-         * Category used to represent the default locale for formatting date, number and/or
-         * currency.
+         * Category used to represent the default locale for formatting date, number and/or currency.
          */
         FORMAT
     }
 
-    private static final SoftCache<Locale, ULocale, Void> CACHE =
-            new SoftCache<Locale, ULocale, Void>() {
-                @Override
-                protected ULocale createInstance(Locale key, Void unused) {
-                    return JDKLocaleHelper.toULocale(key);
-                }
-            };
+    private static final SoftCache<Locale, ULocale, Void> CACHE = new SoftCache<Locale, ULocale, Void>() {
+        @Override
+        protected ULocale createInstance(Locale key, Void unused) {
+            return JDKLocaleHelper.toULocale(key);
+        }
+    };
 
-    /** Cache the locale. */
+    /**
+     * Cache the locale.
+     */
     private transient volatile Locale locale;
 
-    /** The raw localeID that we were passed in. */
+    /**
+     * The raw localeID that we were passed in.
+     */
     private String localeID;
 
     /**
-     * Cache the locale data container fields. In future, we want to use them as the primary locale
-     * identifier storage.
+     * Cache the locale data container fields.
+     * In future, we want to use them as the primary locale identifier storage.
      */
     private transient volatile BaseLocale baseLocale;
-
     private transient volatile LocaleExtensions extensions;
 
     /**
-     * This table lists pairs of locale ids for canonicalization. The 1st item is the normalized id.
-     * The 2nd item is the canonicalized id.
+     * This table lists pairs of locale ids for canonicalization.
+     * The 1st item is the normalized id. The 2nd item is the
+     * canonicalized id.
      */
-    private static final String[][] CANONICALIZE_MAP = {
-        {"art__LOJBAN", "jbo"}, /* registered name */
-        {"cel__GAULISH", "cel__GAULISH"}, /* registered name */
-        {"de__1901", "de__1901"}, /* registered name */
-        {"de__1906", "de__1906"}, /* registered name */
-        {"en__BOONT", "en__BOONT"}, /* registered name */
-        {"en__SCOUSE", "en__SCOUSE"}, /* registered name */
-        {"hy__AREVELA", "hy", null, null}, /* Registered IANA variant */
-        {"hy__AREVMDA", "hyw", null, null}, /* Registered IANA variant */
-        {"sl__ROZAJ", "sl__ROZAJ"}, /* registered name */
-        {"zh__GUOYU", "zh"}, /* registered name */
-        {"zh__HAKKA", "hak"}, /* registered name */
-        {"zh__XIANG", "hsn"}, /* registered name */
+    private static String[][] CANONICALIZE_MAP = {
+        { "art__LOJBAN",    "jbo" }, /* registered name */
+        { "cel__GAULISH",   "cel__GAULISH" }, /* registered name */
+        { "de__1901",       "de__1901" }, /* registered name */
+        { "de__1906",       "de__1906" }, /* registered name */
+        { "en__BOONT",      "en__BOONT" }, /* registered name */
+        { "en__SCOUSE",     "en__SCOUSE" }, /* registered name */
+        { "hy__AREVELA",    "hy", null, null }, /* Registered IANA variant */
+        { "hy__AREVMDA",    "hyw", null, null }, /* Registered IANA variant */
+        { "sl__ROZAJ",      "sl__ROZAJ" }, /* registered name */
+        { "zh__GUOYU",      "zh" }, /* registered name */
+        { "zh__HAKKA",      "hak" }, /* registered name */
+        { "zh__XIANG",      "hsn" }, /* registered name */
         // Three letter subtags won't be treated as variants.
-        {"zh_GAN", "gan"}, /* registered name */
-        {"zh_MIN", "zh__MIN"}, /* registered name */
-        {"zh_MIN_NAN", "nan"}, /* registered name */
-        {"zh_WUU", "wuu"}, /* registered name */
-        {"zh_YUE", "yue"} /* registered name */
+        { "zh_GAN",         "gan" }, /* registered name */
+        { "zh_MIN",         "zh__MIN" }, /* registered name */
+        { "zh_MIN_NAN",     "nan" }, /* registered name */
+        { "zh_WUU",         "wuu" }, /* registered name */
+        { "zh_YUE",         "yue" } /* registered name */
     };
 
-    /** Private constructor used by static initializers. */
+    /**
+     * Private constructor used by static initializers.
+     */
     private ULocale(String localeID, Locale locale) {
         this.localeID = localeID;
         this.locale = locale;
     }
 
     /**
-     * <strong>[icu]</strong> Returns a ULocale object for a {@link java.util.Locale}. The ULocale is canonicalized.
-     *
+     * <strong>[icu]</strong> Returns a ULocale object for a {@link java.util.Locale}.
+     * The ULocale is canonicalized.
      * @param loc a {@link java.util.Locale}
      */
     public static ULocale forLocale(Locale loc) {
@@ -380,30 +393,31 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Constructs a ULocale from a RFC 3066 locale ID. The locale ID consists of optional
-     * language, script, country, and variant fields in that order, separated by underscores,
-     * followed by an optional keyword list. The script, if present, is four characters long-- this
-     * distinguishes it from a country code, which is two characters long. Other fields are
-     * distinguished by position as indicated by the underscores. The start of the keyword list is
-     * indicated by '@', and consists of two or more keyword/value pairs separated by
-     * semicolons(';').
+     * <strong>[icu]</strong> Constructs a ULocale from a RFC 3066 locale ID. The locale ID consists
+     * of optional language, script, country, and variant fields in that order,
+     * separated by underscores, followed by an optional keyword list.  The
+     * script, if present, is four characters long-- this distinguishes it
+     * from a country code, which is two characters long.  Other fields
+     * are distinguished by position as indicated by the underscores.  The
+     * start of the keyword list is indicated by '@', and consists of two
+     * or more keyword/value pairs separated by semicolons(';').
      *
-     * <p>This constructor does not canonicalize the localeID. So, for example, "zh__pinyin" remains
-     * unchanged instead of converting to "zh@collation=pinyin". By default ICU only recognizes the
-     * latter as specifying pinyin collation. Use {@link #createCanonical} or {@link #canonicalize}
-     * if you need to canonicalize the localeID.
+     * <p>This constructor does not canonicalize the localeID.  So, for
+     * example, "zh__pinyin" remains unchanged instead of converting
+     * to "zh@collation=pinyin".  By default ICU only recognizes the
+     * latter as specifying pinyin collation.  Use {@link #createCanonical}
+     * or {@link #canonicalize} if you need to canonicalize the localeID.
      *
-     * @param localeID string representation of the locale, e.g: "en_US", "sy_Cyrl_YU",
-     *     "zh__pinyin", "es_ES@currency=EUR;collation=traditional"
+     * @param localeID string representation of the locale, e.g:
+     * "en_US", "sy_Cyrl_YU", "zh__pinyin", "es_ES@currency=EUR;collation=traditional"
      */
     public ULocale(String localeID) {
         this.localeID = getName(localeID);
     }
 
     /**
-     * Convenience overload of ULocale(String, String, String) for compatibility with
-     * java.util.Locale.
-     *
+     * Convenience overload of ULocale(String, String, String) for
+     * compatibility with java.util.Locale.
      * @see #ULocale(String, String, String)
      */
     public ULocale(String a, String b) {
@@ -411,18 +425,19 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Constructs a ULocale from a localeID constructed from the three 'fields' a, b, and c. These
-     * fields are concatenated using underscores to form a localeID of the form a_b_c, which is then
-     * handled like the localeID passed to <code>ULocale(String
+     * Constructs a ULocale from a localeID constructed from the three 'fields' a, b, and
+     * c.  These fields are concatenated using underscores to form a localeID of the form
+     * a_b_c, which is then handled like the localeID passed to <code>ULocale(String
      * localeID)</code>.
      *
-     * <p>Java locale strings consisting of language, country, and variant will be handled by this
-     * form, since the country code (being shorter than four letters long) will not be interpreted
-     * as a script code. If a script code is present, the final argument ('c') will be interpreted
-     * as the country code. It is recommended that this constructor only be used to ease porting,
-     * and that clients instead use the single-argument constructor when constructing a ULocale from
-     * a localeID.
-     *
+     * <p>Java locale strings consisting of language, country, and
+     * variant will be handled by this form, since the country code
+     * (being shorter than four letters long) will not be interpreted
+     * as a script code.  If a script code is present, the final
+     * argument ('c') will be interpreted as the country code.  It is
+     * recommended that this constructor only be used to ease porting,
+     * and that clients instead use the single-argument constructor
+     * when constructing a ULocale from a localeID.
      * @param a first component of the locale id
      * @param b second component of the locale id
      * @param c third component of the locale id
@@ -434,17 +449,15 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Creates a ULocale from the id by first canonicalizing the id according to CLDR.
-     *
      * @param nonCanonicalID the locale id to canonicalize
      * @return the locale created from the canonical version of the ID.
      */
     public static ULocale createCanonical(String nonCanonicalID) {
-        return new ULocale(canonicalize(nonCanonicalID), (Locale) null);
+        return new ULocale(canonicalize(nonCanonicalID), (Locale)null);
     }
 
     /**
      * Creates a ULocale from the locale by first canonicalizing the locale according to CLDR.
-     *
      * @param locale the ULocale to canonicalize
      * @return the ULocale created from the canonical version of the ULocale.
      */
@@ -478,9 +491,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Converts this ULocale object to a {@link java.util.Locale}.
-     *
-     * @return a {@link java.util.Locale} that either exactly represents this object or is the
-     *     closest approximation.
+     * @return a {@link java.util.Locale} that either exactly represents this object
+     * or is the closest approximation.
      */
     public Locale toLocale() {
         if (locale == null) {
@@ -489,56 +501,40 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         return locale;
     }
 
-    /** Keep our own default ULocale. */
+    /**
+     * Keep our own default ULocale.
+     */
     private static volatile ULocale defaultULocale;
 
-    /**
-     * Holds the per-category default Locale and ULocale arrays as a single volatile snapshot. This
-     * avoids the TOCTOU race of reading two separate volatile arrays (one could be swapped between
-     * reads). All writes do copy-on-write: clone arrays, modify, publish new snapshot via volatile
-     * write.
-     */
-    private static final class DefaultCategoryState {
-        final Locale[] locales;
-        final ULocale[] ulocales;
-
-        DefaultCategoryState(Locale[] locales, ULocale[] ulocales) {
-            this.locales = locales;
-            this.ulocales = ulocales;
-        }
-    }
-
-    private static volatile DefaultCategoryState defaultCategoryState;
+    private static Locale[] defaultCategoryLocales = new Locale[Category.values().length];
+    private static ULocale[] defaultCategoryULocales = new ULocale[Category.values().length];
 
     static {
         Locale defaultLocale = Locale.getDefault();
         defaultULocale = forLocale(defaultLocale);
 
-        Locale[] catLocales = new Locale[Category.values().length];
-        ULocale[] catULocales = new ULocale[Category.values().length];
         if (JDKLocaleHelper.hasLocaleCategories()) {
-            for (Category cat : Category.values()) {
+            for (Category cat: Category.values()) {
                 int idx = cat.ordinal();
-                catLocales[idx] = JDKLocaleHelper.getDefault(cat);
-                catULocales[idx] = forLocale(catLocales[idx]);
+                defaultCategoryLocales[idx] = JDKLocaleHelper.getDefault(cat);
+                defaultCategoryULocales[idx] = forLocale(defaultCategoryLocales[idx]);
             }
         } else {
             // Android API level 21..23 does not have separate category locales,
             // use the non-category default for all.
-            for (Category cat : Category.values()) {
+            for (Category cat: Category.values()) {
                 int idx = cat.ordinal();
-                catLocales[idx] = defaultLocale;
-                catULocales[idx] = defaultULocale;
+                defaultCategoryLocales[idx] = defaultLocale;
+                defaultCategoryULocales[idx] = defaultULocale;
             }
         }
-        defaultCategoryState = new DefaultCategoryState(catLocales, catULocales);
     }
 
     /**
      * Returns the current default ULocale.
-     *
-     * <p>The default ULocale is synchronized to the default Java Locale. This method checks the
-     * current default Java Locale and returns an equivalent ULocale.
+     * <p>
+     * The default ULocale is synchronized to the default Java Locale. This method checks
+     * the current default Java Locale and returns an equivalent ULocale.
      *
      * @return the default ULocale.
      */
@@ -576,14 +572,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 // Detected Java default Locale change.
                 // We need to update category defaults to match
                 // Java 7's behavior on Android API level 21..23.
-                Locale[] newLocales = new Locale[Category.values().length];
-                ULocale[] newULocales = new ULocale[Category.values().length];
                 for (Category cat : Category.values()) {
                     int idx = cat.ordinal();
-                    newLocales[idx] = currentDefault;
-                    newULocales[idx] = nextULocale;
+                    defaultCategoryLocales[idx] = currentDefault;
+                    defaultCategoryULocales[idx] = nextULocale;
                 }
-                defaultCategoryState = new DefaultCategoryState(newLocales, newULocales);
             }
 
             return defaultULocale = nextULocale;
@@ -591,23 +584,23 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Sets the default ULocale. This also sets the default Locale. If the caller does not have
-     * write permission to the user.language property, a security exception will be thrown, and the
-     * default ULocale will remain unchanged.
-     *
-     * <p>By setting the default ULocale with this method, all of the default category locales are
-     * also set to the specified default ULocale.
-     *
+     * Sets the default ULocale.  This also sets the default Locale.
+     * If the caller does not have write permission to the
+     * user.language property, a security exception will be thrown,
+     * and the default ULocale will remain unchanged.
+     * <p>
+     * By setting the default ULocale with this method, all of the default category locales
+     * are also set to the specified default ULocale.
      * @param newLocale the new default locale
-     * @throws SecurityException if a security manager exists and its <code>checkPermission</code>
-     *     method doesn't allow the operation.
+     * @throws SecurityException if a security manager exists and its
+     *        <code>checkPermission</code> method doesn't allow the operation.
      * @throws NullPointerException if <code>newLocale</code> is null
      * @see SecurityManager#checkPermission(java.security.Permission)
      * @see java.util.PropertyPermission
      * @see ULocale#setDefault(Category, ULocale)
      */
     @android.annotation.Hide // unsupported on Android
-    public static synchronized void setDefault(ULocale newLocale) {
+    public static synchronized void setDefault(ULocale newLocale){
         Locale.setDefault(newLocale.toLocale());
         defaultULocale = newLocale;
         // This method also updates all category default locales
@@ -623,76 +616,57 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      * @return the default ULocale for the specified category.
      */
     public static ULocale getDefault(Category category) {
-        int idx = category.ordinal();
-        // Single volatile read: atomic snapshot of both arrays
-        DefaultCategoryState state = defaultCategoryState;
-        if (state == null || state.ulocales[idx] == null) {
-            // Just in case this method is called during ULocale class
-            // initialization. Unlike getDefault(), we do not have
-            // cyclic dependency for category default.
-            return ULocale.ROOT;
-        }
-        if (JDKLocaleHelper.hasLocaleCategories()) {
-            Locale currentCategoryDefault = JDKLocaleHelper.getDefault(category);
-            if (!state.locales[idx].equals(currentCategoryDefault)) {
-                // Rare path: JDK default changed. Take the lock to update.
-                synchronized (ULocale.class) {
-                    state = defaultCategoryState;
-                    if (!state.locales[idx].equals(currentCategoryDefault)) {
-                        Locale[] newLocales = state.locales.clone();
-                        ULocale[] newULocales = state.ulocales.clone();
-                        newLocales[idx] = currentCategoryDefault;
-                        newULocales[idx] = forLocale(currentCategoryDefault);
-                        state = new DefaultCategoryState(newLocales, newULocales);
-                        defaultCategoryState = state;
+        synchronized (ULocale.class) {
+            int idx = category.ordinal();
+            if (defaultCategoryULocales[idx] == null) {
+                // Just in case this method is called during ULocale class
+                // initialization. Unlike getDefault(), we do not have
+                // cyclic dependency for category default.
+                return ULocale.ROOT;
+            }
+            if (JDKLocaleHelper.hasLocaleCategories()) {
+                Locale currentCategoryDefault = JDKLocaleHelper.getDefault(category);
+                if (!defaultCategoryLocales[idx].equals(currentCategoryDefault)) {
+                    defaultCategoryLocales[idx] = currentCategoryDefault;
+                    defaultCategoryULocales[idx] = forLocale(currentCategoryDefault);
+                }
+            } else {
+                // java.util.Locale.setDefault(Locale) in Java 7 updates
+                // category locale defaults. On Android API level 21..23
+                // ICU4J checks if the default locale has changed and update
+                // category ULocales here if necessary.
+
+                // Note: When java.util.Locale.setDefault(Locale) is called
+                // with a Locale same with the previous one, Java 7 still
+                // updates category locale defaults. On Android API level 21..23
+                // there is no good way to detect the event, ICU4J simply
+                // checks if the default Java Locale has changed since last
+                // time.
+
+                Locale currentDefault = Locale.getDefault();
+                if (!defaultULocale.locale.equals(currentDefault)) {
+                    defaultULocale = forLocale(currentDefault);
+
+                    for (Category cat : Category.values()) {
+                        int tmpIdx = cat.ordinal();
+                        defaultCategoryLocales[tmpIdx] = currentDefault;
+                        defaultCategoryULocales[tmpIdx] = forLocale(currentDefault);
                     }
                 }
-                return state.ulocales[idx];
+
+                // No synchronization with JDK Locale, because category default
+                // is not supported in Android API level 21..23.
             }
-        } else {
-            // java.util.Locale.setDefault(Locale) in Java 7 updates
-            // category locale defaults. On Android API level 21..23
-            // ICU4J checks if the default locale has changed and update
-            // category ULocales here if necessary.
-
-            // Note: When java.util.Locale.setDefault(Locale) is called
-            // with a Locale same with the previous one, Java 7 still
-            // updates category locale defaults. On Android API level 21..23
-            // there is no good way to detect the event, ICU4J simply
-            // checks if the default Java Locale has changed since last
-            // time.
-
-            Locale currentDefault = Locale.getDefault();
-            if (!defaultULocale.locale.equals(currentDefault)) {
-                synchronized (ULocale.class) {
-                    state = defaultCategoryState;
-                    if (!defaultULocale.locale.equals(currentDefault)) {
-                        defaultULocale = forLocale(currentDefault);
-                        Locale[] newLocales = new Locale[Category.values().length];
-                        ULocale[] newULocales = new ULocale[Category.values().length];
-                        for (Category cat : Category.values()) {
-                            int tmpIdx = cat.ordinal();
-                            newLocales[tmpIdx] = currentDefault;
-                            newULocales[tmpIdx] = forLocale(currentDefault);
-                        }
-                        state = new DefaultCategoryState(newLocales, newULocales);
-                        defaultCategoryState = state;
-                    }
-                }
-                return state.ulocales[idx];
-            }
-
-            // No synchronization with JDK Locale, because category default
-            // is not supported in Android API level 21..23.
+            return defaultCategoryULocales[idx];
         }
-        return state.ulocales[idx];
     }
 
     /**
-     * Sets the default <code>ULocale</code> for the specified <code>Category</code>. This also sets
-     * the default <code>Locale</code> for the specified <code>Category</code> of the JVM. If the
-     * caller does not have write permission to the user.language property, a security exception
-     * will be thrown, and the default ULocale for the specified Category will remain unchanged.
+     * Sets the default <code>ULocale</code> for the specified <code>Category</code>.
+     * This also sets the default <code>Locale</code> for the specified <code>Category</code>
+     * of the JVM. If the caller does not have write permission to the
+     * user.language property, a security exception will be thrown,
+     * and the default ULocale for the specified Category will remain unchanged.
      *
      * @param category the specified category to set the default locale
      * @param newLocale the new default locale
@@ -703,18 +677,14 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     public static synchronized void setDefault(Category category, ULocale newLocale) {
         Locale newJavaDefault = newLocale.toLocale();
         int idx = category.ordinal();
-        DefaultCategoryState state = defaultCategoryState;
-        ULocale[] newULocales = state.ulocales.clone();
-        Locale[] newLocales = state.locales.clone();
-        newULocales[idx] = newLocale;
-        newLocales[idx] = newJavaDefault;
-        defaultCategoryState = new DefaultCategoryState(newLocales, newULocales);
+        defaultCategoryULocales[idx] = newLocale;
+        defaultCategoryLocales[idx] = newJavaDefault;
         JDKLocaleHelper.setDefault(category, newJavaDefault);
     }
 
     /**
-     * This is for compatibility with Locale-- in actuality, since ULocale is immutable, there is no
-     * reason to clone it, so this API returns 'this'.
+     * This is for compatibility with Locale-- in actuality, since ULocale is
+     * immutable, there is no reason to clone it, so this API returns 'this'.
      */
     @Override
     public ULocale clone() {
@@ -723,7 +693,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns the hashCode.
-     *
      * @return a hash code value for this object.
      */
     @Override
@@ -732,8 +701,10 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns true if the other object is another ULocale with the same full name. Note that since
-     * names are not canonicalized, two ULocales that function identically might not compare equal.
+     * Returns true if the other object is another ULocale with the
+     * same full name.
+     * Note that since names are not canonicalized, two ULocales that
+     * function identically might not compare equal.
      *
      * @return true if this Locale is equal to the specified object.
      */
@@ -743,19 +714,18 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             return true;
         }
         if (obj instanceof ULocale) {
-            return localeID.equals(((ULocale) obj).localeID);
+            return localeID.equals(((ULocale)obj).localeID);
         }
         return false;
     }
 
     /**
      * Compares two ULocale for ordering.
-     *
      * <p><b>Note:</b> The order might change in future.
      *
      * @param other the ULocale to be compared.
-     * @return a negative integer, zero, or a positive integer as this ULocale is less than, equal
-     *     to, or greater than the specified ULocale.
+     * @return a negative integer, zero, or a positive integer as this ULocale is less than, equal to, or greater
+     * than the specified ULocale.
      * @throws NullPointerException if <code>other</code> is null.
      */
     @Override
@@ -827,11 +797,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu] Note:</strong> Unlike the Locale API, this returns an array of <code>ULocale</code>, not <code>
-     * Locale</code>.
+     * <strong>[icu] Note:</strong> Unlike the Locale API, this returns an array of <code>ULocale</code>,
+     * not <code>Locale</code>.
      *
-     * <p>Returns a list of all installed locales. This is equivalent to calling {@link
-     * #getAvailableLocalesByType} with AvailableType.DEFAULT.
+     * <p>Returns a list of all installed locales. This is equivalent to calling
+     * {@link #getAvailableLocalesByType} with AvailableType.DEFAULT.
      */
     public static ULocale[] getAvailableLocales() {
         return ICUResourceBundle.getAvailableULocales().clone();
@@ -847,12 +817,10 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         List<ULocale> result;
         if (type == ULocale.AvailableType.WITH_LEGACY_ALIASES) {
             result = new ArrayList<>();
-            Collections.addAll(
-                    result, ICUResourceBundle.getAvailableULocales(ULocale.AvailableType.DEFAULT));
-            Collections.addAll(
-                    result,
-                    ICUResourceBundle.getAvailableULocales(
-                            ULocale.AvailableType.ONLY_LEGACY_ALIASES));
+            Collections.addAll(result,
+                    ICUResourceBundle.getAvailableULocales(ULocale.AvailableType.DEFAULT));
+            Collections.addAll(result,
+                    ICUResourceBundle.getAvailableULocales(ULocale.AvailableType.ONLY_LEGACY_ALIASES));
         } else {
             result = Arrays.asList(ICUResourceBundle.getAvailableULocales(type));
         }
@@ -860,28 +828,29 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns a list of all 2-letter country codes defined in ISO 3166. Can be used to create
-     * Locales.
+     * Returns a list of all 2-letter country codes defined in ISO 3166.
+     * Can be used to create Locales.
      */
     public static String[] getISOCountries() {
         return LocaleIDs.getISOCountries();
     }
 
     /**
-     * Returns a list of all unique language codes defined in ISO 639. They can be 2 or 3 letter
-     * codes, as defined by <a href="https://www.ietf.org/rfc/bcp/bcp47.html#section-2.2.1">BCP 47,
-     * section 2.2.1</a>. Can be used to create Locales. [NOTE: ISO 639 is not a stable standard--
-     * some languages' codes have changed. The list this function returns includes both the new and
-     * the old codes for the languages whose codes have changed.]
+     * Returns a list of all unique language codes defined in ISO 639.
+     * They can be 2 or 3 letter codes, as defined by
+     * <a href="https://www.ietf.org/rfc/bcp/bcp47.html#section-2.2.1">
+     * BCP 47, section 2.2.1</a>. Can be used to create Locales.
+     * [NOTE:  ISO 639 is not a stable standard-- some languages' codes have changed.
+     * The list this function returns includes both the new and the old codes for the
+     * languages whose codes have changed.]
      */
     public static String[] getISOLanguages() {
         return LocaleIDs.getISOLanguages();
     }
 
     /**
-     * Returns the language code for this locale, which will either be the empty string or a
-     * lowercase ISO 639 code.
-     *
+     * Returns the language code for this locale, which will either be the empty string
+     * or a lowercase ISO 639 code.
      * @see #getDisplayLanguage()
      * @see #getDisplayLanguage(ULocale)
      */
@@ -890,9 +859,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns the language code for the locale ID, which will either be the empty string or a
-     * lowercase ISO 639 code.
-     *
+     * Returns the language code for the locale ID,
+     * which will either be the empty string
+     * or a lowercase ISO 639 code.
      * @see #getDisplayLanguage()
      * @see #getDisplayLanguage(ULocale)
      */
@@ -902,7 +871,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns the script code for this locale, which might be the empty string.
-     *
      * @see #getDisplayScript()
      * @see #getDisplayScript(ULocale)
      */
@@ -911,8 +879,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the script code for the specified locale, which might be the empty string.
-     *
+     * <strong>[icu]</strong> Returns the script code for the specified locale, which might be the empty
+     * string.
      * @see #getDisplayScript()
      * @see #getDisplayScript(ULocale)
      */
@@ -921,9 +889,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns the country/region code for this locale, which will either be the empty string or an
-     * uppercase ISO 3166 2-letter code.
-     *
+     * Returns the country/region code for this locale, which will either be the empty string
+     * or an uppercase ISO 3166 2-letter code.
      * @see #getDisplayCountry()
      * @see #getDisplayCountry(ULocale)
      */
@@ -934,7 +901,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     /**
      * <strong>[icu]</strong> Returns the country/region code for this locale, which will either be the empty string
      * or an uppercase ISO 3166 2-letter code.
-     *
      * @param localeID The locale identification string.
      * @see #getDisplayCountry()
      * @see #getDisplayCountry(ULocale)
@@ -943,7 +909,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         return new LocaleIDParser(localeID).getCountry();
     }
 
-    /** Get region code from a key in locale or null. */
+    /**
+     * Get region code from a key in locale or null.
+     */
     private static String getRegionFromKey(ULocale locale, String key) {
         String subdivision = locale.getKeywordValue(key);
         // In UTS35
@@ -970,21 +938,28 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Get the region to use for supplemental data lookup. Uses (1) any region specified by
-     * locale tag "rg"; if none then (2) any unicode_region_tag in the locale ID; if none then (3)
-     * if inferRegion is true, the region suggested by getLikelySubtags on the localeID. If no
-     * region is found, returns empty string ""
+     * <strong>[icu]</strong> Get the region to use for supplemental data lookup.
+     * Uses
+     * (1) any region specified by locale tag "rg"; if none then
+     * (2) any unicode_region_tag in the locale ID; if none then
+     * (3) if inferRegion is true, the region suggested by
+     *     getLikelySubtags on the localeID.
+     * If no region is found, returns empty string ""
      *
-     * @param locale The locale (includes any keywords) from which to get the region to use for
-     *     supplemental data.
-     * @param inferRegion If true, will try to infer region from other locale elements if not found
-     *     any other way.
-     * @return String with region to use ("" if none found).
+     * @param locale
+     *     The locale (includes any keywords) from which
+     *     to get the region to use for supplemental data.
+     * @param inferRegion
+     *     If true, will try to infer region from other
+     *     locale elements if not found any other way.
+     * @return
+     *     String with region to use ("" if none found).
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public static String getRegionForSupplementalData(ULocale locale, boolean inferRegion) {
+    public static String getRegionForSupplementalData(
+                            ULocale locale, boolean inferRegion) {
         String region = getRegionFromKey(locale, "rg");
         if (region != null) {
             return region;
@@ -1003,7 +978,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns the variant code for this locale, which might be the empty string.
-     *
      * @see #getDisplayVariant()
      * @see #getDisplayVariant(ULocale)
      */
@@ -1013,7 +987,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Returns the variant code for the specified locale, which might be the empty string.
-     *
      * @see #getDisplayVariant()
      * @see #getDisplayVariant(ULocale)
      */
@@ -1022,23 +995,27 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the fallback locale for the specified locale, which might be the empty string.
+     * <strong>[icu]</strong> Returns the fallback locale for the specified locale, which might be the
+     * empty string.
      */
     public static String getFallback(String localeID) {
         return getFallbackString(getName(localeID));
     }
 
     /**
-     * <strong>[icu]</strong> Returns the fallback locale for this locale. If this locale is root, returns null.
+     * <strong>[icu]</strong> Returns the fallback locale for this locale.  If this locale is root,
+     * returns null.
      */
     public ULocale getFallback() {
         if (localeID.length() == 0 || localeID.charAt(0) == '@') {
             return null;
         }
-        return new ULocale(getFallbackString(localeID), (Locale) null);
+        return new ULocale(getFallbackString(localeID), (Locale)null);
     }
 
-    /** Returns the given (canonical) locale id minus the last part before the tags. */
+    /**
+     * Returns the given (canonical) locale id minus the last part before the tags.
+     */
     private static String getFallbackString(String fallback) {
         int extStart = fallback.indexOf('@');
         if (extStart == -1) {
@@ -1060,8 +1037,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the (normalized) base name for this locale, like {@link #getName()}, but
-     * without keywords.
+     * <strong>[icu]</strong> Returns the (normalized) base name for this locale,
+     * like {@link #getName()}, but without keywords.
      *
      * @return the base name as a String.
      */
@@ -1070,13 +1047,13 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the (normalized) base name for the specified locale, like {@link
-     * #getName(String)}, but without keywords.
+     * <strong>[icu]</strong> Returns the (normalized) base name for the specified locale,
+     * like {@link #getName(String)}, but without keywords.
      *
      * @param localeID the locale ID as a string
      * @return the base name as a String.
      */
-    public static String getBaseName(String localeID) {
+    public static String getBaseName(String localeID){
         if (localeID.indexOf('@') == -1) {
             return localeID;
         }
@@ -1097,7 +1074,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      *
      * @param localeID
      * @return The size of the shortest length subtag
-     */
+     **/
     private static int getShortestSubtagLength(String localeID) {
         int localeIDLength = localeID.length();
         int length = localeIDLength;
@@ -1128,13 +1105,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      * @param localeID the localeID as a string
      * @return String the full name of the localeID
      */
-    public static String getName(String localeID) {
+    public static String getName(String localeID){
         String tmpLocaleID = localeID;
         // Convert BCP47 id if necessary
         if (localeID != null && !localeID.contains("@") && getShortestSubtagLength(localeID) == 1) {
-            if (localeID.indexOf('_') >= 0
-                    && localeID.charAt(1) != '_'
-                    && localeID.charAt(1) != '-') {
+            if (localeID.indexOf('_') >= 0 && localeID.charAt(1) != '_' && localeID.charAt(1) != '-') {
                 tmpLocaleID = localeID.replace('_', '-');
             }
             tmpLocaleID = forLanguageTag(tmpLocaleID).getName();
@@ -1161,7 +1136,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         // If not starts with "und", return.
-        if (!localeID.regionMatches(/* ignoreCase= */ true, 0, "und", 0, /* len= */ 3)) {
+        if (!localeID.regionMatches(/*ignoreCase=*/true, 0, "und", 0, /*len=*/3)) {
             return localeID;
         }
 
@@ -1181,7 +1156,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns a string representation of this object.
-     *
      * @return a string representation of the object.
      */
     @Override
@@ -1190,9 +1164,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns an iterator over keywords for this locale. If there are no keywords, returns
-     * null.
-     *
+     * <strong>[icu]</strong> Returns an iterator over keywords for this locale.  If there
+     * are no keywords, returns null.
      * @return iterator over keywords, or null if there are no keywords.
      */
     public Iterator<String> getKeywords() {
@@ -1200,31 +1173,28 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns an iterator over keywords for the specified locale. If there are no keywords,
-     * returns null.
-     *
-     * @return an iterator over the keywords in the specified locale, or null if there are no
-     *     keywords.
+     * <strong>[icu]</strong> Returns an iterator over keywords for the specified locale.  If there
+     * are no keywords, returns null.
+     * @return an iterator over the keywords in the specified locale, or null
+     * if there are no keywords.
      */
-    public static Iterator<String> getKeywords(String localeID) {
+    public static Iterator<String> getKeywords(String localeID){
         return new LocaleIDParser(localeID).getKeywords();
     }
 
     /**
-     * <strong>[icu]</strong> Returns the value for a keyword in this locale. If the keyword is not defined, returns
-     * null.
-     *
+     * <strong>[icu]</strong> Returns the value for a keyword in this locale. If the keyword is not
+     * defined, returns null.
      * @param keywordName name of the keyword whose value is desired. Case insensitive.
      * @return the value of the keyword, or null.
      */
-    public String getKeywordValue(String keywordName) {
+    public String getKeywordValue(String keywordName){
         return getKeywordValue(localeID, keywordName);
     }
 
     /**
-     * <strong>[icu]</strong> Returns the value for a keyword in the specified locale. If the keyword is not
-     * defined, returns null. The locale name does not need to be normalized.
-     *
+     * <strong>[icu]</strong> Returns the value for a keyword in the specified locale. If the keyword is
+     * not defined, returns null.  The locale name does not need to be normalized.
      * @param keywordName name of the keyword whose value is desired. Case insensitive.
      * @return String the value of the keyword as a string
      */
@@ -1233,7 +1203,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         return new LocaleIDParser(localeID).getKeywordValue(keywordName);
     }
 
-    private static class AliasReplacer {
+    static private class AliasReplacer {
         /**
          * @param language language subtag to be replaced. Cannot be null but could be empty.
          * @param script script subtag to be replaced. Cannot be null but could be empty.
@@ -1241,8 +1211,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
          * @param variants variant subtags to be replaced. Cannot be null but could be empty.
          * @param extensions extensions in string to be replaced. Cannot be null but could be empty.
          */
-        public AliasReplacer(
-                String language, String script, String region, String variants, String extensions) {
+        public AliasReplacer(String language, String script, String region,
+                String variants, String extensions) {
 
             assert language != null;
             assert script != null;
@@ -1253,7 +1223,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             this.script = script;
             this.region = region;
             if (!variants.isEmpty()) {
-                this.variants = new ArrayList<>(Arrays.asList(variants.split("_")));
+                this.variants =
+                    new ArrayList<>(Arrays.asList(variants.split("_")));
             }
             this.extensions = extensions;
         }
@@ -1266,6 +1237,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
         public String replace() {
             boolean changed = false;
+            loadAliasData();
             int count = 0;
             while (true) {
                 if (count++ > 10) {
@@ -1273,26 +1245,21 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                     // stop to avoid infinity loop cauesd by incorrect data
                     // in resource.
                     throw new IllegalArgumentException(
-                            "Have problem to resolve locale alias of "
-                                    + lscvToID(
-                                            language,
-                                            script,
-                                            region,
-                                            ((variants == null)
-                                                    ? ""
-                                                    : Utility.joinStrings("_", variants)))
-                                    + extensions);
+                        "Have problem to resolve locale alias of " +
+                        lscvToID(language, script, region,
+                            ((variants == null) ? "" : Utility.joinStrings("_", variants))) +
+                        extensions);
                 }
                 // Anytime we replace something, we need to start over again.
                 //                      lang  REGION  variant
-                if (replaceLanguage(true, true, true)
-                        || replaceLanguage(true, true, false)
-                        || replaceLanguage(true, false, true)
-                        || replaceLanguage(true, false, false)
-                        || replaceLanguage(false, false, true)
-                        || replaceRegion()
-                        || replaceScript()
-                        || replaceVariant()) {
+                if (    replaceLanguage(true,  true,  true) ||
+                        replaceLanguage(true,  true,  false) ||
+                        replaceLanguage(true,  false, true) ||
+                        replaceLanguage(true,  false, false) ||
+                        replaceLanguage(false, false, true) ||
+                        replaceRegion() ||
+                        replaceScript() ||
+                        replaceVariant()) {
                     // Some values in data is changed, try to match from the
                     // beginning again.
                     changed = true;
@@ -1300,16 +1267,12 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 }
                 // Nothing changed in this iteration, break out the loop
                 break;
-            } // while(1)
+            }  // while(1)
             if (extensions == null && !changed) {
                 return null;
             }
-            String result =
-                    lscvToID(
-                            language,
-                            script,
-                            region,
-                            ((variants == null) ? "" : Utility.joinStrings("_", variants)));
+            String result =  lscvToID(language, script, region,
+                    ((variants == null) ? "" : Utility.joinStrings("_", variants)));
             if (extensions != null) {
                 boolean keywordChanged = false;
                 ULocale temp = new ULocale(result + extensions);
@@ -1318,10 +1281,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                     String key = keywords.next();
                     if (key.equals("rg") || key.equals("sd") || key.equals("t")) {
                         String value = temp.getKeywordValue(key);
-                        String replacement =
-                                key.equals("t")
-                                        ? replaceTransformedExtensions(value)
-                                        : replaceSubdivision(value);
+                        String replacement = key.equals("t") ?
+                            replaceTransformedExtensions(value) :
+                            replaceSubdivision(value);
                         if (replacement != null) {
                             temp = temp.setKeywordValue(key, replacement);
                             keywordChanged = true;
@@ -1339,151 +1301,123 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             }
             // Nothing changed in any iteration of the loop.
             return null;
-        }
-        ;
+        };
 
-        /**
-         * Holds all alias replacement maps, loaded once from ICU resource bundles. Uses the Holder
-         * class idiom (JLS 12.4.2) for thread-safe lazy initialization without synchronization on
-         * the read path.
+        private static boolean aliasDataIsLoaded = false;
+        private static Map<String, String> languageAliasMap = null;
+        private static Map<String, String> scriptAliasMap = null;
+        private static Map<String, List<String>> territoryAliasMap = null;
+        private static Map<String, String> variantAliasMap = null;
+        private static Map<String, String> subdivisionAliasMap = null;
+
+        /*
+         * Initializes the alias data from the ICU resource bundles. The alias
+         * data contains alias of language, country, script and variants.
          *
-         * <p>Note: If the ICU "metadata" resource bundle is missing or corrupt, class
-         * initialization fails permanently (ExceptionInInitializerError).
+         * If the alias data has already loaded, then this method simply
+         * returns without doing anything meaningful.
+         *
          */
-        private static final class AliasDataHolder {
-            static final Map<String, String> languageAliasMap;
-            static final Map<String, String> scriptAliasMap;
-            static final Map<String, List<String>> territoryAliasMap;
-            static final Map<String, String> variantAliasMap;
-            static final Map<String, String> subdivisionAliasMap;
-
-            static {
-                Map<String, String> languageMap = new HashMap<>();
-                Map<String, String> scriptMap = new HashMap<>();
-                Map<String, List<String>> territoryMap = new HashMap<>();
-                Map<String, String> variantMap = new HashMap<>();
-                Map<String, String> subdivisionMap = new HashMap<>();
-
-                UResourceBundle metadata =
-                        UResourceBundle.getBundleInstance(
-                                ICUData.ICU_BASE_NAME,
-                                "metadata",
-                                ICUResourceBundle.ICU_DATA_CLASS_LOADER);
-                UResourceBundle metadataAlias = metadata.get("alias");
-                UResourceBundle languageAlias = metadataAlias.get("language");
-                UResourceBundle scriptAlias = metadataAlias.get("script");
-                UResourceBundle territoryAlias = metadataAlias.get("territory");
-                UResourceBundle variantAlias = metadataAlias.get("variant");
-                UResourceBundle subdivisionAlias = metadataAlias.get("subdivision");
-
-                for (int i = 0; i < languageAlias.getSize(); i++) {
-                    UResourceBundle res = languageAlias.get(i);
-                    String aliasFrom = res.getKey();
-                    String aliasTo = res.get("replacement").getString();
-                    Locale testLocale = new Locale(aliasFrom);
-                    // if there are script in the aliasFrom
-                    // or we have both a und as language and a region code.
-                    if (!testLocale.getScript().isEmpty()
-                            || (aliasFrom.startsWith("und")
-                                    && !testLocale.getCountry().isEmpty())) {
-                        throw new IllegalArgumentException(
-                                "key ["
-                                        + aliasFrom
-                                        + "] in alias:language contains unsupported fields combination.");
-                    }
-                    languageMap.put(aliasFrom, aliasTo);
-                }
-                for (int i = 0; i < scriptAlias.getSize(); i++) {
-                    UResourceBundle res = scriptAlias.get(i);
-                    String aliasFrom = res.getKey();
-                    String aliasTo = res.get("replacement").getString();
-                    if (aliasFrom.length() != 4) {
-                        throw new IllegalArgumentException(
-                                "Incorrect key [" + aliasFrom + "] in alias:script.");
-                    }
-                    scriptMap.put(aliasFrom, aliasTo);
-                }
-                for (int i = 0; i < territoryAlias.getSize(); i++) {
-                    UResourceBundle res = territoryAlias.get(i);
-                    String aliasFrom = res.getKey();
-                    String aliasTo = res.get("replacement").getString();
-                    if (aliasFrom.length() < 2 || aliasFrom.length() > 3) {
-                        throw new IllegalArgumentException(
-                                "Incorrect key [" + aliasFrom + "] in alias:territory.");
-                    }
-                    territoryMap.put(aliasFrom, new ArrayList<>(Arrays.asList(aliasTo.split(" "))));
-                }
-                for (int i = 0; i < variantAlias.getSize(); i++) {
-                    UResourceBundle res = variantAlias.get(i);
-                    String aliasFrom = res.getKey();
-                    String aliasTo = res.get("replacement").getString();
-                    if (aliasFrom.length() < 4
-                            || aliasFrom.length() > 8
-                            || (aliasFrom.length() == 4
-                                    && (aliasFrom.charAt(0) < '0' || aliasFrom.charAt(0) > '9'))) {
-                        throw new IllegalArgumentException(
-                                "Incorrect key [" + aliasFrom + "] in alias:variant.");
-                    }
-                    if (aliasTo.length() < 4
-                            || aliasTo.length() > 8
-                            || (aliasTo.length() == 4
-                                    && (aliasTo.charAt(0) < '0' || aliasTo.charAt(0) > '9'))) {
-                        throw new IllegalArgumentException(
-                                "Incorrect variant ["
-                                        + aliasTo
-                                        + "] for the key ["
-                                        + aliasFrom
-                                        + "] in alias:variant.");
-                    }
-                    variantMap.put(aliasFrom, aliasTo);
-                }
-                for (int i = 0; i < subdivisionAlias.getSize(); i++) {
-                    UResourceBundle res = subdivisionAlias.get(i);
-                    String aliasFrom = res.getKey();
-                    String aliasTo = res.get("replacement").getString().split(" ")[0];
-                    if (aliasFrom.length() < 3 || aliasFrom.length() > 8) {
-                        throw new IllegalArgumentException(
-                                "Incorrect key [" + aliasFrom + "] in alias:territory.");
-                    }
-                    if (aliasTo.length() == 2) {
-                        // Add 'zzzz' based on changes to UTS #35 for CLDR-14312.
-                        aliasTo += "zzzz";
-                    } else if (aliasTo.length() < 2 || aliasTo.length() > 8) {
-                        throw new IllegalArgumentException(
-                                "Incorrect value [" + aliasTo + "] in alias:territory.");
-                    }
-                    subdivisionMap.put(aliasFrom, aliasTo);
-                }
-
-                languageAliasMap = Map.copyOf(languageMap);
-                scriptAliasMap = Map.copyOf(scriptMap);
-                territoryAliasMap = Map.copyOf(territoryMap);
-                variantAliasMap = Map.copyOf(variantMap);
-                subdivisionAliasMap = Map.copyOf(subdivisionMap);
+        private static synchronized void loadAliasData() {
+            if (aliasDataIsLoaded) {
+                return;
             }
+            languageAliasMap = new HashMap<>();
+            scriptAliasMap = new HashMap<>();
+            territoryAliasMap = new HashMap<>();
+            variantAliasMap = new HashMap<>();
+            subdivisionAliasMap = new HashMap<>();
+
+            UResourceBundle metadata = UResourceBundle.getBundleInstance(
+                ICUData.ICU_BASE_NAME, "metadata",
+                ICUResourceBundle.ICU_DATA_CLASS_LOADER);
+            UResourceBundle metadataAlias = metadata.get("alias");
+            UResourceBundle languageAlias = metadataAlias.get("language");
+            UResourceBundle scriptAlias = metadataAlias.get("script");
+            UResourceBundle territoryAlias = metadataAlias.get("territory");
+            UResourceBundle variantAlias = metadataAlias.get("variant");
+            UResourceBundle subdivisionAlias = metadataAlias.get("subdivision");
+
+            for (int i = 0 ; i < languageAlias.getSize(); i++) {
+                UResourceBundle res = languageAlias.get(i);
+                String aliasFrom = res.getKey();
+                String aliasTo = res.get("replacement").getString();
+                Locale testLocale = new Locale(aliasFrom);
+                // if there are script in the aliasFrom
+                // or we have both a und as language and a region code.
+                if (    ! testLocale.getScript().isEmpty() ||
+                        (aliasFrom.startsWith("und") && ! testLocale.getCountry().isEmpty())) {
+                    throw new IllegalArgumentException(
+                        "key [" + aliasFrom +
+                        "] in alias:language contains unsupported fields combination.");
+                }
+                languageAliasMap.put(aliasFrom, aliasTo);
+            }
+            for (int i = 0 ; i < scriptAlias.getSize(); i++) {
+                UResourceBundle res = scriptAlias.get(i);
+                String aliasFrom = res.getKey();
+                String aliasTo = res.get("replacement").getString();
+                if (aliasFrom.length() != 4) {
+                    throw new IllegalArgumentException(
+                        "Incorrect key [" + aliasFrom + "] in alias:script.");
+                }
+                scriptAliasMap.put(aliasFrom, aliasTo);
+            }
+            for (int i = 0 ; i < territoryAlias.getSize(); i++) {
+                UResourceBundle res = territoryAlias.get(i);
+                String aliasFrom = res.getKey();
+                String aliasTo = res.get("replacement").getString();
+                if (aliasFrom.length() < 2 || aliasFrom.length() > 3) {
+                    throw new IllegalArgumentException(
+                        "Incorrect key [" + aliasFrom + "] in alias:territory.");
+                }
+                territoryAliasMap.put(aliasFrom,
+                    new ArrayList<>(Arrays.asList(aliasTo.split(" "))));
+            }
+            for (int i = 0 ; i < variantAlias.getSize(); i++) {
+                UResourceBundle res = variantAlias.get(i);
+                String aliasFrom = res.getKey();
+                String aliasTo = res.get("replacement").getString();
+                if (    aliasFrom.length() < 4 ||
+                        aliasFrom.length() > 8 ||
+                        (aliasFrom.length() == 4 &&
+                         (aliasFrom.charAt(0) < '0' || aliasFrom.charAt(0) > '9'))) {
+                    throw new IllegalArgumentException(
+                        "Incorrect key [" + aliasFrom + "] in alias:variant.");
+                }
+                if (    aliasTo.length() < 4 ||
+                        aliasTo.length() > 8 ||
+                        (aliasTo.length() == 4 &&
+                         (aliasTo.charAt(0) < '0' || aliasTo.charAt(0) > '9'))) {
+                    throw new IllegalArgumentException(
+                        "Incorrect variant [" + aliasTo + "] for the key [" + aliasFrom +
+                        "] in alias:variant.");
+                }
+                variantAliasMap.put(aliasFrom, aliasTo);
+            }
+            for (int i = 0 ; i < subdivisionAlias.getSize(); i++) {
+                UResourceBundle res = subdivisionAlias.get(i);
+                String aliasFrom = res.getKey();
+                String aliasTo = res.get("replacement").getString().split(" ")[0];
+                if (aliasFrom.length() < 3 || aliasFrom.length() > 8) {
+                    throw new IllegalArgumentException(
+                        "Incorrect key [" + aliasFrom + "] in alias:territory.");
+                }
+                if (aliasTo.length() == 2) {
+                    // Add 'zzzz' based on changes to UTS #35 for CLDR-14312.
+                    aliasTo += "zzzz";
+                } else if (aliasTo.length() < 2 || aliasTo.length() > 8) {
+                    throw new IllegalArgumentException(
+                        "Incorrect value [" + aliasTo + "] in alias:territory.");
+                }
+                subdivisionAliasMap.put(aliasFrom, aliasTo);
+            }
+
+            aliasDataIsLoaded = true;
         }
 
-        private static Map<String, String> languageAliasMap() {
-            return AliasDataHolder.languageAliasMap;
-        }
-
-        private static Map<String, String> scriptAliasMap() {
-            return AliasDataHolder.scriptAliasMap;
-        }
-
-        private static Map<String, List<String>> territoryAliasMap() {
-            return AliasDataHolder.territoryAliasMap;
-        }
-
-        private static Map<String, String> variantAliasMap() {
-            return AliasDataHolder.variantAliasMap;
-        }
-
-        private static Map<String, String> subdivisionAliasMap() {
-            return AliasDataHolder.subdivisionAliasMap;
-        }
-
-        private static String generateKey(String language, String region, String variant) {
+        private static String generateKey(
+                String language, String region, String variant) {
             assert variant == null || variant.length() >= 4;
             StringBuilder buf = new StringBuilder();
             buf.append(language);
@@ -1499,22 +1433,29 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * If replacement is neither null nor empty and input is either null or empty, return
-         * replacement. If replacement is neither null nor empty but input is not empty, return
-         * input. If replacement is either null or empty and type is either null or empty, return
-         * input. Otherwise return null. replacement input type return AAA "" * AAA AAA BBB * BBB ""
-         * CCC "" CCC "" * i DDD ""
+         * If replacement is neither null nor empty and input is either null or empty,
+         * return replacement.
+         * If replacement is neither null nor empty but input is not empty, return input.
+         * If replacement is either null or empty and type is either null or empty,
+         * return input.
+         * Otherwise return null.
+         *   replacement  input  type   return
+         *       AAA       ""     *      AAA
+         *       AAA       BBB    *      BBB
+         *       ""        CCC    ""     CCC
+         *       ""        *  i   DDD    ""
          */
-        private static String deleteOrReplace(String input, String type, String replacement) {
-            return (replacement != null && !replacement.isEmpty())
-                    ? ((input == null || input.isEmpty()) ? replacement : input)
-                    : ((type == null || type.isEmpty()) ? input : null);
+        private static String deleteOrReplace(
+                String input, String type, String replacement) {
+            return (replacement != null && !replacement.isEmpty()) ?
+                    ((input == null || input.isEmpty()) ? replacement : input) :
+                    ((type == null || type.isEmpty()) ? input : null);
         }
 
-        private boolean replaceLanguage(
-                boolean checkLanguage, boolean checkRegion, boolean checkVariants) {
-            if ((checkRegion && (region == null || region.isEmpty()))
-                    || (checkVariants && (variants == null))) {
+        private boolean replaceLanguage(boolean checkLanguage,
+                boolean checkRegion, boolean checkVariants) {
+            if (    (checkRegion && (region == null || region.isEmpty())) ||
+                    (checkVariants && (variants == null))) {
                 // Nothing to search
                 return false;
             }
@@ -1532,8 +1473,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                     // Do not consider  ill-formed variant subtag.
                     searchVariant = null;
                 }
-                String typeKey = generateKey(searchLanguage, searchRegion, searchVariant);
-                String replacement = languageAliasMap().get(typeKey);
+                String typeKey = generateKey(
+                    searchLanguage, searchRegion, searchVariant);
+                String replacement = languageAliasMap.get(typeKey);
                 if (replacement == null) {
                     // Found no replacement data.
                     continue;
@@ -1545,8 +1487,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 String replacedLanguage = null;
 
                 if (replacement.indexOf('_') < 0) {
-                    replacedLanguage =
-                            replacement.equals(UNDEFINED_LANGUAGE) ? language : replacement;
+                    replacedLanguage = replacement.equals(UNDEFINED_LANGUAGE) ?
+                        language : replacement;
                 } else {
                     String[] replacementFields = replacement.split("_");
                     replacedLanguage = replacementFields[0];
@@ -1586,11 +1528,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 replacedRegion = deleteOrReplace(region, searchRegion, replacedRegion);
                 replacedVariant = deleteOrReplace(searchVariant, searchVariant, replacedVariant);
 
-                if (this.language.equals(replacedLanguage)
-                        && this.script.equals(replacedScript)
-                        && this.region.equals(replacedRegion)
-                        && Objects.equals(searchVariant, replacedVariant)
-                        && replacedExtensions == null) {
+                if (    this.language.equals(replacedLanguage) &&
+                        this.script.equals(replacedScript) &&
+                        this.region.equals(replacedRegion) &&
+                        Objects.equals(searchVariant, replacedVariant) &&
+                        replacedExtensions == null) {
                     // Replacement produce no changes on search.
                     // For example, apply pa_IN=> pa_Guru_IN on pa_Guru_IN.
                     continue;
@@ -1629,7 +1571,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
         private boolean replaceRegion() {
             if (region == null || region.isEmpty()) return false;
-            List<String> replacement = territoryAliasMap().get(region);
+            List<String> replacement = territoryAliasMap.get(region);
             if (replacement == null) {
                 // Found no replacement data for this region.
                 return false;
@@ -1637,12 +1579,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             String replacedRegion;
             if (replacement.size() > 1) {
                 String regionOfLanguageAndScript =
-                        ULocale.addLikelySubtags(new ULocale(this.language, this.script, null))
-                                .getCountry();
-                replacedRegion =
-                        replacement.contains(regionOfLanguageAndScript)
-                                ? regionOfLanguageAndScript
-                                : replacement.get(0);
+                    ULocale.addLikelySubtags(
+                        new ULocale(this.language, this.script, null))
+                    .getCountry();
+                replacedRegion = replacement.contains(regionOfLanguageAndScript) ?
+                    regionOfLanguageAndScript : replacement.get(0);
             } else {
                 replacedRegion = replacement.get(0);
             }
@@ -1654,7 +1595,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
         private boolean replaceScript() {
             if (script == null || script.isEmpty()) return false;
-            String replacement = scriptAliasMap().get(script);
+            String replacement = scriptAliasMap.get(script);
             if (replacement == null) {
                 // Found no replacement data for this script.
                 return false;
@@ -1668,39 +1609,38 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         private boolean replaceVariant() {
             if (variants == null) return false;
             for (int i = 0; i < variants.size(); i++) {
-                String variant = variants.get(i);
-                String replacement = variantAliasMap().get(variant);
-                if (replacement == null) {
-                    // Found no replacement data for this variant.
-                    continue;
-                }
-                assert replacement.length() >= 4;
-                assert replacement.length() <= 8;
-                assert replacement.length() != 4
-                        || (replacement.charAt(0) >= '0' && replacement.charAt(0) <= '9');
-                if (!variant.equals(replacement)) {
-                    variants.set(i, replacement);
-                    // Special hack to handle hepburn-heploc => alalc97
-                    if (variant.equals("heploc")) {
-                        variants.remove("hepburn");
-                        if (variants.isEmpty()) {
-                            variants = null;
-                        }
-                    }
-                    return true;
-                }
+                 String variant = variants.get(i);
+                 String replacement = variantAliasMap.get(variant);
+                 if (replacement == null) {
+                     // Found no replacement data for this variant.
+                     continue;
+                 }
+                 assert replacement.length() >= 4;
+                 assert replacement.length() <= 8;
+                 assert replacement.length() != 4 ||
+                     ( replacement.charAt(0) >= '0' && replacement.charAt(0) <= '9');
+                 if (!variant.equals(replacement)) {
+                     variants.set(i, replacement);
+                     // Special hack to handle hepburn-heploc => alalc97
+                     if (variant.equals("heploc")) {
+                         variants.remove("hepburn");
+                         if (variants.isEmpty()) {
+                             variants = null;
+                         }
+                     }
+                     return true;
+                 }
             }
             return false;
         }
 
         private String replaceSubdivision(String subdivision) {
-            return subdivisionAliasMap().get(subdivision);
+            return subdivisionAliasMap.get(subdivision);
         }
 
         private String replaceTransformedExtensions(String extensions) {
             StringBuilder builder = new StringBuilder();
-            List<String> subtags =
-                    new ArrayList<>(Arrays.asList(extensions.split(LanguageTag.SEP)));
+            List<String> subtags = new ArrayList<>(Arrays.asList(extensions.split(LanguageTag.SEP)));
             List<String> tfields = new ArrayList<>();
             int processedLength = 0;
             int tlangLength = 0;
@@ -1710,7 +1650,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                     if (tlangLength == 0) {
                         // Found the first tkey. Record the total length of the preceding
                         // tlang subtags. -1 if there is no tlang before the first tkey.
-                        tlangLength = processedLength - 1;
+                        tlangLength = processedLength-1;
                     }
                     if (builder.length() > 0) {
                         // Finish & store the previous tkey with its tvalue subtags.
@@ -1732,13 +1672,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 tfields.add(builder.toString());
                 builder.setLength(0);
             }
-            String tlang =
-                    (tlangLength > 0)
-                            ? extensions.substring(0, tlangLength)
-                            : ((tfields.size() == 0) ? extensions : "");
+            String tlang = (tlangLength > 0) ? extensions.substring(0, tlangLength) :
+                ((tfields.size() == 0) ? extensions :  "");
             if (tlang.length() > 0) {
-                String canonicalized =
-                        ULocale.createCanonical(ULocale.forLanguageTag(extensions)).toLanguageTag();
+                String canonicalized = ULocale.createCanonical(
+                    ULocale.forLanguageTag(extensions)).toLanguageTag();
                 builder.append(AsciiUtil.toLowerString(canonicalized));
             }
 
@@ -1752,17 +1690,15 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             }
             return builder.toString();
         }
-    }
-    ;
+    };
 
     /**
-     * <strong>[icu]</strong> Returns the canonical name according to CLDR for the specified locale ID. This is used
-     * to convert POSIX and other legacy IDs to standard ICU form.
-     *
+     * <strong>[icu]</strong> Returns the canonical name according to CLDR for the specified locale ID.
+     * This is used to convert POSIX and other legacy IDs to standard ICU form.
      * @param localeID the locale id
      * @return the canonicalized id
      */
-    public static String canonicalize(String localeID) {
+    public static String canonicalize(String localeID){
         LocaleIDParser parser = new LocaleIDParser(localeID, true);
         String baseName = parser.getBaseName();
         boolean foundVariant = false;
@@ -1793,16 +1729,13 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
         String name = parser.getName();
         if (!isKnownCanonicalizedLocale(name)) {
-            AliasReplacer replacer =
-                    new AliasReplacer(
-                            parser.getLanguage(),
-                            parser.getScript(),
-                            parser.getCountry(),
-                            AsciiUtil.toLowerString(parser.getVariant()),
-                            parser.getName().substring(parser.getBaseName().length()));
+            AliasReplacer replacer = new AliasReplacer(
+                parser.getLanguage(), parser.getScript(), parser.getCountry(),
+                AsciiUtil.toLowerString(parser.getVariant()),
+                parser.getName().substring(parser.getBaseName().length()));
             String replaced = replacer.replace();
             if (replaced != null) {
-                parser = new LocaleIDParser(replaced);
+                parser =  new LocaleIDParser(replaced);
             }
         }
 
@@ -1997,11 +1930,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Given a keyword and a value, return a new locale with an updated keyword and value. If
-     * the keyword is null, this removes all keywords from the locale id. Otherwise, if the value is
-     * null, this removes the value for this keyword from the locale id. Otherwise, this
-     * adds/replaces the value for this keyword in the locale id. The keyword and value must not be
-     * empty.
+     * <strong>[icu]</strong> Given a keyword and a value, return a new locale with an updated
+     * keyword and value.  If the keyword is null, this removes all keywords from the locale id.
+     * Otherwise, if the value is null, this removes the value for this keyword from the
+     * locale id.  Otherwise, this adds/replaces the value for this keyword in the locale id.
+     * The keyword and value must not be empty.
      *
      * <p>Related: {@link #getBaseName()} returns the locale ID string with all keywords removed.
      *
@@ -2010,18 +1943,17 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      * @return the updated locale
      */
     public ULocale setKeywordValue(String keyword, String value) {
-        return new ULocale(setKeywordValue(localeID, keyword, value), (Locale) null);
+        return new ULocale(setKeywordValue(localeID, keyword, value), (Locale)null);
     }
 
     /**
-     * Given a locale id, a keyword, and a value, return a new locale id with an updated keyword and
-     * value. If the keyword is null, this removes all keywords from the locale id. Otherwise, if
-     * the value is null, this removes the value for this keyword from the locale id. Otherwise,
-     * this adds/replaces the value for this keyword in the locale id. The keyword and value must
-     * not be empty.
+     * Given a locale id, a keyword, and a value, return a new locale id with an updated
+     * keyword and value.  If the keyword is null, this removes all keywords from the locale id.
+     * Otherwise, if the value is null, this removes the value for this keyword from the
+     * locale id.  Otherwise, this adds/replaces the value for this keyword in the locale id.
+     * The keyword and value must not be empty.
      *
-     * <p>Related: {@link #getBaseName(String)} returns the locale ID string with all keywords
-     * removed.
+     * <p>Related: {@link #getBaseName(String)} returns the locale ID string with all keywords removed.
      *
      * @param localeID the locale id to modify
      * @param keyword the keyword to add/remove, or null to remove all keywords.
@@ -2050,69 +1982,68 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }*/
 
     /**
-     * Returns a three-letter abbreviation for this locale's language. If the locale doesn't specify
-     * a language, returns the empty string. Otherwise, returns a lowercase ISO 639-2/T language
-     * code. The ISO 639-2 language codes can be found on-line at <a
-     * href="ftp://dkuug.dk/i18n/iso-639-2.txt"><code>ftp://dkuug.dk/i18n/iso-639-2.txt</code></a>
-     *
-     * @exception MissingResourceException Throws MissingResourceException if the three-letter
-     *     language abbreviation is not available for this locale.
+     * Returns a three-letter abbreviation for this locale's language.  If the locale
+     * doesn't specify a language, returns the empty string.  Otherwise, returns
+     * a lowercase ISO 639-2/T language code.
+     * The ISO 639-2 language codes can be found on-line at
+     *   <a href="ftp://dkuug.dk/i18n/iso-639-2.txt"><code>ftp://dkuug.dk/i18n/iso-639-2.txt</code></a>
+     * @exception MissingResourceException Throws MissingResourceException if the
+     * three-letter language abbreviation is not available for this locale.
      */
-    public String getISO3Language() {
+    public String getISO3Language(){
         return getISO3Language(localeID);
     }
 
     /**
-     * <strong>[icu]</strong> Returns a three-letter abbreviation for this locale's language. If the locale doesn't
-     * specify a language, returns the empty string. Otherwise, returns a lowercase ISO 639-2/T
-     * language code. The ISO 639-2 language codes can be found on-line at <a
-     * href="ftp://dkuug.dk/i18n/iso-639-2.txt"><code>ftp://dkuug.dk/i18n/iso-639-2.txt</code></a>
-     *
-     * @exception MissingResourceException Throws MissingResourceException if the three-letter
-     *     language abbreviation is not available for this locale.
+     * <strong>[icu]</strong> Returns a three-letter abbreviation for this locale's language.  If the locale
+     * doesn't specify a language, returns the empty string.  Otherwise, returns
+     * a lowercase ISO 639-2/T language code.
+     * The ISO 639-2 language codes can be found on-line at
+     *   <a href="ftp://dkuug.dk/i18n/iso-639-2.txt"><code>ftp://dkuug.dk/i18n/iso-639-2.txt</code></a>
+     * @exception MissingResourceException Throws MissingResourceException if the
+     * three-letter language abbreviation is not available for this locale.
      */
     public static String getISO3Language(String localeID) {
         return LocaleIDs.getISO3Language(getLanguage(localeID));
     }
 
     /**
-     * Returns a three-letter abbreviation for this locale's country/region. If the locale doesn't
-     * specify a country, returns the empty string. Otherwise, returns an uppercase ISO 3166
-     * 3-letter country code.
-     *
-     * @exception MissingResourceException Throws MissingResourceException if the three-letter
-     *     country abbreviation is not available for this locale.
+     * Returns a three-letter abbreviation for this locale's country/region.  If the locale
+     * doesn't specify a country, returns the empty string.  Otherwise, returns
+     * an uppercase ISO 3166 3-letter country code.
+     * @exception MissingResourceException Throws MissingResourceException if the
+     * three-letter country abbreviation is not available for this locale.
      */
     public String getISO3Country() {
         return getISO3Country(localeID);
     }
 
     /**
-     * <strong>[icu]</strong> Returns a three-letter abbreviation for this locale's country/region. If the locale
-     * doesn't specify a country, returns the empty string. Otherwise, returns an uppercase ISO 3166
-     * 3-letter country code.
-     *
-     * @exception MissingResourceException Throws MissingResourceException if the three-letter
-     *     country abbreviation is not available for this locale.
+     * <strong>[icu]</strong> Returns a three-letter abbreviation for this locale's country/region.  If the locale
+     * doesn't specify a country, returns the empty string.  Otherwise, returns
+     * an uppercase ISO 3166 3-letter country code.
+     * @exception MissingResourceException Throws MissingResourceException if the
+     * three-letter country abbreviation is not available for this locale.
      */
     public static String getISO3Country(String localeID) {
         return LocaleIDs.getISO3Country(getCountry(localeID));
     }
 
     /**
-     * Pairs of (language subtag, + or -) for finding out fast if common languages are LTR (minus)
-     * or RTL (plus).
+     * Pairs of (language subtag, + or -) for finding out fast if common languages
+     * are LTR (minus) or RTL (plus).
      */
     private static final String LANG_DIR_STRING =
             "root-en-es-pt-zh-ja-ko-de-fr-it-ar+he+fa+ru-nl-pl-th-tr-";
 
     /**
-     * <strong>[icu]</strong> Returns whether this locale's script is written right-to-left. If there is no script
-     * subtag, then the likely script is used, see {@link #addLikelySubtags(ULocale)}. If no likely
-     * script is known, then false is returned.
+     * <strong>[icu]</strong> Returns whether this locale's script is written right-to-left.
+     * If there is no script subtag, then the likely script is used,
+     * see {@link #addLikelySubtags(ULocale)}.
+     * If no likely script is known, then false is returned.
      *
-     * <p>A script is right-to-left according to the CLDR script metadata which corresponds to
-     * whether the script's letters have Bidi_Class=R or AL.
+     * <p>A script is right-to-left according to the CLDR script metadata
+     * which corresponds to whether the script's letters have Bidi_Class=R or AL.
      *
      * <p>Returns true for "ar" and "en-Hebr", false for "zh" and "fa-Cyrl".
      *
@@ -2128,12 +2059,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 int langIndex = LANG_DIR_STRING.indexOf(lang);
                 if (langIndex >= 0) {
                     switch (LANG_DIR_STRING.charAt(langIndex + lang.length())) {
-                        case '-':
-                            return false;
-                        case '+':
-                            return true;
-                        default:
-                            break; // partial match of a longer code
+                    case '-': return false;
+                    case '+': return true;
+                    default: break;  // partial match of a longer code
                     }
                 }
             }
@@ -2151,9 +2079,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     // display names
 
     /**
-     * Returns this locale's language localized for display in the default <code>DISPLAY</code>
-     * locale.
-     *
+     * Returns this locale's language localized for display in the default <code>DISPLAY</code> locale.
      * @return the localized language name.
      * @see Category#DISPLAY
      */
@@ -2163,7 +2089,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns this locale's language localized for display in the provided locale.
-     *
      * @param displayLocale the locale in which to display the name.
      * @return the localized language name.
      */
@@ -2172,22 +2097,20 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale. This is a
-     * cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose language will be displayed
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized language name.
      */
     public static String getDisplayLanguage(String localeID, String displayLocaleID) {
-        return getDisplayLanguageInternal(
-                new ULocale(localeID), new ULocale(displayLocaleID), false);
+        return getDisplayLanguageInternal(new ULocale(localeID), new ULocale(displayLocaleID),
+                false);
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale. This is a
-     * cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose language will be displayed.
      * @param displayLocale the locale in which to display the name.
      * @return the localized language name.
@@ -2195,11 +2118,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     public static String getDisplayLanguage(String localeID, ULocale displayLocale) {
         return getDisplayLanguageInternal(new ULocale(localeID), displayLocale, false);
     }
-
     /**
-     * <strong>[icu]</strong> Returns this locale's language localized for display in the default <code>DISPLAY
-     * </code> locale. If a dialect name is present in the data, then it is returned.
-     *
+     * <strong>[icu]</strong> Returns this locale's language localized for display in the default <code>DISPLAY</code> locale.
+     * If a dialect name is present in the data, then it is returned.
      * @return the localized language name.
      * @see Category#DISPLAY
      */
@@ -2208,9 +2129,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns this locale's language localized for display in the provided locale. If a
-     * dialect name is present in the data, then it is returned.
-     *
+     * <strong>[icu]</strong> Returns this locale's language localized for display in the provided locale.
+     * If a dialect name is present in the data, then it is returned.
      * @param displayLocale the locale in which to display the name.
      * @return the localized language name.
      */
@@ -2219,22 +2139,22 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale. If a dialect
-     * name is present in the data, then it is returned. This is a cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale.
+     * If a dialect name is present in the data, then it is returned.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose language will be displayed
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized language name.
      */
     public static String getDisplayLanguageWithDialect(String localeID, String displayLocaleID) {
-        return getDisplayLanguageInternal(
-                new ULocale(localeID), new ULocale(displayLocaleID), true);
+        return getDisplayLanguageInternal(new ULocale(localeID), new ULocale(displayLocaleID),
+                true);
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale. If a dialect
-     * name is present in the data, then it is returned. This is a cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's language localized for display in the provided locale.
+     * If a dialect name is present in the data, then it is returned.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose language will be displayed.
      * @param displayLocale the locale in which to display the name.
      * @return the localized language name.
@@ -2243,16 +2163,14 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         return getDisplayLanguageInternal(new ULocale(localeID), displayLocale, true);
     }
 
-    private static String getDisplayLanguageInternal(
-            ULocale locale, ULocale displayLocale, boolean useDialect) {
+    private static String getDisplayLanguageInternal(ULocale locale, ULocale displayLocale,
+            boolean useDialect) {
         String lang = useDialect ? locale.getBaseName() : locale.getLanguage();
         return LocaleDisplayNames.getInstance(displayLocale).languageDisplayName(lang);
     }
 
     /**
-     * Returns this locale's script localized for display in the default <code>DISPLAY</code>
-     * locale.
-     *
+     * Returns this locale's script localized for display in the default <code>DISPLAY</code> locale.
      * @return the localized script name.
      * @see Category#DISPLAY
      */
@@ -2261,9 +2179,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns this locale's script localized for display in the default <code>DISPLAY</code>
-     * locale.
-     *
+     * <strong>[icu]</strong> Returns this locale's script localized for display in the default <code>DISPLAY</code> locale.
      * @return the localized script name.
      * @see Category#DISPLAY
      * @deprecated This API is ICU internal only.
@@ -2276,7 +2192,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns this locale's script localized for display in the provided locale.
-     *
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
      */
@@ -2286,7 +2201,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Returns this locale's script localized for display in the provided locale.
-     *
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
      * @deprecated This API is ICU internal only.
@@ -2298,9 +2212,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's script localized for display in the provided locale. This is a
-     * cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's script localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose script will be displayed
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized script name.
@@ -2308,11 +2221,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     public static String getDisplayScript(String localeID, String displayLocaleID) {
         return getDisplayScriptInternal(new ULocale(localeID), new ULocale(displayLocaleID));
     }
-
     /**
-     * <strong>[icu]</strong> Returns a locale's script localized for display in the provided locale. This is a
-     * cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's script localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose script will be displayed
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized script name.
@@ -2321,13 +2232,11 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     @android.annotation.Hide // original deprecated declaration
     @Deprecated
     public static String getDisplayScriptInContext(String localeID, String displayLocaleID) {
-        return getDisplayScriptInContextInternal(
-                new ULocale(localeID), new ULocale(displayLocaleID));
+        return getDisplayScriptInContextInternal(new ULocale(localeID), new ULocale(displayLocaleID));
     }
 
     /**
      * <strong>[icu]</strong> Returns a locale's script localized for display in the provided locale.
-     *
      * @param localeID the id of the locale whose script will be displayed.
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
@@ -2335,10 +2244,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     public static String getDisplayScript(String localeID, ULocale displayLocale) {
         return getDisplayScriptInternal(new ULocale(localeID), displayLocale);
     }
-
     /**
      * <strong>[icu]</strong> Returns a locale's script localized for display in the provided locale.
-     *
      * @param localeID the id of the locale whose script will be displayed.
      * @param displayLocale the locale in which to display the name.
      * @return the localized script name.
@@ -2352,7 +2259,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     // displayLocaleID is canonical, localeID need not be since parsing will fix this.
     private static String getDisplayScriptInternal(ULocale locale, ULocale displayLocale) {
-        return LocaleDisplayNames.getInstance(displayLocale).scriptDisplayName(locale.getScript());
+        return LocaleDisplayNames.getInstance(displayLocale)
+                .scriptDisplayName(locale.getScript());
     }
 
     private static String getDisplayScriptInContextInternal(ULocale locale, ULocale displayLocale) {
@@ -2361,11 +2269,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns this locale's country localized for display in the default <code>DISPLAY</code>
-     * locale. <b>Warning: </b>this is for the region part of a valid locale ID; it cannot just be
-     * the region code (like "FR"). To get the display name for a region alone, or for other
-     * options, use {@link LocaleDisplayNames} instead.
-     *
+     * Returns this locale's country localized for display in the default <code>DISPLAY</code> locale.
+     * <b>Warning: </b>this is for the region part of a valid locale ID; it cannot just be the region code (like "FR").
+     * To get the display name for a region alone, or for other options, use {@link LocaleDisplayNames} instead.
      * @return the localized country name.
      * @see Category#DISPLAY
      */
@@ -2374,24 +2280,21 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns this locale's country localized for display in the provided locale. <b>Warning:
-     * </b>this is for the region part of a valid locale ID; it cannot just be the region code (like
-     * "FR"). To get the display name for a region alone, or for other options, use {@link
-     * LocaleDisplayNames} instead.
-     *
+     * Returns this locale's country localized for display in the provided locale.
+     * <b>Warning: </b>this is for the region part of a valid locale ID; it cannot just be the region code (like "FR").
+     * To get the display name for a region alone, or for other options, use {@link LocaleDisplayNames} instead.
      * @param displayLocale the locale in which to display the name.
      * @return the localized country name.
      */
-    public String getDisplayCountry(ULocale displayLocale) {
+    public String getDisplayCountry(ULocale displayLocale){
         return getDisplayCountryInternal(this, displayLocale);
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's country localized for display in the provided locale. <b>Warning:
-     * </b>this is for the region part of a valid locale ID; it cannot just be the region code (like
-     * "FR"). To get the display name for a region alone, or for other options, use {@link
-     * LocaleDisplayNames} instead. This is a cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's country localized for display in the provided locale.
+     * <b>Warning: </b>this is for the region part of a valid locale ID; it cannot just be the region code (like "FR").
+     * To get the display name for a region alone, or for other options, use {@link LocaleDisplayNames} instead.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose country will be displayed
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized country name.
@@ -2401,11 +2304,10 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's country localized for display in the provided locale. <b>Warning:
-     * </b>this is for the region part of a valid locale ID; it cannot just be the region code (like
-     * "FR"). To get the display name for a region alone, or for other options, use {@link
-     * LocaleDisplayNames} instead. This is a cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's country localized for display in the provided locale.
+     * <b>Warning: </b>this is for the region part of a valid locale ID; it cannot just be the region code (like "FR").
+     * To get the display name for a region alone, or for other options, use {@link LocaleDisplayNames} instead.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose country will be displayed.
      * @param displayLocale the locale in which to display the name.
      * @return the localized country name.
@@ -2416,13 +2318,12 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     // displayLocaleID is canonical, localeID need not be since parsing will fix this.
     private static String getDisplayCountryInternal(ULocale locale, ULocale displayLocale) {
-        return LocaleDisplayNames.getInstance(displayLocale).regionDisplayName(locale.getCountry());
+        return LocaleDisplayNames.getInstance(displayLocale)
+                .regionDisplayName(locale.getCountry());
     }
 
     /**
-     * Returns this locale's variant localized for display in the default <code>DISPLAY</code>
-     * locale.
-     *
+     * Returns this locale's variant localized for display in the default <code>DISPLAY</code> locale.
      * @return the localized variant name.
      * @see Category#DISPLAY
      */
@@ -2432,7 +2333,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns this locale's variant localized for display in the provided locale.
-     *
      * @param displayLocale the locale in which to display the name.
      * @return the localized variant name.
      */
@@ -2441,21 +2341,19 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's variant localized for display in the provided locale. This is a
-     * cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's variant localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose variant will be displayed
      * @param displayLocaleID the id of the locale in which to display the name.
      * @return the localized variant name.
      */
-    public static String getDisplayVariant(String localeID, String displayLocaleID) {
+    public static String getDisplayVariant(String localeID, String displayLocaleID){
         return getDisplayVariantInternal(new ULocale(localeID), new ULocale(displayLocaleID));
     }
 
     /**
-     * <strong>[icu]</strong> Returns a locale's variant localized for display in the provided locale. This is a
-     * cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a locale's variant localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose variant will be displayed.
      * @param displayLocale the locale in which to display the name.
      * @return the localized variant name.
@@ -2471,7 +2369,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Returns a keyword localized for display in the default <code>DISPLAY</code> locale.
-     *
      * @param keyword the keyword to be displayed.
      * @return the localized keyword name.
      * @see #getKeywords()
@@ -2483,7 +2380,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Returns a keyword localized for display in the specified locale.
-     *
      * @param keyword the keyword to be displayed.
      * @param displayLocaleID the id of the locale in which to display the keyword.
      * @return the localized keyword name.
@@ -2495,7 +2391,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Returns a keyword localized for display in the specified locale.
-     *
      * @param keyword the keyword to be displayed.
      * @param displayLocale the locale in which to display the keyword.
      * @return the localized keyword name.
@@ -2510,9 +2405,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a keyword value localized for display in the default <code>DISPLAY</code>
-     * locale.
-     *
+     * <strong>[icu]</strong> Returns a keyword value localized for display in the default <code>DISPLAY</code> locale.
      * @param keyword the keyword whose value is to be displayed.
      * @return the localized value name.
      * @see Category#DISPLAY
@@ -2523,7 +2416,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * <strong>[icu]</strong> Returns a keyword value localized for display in the specified locale.
-     *
      * @param keyword the keyword whose value is to be displayed.
      * @param displayLocale the locale in which to display the value.
      * @return the localized value name.
@@ -2533,37 +2425,35 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns a keyword value localized for display in the specified locale. This is a cover
-     * for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a keyword value localized for display in the specified locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose keyword value is to be displayed.
      * @param keyword the keyword whose value is to be displayed.
      * @param displayLocaleID the id of the locale in which to display the value.
      * @return the localized value name.
      */
-    public static String getDisplayKeywordValue(
-            String localeID, String keyword, String displayLocaleID) {
-        return getDisplayKeywordValueInternal(
-                new ULocale(localeID), keyword, new ULocale(displayLocaleID));
+    public static String getDisplayKeywordValue(String localeID, String keyword,
+            String displayLocaleID) {
+        return getDisplayKeywordValueInternal(new ULocale(localeID), keyword,
+                new ULocale(displayLocaleID));
     }
 
     /**
-     * <strong>[icu]</strong> Returns a keyword value localized for display in the specified locale. This is a cover
-     * for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns a keyword value localized for display in the specified locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the id of the locale whose keyword value is to be displayed.
      * @param keyword the keyword whose value is to be displayed.
      * @param displayLocale the id of the locale in which to display the value.
      * @return the localized value name.
      */
-    public static String getDisplayKeywordValue(
-            String localeID, String keyword, ULocale displayLocale) {
+    public static String getDisplayKeywordValue(String localeID, String keyword,
+            ULocale displayLocale) {
         return getDisplayKeywordValueInternal(new ULocale(localeID), keyword, displayLocale);
     }
 
     // displayLocaleID is canonical, localeID need not be since parsing will fix this.
-    private static String getDisplayKeywordValueInternal(
-            ULocale locale, String keyword, ULocale displayLocale) {
+    private static String getDisplayKeywordValueInternal(ULocale locale, String keyword,
+            ULocale displayLocale) {
         keyword = AsciiUtil.toLowerString(keyword.trim());
         String value = locale.getKeywordValue(keyword);
         return LocaleDisplayNames.getInstance(displayLocale).keyValueDisplayName(keyword, value);
@@ -2571,7 +2461,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns this locale name localized for display in the default <code>DISPLAY</code> locale.
-     *
      * @return the localized locale name.
      * @see Category#DISPLAY
      */
@@ -2581,7 +2470,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Returns this locale name localized for display in the provided locale.
-     *
      * @param displayLocale the locale in which to display the locale name.
      * @return the localized locale name.
      */
@@ -2590,9 +2478,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale. This is a cover
-     * for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the locale whose name is to be displayed.
      * @param displayLocaleID the id of the locale in which to display the locale name.
      * @return the localized locale name.
@@ -2602,9 +2489,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale. This is a cover
-     * for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale.
+     * This is a cover for the ICU4C API.
      * @param localeID the locale whose name is to be displayed.
      * @param displayLocale the locale in which to display the locale name.
      * @return the localized locale name.
@@ -2618,9 +2504,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns this locale name localized for display in the default <code>DISPLAY</code>
-     * locale. If a dialect name is present in the locale data, then it is returned.
-     *
+     * <strong>[icu]</strong> Returns this locale name localized for display in the default <code>DISPLAY</code> locale.
+     * If a dialect name is present in the locale data, then it is returned.
      * @return the localized locale name.
      * @see Category#DISPLAY
      */
@@ -2629,9 +2514,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns this locale name localized for display in the provided locale. If a dialect
-     * name is present in the locale data, then it is returned.
-     *
+     * <strong>[icu]</strong> Returns this locale name localized for display in the provided locale.
+     * If a dialect name is present in the locale data, then it is returned.
      * @param displayLocale the locale in which to display the locale name.
      * @return the localized locale name.
      */
@@ -2640,22 +2524,22 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale. If a dialect name
-     * is present in the locale data, then it is returned. This is a cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale.
+     * If a dialect name is present in the locale data, then it is returned.
+     * This is a cover for the ICU4C API.
      * @param localeID the locale whose name is to be displayed.
      * @param displayLocaleID the id of the locale in which to display the locale name.
      * @return the localized locale name.
      */
     public static String getDisplayNameWithDialect(String localeID, String displayLocaleID) {
-        return getDisplayNameWithDialectInternal(
-                new ULocale(localeID), new ULocale(displayLocaleID));
+        return getDisplayNameWithDialectInternal(new ULocale(localeID),
+                new ULocale(displayLocaleID));
     }
 
     /**
-     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale. If a dialect name
-     * is present in the locale data, then it is returned. This is a cover for the ICU4C API.
-     *
+     * <strong>[icu]</strong> Returns the locale ID localized for display in the provided locale.
+     * If a dialect name is present in the locale data, then it is returned.
+     * This is a cover for the ICU4C API.
      * @param localeID the locale whose name is to be displayed.
      * @param displayLocale the locale in which to display the locale name.
      * @return the localized locale name.
@@ -2670,52 +2554,55 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Returns this locale's layout orientation for characters. The possible values are
-     * "left-to-right", "right-to-left", "top-to-bottom" or "bottom-to-top".
-     *
+     * <strong>[icu]</strong> Returns this locale's layout orientation for characters.  The possible
+     * values are "left-to-right", "right-to-left", "top-to-bottom" or
+     * "bottom-to-top".
      * @return The locale's layout orientation for characters.
      */
     public String getCharacterOrientation() {
-        return ICUResourceTableAccess.getTableString(
-                ICUData.ICU_BASE_NAME, this, "layout", "characters", "characters");
+        return ICUResourceTableAccess.getTableString(ICUData.ICU_BASE_NAME, this,
+                "layout", "characters", "characters");
     }
 
     /**
-     * <strong>[icu]</strong> Returns this locale's layout orientation for lines. The possible values are
-     * "left-to-right", "right-to-left", "top-to-bottom" or "bottom-to-top".
-     *
+     * <strong>[icu]</strong> Returns this locale's layout orientation for lines.  The possible
+     * values are "left-to-right", "right-to-left", "top-to-bottom" or
+     * "bottom-to-top".
      * @return The locale's layout orientation for lines.
      */
     public String getLineOrientation() {
-        return ICUResourceTableAccess.getTableString(
-                ICUData.ICU_BASE_NAME, this, "layout", "lines", "lines");
+        return ICUResourceTableAccess.getTableString(ICUData.ICU_BASE_NAME, this,
+                "layout", "lines", "lines");
     }
 
     /**
-     * <strong>[icu]</strong> Selector for {@code getLocale()} indicating the locale of the resource containing the
-     * data. This is always at or above the valid locale. If the valid locale does not contain the
-     * specific data being requested, then the actual locale will be above the valid locale. If the
-     * object was not constructed from locale data, then the valid locale is <i>null</i>.
+     * <strong>[icu]</strong> Selector for {@code getLocale()} indicating the locale of the
+     * resource containing the data.  This is always at or above the
+     * valid locale.  If the valid locale does not contain the
+     * specific data being requested, then the actual locale will be
+     * above the valid locale.  If the object was not constructed from
+     * locale data, then the valid locale is <i>null</i>.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static Type ACTUAL_LOCALE = new Type();
 
     /**
-     * <strong>[icu]</strong> Selector for {@code getLocale()} indicating the most specific locale for which any
-     * data exists. This is always at or above the requested locale, and at or below the actual
-     * locale. If the requested locale does not correspond to any resource data, then the valid
-     * locale will be above the requested locale. If the object was not constructed from locale
-     * data, then the actual locale is <i>null</i>.
+     * <strong>[icu]</strong> Selector for {@code getLocale()} indicating the most specific
+     * locale for which any data exists.  This is always at or above
+     * the requested locale, and at or below the actual locale.  If
+     * the requested locale does not correspond to any resource data,
+     * then the valid locale will be above the requested locale.  If
+     * the object was not constructed from locale data, then the
+     * actual locale is <i>null</i>.
      *
-     * <p>Note: The valid locale will be returned correctly in ICU 3.0 or later. In ICU 2.8, it is
-     * not returned correctly.
+     * <p>Note: The valid locale will be returned correctly in ICU
+     * 3.0 or later.  In ICU 2.8, it is not returned correctly.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public static Type VALID_LOCALE = new Type();
 
     /**
      * Opaque selector enum for {@code getLocale()}.
-     *
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
      * @see android.icu.util.ULocale#VALID_LOCALE
@@ -2723,36 +2610,26 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class Type {
         private Type() {}
-
-        /**
-         * {@inheritDoc}
-         */
-        @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Override
-        public String toString() {
-            if (this == ULocale.ACTUAL_LOCALE) return "ACTUAL_LOCALE";
-            if (this == ULocale.VALID_LOCALE) return "VALID_LOCALE";
-            return ("Unknown Type: " + Objects.toString(this));
-        }
     }
 
     /**
-     * <strong>[icu]</strong> Based on a HTTP formatted list of acceptable locales, determine an available locale
-     * for the user. NullPointerException is thrown if acceptLanguageList or availableLocales is
-     * null. If fallback is non-null, it will contain true if a fallback locale (one not in the
-     * acceptLanguageList) was returned. The value on entry is ignored. ULocale will be one of the
-     * locales in availableLocales, or the ROOT ULocale if if a ROOT locale was used as a fallback
-     * (because nothing else in availableLocales matched). No ULocale array element should be null;
-     * behavior is undefined if this is the case.
+     * <strong>[icu]</strong> Based on a HTTP formatted list of acceptable locales, determine an available
+     * locale for the user.  NullPointerException is thrown if acceptLanguageList or
+     * availableLocales is null.  If fallback is non-null, it will contain true if a
+     * fallback locale (one not in the acceptLanguageList) was returned.  The value on
+     * entry is ignored.  ULocale will be one of the locales in availableLocales, or the
+     * ROOT ULocale if if a ROOT locale was used as a fallback (because nothing else in
+     * availableLocales matched).  No ULocale array element should be null; behavior is
+     * undefined if this is the case.
      *
      * @param acceptLanguageList list in HTTP "Accept-Language:" format of acceptable locales
      * @param availableLocales list of available locales. One of these will be returned.
-     * @param fallback if non-null, a 1-element array containing a boolean to be set with the
-     *     fallback status
+     * @param fallback if non-null, a 1-element array containing a boolean to be set with
+     * the fallback status
      * @return one of the locales from the availableLocales list, or null if none match
      */
-    public static ULocale acceptLanguage(
-            String acceptLanguageList, ULocale[] availableLocales, boolean[] fallback) {
+    public static ULocale acceptLanguage(String acceptLanguageList, ULocale[] availableLocales,
+            boolean[] fallback) {
         if (fallback != null) {
             fallback[0] = true;
         }
@@ -2769,8 +2646,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         LocaleMatcher matcher = builder.build();
         LocaleMatcher.Result result = matcher.getBestMatchResult(desired);
         if (result.getDesiredIndex() >= 0) {
-            if (fallback != null
-                    && result.getDesiredULocale().equals(result.getSupportedULocale())) {
+            if (fallback != null && result.getDesiredULocale().equals(result.getSupportedULocale())) {
                 fallback[0] = false;
             }
             return result.getSupportedULocale();
@@ -2779,22 +2655,23 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Based on a list of acceptable locales, determine an available locale for the user.
-     * NullPointerException is thrown if acceptLanguageList or availableLocales is null. If fallback
-     * is non-null, it will contain true if a fallback locale (one not in the acceptLanguageList)
-     * was returned. The value on entry is ignored. ULocale will be one of the locales in
-     * availableLocales, or the ROOT ULocale if if a ROOT locale was used as a fallback (because
-     * nothing else in availableLocales matched). No ULocale array element should be null; behavior
-     * is undefined if this is the case.
+     * <strong>[icu]</strong> Based on a list of acceptable locales, determine an available locale for the
+     * user.  NullPointerException is thrown if acceptLanguageList or availableLocales is
+     * null.  If fallback is non-null, it will contain true if a fallback locale (one not
+     * in the acceptLanguageList) was returned.  The value on entry is ignored.  ULocale
+     * will be one of the locales in availableLocales, or the ROOT ULocale if if a ROOT
+     * locale was used as a fallback (because nothing else in availableLocales matched).
+     * No ULocale array element should be null; behavior is undefined if this is the case.
      *
      * @param acceptLanguageList list of acceptable locales
      * @param availableLocales list of available locales. One of these will be returned.
-     * @param fallback if non-null, a 1-element array containing a boolean to be set with the
-     *     fallback status
+     * @param fallback if non-null, a 1-element array containing a boolean to be set with
+     * the fallback status
      * @return one of the locales from the availableLocales list, or null if none match
      */
-    public static ULocale acceptLanguage(
-            ULocale[] acceptLanguageList, ULocale[] availableLocales, boolean[] fallback) {
+
+    public static ULocale acceptLanguage(ULocale[] acceptLanguageList, ULocale[] availableLocales,
+            boolean[] fallback) {
         if (fallback != null) {
             fallback[0] = true;
         }
@@ -2810,8 +2687,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             result = matcher.getBestMatchResult(Arrays.asList(acceptLanguageList));
         }
         if (result.getDesiredIndex() >= 0) {
-            if (fallback != null
-                    && result.getDesiredULocale().equals(result.getSupportedULocale())) {
+            if (fallback != null && result.getDesiredULocale().equals(result.getSupportedULocale())) {
                 fallback[0] = false;
             }
             return result.getSupportedULocale();
@@ -2820,41 +2696,46 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Based on a HTTP formatted list of acceptable locales, determine an available locale
-     * for the user. NullPointerException is thrown if acceptLanguageList or availableLocales is
-     * null. If fallback is non-null, it will contain true if a fallback locale (one not in the
-     * acceptLanguageList) was returned. The value on entry is ignored. ULocale will be one of the
-     * locales in availableLocales, or the ROOT ULocale if if a ROOT locale was used as a fallback
-     * (because nothing else in availableLocales matched). No ULocale array element should be null;
-     * behavior is undefined if this is the case. This function will choose a locale from the
+     * <strong>[icu]</strong> Based on a HTTP formatted list of acceptable locales, determine an available
+     * locale for the user.  NullPointerException is thrown if acceptLanguageList or
+     * availableLocales is null.  If fallback is non-null, it will contain true if a
+     * fallback locale (one not in the acceptLanguageList) was returned.  The value on
+     * entry is ignored.  ULocale will be one of the locales in availableLocales, or the
+     * ROOT ULocale if if a ROOT locale was used as a fallback (because nothing else in
+     * availableLocales matched).  No ULocale array element should be null; behavior is
+     * undefined if this is the case.  This function will choose a locale from the
      * ULocale.getAvailableLocales() list as available.
      *
      * @param acceptLanguageList list in HTTP "Accept-Language:" format of acceptable locales
-     * @param fallback if non-null, a 1-element array containing a boolean to be set with the
-     *     fallback status
-     * @return one of the locales from the ULocale.getAvailableLocales() list, or null if none match
+     * @param fallback if non-null, a 1-element array containing a boolean to be set with
+     * the fallback status
+     * @return one of the locales from the ULocale.getAvailableLocales() list, or null if
+     * none match
      */
     public static ULocale acceptLanguage(String acceptLanguageList, boolean[] fallback) {
-        return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(), fallback);
+        return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(),
+                fallback);
     }
 
     /**
-     * <strong>[icu]</strong> Based on an ordered array of acceptable locales, determine an available locale for the
-     * user. NullPointerException is thrown if acceptLanguageList or availableLocales is null. If
-     * fallback is non-null, it will contain true if a fallback locale (one not in the
-     * acceptLanguageList) was returned. The value on entry is ignored. ULocale will be one of the
-     * locales in availableLocales, or the ROOT ULocale if if a ROOT locale was used as a fallback
-     * (because nothing else in availableLocales matched). No ULocale array element should be null;
-     * behavior is undefined if this is the case. This function will choose a locale from the
+     * <strong>[icu]</strong> Based on an ordered array of acceptable locales, determine an available
+     * locale for the user.  NullPointerException is thrown if acceptLanguageList or
+     * availableLocales is null.  If fallback is non-null, it will contain true if a
+     * fallback locale (one not in the acceptLanguageList) was returned.  The value on
+     * entry is ignored.  ULocale will be one of the locales in availableLocales, or the
+     * ROOT ULocale if if a ROOT locale was used as a fallback (because nothing else in
+     * availableLocales matched).  No ULocale array element should be null; behavior is
+     * undefined if this is the case.  This function will choose a locale from the
      * ULocale.getAvailableLocales() list as available.
      *
      * @param acceptLanguageList ordered array of acceptable locales (preferred are listed first)
-     * @param fallback if non-null, a 1-element array containing a boolean to be set with the
-     *     fallback status
+     * @param fallback if non-null, a 1-element array containing a boolean to be set with
+     * the fallback status
      * @return one of the locales from the ULocale.getAvailableLocales() list, or null if none match
      */
     public static ULocale acceptLanguage(ULocale[] acceptLanguageList, boolean[] fallback) {
-        return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(), fallback);
+        return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(),
+                fallback);
     }
 
     private static final String UNDEFINED_LANGUAGE = "und";
@@ -2862,25 +2743,25 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     private static final String UNDEFINED_REGION = "ZZ";
 
     /**
-     * <strong>[icu]</strong> Adds the likely subtags for a provided locale ID, per the algorithm described in the
-     * following CLDR technical report:
+     * <strong>[icu]</strong> Adds the likely subtags for a provided locale ID, per the algorithm
+     * described in the following CLDR technical report:
      *
-     * <p>http://www.unicode.org/reports/tr35/#Likely_Subtags
+     *   http://www.unicode.org/reports/tr35/#Likely_Subtags
      *
-     * <p>If the provided ULocale instance is already in the maximal form, or there is no data
-     * available available for maximization, it will be returned. For example, "sh" cannot be
-     * maximized, since there is no reasonable maximization. Otherwise, a new ULocale instance with
-     * the maximal form is returned.
+     * If the provided ULocale instance is already in the maximal form, or there is no
+     * data available available for maximization, it will be returned.  For example,
+     * "sh" cannot be maximized, since there is no reasonable maximization.
+     * Otherwise, a new ULocale instance with the maximal form is returned.
      *
-     * <p>Examples:
+     * Examples:
      *
-     * <p>"en" maximizes to "en_Latn_US"
+     * "en" maximizes to "en_Latn_US"
      *
-     * <p>"de" maximizes to "de_Latn_DE"
+     * "de" maximizes to "de_Latn_DE"
      *
-     * <p>"sr" maximizes to "sr_Cyrl_RS"
+     * "sr" maximizes to "sr_Cyrl_RS"
      *
-     * <p>"zh_Hani" maximizes to "zh_Hani_CN"
+     * "zh_Hani" maximizes to "zh_Hani_CN"
      *
      * @param loc The ULocale to maximize
      * @return The maximized ULocale instance.
@@ -2889,39 +2770,35 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         String[] tags = new String[3];
         String trailing = null;
 
-        int trailingIndex = parseTagString(loc.localeID, tags);
+        int trailingIndex = parseTagString(
+                loc.localeID,
+                tags);
 
         if (trailingIndex < loc.localeID.length()) {
             trailing = loc.localeID.substring(trailingIndex);
         }
 
-        LSR max =
-                LikelySubtags.INSTANCE.makeMaximizedLsrFrom(
-                        new ULocale(loc.getLanguage(), loc.getScript(), loc.getCountry()), true);
-        String newLocaleID = createTagString(max.language, max.script, max.region, trailing);
+        LSR max = LikelySubtags.INSTANCE.makeMaximizedLsrFrom(
+            new ULocale(loc.getLanguage(), loc.getScript(), loc.getCountry()), true);
+        String newLocaleID = createTagString(max.language, max.script, max.region,
+            trailing);
 
         return newLocaleID == null ? loc : new ULocale(newLocaleID);
     }
 
     /**
-     * <strong>[icu]</strong> Minimizes the subtags for a provided locale ID, per the algorithm described in the
-     * following CLDR technical report:
+     * <strong>[icu]</strong> Minimizes the subtags for a provided locale ID, per the algorithm described
+     * in the following CLDR technical report:<blockquote>
      *
-     * <blockquote>
+     *   <a href="http://www.unicode.org/reports/tr35/#Likely_Subtags"
+     *>http://www.unicode.org/reports/tr35/#Likely_Subtags</a></blockquote>
      *
-     * <a href="http://www.unicode.org/reports/tr35/#Likely_Subtags"
-     * >http://www.unicode.org/reports/tr35/#Likely_Subtags</a>
+     * If the provided ULocale instance is already in the minimal form, or there
+     * is no data available for minimization, it will be returned.  Since the
+     * minimization algorithm relies on proper maximization, see the comments
+     * for addLikelySubtags for reasons why there might not be any data.
      *
-     * </blockquote>
-     *
-     * If the provided ULocale instance is already in the minimal form, or there is no data
-     * available for minimization, it will be returned. Since the minimization algorithm relies on
-     * proper maximization, see the comments for addLikelySubtags for reasons why there might not be
-     * any data.
-     *
-     * <p>Examples:
-     *
-     * <pre>
+     * Examples:<pre>
      *
      * "en_Latn_US" minimizes to "en"
      *
@@ -2941,25 +2818,20 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
     /**
      * Options for minimizeSubtags.
-     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public enum Minimize {
         /**
-         * Favor including the script, when either the region <b>or</b> the script could be
-         * suppressed, but not both.
-         *
+         * Favor including the script, when either the region <b>or</b> the script could be suppressed, but not both.
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         FAVOR_SCRIPT,
         /**
-         * Favor including the region, when either the region <b>or</b> the script could be
-         * suppressed, but not both.
-         *
+         * Favor including the region, when either the region <b>or</b> the script could be suppressed, but not both.
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -2968,24 +2840,18 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Minimizes the subtags for a provided locale ID, per the algorithm described in the
-     * following CLDR technical report:
+     * <strong>[icu]</strong> Minimizes the subtags for a provided locale ID, per the algorithm described
+     * in the following CLDR technical report:<blockquote>
      *
-     * <blockquote>
+     *   <a href="http://www.unicode.org/reports/tr35/#Likely_Subtags"
+     *>http://www.unicode.org/reports/tr35/#Likely_Subtags</a></blockquote>
      *
-     * <a href="http://www.unicode.org/reports/tr35/#Likely_Subtags"
-     * >http://www.unicode.org/reports/tr35/#Likely_Subtags</a>
+     * If the provided ULocale instance is already in the minimal form, or there
+     * is no data available for minimization, it will be returned.  Since the
+     * minimization algorithm relies on proper maximization, see the comments
+     * for addLikelySubtags for reasons why there might not be any data.
      *
-     * </blockquote>
-     *
-     * If the provided ULocale instance is already in the minimal form, or there is no data
-     * available for minimization, it will be returned. Since the minimization algorithm relies on
-     * proper maximization, see the comments for addLikelySubtags for reasons why there might not be
-     * any data.
-     *
-     * <p>Examples:
-     *
-     * <pre>
+     * Examples:<pre>
      *
      * "en_Latn_US" minimizes to "en"
      *
@@ -2996,13 +2862,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      * "zh_Hant_TW" minimizes to "zh_TW" if fieldToFavor == {@link Minimize#FAVOR_REGION}
      * "zh_Hant_TW" minimizes to "zh_Hant" if fieldToFavor == {@link Minimize#FAVOR_SCRIPT}
      * </pre>
-     *
-     * The fieldToFavor only has an effect if either the region or the script could be suppressed,
-     * but not both.
-     *
+     * The fieldToFavor only has an effect if either the region or the script could be suppressed, but not both.
      * @param loc The ULocale to minimize
-     * @param fieldToFavor Indicate which should be preferred, when either the region <b>or</b> the
-     *     script could be suppressed, but not both.
+     * @param fieldToFavor Indicate which should be preferred, when either the region <b>or</b> the script could be suppressed, but not both.
      * @return The minimized ULocale instance.
      * @deprecated This API is ICU internal only.
      */
@@ -3012,38 +2874,41 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         String[] tags = new String[3];
         String trailing = null;
 
-        int trailingIndex = parseTagString(loc.localeID, tags);
+        int trailingIndex = parseTagString(
+                loc.localeID,
+                tags);
 
         if (trailingIndex < loc.localeID.length()) {
             trailing = loc.localeID.substring(trailingIndex);
         }
 
-        LSR lsr =
-                LikelySubtags.INSTANCE.minimizeSubtags(
-                        loc.getLanguage(), loc.getScript(), loc.getCountry(), fieldToFavor);
-        String newLocaleID = createTagString(lsr.language, lsr.script, lsr.region, trailing);
+        LSR lsr = LikelySubtags.INSTANCE.minimizeSubtags(
+            loc.getLanguage(), loc.getScript(), loc.getCountry(), fieldToFavor);
+        String newLocaleID = createTagString(lsr.language, lsr.script, lsr.region,
+            trailing);
 
         return newLocaleID == null ? loc : new ULocale(newLocaleID);
     }
 
     /**
-     * A trivial utility function that checks for a null reference or checks the length of the
-     * supplied String.
+     * A trivial utility function that checks for a null
+     * reference or checks the length of the supplied String.
      *
-     * @param string The string to check
-     * @return true if the String is empty, or if the reference is null.
+     *   @param string The string to check
+     *
+     *   @return true if the String is empty, or if the reference is null.
      */
     private static boolean isEmptyString(String string) {
         return string == null || string.length() == 0;
     }
 
     /**
-     * Append a tag to a StringBuilder, adding the separator if necessary.The tag must not be a
-     * zero-length string.
+     * Append a tag to a StringBuilder, adding the separator if necessary.The tag must
+     * not be a zero-length string.
      *
      * @param tag The tag to add.
      * @param buffer The output buffer.
-     */
+     **/
     private static void appendTag(String tag, StringBuilder buffer) {
         if (buffer.length() != 0) {
             buffer.append(UNDERSCORE);
@@ -3053,13 +2918,13 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Create a tag string from the supplied parameters. The lang, script and region parameters may
-     * be null references.
+     * Create a tag string from the supplied parameters.  The lang, script and region
+     * parameters may be null references.
      *
-     * <p>If any of the language, script or region parameters are empty, and the alternateTags
-     * parameter is not null, it will be parsed for potential language, script and region tags to be
-     * used when constructing the new tag. If the alternateTags parameter is null, or it contains no
-     * language tag, the default tag for the unknown language is used.
+     * If any of the language, script or region parameters are empty, and the alternateTags
+     * parameter is not null, it will be parsed for potential language, script and region tags
+     * to be used when constructing the new tag.  If the alternateTags parameter is null, or
+     * it contains no language tag, the default tag for the unknown language is used.
      *
      * @param lang The language tag to use.
      * @param script The script tag to use.
@@ -3067,30 +2932,38 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      * @param trailing Any trailing data to append to the new tag.
      * @param alternateTags A string containing any alternate tags.
      * @return The new tag string.
-     */
-    private static String createTagString(
-            String lang, String script, String region, String trailing) {
+     **/
+    private static String createTagString(String lang, String script, String region,
+            String trailing) {
 
         LocaleIDParser parser = null;
 
         StringBuilder tag = new StringBuilder();
 
         if (!isEmptyString(lang)) {
-            appendTag(lang, tag);
+            appendTag(
+                    lang,
+                    tag);
         } else {
             /*
              * Append the value for an unknown language, if
              * we found no language.
              */
-            appendTag(UNDEFINED_LANGUAGE, tag);
+            appendTag(
+                    UNDEFINED_LANGUAGE,
+                    tag);
         }
 
         if (!isEmptyString(script)) {
-            appendTag(script, tag);
+            appendTag(
+                    script,
+                    tag);
         }
 
         if (!isEmptyString(region)) {
-            appendTag(region, tag);
+            appendTag(
+                    region,
+                    tag);
         }
 
         if (trailing != null && trailing.length() > 1) {
@@ -3105,7 +2978,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                 if (trailing.charAt(1) == UNDERSCORE) {
                     separators = 2;
                 }
-            } else {
+            }
+            else {
                 separators = 1;
             }
 
@@ -3116,10 +2990,12 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                  */
                 if (separators == 2) {
                     tag.append(trailing.substring(1));
-                } else {
+                }
+                else {
                     tag.append(trailing);
                 }
-            } else {
+            }
+            else {
                 /*
                  * If we did not append a region, we may need to add
                  * an extra separator to the variant portion.
@@ -3137,12 +3013,12 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     /**
      * Parse the language, script, and region subtags from a tag string, and return the results.
      *
-     * <p>This function does not return the canonical strings for the unknown script and region.
+     * This function does not return the canonical strings for the unknown script and region.
      *
      * @param localeID The locale ID to parse.
      * @param tags An array of three String references to return the subtag strings.
      * @return The number of chars of the localeID parameter consumed.
-     */
+     **/
     private static int parseTagString(String localeID, String tags[]) {
         LocaleIDParser parser = new LocaleIDParser(localeID);
 
@@ -3152,19 +3028,22 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
         if (isEmptyString(lang)) {
             tags[0] = UNDEFINED_LANGUAGE;
-        } else {
+        }
+        else {
             tags[0] = lang;
         }
 
         if (script.equals(UNDEFINED_SCRIPT)) {
             tags[1] = "";
-        } else {
+        }
+        else {
             tags[1] = script;
         }
 
         if (region.equals(UNDEFINED_REGION)) {
             tags[2] = "";
-        } else {
+        }
+        else {
             tags[2] = region;
         }
 
@@ -3182,11 +3061,14 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
          */
         String variant = parser.getVariant();
 
-        if (!isEmptyString(variant)) {
+        if (!isEmptyString(variant)){
             int index = localeID.indexOf(variant);
 
-            return index > 0 ? index - 1 : index;
-        } else {
+
+            return  index > 0 ? index - 1 : index;
+        }
+        else
+        {
             int index = localeID.indexOf('@');
 
             return index == -1 ? localeID.length() : index;
@@ -3214,13 +3096,15 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     public static final char UNICODE_LOCALE_EXTENSION = 'u';
 
     /**
-     * Returns the extension (or private use) value associated with the specified key, or null if
-     * there is no extension associated with the key. To be well-formed, the key must be one of
-     * <code>[0-9A-Za-z]</code>. Keys are case-insensitive, so for example 'z' and 'Z' represent the
-     * same extension.
+     * Returns the extension (or private use) value associated with
+     * the specified key, or null if there is no extension
+     * associated with the key. To be well-formed, the key must be one
+     * of <code>[0-9A-Za-z]</code>. Keys are case-insensitive, so
+     * for example 'z' and 'Z' represent the same extension.
      *
      * @param key the extension key
-     * @return The extension, or null if this locale defines no extension for the specified key.
+     * @return The extension, or null if this locale defines no
+     * extension for the specified key.
      * @throws IllegalArgumentException if key is not well-formed
      * @see #PRIVATE_USE_EXTENSION
      * @see #UNICODE_LOCALE_EXTENSION
@@ -3233,18 +3117,21 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns the set of extension keys associated with this locale, or the empty set if it has no
-     * extensions. The returned set is unmodifiable. The keys will all be lower-case.
+     * Returns the set of extension keys associated with this locale, or the
+     * empty set if it has no extensions. The returned set is unmodifiable.
+     * The keys will all be lower-case.
      *
-     * @return the set of extension keys, or the empty set if this locale has no extensions
+     * @return the set of extension keys, or the empty set if this locale has
+     * no extensions
      */
     public Set<Character> getExtensionKeys() {
         return extensions().getKeys();
     }
 
     /**
-     * Returns the set of unicode locale attributes associated with this locale, or the empty set if
-     * it has no attributes. The returned set is unmodifiable.
+     * Returns the set of unicode locale attributes associated with
+     * this locale, or the empty set if it has no attributes. The
+     * returned set is unmodifiable.
      *
      * @return The set of attributes.
      */
@@ -3253,14 +3140,15 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns the Unicode locale type associated with the specified Unicode locale key for this
-     * locale. Returns the empty string for keys that are defined with no type. Returns null if the
-     * key is not defined. Keys are case-insensitive. The key must be two alphanumeric characters
-     * ([0-9a-zA-Z]), or an IllegalArgumentException is thrown.
+     * Returns the Unicode locale type associated with the specified Unicode locale key
+     * for this locale. Returns the empty string for keys that are defined with no type.
+     * Returns null if the key is not defined. Keys are case-insensitive. The key must
+     * be two alphanumeric characters ([0-9a-zA-Z]), or an IllegalArgumentException is
+     * thrown.
      *
      * @param key the Unicode locale key
-     * @return The Unicode locale type associated with the key, or null if the locale does not
-     *     define the key.
+     * @return The Unicode locale type associated with the key, or null if the
+     * locale does not define the key.
      * @throws IllegalArgumentException if the key is not well-formed
      * @throws NullPointerException if <code>key</code> is null
      */
@@ -3272,57 +3160,65 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * Returns the set of Unicode locale keys defined by this locale, or the empty set if this
-     * locale has none. The returned set is immutable. Keys are all lower case.
+     * Returns the set of Unicode locale keys defined by this locale, or the empty set if
+     * this locale has none.  The returned set is immutable.  Keys are all lower case.
      *
-     * @return The set of Unicode locale keys, or the empty set if this locale has no Unicode locale
-     *     keywords.
+     * @return The set of Unicode locale keys, or the empty set if this locale has
+     * no Unicode locale keywords.
      */
     public Set<String> getUnicodeLocaleKeys() {
         return extensions().getUnicodeLocaleKeys();
     }
 
     /**
-     * Returns a well-formed IETF BCP 47 language tag representing this locale.
+     * Returns a well-formed IETF BCP 47 language tag representing
+     * this locale.
      *
-     * <p>If this <code>ULocale</code> has a language, script, country, or variant that does not
-     * satisfy the IETF BCP 47 language tag syntax requirements, this method handles these fields as
+     * <p>If this <code>ULocale</code> has a language, script, country, or
+     * variant that does not satisfy the IETF BCP 47 language tag
+     * syntax requirements, this method handles these fields as
      * described below:
      *
-     * <p><b>Language:</b> If language is empty, or not well-formed (for example "a" or "e2"), it
-     * will be emitted as "und" (Undetermined).
+     * <p><b>Language:</b> If language is empty, or not well-formed
+     * (for example "a" or "e2"), it will be emitted as "und" (Undetermined).
      *
-     * <p><b>Script:</b> If script is not well-formed (for example "12" or "Latin"), it will be
-     * omitted.
+     * <p><b>Script:</b> If script is not well-formed (for example "12"
+     * or "Latin"), it will be omitted.
      *
-     * <p><b>Country:</b> If country is not well-formed (for example "12" or "USA"), it will be
-     * omitted.
+     * <p><b>Country:</b> If country is not well-formed (for example "12"
+     * or "USA"), it will be omitted.
      *
-     * <p><b>Variant:</b> If variant <b>is</b> well-formed, each sub-segment (delimited by '-' or
-     * '_') is emitted as a subtag. Otherwise:
-     *
+     * <p><b>Variant:</b> If variant <b>is</b> well-formed, each sub-segment
+     * (delimited by '-' or '_') is emitted as a subtag.  Otherwise:
      * <ul>
-     *   <li>if all sub-segments match <code>[0-9a-zA-Z]{1,8}</code> (for example "WIN" or
-     *       "Oracle_JDK_Standard_Edition"), the first ill-formed sub-segment and all following will
-     *       be appended to the private use subtag. The first appended subtag will be "lvariant",
-     *       followed by the sub-segments in order, separated by hyphen. For example,
-     *       "x-lvariant-WIN", "Oracle-x-lvariant-JDK-Standard-Edition".
-     *   <li>if any sub-segment does not match <code>[0-9a-zA-Z]{1,8}</code>, the variant will be
-     *       truncated and the problematic sub-segment and all following sub-segments will be
-     *       omitted. If the remainder is non-empty, it will be emitted as a private use subtag as
-     *       above (even if the remainder turns out to be well-formed). For example,
-     *       "Solaris_isjustthecoolestthing" is emitted as "x-lvariant-Solaris", not as "solaris".
-     * </ul>
      *
-     * <p><b>Note:</b> Although the language tag created by this method is well-formed (satisfies
-     * the syntax requirements defined by the IETF BCP 47 specification), it is not necessarily a
-     * valid BCP 47 language tag. For example,
+     * <li>if all sub-segments match <code>[0-9a-zA-Z]{1,8}</code>
+     * (for example "WIN" or "Oracle_JDK_Standard_Edition"), the first
+     * ill-formed sub-segment and all following will be appended to
+     * the private use subtag.  The first appended subtag will be
+     * "lvariant", followed by the sub-segments in order, separated by
+     * hyphen. For example, "x-lvariant-WIN",
+     * "Oracle-x-lvariant-JDK-Standard-Edition".
      *
+     * <li>if any sub-segment does not match
+     * <code>[0-9a-zA-Z]{1,8}</code>, the variant will be truncated
+     * and the problematic sub-segment and all following sub-segments
+     * will be omitted.  If the remainder is non-empty, it will be
+     * emitted as a private use subtag as above (even if the remainder
+     * turns out to be well-formed).  For example,
+     * "Solaris_isjustthecoolestthing" is emitted as
+     * "x-lvariant-Solaris", not as "solaris".</li></ul>
+     *
+     * <p><b>Note:</b> Although the language tag created by this
+     * method is well-formed (satisfies the syntax requirements
+     * defined by the IETF BCP 47 specification), it is not
+     * necessarily a valid BCP 47 language tag.  For example,
      * <pre>
      *   new Locale("xx", "YY").toLanguageTag();</pre>
      *
-     * will return "xx-YY", but the language subtag "xx" and the region subtag "YY" are invalid
-     * because they are not registered in the IANA Language Subtag Registry.
+     * will return "xx-YY", but the language subtag "xx" and the
+     * region subtag "YY" are invalid because they are not registered
+     * in the IANA Language Subtag Registry.
      *
      * @return a BCP47 language tag representing the locale
      * @see #forLanguageTag(String)
@@ -3333,9 +3229,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
 
         if (base.getVariant().equalsIgnoreCase("POSIX")) {
             // special handling for variant POSIX
-            base =
-                    BaseLocale.getInstance(
-                            base.getLanguage(), base.getScript(), base.getRegion(), "");
+            base = BaseLocale.getInstance(base.getLanguage(), base.getScript(), base.getRegion(), "");
             if (exts.getUnicodeLocaleType("va") == null) {
                 // add va-posix
                 InternalLocaleBuilder ilocbld = new InternalLocaleBuilder();
@@ -3370,7 +3264,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             buf.append(LanguageTag.canonicalizeRegion(subtag));
         }
 
-        List<String> subtags = tag.getVariants();
+        List<String>subtags = tag.getVariants();
         // ICU-20478: Sort variants per UTS35.
         ArrayList<String> variants = new ArrayList<>(subtags);
         Collections.sort(variants);
@@ -3388,7 +3282,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         subtag = tag.getPrivateuse();
         if (subtag.length() > 0) {
             if (buf.length() == 0) {
-                buf.append(UNDEFINED_LANGUAGE);
+               buf.append(UNDEFINED_LANGUAGE);
             }
             buf.append(LanguageTag.SEP);
             buf.append(LanguageTag.PRIVATEUSE).append(LanguageTag.SEP);
@@ -3401,18 +3295,22 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     /**
      * Returns a locale for the specified IETF BCP 47 language tag string.
      *
-     * <p>If the specified language tag contains any ill-formed subtags, the first such subtag and
-     * all following subtags are ignored. Compare to {@link ULocale.Builder#setLanguageTag} which
-     * throws an exception in this case.
+     * <p>If the specified language tag contains any ill-formed subtags,
+     * the first such subtag and all following subtags are ignored.  Compare
+     * to {@link ULocale.Builder#setLanguageTag} which throws an exception
+     * in this case.
      *
      * <p>The following <b>conversions</b> are performed:
-     *
      * <ul>
-     *   <li>The language code "und" is mapped to language "".
-     *   <li>The portion of a private use subtag prefixed by "lvariant", if any, is removed and
-     *       appended to the variant field in the result locale (without case normalization). If it
-     *       is then empty, the private use subtag is discarded:
-     *       <pre>
+     *
+     * <li>The language code "und" is mapped to language "".
+     *
+     * <li>The portion of a private use subtag prefixed by "lvariant",
+     * if any, is removed and appended to the variant field in the
+     * result locale (without case normalization).  If it is then
+     * empty, the private use subtag is discarded:
+     *
+     * <pre>
      *     ULocale loc;
      *     loc = ULocale.forLanguageTag("en-US-x-lvariant-icu4j);
      *     loc.getVariant(); // returns "ICU4J"
@@ -3422,28 +3320,35 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
      *     loc.getVariant(); // returns "ICU4J_ABC_DEF"
      *     loc.getExtension('x'); // returns "urp"
      * </pre>
-     *   <li>When the languageTag argument contains an extlang subtag, the first such subtag is used
-     *       as the language, and the primary language subtag and other extlang subtags are ignored:
-     *       <pre>
+     *
+     * <li>When the languageTag argument contains an extlang subtag,
+     * the first such subtag is used as the language, and the primary
+     * language subtag and other extlang subtags are ignored:
+     *
+     * <pre>
      *     ULocale.forLanguageTag("ar-aao").getLanguage(); // returns "aao"
      *     ULocale.forLanguageTag("en-abc-def-us").toString(); // returns "abc_US"
      * </pre>
-     *   <li>Case is normalized. Language is normalized to lower case, script to title case, country
-     *       to upper case, variant to upper case, and extensions to lower case.
+     *
+     * <li>Case is normalized. Language is normalized to lower case,
+     * script to title case, country to upper case, variant to upper case,
+     * and extensions to lower case.
+     *
      * </ul>
      *
-     * <p>This implements the 'Language-Tag' production of BCP 47, and so supports legacy language
-     * tags (marked as “Type: grandfathered” in BCP 47) (regular and irregular) as well as private
-     * use language tags.
+     * <p>This implements the 'Language-Tag' production of BCP 47, and so
+     * supports legacy language tags (marked as “Type: grandfathered” in BCP 47)
+     * (regular and irregular) as well as private use language tags.
      *
      * <p>Stand-alone private use tags are represented as empty language and extension 'x-whatever',
      * and legacy tags are converted to their canonical replacements where they exist.
      *
-     * <p>Note that a few legacy tags have no modern replacement; these will be converted using the
-     * fallback described in the first paragraph, so some information might be lost.
+     * <p>Note that a few legacy tags have no modern replacement;
+     * these will be converted using the fallback described in
+     * the first paragraph, so some information might be lost.
      *
-     * <p><b>Note</b>: there is no guarantee that <code>toLanguageTag</code> and <code>
-     * forLanguageTag</code> will round-trip.
+     * <p><b>Note</b>: there is no guarantee that <code>toLanguageTag</code>
+     * and <code>forLanguageTag</code> will round-trip.
      *
      * @param languageTag the language tag
      * @return The locale that best represents the language tag.
@@ -3459,18 +3364,22 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Converts the specified keyword (legacy key, or BCP 47 Unicode locale extension key) to
-     * the equivalent BCP 47 Unicode locale extension key. For example, BCP 47 Unicode locale
-     * extension key "co" is returned for the input keyword "collation".
+     * <strong>[icu]</strong> Converts the specified keyword (legacy key, or BCP 47 Unicode locale
+     * extension key) to the equivalent BCP 47 Unicode locale extension key.
+     * For example, BCP 47 Unicode locale extension key "co" is returned for
+     * the input keyword "collation".
+     * <p>
+     * When the specified keyword is unknown, but satisfies the BCP syntax,
+     * then the lower-case version of the input keyword will be returned.
+     * For example,
+     * <code>toUnicodeLocaleKey("ZZ")</code> returns "zz".
      *
-     * <p>When the specified keyword is unknown, but satisfies the BCP syntax, then the lower-case
-     * version of the input keyword will be returned. For example, <code>toUnicodeLocaleKey("ZZ")
-     * </code> returns "zz".
-     *
-     * @param keyword the input locale keyword (either legacy key such as "collation" or BCP 47
-     *     Unicode locale extension key such as "co").
-     * @return the well-formed BCP 47 Unicode locale extension key, or null if the specified locale
-     *     keyword cannot be mapped to a well-formed BCP 47 Unicode locale extension key.
+     * @param keyword       the input locale keyword (either legacy key
+     *                      such as "collation" or BCP 47 Unicode locale extension
+     *                      key such as "co").
+     * @return              the well-formed BCP 47 Unicode locale extension key,
+     *                      or null if the specified locale keyword cannot be mapped
+     *                      to a well-formed BCP 47 Unicode locale extension key.
      * @see #toLegacyKey(String)
      */
     public static String toUnicodeLocaleKey(String keyword) {
@@ -3483,23 +3392,29 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Converts the specified keyword value (legacy type, or BCP 47 Unicode locale extension
-     * type) to the well-formed BCP 47 Unicode locale extension type for the specified keyword
-     * (category). For example, BCP 47 Unicode locale extension type "phonebk" is returned for the
-     * input keyword value "phonebook", with the keyword "collation" (or "co").
-     *
-     * <p>When the specified keyword is not recognized, but the specified value satisfies the syntax
-     * of the BCP 47 Unicode locale extension type, or when the specified keyword allows 'variable'
-     * type and the specified value satisfies the syntax, the lower-case version of the input value
-     * will be returned. For example, <code>toUnicodeLocaleType("Foo", "Bar")</code> returns "bar",
+     * <strong>[icu]</strong> Converts the specified keyword value (legacy type, or BCP 47
+     * Unicode locale extension type) to the well-formed BCP 47 Unicode locale
+     * extension type for the specified keyword (category). For example, BCP 47
+     * Unicode locale extension type "phonebk" is returned for the input
+     * keyword value "phonebook", with the keyword "collation" (or "co").
+     * <p>
+     * When the specified keyword is not recognized, but the specified value
+     * satisfies the syntax of the BCP 47 Unicode locale extension type,
+     * or when the specified keyword allows 'variable' type and the specified
+     * value satisfies the syntax, the lower-case version of the input value
+     * will be returned. For example,
+     * <code>toUnicodeLocaleType("Foo", "Bar")</code> returns "bar",
      * <code>toUnicodeLocaleType("variableTop", "00A4")</code> returns "00a4".
      *
-     * @param keyword the locale keyword (either legacy key such as "collation" or BCP 47 Unicode
-     *     locale extension key such as "co").
-     * @param value the locale keyword value (either legacy type such as "phonebook" or BCP 47
-     *     Unicode locale extension type such as "phonebk").
-     * @return the well-formed BCP47 Unicode locale extension type, or null if the locale keyword
-     *     value cannot be mapped to a well-formed BCP 47 Unicode locale extension type.
+     * @param keyword       the locale keyword (either legacy key such as
+     *                      "collation" or BCP 47 Unicode locale extension
+     *                      key such as "co").
+     * @param value         the locale keyword value (either legacy type
+     *                      such as "phonebook" or BCP 47 Unicode locale extension
+     *                      type such as "phonebk").
+     * @return              the well-formed BCP47 Unicode locale extension type,
+     *                      or null if the locale keyword value cannot be mapped to
+     *                      a well-formed BCP 47 Unicode locale extension type.
      * @see #toLegacyType(String, String)
      */
     public static String toUnicodeLocaleType(String keyword, String value) {
@@ -3512,14 +3427,14 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Converts the specified keyword (BCP 47 Unicode locale extension key, or legacy key) to
-     * the legacy key. For example, legacy key "collation" is returned for the input BCP 47 Unicode
-     * locale extension key "co".
+     * <strong>[icu]</strong> Converts the specified keyword (BCP 47 Unicode locale extension key, or
+     * legacy key) to the legacy key. For example, legacy key "collation" is
+     * returned for the input BCP 47 Unicode locale extension key "co".
      *
-     * @param keyword the input locale keyword (either BCP 47 Unicode locale extension key or legacy
-     *     key).
-     * @return the well-formed legacy key, or null if the specified keyword cannot be mapped to a
-     *     well-formed legacy key.
+     * @param keyword       the input locale keyword (either BCP 47 Unicode locale
+     *                      extension key or legacy key).
+     * @return              the well-formed legacy key, or null if the specified
+     *                      keyword cannot be mapped to a well-formed legacy key.
      * @see #toUnicodeLocaleKey(String)
      */
     public static String toLegacyKey(String keyword) {
@@ -3541,23 +3456,28 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <strong>[icu]</strong> Converts the specified keyword value (BCP 47 Unicode locale extension type, or legacy
-     * type or type alias) to the canonical legacy type. For example, the legacy type "phonebook" is
-     * returned for the input BCP 47 Unicode locale extension type "phonebk" with the keyword
-     * "collation" (or "co").
+     * <strong>[icu]</strong> Converts the specified keyword value (BCP 47 Unicode locale extension type,
+     * or legacy type or type alias) to the canonical legacy type. For example,
+     * the legacy type "phonebook" is returned for the input BCP 47 Unicode
+     * locale extension type "phonebk" with the keyword "collation" (or "co").
+     * <p>
+     * When the specified keyword is not recognized, but the specified value
+     * satisfies the syntax of legacy key, or when the specified keyword
+     * allows 'variable' type and the specified value satisfies the syntax,
+     * the lower-case version of the input value will be returned.
+     * For example,
+     * <code>toLegacyType("Foo", "Bar")</code> returns "bar",
+     * <code>toLegacyType("vt", "00A4")</code> returns "00a4".
      *
-     * <p>When the specified keyword is not recognized, but the specified value satisfies the syntax
-     * of legacy key, or when the specified keyword allows 'variable' type and the specified value
-     * satisfies the syntax, the lower-case version of the input value will be returned. For
-     * example, <code>toLegacyType("Foo", "Bar")</code> returns "bar", <code>
-     * toLegacyType("vt", "00A4")</code> returns "00a4".
-     *
-     * @param keyword the locale keyword (either legacy keyword such as "collation" or BCP 47
-     *     Unicode locale extension key such as "co").
-     * @param value the locale keyword value (either BCP 47 Unicode locale extension type such as
-     *     "phonebk" or legacy keyword value such as "phonebook").
-     * @return the well-formed legacy type, or null if the specified keyword value cannot be mapped
-     *     to a well-formed legacy type.
+     * @param keyword       the locale keyword (either legacy keyword such as
+     *                      "collation" or BCP 47 Unicode locale extension
+     *                      key such as "co").
+     * @param value         the locale keyword value (either BCP 47 Unicode locale
+     *                      extension type such as "phonebk" or legacy keyword value
+     *                      such as "phonebook").
+     * @return              the well-formed legacy type, or null if the specified
+     *                      keyword value cannot be mapped to a well-formed legacy
+     *                      type.
      * @see #toUnicodeLocaleType(String, String)
      */
     public static String toLegacyType(String keyword, String value) {
@@ -3580,33 +3500,34 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     /**
-     * <code>Builder</code> is used to build instances of <code>ULocale</code> from values
-     * configured by the setters. Unlike the <code>ULocale</code> constructors, the <code>Builder
-     * </code> checks if a value configured by a setter satisfies the syntax requirements defined by
-     * the <code>ULocale</code> class. A <code>ULocale</code> object created by a <code>Builder
-     * </code> is well-formed and can be transformed to a well-formed IETF BCP 47 language tag
+     * <code>Builder</code> is used to build instances of <code>ULocale</code>
+     * from values configured by the setters.  Unlike the <code>ULocale</code>
+     * constructors, the <code>Builder</code> checks if a value configured by a
+     * setter satisfies the syntax requirements defined by the <code>ULocale</code>
+     * class.  A <code>ULocale</code> object created by a <code>Builder</code> is
+     * well-formed and can be transformed to a well-formed IETF BCP 47 language tag
      * without losing information.
      *
-     * <p><b>Note:</b> The <code>ULocale</code> class does not provide any syntactic restrictions on
-     * variant, while BCP 47 requires each variant subtag to be 5 to 8 alphanumerics or a single
-     * numeric followed by 3 alphanumerics. The method <code>setVariant</code> throws <code>
-     * IllformedLocaleException</code> for a variant that does not satisfy this restriction. If it
-     * is necessary to support such a variant, use a ULocale constructor. However, keep in mind that
-     * a <code>ULocale</code> object created this way might lose the variant information when
+     * <p><b>Note:</b> The <code>ULocale</code> class does not provide any
+     * syntactic restrictions on variant, while BCP 47 requires each variant
+     * subtag to be 5 to 8 alphanumerics or a single numeric followed by 3
+     * alphanumerics.  The method <code>setVariant</code> throws
+     * <code>IllformedLocaleException</code> for a variant that does not satisfy
+     * this restriction. If it is necessary to support such a variant, use a
+     * ULocale constructor.  However, keep in mind that a <code>ULocale</code>
+     * object created this way might lose the variant information when
      * transformed to a BCP 47 language tag.
      *
-     * <p>The following example shows how to create a <code>Locale</code> object with the <code>
-     * Builder</code>.
-     *
+     * <p>The following example shows how to create a <code>Locale</code> object
+     * with the <code>Builder</code>.
      * <blockquote>
-     *
      * <pre>
      *     ULocale aLocale = new Builder().setLanguage("sr").setScript("Latn").setRegion("RS").build();
      * </pre>
-     *
      * </blockquote>
      *
-     * <p>Builders can be reused; <code>clear()</code> resets all fields to their default values.
+     * <p>Builders can be reused; <code>clear()</code> resets all
+     * fields to their default values.
      *
      * @see ULocale#toLanguageTag()
      */
@@ -3615,25 +3536,27 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         private final InternalLocaleBuilder _locbld;
 
         /**
-         * Constructs an empty Builder. The default value of all fields, extensions, and private use
-         * information is the empty string.
+         * Constructs an empty Builder. The default value of all
+         * fields, extensions, and private use information is the
+         * empty string.
          */
         public Builder() {
             _locbld = new InternalLocaleBuilder();
         }
 
         /**
-         * Resets the <code>Builder</code> to match the provided <code>locale</code>. Existing state
-         * is discarded.
+         * Resets the <code>Builder</code> to match the provided
+         * <code>locale</code>.  Existing state is discarded.
          *
          * <p>All fields of the locale must be well-formed, see {@link Locale}.
          *
-         * <p>Locales with any ill-formed fields cause <code>IllformedLocaleException</code> to be
-         * thrown.
+         * <p>Locales with any ill-formed fields cause
+         * <code>IllformedLocaleException</code> to be thrown.
          *
          * @param locale the locale
          * @return This builder.
-         * @throws IllformedLocaleException if <code>locale</code> has any ill-formed fields.
+         * @throws IllformedLocaleException if <code>locale</code> has
+         * any ill-formed fields.
          * @throws NullPointerException if <code>locale</code> is null.
          */
         public Builder setLocale(ULocale locale) {
@@ -3646,12 +3569,16 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Resets the Builder to match the provided IETF BCP 47 language tag. Discards the existing
-         * state. Null and the empty string cause the builder to be reset, like {@link #clear}.
-         * Legacy tags (see {@link ULocale#forLanguageTag}) are converted to their canonical form
-         * before being processed. Otherwise, the language tag must be well-formed (see {@link
-         * ULocale}) or an exception is thrown (unlike <code>ULocale.forLanguageTag</code>, which
-         * just discards ill-formed and following portions of the tag).
+         * Resets the Builder to match the provided IETF BCP 47
+         * language tag.  Discards the existing state.  Null and the
+         * empty string cause the builder to be reset, like {@link
+         * #clear}.  Legacy tags (see {@link
+         * ULocale#forLanguageTag}) are converted to their canonical
+         * form before being processed.  Otherwise, the language tag
+         * must be well-formed (see {@link ULocale}) or an exception is
+         * thrown (unlike <code>ULocale.forLanguageTag</code>, which
+         * just discards ill-formed and following portions of the
+         * tag).
          *
          * @param languageTag the language tag
          * @return This builder.
@@ -3670,12 +3597,13 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Sets the language. If <code>language</code> is the empty string or null, the language in
-         * this <code>Builder</code> is removed. Otherwise, the language must be <a
-         * href="./Locale.html#def_language">well-formed</a> or an exception is thrown.
+         * Sets the language.  If <code>language</code> is the empty string or
+         * null, the language in this <code>Builder</code> is removed.  Otherwise,
+         * the language must be <a href="./Locale.html#def_language">well-formed</a>
+         * or an exception is thrown.
          *
-         * <p>The typical language value is a two or three-letter language code as defined in
-         * ISO639.
+         * <p>The typical language value is a two or three-letter language
+         * code as defined in ISO639.
          *
          * @param language the language
          * @return This builder.
@@ -3691,9 +3619,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Sets the script. If <code>script</code> is null or the empty string, the script in this
-         * <code>Builder</code> is removed. Otherwise, the script must be well-formed or an
-         * exception is thrown.
+         * Sets the script. If <code>script</code> is null or the empty string,
+         * the script in this <code>Builder</code> is removed.
+         * Otherwise, the script must be well-formed or an exception is thrown.
          *
          * <p>The typical script value is a four-letter script code as defined by ISO 15924.
          *
@@ -3711,14 +3639,15 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Sets the region. If region is null or the empty string, the region in this <code>Builder
-         * </code> is removed. Otherwise, the region must be well-formed or an exception is thrown.
+         * Sets the region.  If region is null or the empty string, the region
+         * in this <code>Builder</code> is removed.  Otherwise,
+         * the region must be well-formed or an exception is thrown.
          *
-         * <p>The typical region value is a two-letter ISO 3166 code or a three-digit UN M.49 area
-         * code.
+         * <p>The typical region value is a two-letter ISO 3166 code or a
+         * three-digit UN M.49 area code.
          *
-         * <p>The country value in the <code>Locale</code> created by the <code>Builder</code> is
-         * always normalized to upper case.
+         * <p>The country value in the <code>Locale</code> created by the
+         * <code>Builder</code> is always normalized to upper case.
          *
          * @param region the region
          * @return This builder.
@@ -3734,14 +3663,16 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Sets the variant. If variant is null or the empty string, the variant in this <code>
-         * Builder</code> is removed. Otherwise, it must consist of one or more well-formed subtags,
-         * or an exception is thrown.
+         * Sets the variant.  If variant is null or the empty string, the
+         * variant in this <code>Builder</code> is removed.  Otherwise, it
+         * must consist of one or more well-formed subtags, or an exception is thrown.
          *
-         * <p><b>Note:</b> This method checks if <code>variant</code> satisfies the IETF BCP 47
-         * variant subtag's syntax requirements, and normalizes the value to lowercase letters.
-         * However, the <code>ULocale</code> class does not impose any syntactic restriction on
-         * variant. To set such a variant, use a ULocale constructor.
+         * <p><b>Note:</b> This method checks if <code>variant</code>
+         * satisfies the IETF BCP 47 variant subtag's syntax requirements,
+         * and normalizes the value to lowercase letters.  However,
+         * the <code>ULocale</code> class does not impose any syntactic
+         * restriction on variant.  To set such a variant,
+         * use a ULocale constructor.
          *
          * @param variant the variant
          * @return This builder.
@@ -3757,24 +3688,25 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Sets the extension for the given key. If the value is null or the empty string, the
-         * extension is removed. Otherwise, the extension must be well-formed or an exception is
-         * thrown.
+         * Sets the extension for the given key. If the value is null or the
+         * empty string, the extension is removed.  Otherwise, the extension
+         * must be well-formed or an exception is thrown.
          *
-         * <p><b>Note:</b> The key {@link ULocale#UNICODE_LOCALE_EXTENSION UNICODE_LOCALE_EXTENSION}
-         * ('u') is used for the Unicode locale extension. Setting a value for this key replaces any
-         * existing Unicode locale key/type pairs with those defined in the extension.
+         * <p><b>Note:</b> The key {@link ULocale#UNICODE_LOCALE_EXTENSION
+         * UNICODE_LOCALE_EXTENSION} ('u') is used for the Unicode locale extension.
+         * Setting a value for this key replaces any existing Unicode locale key/type
+         * pairs with those defined in the extension.
          *
-         * <p><b>Note:</b> The key {@link ULocale#PRIVATE_USE_EXTENSION PRIVATE_USE_EXTENSION} ('x')
-         * is used for the private use code. To be well-formed, the value for this key needs only to
-         * have subtags of one to eight alphanumeric characters, not two to eight as in the general
-         * case.
+         * <p><b>Note:</b> The key {@link ULocale#PRIVATE_USE_EXTENSION
+         * PRIVATE_USE_EXTENSION} ('x') is used for the private use code. To be
+         * well-formed, the value for this key needs only to have subtags of one to
+         * eight alphanumeric characters, not two to eight as in the general case.
          *
          * @param key the extension key
          * @param value the extension value
          * @return This builder.
-         * @throws IllformedLocaleException if <code>key</code> is illegal or <code>value</code> is
-         *     ill-formed
+         * @throws IllformedLocaleException if <code>key</code> is illegal
+         * or <code>value</code> is ill-formed
          * @see #setUnicodeLocaleKeyword(String, String)
          */
         public Builder setExtension(char key, String value) {
@@ -3787,19 +3719,22 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Sets the Unicode locale keyword type for the given key. If the type is null, the Unicode
-         * keyword is removed. Otherwise, the key must be non-null and both key and type must be
-         * well-formed or an exception is thrown.
+         * Sets the Unicode locale keyword type for the given key.  If the type
+         * is null, the Unicode keyword is removed.  Otherwise, the key must be
+         * non-null and both key and type must be well-formed or an exception
+         * is thrown.
          *
          * <p>Keys and types are converted to lower case.
          *
-         * <p><b>Note</b>:Setting the 'u' extension via {@link #setExtension} replaces all Unicode
-         * locale keywords with those defined in the extension.
+         * <p><b>Note</b>:Setting the 'u' extension via {@link #setExtension}
+         * replaces all Unicode locale keywords with those defined in the
+         * extension.
          *
          * @param key the Unicode locale key
          * @param type the Unicode locale type
          * @return This builder.
-         * @throws IllformedLocaleException if <code>key</code> or <code>type</code> is ill-formed
+         * @throws IllformedLocaleException if <code>key</code> or <code>type</code>
+         * is ill-formed
          * @throws NullPointerException if <code>key</code> is null
          * @see #setExtension(char, String)
          */
@@ -3813,8 +3748,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Adds a unicode locale attribute, if not already present, otherwise has no effect. The
-         * attribute must not be null and must be well-formed or an exception is thrown.
+         * Adds a unicode locale attribute, if not already present, otherwise
+         * has no effect.  The attribute must not be null and must be well-formed
+         * or an exception is thrown.
          *
          * @param attribute the attribute
          * @return This builder.
@@ -3832,8 +3768,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Removes a unicode locale attribute, if present, otherwise has no effect. The attribute
-         * must not be null and must be well-formed or an exception is thrown.
+         * Removes a unicode locale attribute, if present, otherwise has no
+         * effect.  The attribute must not be null and must be well-formed
+         * or an exception is thrown.
          *
          * <p>Attribute comparison for removal is case-insensitive.
          *
@@ -3863,8 +3800,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Resets the extensions to their initial, empty state. Language, script, region and variant
-         * are unchanged.
+         * Resets the extensions to their initial, empty state.
+         * Language, script, region and variant are unchanged.
          *
          * @return this builder
          * @see #setExtension(char, String)
@@ -3875,7 +3812,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         }
 
         /**
-         * Returns an instance of <code>ULocale</code> created from the fields set on this builder.
+         * Returns an instance of <code>ULocale</code> created from the fields set
+         * on this builder.
          *
          * @return a new Locale
          */
@@ -3885,8 +3823,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
     }
 
     private static ULocale getInstance(BaseLocale base, LocaleExtensions exts) {
-        String id =
-                lscvToID(base.getLanguage(), base.getScript(), base.getRegion(), base.getVariant());
+        String id = lscvToID(base.getLanguage(), base.getScript(), base.getRegion(),
+                base.getVariant());
 
         Set<Character> extKeys = exts.getKeys();
         if (!extKeys.isEmpty()) {
@@ -3898,23 +3836,15 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             for (Character key : extKeys) {
                 Extension ext = exts.getExtension(key);
                 if (ext instanceof UnicodeLocaleExtension) {
-                    UnicodeLocaleExtension uext = (UnicodeLocaleExtension) ext;
+                    UnicodeLocaleExtension uext = (UnicodeLocaleExtension)ext;
                     Set<String> ukeys = uext.getUnicodeLocaleKeys();
                     for (String bcpKey : ukeys) {
                         String bcpType = uext.getUnicodeLocaleType(bcpKey);
                         // convert to legacy key/type
                         String lkey = toLegacyKey(bcpKey);
-                        String ltype =
-                                toLegacyType(
-                                        bcpKey,
-                                        ((bcpType.length() == 0)
-                                                ? "yes"
-                                                : bcpType)); // use "yes" as the value of typeless
-                        // keywords
+                        String ltype = toLegacyType(bcpKey, ((bcpType.length() == 0) ? "yes" : bcpType)); // use "yes" as the value of typeless keywords
                         // special handling for u-va-posix, since this is a variant, not a keyword
-                        if (lkey.equals("va")
-                                && ltype.equals("posix")
-                                && base.getVariant().length() == 0) {
+                        if (lkey.equals("va") && ltype.equals("posix") && base.getVariant().length() == 0) {
                             id = id + "_POSIX";
                         } else {
                             kwds.put(lkey, ltype);
@@ -4005,10 +3935,9 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                             }
                         }
                     } else if (key.length() == 1 && (key.charAt(0) != UNICODE_LOCALE_EXTENSION)) {
-                        try {
-                            intbld.setExtension(
-                                    key.charAt(0),
-                                    getKeywordValue(key).replace("_", LanguageTag.SEP));
+                        try  {
+                            intbld.setExtension(key.charAt(0), getKeywordValue(key).replace("_",
+                                    LanguageTag.SEP));
                         } catch (LocaleSyntaxException e) {
                             // ignore and fall through
                         }
@@ -4049,13 +3978,12 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                         break;
                     }
                     mGetDefault = Locale.class.getDeclaredMethod("getDefault", cCategory);
-                    mSetDefault =
-                            Locale.class.getDeclaredMethod("setDefault", cCategory, Locale.class);
+                    mSetDefault = Locale.class.getDeclaredMethod("setDefault", cCategory, Locale.class);
 
                     Method mName = cCategory.getMethod("name", (Class[]) null);
                     Object[] enumConstants = cCategory.getEnumConstants();
                     for (Object e : enumConstants) {
-                        String catVal = (String) mName.invoke(e, (Object[]) null);
+                        String catVal = (String)mName.invoke(e, (Object[])null);
                         if (catVal.equals("DISPLAY")) {
                             eDISPLAY = e;
                         } else if (catVal.equals("FORMAT")) {
@@ -4077,7 +4005,8 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             } while (false);
         }
 
-        private JDKLocaleHelper() {}
+        private JDKLocaleHelper() {
+        }
 
         public static boolean hasLocaleCategories() {
             return hasLocaleCategories;
@@ -4116,8 +4045,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
                             if (kwVal != null) {
                                 if (kwKey.equals("va")) {
                                     // va-* is interpreted as a variant
-                                    variant =
-                                            (variant.length() == 0) ? kwVal : kwVal + "_" + variant;
+                                    variant = (variant.length() == 0) ? kwVal : kwVal + "_" + variant;
                                 } else {
                                     if (keywords == null) {
                                         keywords = new TreeMap<>();
@@ -4251,16 +4179,16 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             if (hasLocaleCategories) {
                 Object cat = null;
                 switch (category) {
-                    case DISPLAY:
-                        cat = eDISPLAY;
-                        break;
-                    case FORMAT:
-                        cat = eFORMAT;
-                        break;
+                case DISPLAY:
+                    cat = eDISPLAY;
+                    break;
+                case FORMAT:
+                    cat = eFORMAT;
+                    break;
                 }
                 if (cat != null) {
                     try {
-                        return (Locale) mGetDefault.invoke(null, cat);
+                        return (Locale)mGetDefault.invoke(null, cat);
                     } catch (InvocationTargetException e) {
                         // fall through - use the base default
                     } catch (IllegalArgumentException e) {
@@ -4277,12 +4205,12 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             if (hasLocaleCategories) {
                 Object cat = null;
                 switch (category) {
-                    case DISPLAY:
-                        cat = eDISPLAY;
-                        break;
-                    case FORMAT:
-                        cat = eFORMAT;
-                        break;
+                case DISPLAY:
+                    cat = eDISPLAY;
+                    break;
+                case FORMAT:
+                    cat = eFORMAT;
+                    break;
                 }
                 if (cat != null) {
                     try {
@@ -4298,7 +4226,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             }
         }
     }
-
     /**
      * @deprecated This API is ICU internal only.
      */
@@ -4313,7 +4240,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         public RegionValidateMap() {
             this.map = Arrays.copyOf(gValidRegionMap, gValidRegionMap.length);
         }
-
         /**
          * @deprecated This API is ICU internal only.
          */
@@ -4326,7 +4252,6 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
             }
             return 0 != (map[index / 32] & (1 << (index % 32)));
         }
-
         /**
          * @deprecated This API is ICU internal only.
          */
@@ -4335,28 +4260,26 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
         public boolean equals(RegionValidateMap that) {
             return Arrays.equals(map, that.map);
         }
-
         /**
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         protected int value(String region) {
-            if (region.matches("[a-zA-Z][a-zA-Z]")) {
-                region = region.toLowerCase();
-                int aValue = "a".codePointAt(0);
-                return (region.codePointAt(0) - aValue) * 26 + region.codePointAt(1) - aValue;
-            }
-            return -1;
+              if (region.matches("[a-zA-Z][a-zA-Z]")) {
+                  region = region.toLowerCase();
+                  int aValue = "a".codePointAt(0);
+                  return (region.codePointAt(0) - aValue) * 26 + region.codePointAt(1) - aValue;
+              }
+              return -1;
         }
-
         /**
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated protected int[] map;
-
-        private static int[] gValidRegionMap = {
+        @Deprecated
+        protected int[] map;
+        static private int[] gValidRegionMap = {
             0xeedf597c, 0xdeddbdef, 0x15943f3f, 0x0e00d580,
             0xb0095c00, 0x0015fb9f, 0x781c068d, 0x0340400f,
             0xf42b1d00, 0xfd4f8141, 0x25d7fffc, 0x0100084b,
@@ -4369,6 +4292,7 @@ public final class ULocale implements Serializable, Comparable<ULocale>, Cloneab
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public static RegionValidateMap BUILTIN = new RegionValidateMap();
+        @Deprecated
+        public static RegionValidateMap BUILTIN = new RegionValidateMap();
     }
 }

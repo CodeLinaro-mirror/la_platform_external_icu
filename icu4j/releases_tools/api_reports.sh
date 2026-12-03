@@ -22,8 +22,7 @@ mvn clean -q --batch-mode
 # Build everything
 mvn install -q --batch-mode -DskipITs -DskipTests
 # Gather API info
-mkdir target
-mvn site -q --batch-mode -DskipITs -DskipTests -P gatherapi > target/mvn_site.log
+mvn site -q --batch-mode -DskipITs -DskipTests -P gatherapi > /dev/null
 
 checkFileCreated "${out_dir}/icu4j${api_report_version}.api3.gz"
 

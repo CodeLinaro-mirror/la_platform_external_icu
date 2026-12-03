@@ -6,7 +6,6 @@ import com.ibm.icu.number.NumberFormatter;
 
 /**
  * Dimensionless unit for percent and permille.
- *
  * @see NumberFormatter
  * @stable ICU 68
  */
@@ -14,9 +13,9 @@ public final class NoUnit {
     /**
      * Constant for the base unit (dimensionless and no scaling).
      *
-     * <p>Prior to ICU 68, this constant equaled an instance of NoUnit.
+     * Prior to ICU 68, this constant equaled an instance of NoUnit.
      *
-     * <p>Since ICU 68, this constant equals null.
+     * Since ICU 68, this constant equals null.
      *
      * @stable ICU 68
      */
@@ -25,9 +24,9 @@ public final class NoUnit {
     /**
      * Constant for the percent unit, or 1/100 of a base unit.
      *
-     * <p>Prior to ICU 68, this constant equaled an instance of NoUnit.
+     * Prior to ICU 68, this constant equaled an instance of NoUnit.
      *
-     * <p>Since ICU 68, this constant is equivalent to MeasureUnit.PERCENT.
+     * Since ICU 68, this constant is equivalent to MeasureUnit.PERCENT.
      *
      * @stable ICU 68
      */
@@ -36,9 +35,9 @@ public final class NoUnit {
     /**
      * Constant for the permille unit, or 1/100 of a base unit.
      *
-     * <p>Prior to ICU 68, this constant equaled an instance of NoUnit.
+     * Prior to ICU 68, this constant equaled an instance of NoUnit.
      *
-     * <p>Since ICU 68, this constant is equivalent to MeasureUnit.PERMILLE.
+     * Since ICU 68, this constant is equivalent to MeasureUnit.PERMILLE.
      *
      * @stable ICU 68
      */

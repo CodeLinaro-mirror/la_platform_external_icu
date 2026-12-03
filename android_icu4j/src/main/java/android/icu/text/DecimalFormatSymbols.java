@@ -9,6 +9,13 @@
  */
 package android.icu.text;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.MissingResourceException;
+
 import android.icu.impl.CacheBase;
 import android.icu.impl.CurrencyData;
 import android.icu.impl.CurrencyData.CurrencyDisplayInfo;
@@ -23,31 +30,25 @@ import android.icu.util.ICUCloneNotSupportedException;
 import android.icu.util.ULocale;
 import android.icu.util.ULocale.Category;
 import android.icu.util.UResourceBundle;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.MissingResourceException;
 
 /**
  * <strong>[icu enhancement]</strong> ICU's replacement for {@link java.text.DecimalFormatSymbols}.&nbsp;Methods, fields, and other functionality specific to ICU are labeled '<strong>[icu]</strong>'.
  *
- * <p>This class represents the set of symbols (such as the decimal separator, the grouping
- * separator, and so on) needed by <code>DecimalFormat</code> to format numbers. <code>DecimalFormat
- * </code> creates for itself an instance of <code>DecimalFormatSymbols</code> from its locale data.
- * If you need to change any of these symbols, you can get the <code>DecimalFormatSymbols</code>
- * object from your <code>DecimalFormat</code> and modify it.
+ * This class represents the set of symbols (such as the decimal separator, the grouping
+ * separator, and so on) needed by <code>DecimalFormat</code> to format
+ * numbers. <code>DecimalFormat</code> creates for itself an instance of
+ * <code>DecimalFormatSymbols</code> from its locale data.  If you need to change any of
+ * these symbols, you can get the <code>DecimalFormatSymbols</code> object from your
+ * <code>DecimalFormat</code> and modify it.
  *
- * @see java.util.Locale
- * @see DecimalFormat
- * @author Mark Davis
- * @author Alan Liu
+ * @see          java.util.Locale
+ * @see          DecimalFormat
+ * @author       Mark Davis
+ * @author       Alan Liu
  */
 public class DecimalFormatSymbols implements Cloneable, Serializable {
     /**
      * Creates a DecimalFormatSymbols object for the default <code>FORMAT</code> locale.
-     *
      * @see Category#FORMAT
      */
     public DecimalFormatSymbols() {
@@ -56,7 +57,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Creates a DecimalFormatSymbols object for the given locale.
-     *
      * @param locale the locale
      */
     public DecimalFormatSymbols(Locale locale) {
@@ -65,7 +65,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Creates a DecimalFormatSymbols object for the given locale.
-     *
      * @param locale the locale
      */
     public DecimalFormatSymbols(ULocale locale) {
@@ -83,10 +82,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     /**
      * Returns a DecimalFormatSymbols instance for the default locale.
      *
-     * <p><strong>Note:</strong> Unlike <code>java.text.DecimalFormatSymbols#getInstance</code>,
-     * this method simply returns <code>new android.icu.text.DecimalFormatSymbols()</code>. ICU
-     * currently does not support <code>DecimalFormatSymbolsProvider</code>, which was introduced in
-     * Java 6.
+     * <p><strong>Note:</strong> Unlike
+     * <code>java.text.DecimalFormatSymbols#getInstance</code>, this method simply returns
+     * <code>new android.icu.text.DecimalFormatSymbols()</code>.  ICU currently does not
+     * support <code>DecimalFormatSymbolsProvider</code>, which was introduced in Java 6.
      *
      * @return A DecimalFormatSymbols instance.
      */
@@ -97,10 +96,11 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     /**
      * Returns a DecimalFormatSymbols instance for the given locale.
      *
-     * <p><strong>Note:</strong> Unlike <code>java.text.DecimalFormatSymbols#getInstance</code>,
-     * this method simply returns <code>new android.icu.text.DecimalFormatSymbols(locale)</code>.
-     * ICU currently does not support <code>DecimalFormatSymbolsProvider</code>, which was
-     * introduced in Java 6.
+     * <p><strong>Note:</strong> Unlike
+     * <code>java.text.DecimalFormatSymbols#getInstance</code>, this method simply returns
+     * <code>new android.icu.text.DecimalFormatSymbols(locale)</code>.  ICU currently does
+     * not support <code>DecimalFormatSymbolsProvider</code>, which was introduced in Java
+     * 6.
      *
      * @param locale the locale.
      * @return A DecimalFormatSymbols instance.
@@ -112,10 +112,11 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     /**
      * Returns a DecimalFormatSymbols instance for the given locale.
      *
-     * <p><strong>Note:</strong> Unlike <code>java.text.DecimalFormatSymbols#getInstance</code>,
-     * this method simply returns <code>new android.icu.text.DecimalFormatSymbols(locale)</code>.
-     * ICU currently does not support <code>DecimalFormatSymbolsProvider</code>, which was
-     * introduced in Java 6.
+     * <p><strong>Note:</strong> Unlike
+     * <code>java.text.DecimalFormatSymbols#getInstance</code>, this method simply returns
+     * <code>new android.icu.text.DecimalFormatSymbols(locale)</code>.  ICU currently does
+     * not support <code>DecimalFormatSymbolsProvider</code>, which was introduced in Java
+     * 6.
      *
      * @param locale the locale.
      * @return A DecimalFormatSymbols instance.
@@ -161,40 +162,42 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns an array of all locales for which the <code>getInstance</code> methods of this class
-     * can return localized instances.
+     * Returns an array of all locales for which the <code>getInstance</code> methods of
+     * this class can return localized instances.
      *
-     * <p><strong>Note:</strong> Unlike <code>java.text.DecimalFormatSymbols#getAvailableLocales
-     * </code>, this method simply returns the array of <code>Locale</code>s available for this
-     * class. ICU currently does not support <code>DecimalFormatSymbolsProvider</code>, which was
-     * introduced in Java 6.
+     * <p><strong>Note:</strong> Unlike
+     * <code>java.text.DecimalFormatSymbols#getAvailableLocales</code>, this method simply
+     * returns the array of <code>Locale</code>s available for this class.  ICU currently
+     * does not support <code>DecimalFormatSymbolsProvider</code>, which was introduced in
+     * Java 6.
      *
-     * @return An array of <code>Locale</code>s for which localized <code>DecimalFormatSymbols
-     *     </code> instances are available.
+     * @return An array of <code>Locale</code>s for which localized
+     * <code>DecimalFormatSymbols</code> instances are available.
      */
     public static Locale[] getAvailableLocales() {
         return ICUResourceBundle.getAvailableLocales();
     }
 
     /**
-     * <strong>[icu]</strong> Returns an array of all locales for which the <code>getInstance</code> methods of this
-     * class can return localized instances.
+     * <strong>[icu]</strong> Returns an array of all locales for which the <code>getInstance</code>
+     * methods of this class can return localized instances.
      *
-     * <p><strong>Note:</strong> Unlike <code>java.text.DecimalFormatSymbols#getAvailableLocales
-     * </code>, this method simply returns the array of <code>ULocale</code>s available in this
-     * class. ICU currently does not support <code>DecimalFormatSymbolsProvider</code>, which was
-     * introduced in Java 6.
+     * <p><strong>Note:</strong> Unlike
+     * <code>java.text.DecimalFormatSymbols#getAvailableLocales</code>, this method simply
+     * returns the array of <code>ULocale</code>s available in this class.  ICU currently
+     * does not support <code>DecimalFormatSymbolsProvider</code>, which was introduced in
+     * Java 6.
      *
-     * @return An array of <code>ULocale</code>s for which localized <code>DecimalFormatSymbols
-     *     </code> instances are available.
+     * @return An array of <code>ULocale</code>s for which localized
+     * <code>DecimalFormatSymbols</code> instances are available.
      */
     public static ULocale[] getAvailableULocales() {
         return ICUResourceBundle.getAvailableULocales();
     }
 
+
     /**
      * Returns the character used for zero. Different for Arabic, etc.
-     *
      * @return the character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getDigitStrings()} instead.
      */
@@ -204,7 +207,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the array of characters used as digits, in order from 0 through 9
-     *
      * @return The array
      * @see #getDigitStrings()
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getDigitStrings()} instead.
@@ -215,9 +217,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used for zero.
-     *
-     * <p><b>Note:</b> This method propagates digit 1 to digit 9 by incrementing code point one by
-     * one.
+     * <p>
+     * <b>Note:</b> This method propagates digit 1 to
+     * digit 9 by incrementing code point one by one.
      *
      * @param zeroDigit the zero character.
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #setDigitStrings(String[])} instead.
@@ -236,7 +238,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
         // Always propagate to digits 1-9 for JDK and ICU4C consistency.
         for (int i = 1; i < 10; i++) {
-            char d = (char) (zeroDigit + i);
+            char d = (char)(zeroDigit + i);
             digitStrings[i] = String.valueOf(d);
             digits[i] = d;
         }
@@ -246,21 +248,20 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * <strong>[icu]</strong> Returns the array of strings used as digits, in order from 0 through 9
-     *
-     * @return The array of ten digit strings
-     * @see #setDigitStrings(String[])
-     */
+    * <strong>[icu]</strong> Returns the array of strings used as digits, in order from 0 through 9
+    * @return The array of ten digit strings
+    * @see #setDigitStrings(String[])
+    */
     public String[] getDigitStrings() {
         return digitStrings.clone();
     }
 
     /**
-     * Returns the array of strings used as digits, in order from 0 through 9 Package private method
-     * - doesn't create a defensively copy.
+     * Returns the array of strings used as digits, in order from 0 through 9
+     * Package private method - doesn't create a defensively copy.
      *
-     * <p><strong>WARNING:</strong> Mutating the returned array will cause undefined behavior. If
-     * you need to change the value of the array, use {@link #getDigitStrings} and {@link
+     * <p><strong>WARNING:</strong> Mutating the returned array will cause undefined behavior.
+     * If you need to change the value of the array, use {@link #getDigitStrings} and {@link
      * #setDigitStrings} instead.
      *
      * @return the array of digit strings
@@ -286,19 +287,20 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * <strong>[icu]</strong> Sets the array of strings used as digits, in order from 0 through 9
-     *
-     * <p><b>Note:</b>
-     *
-     * <p>When the input array of digit strings contains any strings represented by multiple Java
-     * chars, then {@link #getDigits()} will return the default digits ('0' - '9') and {@link
-     * #getZeroDigit()} will return the default zero digit ('0').
-     *
-     * @param digitStrings The array of digit strings. The length of the array must be exactly 10.
-     * @throws NullPointerException if the <code>digitStrings</code> is null.
-     * @throws IllegalArgumentException if the length of the array is not 10.
-     * @see #getDigitStrings()
-     */
+    * <strong>[icu]</strong> Sets the array of strings used as digits, in order from 0 through 9
+    * <p>
+    * <b>Note:</b>
+    * <p>
+    * When the input array of digit strings contains any strings
+    * represented by multiple Java chars, then {@link #getDigits()} will return
+    * the default digits ('0' - '9') and {@link #getZeroDigit()} will return the
+    * default zero digit ('0').
+    *
+    * @param digitStrings The array of digit strings. The length of the array must be exactly 10.
+    * @throws NullPointerException if the <code>digitStrings</code> is null.
+    * @throws IllegalArgumentException if the length of the array is not 10.
+    * @see #getDigitStrings()
+    */
     public void setDigitStrings(String[] digitStrings) {
         if (digitStrings == null) {
             throw new NullPointerException("The input digit string array is null");
@@ -315,8 +317,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
         for (int i = 0; i < 10; i++) {
             String digitStr = digitStrings[i];
             if (digitStr == null) {
-                throw new IllegalArgumentException(
-                        "The input digit string array contains a null element");
+                throw new IllegalArgumentException("The input digit string array contains a null element");
             }
             tmpDigitStrings[i] = digitStr;
             int cp, cc;
@@ -364,7 +365,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the character used to represent a significant digit in a pattern.
-     *
      * @return the significant digit pattern character
      */
     public char getSignificantDigit() {
@@ -373,7 +373,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used to represent a significant digit in a pattern.
-     *
      * @param sigDigit the significant digit pattern character
      */
     public void setSignificantDigit(char sigDigit) {
@@ -382,7 +381,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the character used for grouping separator. Different for French, etc.
-     *
      * @return the thousands character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getGroupingSeparatorString()} instead.
      */
@@ -392,7 +390,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used for grouping separator. Different for French, etc.
-     *
      * @param groupingSeparator the thousands character
      * @see #setGroupingSeparatorString(String)
      */
@@ -403,7 +400,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the string used for grouping separator. Different for French, etc.
-     *
      * @return the grouping separator string
      * @see #setGroupingSeparatorString(String)
      */
@@ -413,10 +409,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the string used for grouping separator.
-     *
-     * <p><b>Note:</b> When the input grouping separator String is represented by multiple Java
-     * chars, then {@link #getGroupingSeparator()} will return the default grouping separator
-     * character (',').
+     * <p>
+     * <b>Note:</b> When the input grouping separator String is represented
+     * by multiple Java chars, then {@link #getGroupingSeparator()} will
+     * return the default grouping separator character (',').
      *
      * @param groupingSeparatorString the grouping separator string
      * @throws NullPointerException if <code>groupingSeparatorString</code> is null.
@@ -437,7 +433,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the character used for decimal sign. Different for French, etc.
-     *
      * @return the decimal character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getDecimalSeparatorString()} instead.
      */
@@ -447,7 +442,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used for decimal sign. Different for French, etc.
-     *
      * @param decimalSeparator the decimal character
      */
     public void setDecimalSeparator(char decimalSeparator) {
@@ -457,7 +451,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the string used for decimal sign.
-     *
      * @return the decimal sign string
      * @see #setDecimalSeparatorString(String)
      */
@@ -467,10 +460,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the string used for decimal sign.
-     *
-     * <p><b>Note:</b> When the input decimal separator String is represented by multiple Java
-     * chars, then {@link #getDecimalSeparator()} will return the default decimal separator
-     * character ('.').
+     * <p>
+     * <b>Note:</b> When the input decimal separator String is represented
+     * by multiple Java chars, then {@link #getDecimalSeparator()} will
+     * return the default decimal separator character ('.').
      *
      * @param decimalSeparatorString the decimal sign string
      * @throws NullPointerException if <code>decimalSeparatorString</code> is null.
@@ -491,7 +484,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the character used for mille percent sign. Different for Arabic, etc.
-     *
      * @return the mille percent character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getPerMillString()} instead.
      */
@@ -501,7 +493,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used for mille percent sign. Different for Arabic, etc.
-     *
      * @param perMill the mille percent character
      */
     public void setPerMill(char perMill) {
@@ -511,7 +502,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the string used for permille sign.
-     *
      * @return the permille string
      * @see #setPerMillString(String)
      */
@@ -520,10 +510,11 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * <strong>[icu]</strong> Sets the string used for permille sign.
-     *
-     * <p><b>Note:</b> When the input permille String is represented by multiple Java chars, then
-     * {@link #getPerMill()} will return the default permille character ('&#x2030;').
+    * <strong>[icu]</strong> Sets the string used for permille sign.
+     * <p>
+     * <b>Note:</b> When the input permille String is represented
+     * by multiple Java chars, then {@link #getPerMill()} will
+     * return the default permille character ('&#x2030;').
      *
      * @param perMillString the permille string
      * @throws NullPointerException if <code>perMillString</code> is null.
@@ -544,7 +535,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the character used for percent sign. Different for Arabic, etc.
-     *
      * @return the percent character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getPercentString()} instead.
      */
@@ -554,7 +544,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used for percent sign. Different for Arabic, etc.
-     *
      * @param percent the percent character
      */
     public void setPercent(char percent) {
@@ -564,7 +553,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the string used for percent sign.
-     *
      * @return the percent string
      * @see #setPercentString(String)
      */
@@ -574,9 +562,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the string used for percent sign.
-     *
-     * <p><b>Note:</b> When the input grouping separator String is represented by multiple Java
-     * chars, then {@link #getPercent()} will return the default percent sign character ('%').
+     * <p>
+     * <b>Note:</b> When the input grouping separator String is represented
+     * by multiple Java chars, then {@link #getPercent()} will
+     * return the default percent sign character ('%').
      *
      * @param percentString the percent string
      * @throws NullPointerException if <code>percentString</code> is null.
@@ -597,7 +586,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the character used for a digit in a pattern.
-     *
      * @return the digit pattern character
      */
     public char getDigit() {
@@ -606,7 +594,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the character used for a digit in a pattern.
-     *
      * @param digit the digit pattern character
      */
     public void setDigit(char digit) {
@@ -614,8 +601,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the character used to separate positive and negative subpatterns in a pattern.
-     *
+     * Returns the character used to separate positive and negative subpatterns
+     * in a pattern.
      * @return the pattern separator character
      */
     public char getPatternSeparator() {
@@ -623,8 +610,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Sets the character used to separate positive and negative subpatterns in a pattern.
-     *
+     * Sets the character used to separate positive and negative subpatterns
+     * in a pattern.
      * @param patternSeparator the pattern separator character
      */
     public void setPatternSeparator(char patternSeparator) {
@@ -632,19 +619,19 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the String used to represent infinity. Almost always left unchanged.
-     *
+     * Returns the String used to represent infinity. Almost always left
+     * unchanged.
      * @return the Infinity string
      */
-    // Bug 4194173 [Richard/GCL]
+     //Bug 4194173 [Richard/GCL]
 
     public String getInfinity() {
         return infinity;
     }
 
     /**
-     * Sets the String used to represent infinity. Almost always left unchanged.
-     *
+     * Sets the String used to represent infinity. Almost always left
+     * unchanged.
      * @param infinity the Infinity String
      */
     public void setInfinity(String infinity) {
@@ -652,18 +639,18 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the String used to represent NaN. Almost always left unchanged.
-     *
+     * Returns the String used to represent NaN. Almost always left
+     * unchanged.
      * @return the NaN String
      */
-    // Bug 4194173 [Richard/GCL]
+     //Bug 4194173 [Richard/GCL]
     public String getNaN() {
         return NaN;
     }
 
     /**
-     * Sets the String used to represent NaN. Almost always left unchanged.
-     *
+     * Sets the String used to represent NaN. Almost always left
+     * unchanged.
      * @param NaN the NaN String
      */
     public void setNaN(String NaN) {
@@ -671,9 +658,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the character used to represent minus sign. If no explicit negative format is
-     * specified, one is formed by prefixing minusSign to the positive format.
-     *
+     * Returns the character used to represent minus sign. If no explicit
+     * negative format is specified, one is formed by prefixing
+     * minusSign to the positive format.
      * @return the minus sign character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getMinusSignString()} instead.
      */
@@ -682,9 +669,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Sets the character used to represent minus sign. If no explicit negative format is specified,
-     * one is formed by prefixing minusSign to the positive format.
-     *
+     * Sets the character used to represent minus sign. If no explicit
+     * negative format is specified, one is formed by prefixing
+     * minusSign to the positive format.
      * @param minusSign the minus sign character
      */
     public void setMinusSign(char minusSign) {
@@ -694,7 +681,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the string used to represent minus sign.
-     *
      * @return the minus sign string
      * @see #setMinusSignString(String)
      */
@@ -704,9 +690,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the string used to represent minus sign.
-     *
-     * <p><b>Note:</b> When the input minus sign String is represented by multiple Java chars, then
-     * {@link #getMinusSign()} will return the default minus sign character ('-').
+     * <p>
+     * <b>Note:</b> When the input minus sign String is represented
+     * by multiple Java chars, then {@link #getMinusSign()} will
+     * return the default minus sign character ('-').
      *
      * @param minusSignString the minus sign string
      * @throws NullPointerException if <code>minusSignString</code> is null.
@@ -727,8 +714,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the localized plus sign.
-     *
-     * @return the plus sign, used in localized patterns and formatted strings
+     * @return the plus sign, used in localized patterns and formatted
+     * strings
      * @see #setPlusSign
      * @see #setMinusSign
      * @see #getMinusSign
@@ -740,8 +727,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the localized plus sign.
-     *
-     * @param plus the plus sign, used in localized patterns and formatted strings
+     * @param plus the plus sign, used in localized patterns and formatted
+     * strings
      * @see #getPlusSign
      * @see #setMinusSign
      * @see #getMinusSign
@@ -753,7 +740,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the string used to represent plus sign.
-     *
      * @return the plus sign string
      */
     public String getPlusSignString() {
@@ -762,11 +748,13 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the localized plus sign string.
+     * <p>
+     * <b>Note:</b> When the input plus sign String is represented
+     * by multiple Java chars, then {@link #getPlusSign()} will
+     * return the default plus sign character ('+').
      *
-     * <p><b>Note:</b> When the input plus sign String is represented by multiple Java chars, then
-     * {@link #getPlusSign()} will return the default plus sign character ('+').
-     *
-     * @param plusSignString the plus sign string, used in localized patterns and formatted strings
+     * @param plusSignString the plus sign string, used in localized patterns and formatted
+     * strings
      * @throws NullPointerException if <code>plusSignString</code> is null.
      * @see #getPlusSignString()
      */
@@ -806,7 +794,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the string denoting the local currency.
-     *
      * @return the local currency String.
      */
     public String getCurrencySymbol() {
@@ -815,7 +802,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the string denoting the local currency.
-     *
      * @param currency the local currency String.
      */
     public void setCurrencySymbol(String currency) {
@@ -824,7 +810,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the international string denoting the local currency.
-     *
      * @return the international string denoting the local currency
      */
     public String getInternationalCurrencySymbol() {
@@ -833,7 +818,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the international string denoting the local currency.
-     *
      * @param currency the international string denoting the local currency.
      */
     public void setInternationalCurrencySymbol(String currency) {
@@ -841,9 +825,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the currency symbol, for {@link DecimalFormatSymbols#getCurrency()} API compatibility
-     * only. ICU clients should use the Currency API directly.
-     *
+     * Returns the currency symbol, for {@link DecimalFormatSymbols#getCurrency()} API
+     * compatibility only. ICU clients should use the Currency API directly.
      * @return the currency used, or null
      */
     public Currency getCurrency() {
@@ -853,12 +836,12 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     /**
      * Sets the currency.
      *
-     * <p><strong>Note:</strong> ICU does not use the DecimalFormatSymbols for the currency any
-     * more. This API is present for API compatibility only.
+     * <p><strong>Note:</strong> ICU does not use the DecimalFormatSymbols for the currency
+     * any more.  This API is present for API compatibility only.
      *
-     * <p>This also sets the currency symbol attribute to the currency's symbol in the
-     * DecimalFormatSymbols' locale, and the international currency symbol attribute to the
-     * currency's ISO 4217 currency code.
+     * <p>This also sets the currency symbol attribute to the currency's symbol
+     * in the DecimalFormatSymbols' locale, and the international currency
+     * symbol attribute to the currency's ISO 4217 currency code.
      *
      * @param currency the new currency to be used
      * @throws NullPointerException if <code>currency</code> is null
@@ -894,16 +877,11 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
             setMonetaryDecimalSeparatorString(formatInfo.monetaryDecimalSeparator);
             setMonetaryGroupingSeparatorString(formatInfo.monetaryGroupingSeparator);
             currencyPattern = formatInfo.currencyPattern;
-        } else {
-            // TODO: At this point we should reset the pattern and the separators to the
-            // locale default, in case the previous currency overrode them. This requires
-            // either reopening the resource bundle or caching the symbols.
         }
     }
 
     /**
      * Returns the monetary decimal separator.
-     *
      * @return the monetary decimal separator character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getMonetaryDecimalSeparatorString()} instead.
      */
@@ -913,7 +891,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Sets the monetary decimal separator.
-     *
      * @param sep the monetary decimal separator character
      */
     public void setMonetaryDecimalSeparator(char sep) {
@@ -923,7 +900,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the monetary decimal separator string.
-     *
      * @return the monetary decimal separator string
      * @see #setMonetaryDecimalSeparatorString(String)
      */
@@ -933,10 +909,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the monetary decimal separator string.
-     *
-     * <p><b>Note:</b> When the input monetary decimal separator String is represented by multiple
-     * Java chars, then {@link #getMonetaryDecimalSeparatorString()} will return the default
-     * monetary decimal separator character ('.').
+     * <p>
+     * <b>Note:</b> When the input monetary decimal separator String is represented
+     * by multiple Java chars, then {@link #getMonetaryDecimalSeparatorString()} will
+     * return the default monetary decimal separator character ('.').
      *
      * @param sep the monetary decimal separator string
      * @throws NullPointerException if <code>sep</code> is null.
@@ -957,7 +933,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the monetary grouping separator.
-     *
      * @return the monetary grouping separator character
      * @apiNote <strong>Discouraged:</strong> ICU 58 use {@link #getMonetaryGroupingSeparatorString()} instead.
      */
@@ -967,7 +942,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the monetary grouping separator.
-     *
      * @param sep the monetary grouping separator character
      */
     public void setMonetaryGroupingSeparator(char sep) {
@@ -977,7 +951,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Returns the monetary grouping separator.
-     *
      * @return the monetary grouping separator string
      * @see #setMonetaryGroupingSeparatorString(String)
      */
@@ -987,10 +960,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * <strong>[icu]</strong> Sets the monetary grouping separator string.
-     *
-     * <p><b>Note:</b> When the input grouping separator String is represented by multiple Java
-     * chars, then {@link #getMonetaryGroupingSeparator()} will return the default monetary grouping
-     * separator character (',').
+     * <p>
+     * <b>Note:</b> When the input grouping separator String is represented
+     * by multiple Java chars, then {@link #getMonetaryGroupingSeparator()} will
+     * return the default monetary grouping separator character (',').
      *
      * @param sep the monetary grouping separator string
      * @throws NullPointerException if <code>sep</code> is null.
@@ -1011,7 +984,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Internal API for NumberFormat
-     *
      * @return String currency pattern string
      * @deprecated This API is for ICU internal use only
      */
@@ -1022,24 +994,24 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the multiplication sign
-     */
+    * Returns the multiplication sign
+    */
     public String getExponentMultiplicationSign() {
         return exponentMultiplicationSign;
     }
 
     /**
-     * Sets the multiplication sign
-     */
+    * Sets the multiplication sign
+    */
     public void setExponentMultiplicationSign(String exponentMultiplicationSign) {
         this.exponentMultiplicationSign = exponentMultiplicationSign;
     }
 
     /**
-     * <strong>[icu]</strong> Returns the string used to separate the mantissa from the exponent. Examples: "x10^"
-     * for 1.23x10^4, "E" for 1.23E4.
-     *
-     * @return the localized exponent symbol, used in localized patterns and formatted strings
+     * <strong>[icu]</strong> Returns the string used to separate the mantissa from the exponent.
+     * Examples: "x10^" for 1.23x10^4, "E" for 1.23E4.
+     * @return the localized exponent symbol, used in localized patterns
+     * and formatted strings
      * @see #setExponentSeparator
      */
     public String getExponentSeparator() {
@@ -1047,10 +1019,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * <strong>[icu]</strong> Sets the string used to separate the mantissa from the exponent. Examples: "x10^" for
-     * 1.23x10^4, "E" for 1.23E4.
-     *
-     * @param exp the localized exponent symbol, used in localized patterns and formatted strings
+     * <strong>[icu]</strong> Sets the string used to separate the mantissa from the exponent.
+     * Examples: "x10^" for 1.23x10^4, "E" for 1.23E4.
+     * @param exp the localized exponent symbol, used in localized patterns
+     * and formatted strings
      * @see #getExponentSeparator
      */
     public void setExponentSeparator(String exp) {
@@ -1058,10 +1030,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * <strong>[icu]</strong> Returns the character used to pad numbers out to a specified width. This is not the
-     * pad character itself; rather, it is the special pattern character <em>preceding</em> the pad
-     * character. In the pattern "*_#,##0", '*' is the pad escape, and '_' is the pad character.
-     *
+     * <strong>[icu]</strong> Returns the character used to pad numbers out to a specified width.  This is
+     * not the pad character itself; rather, it is the special pattern character
+     * <em>preceding</em> the pad character.  In the pattern "*_#,##0", '*' is the pad
+     * escape, and '_' is the pad character.
      * @return the character
      * @see #setPadEscape
      * @see DecimalFormat#getFormatWidth
@@ -1073,10 +1045,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * <strong>[icu]</strong> Sets the character used to pad numbers out to a specified width. This is not the pad
-     * character itself; rather, it is the special pattern character <em>preceding</em> the pad
-     * character. In the pattern "*_#,##0", '*' is the pad escape, and '_' is the pad character.
-     *
+     * <strong>[icu]</strong> Sets the character used to pad numbers out to a specified width.  This is not
+     * the pad character itself; rather, it is the special pattern character
+     * <em>preceding</em> the pad character.  In the pattern "*_#,##0", '*' is the pad
+     * escape, and '_' is the pad character.
      * @see #getPadEscape
      * @see DecimalFormat#setFormatWidth
      * @see DecimalFormat#setPadPosition
@@ -1092,7 +1064,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     public static final int CURRENCY_SPC_CURRENCY_MATCH = 0;
 
     /**
-     * <strong>[icu]</strong> Indicates the surrounding match pattern used in {@link #getPatternForCurrencySpacing}.
+     * <strong>[icu]</strong> Indicates the surrounding match pattern used in {@link
+     * #getPatternForCurrencySpacing}.
      */
     public static final int CURRENCY_SPC_SURROUNDING_MATCH = 1;
 
@@ -1105,23 +1078,24 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     private String[] currencySpcAfterSym;
 
     /**
-     * <strong>[icu]</strong> Returns the desired currency spacing value. Original values come from ICU's CLDR data
-     * based on the locale provided during construction, and can be null. These values govern what
-     * and when text is inserted between a currency code/name/symbol and the currency amount when
-     * formatting money.
+     * <strong>[icu]</strong> Returns the desired currency spacing value. Original values come from ICU's
+     * CLDR data based on the locale provided during construction, and can be null.  These
+     * values govern what and when text is inserted between a currency code/name/symbol
+     * and the currency amount when formatting money.
      *
      * <p>For more information, see <a href="http://www.unicode.org/reports/tr35/#Currencies"
      * >UTS#35 section 5.10.2</a>.
      *
-     * @param itemType one of CURRENCY_SPC_CURRENCY_MATCH, CURRENCY_SPC_SURROUNDING_MATCH or
-     *     CURRENCY_SPC_INSERT
-     * @param beforeCurrency true to get the <code>beforeCurrency</code> values, false to get the
-     *     <code>afterCurrency</code> values.
+     * @param itemType one of CURRENCY_SPC_CURRENCY_MATCH, CURRENCY_SPC_SURROUNDING_MATCH
+     * or CURRENCY_SPC_INSERT
+     * @param beforeCurrency true to get the <code>beforeCurrency</code> values, false
+     * to get the <code>afterCurrency</code> values.
      * @return the value, or null.
      * @see #setPatternForCurrencySpacing(int, boolean, String)
      */
-    public String getPatternForCurrencySpacing(int itemType, boolean beforeCurrency) {
-        if (itemType < CURRENCY_SPC_CURRENCY_MATCH || itemType > CURRENCY_SPC_INSERT) {
+    public String getPatternForCurrencySpacing(int itemType, boolean beforeCurrency)  {
+        if (itemType < CURRENCY_SPC_CURRENCY_MATCH ||
+            itemType > CURRENCY_SPC_INSERT ) {
             throw new IllegalArgumentException("unknown currency spacing: " + itemType);
         }
         if (beforeCurrency) {
@@ -1139,15 +1113,16 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      *
      * <p><strong>Note:</strong> ICU4J does not currently use this information.
      *
-     * @param itemType one of CURRENCY_SPC_CURRENCY_MATCH, CURRENCY_SPC_SURROUNDING_MATCH or
-     *     CURRENCY_SPC_INSERT
-     * @param beforeCurrency true if the pattern is for before the currency symbol. false if the
-     *     pattern is for after it.
-     * @param pattern string to override current setting; can be null.
+     * @param itemType one of CURRENCY_SPC_CURRENCY_MATCH, CURRENCY_SPC_SURROUNDING_MATCH
+     * or CURRENCY_SPC_INSERT
+     * @param beforeCurrency true if the pattern is for before the currency symbol.
+     * false if the pattern is for after it.
+     * @param  pattern string to override current setting; can be null.
      * @see #getPatternForCurrencySpacing(int, boolean)
      */
     public void setPatternForCurrencySpacing(int itemType, boolean beforeCurrency, String pattern) {
-        if (itemType < CURRENCY_SPC_CURRENCY_MATCH || itemType > CURRENCY_SPC_INSERT) {
+        if (itemType < CURRENCY_SPC_CURRENCY_MATCH ||
+            itemType > CURRENCY_SPC_INSERT ) {
             throw new IllegalArgumentException("unknown currency spacing: " + itemType);
         }
         if (beforeCurrency) {
@@ -1161,7 +1136,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the locale for which this object was constructed.
-     *
      * @return the locale for which this object was constructed
      */
     public Locale getLocale() {
@@ -1170,7 +1144,6 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * Returns the locale for which this object was constructed.
-     *
      * @return the locale for which this object was constructed
      */
     public ULocale getULocale() {
@@ -1211,36 +1184,37 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
             }
         }
 
-        if (other.digits == null) {
-            for (int i = 0; i < 10; i++) {
+        if ( other.digits == null ) {
+            for (int i = 0 ; i < 10 ; i++) {
                 if (digits[i] != other.zeroDigit + i) {
                     return false;
                 }
             }
-        } else if (!Arrays.equals(digits, other.digits)) {
-            return false;
+        } else if (!Arrays.equals(digits,other.digits)) {
+                    return false;
         }
 
-        return (groupingSeparator == other.groupingSeparator
-                && decimalSeparator == other.decimalSeparator
-                && percent == other.percent
-                && perMill == other.perMill
-                && digit == other.digit
-                && minusSign == other.minusSign
-                && minusString.equals(other.minusString)
-                && patternSeparator == other.patternSeparator
-                && infinity.equals(other.infinity)
-                && NaN.equals(other.NaN)
-                && currencySymbol.equals(other.currencySymbol)
-                && intlCurrencySymbol.equals(other.intlCurrencySymbol)
-                && padEscape == other.padEscape
-                && plusSign == other.plusSign
-                && plusString.equals(other.plusString)
-                && approximatelyString.equals(other.approximatelyString)
-                && exponentSeparator.equals(other.exponentSeparator)
-                && monetarySeparator == other.monetarySeparator
-                && monetaryGroupingSeparator == other.monetaryGroupingSeparator
-                && exponentMultiplicationSign.equals(other.exponentMultiplicationSign));
+        return (
+        groupingSeparator == other.groupingSeparator &&
+        decimalSeparator == other.decimalSeparator &&
+        percent == other.percent &&
+        perMill == other.perMill &&
+        digit == other.digit &&
+        minusSign == other.minusSign &&
+        minusString.equals(other.minusString) &&
+        patternSeparator == other.patternSeparator &&
+        infinity.equals(other.infinity) &&
+        NaN.equals(other.NaN) &&
+        currencySymbol.equals(other.currencySymbol) &&
+        intlCurrencySymbol.equals(other.intlCurrencySymbol) &&
+        padEscape == other.padEscape &&
+        plusSign == other.plusSign &&
+        plusString.equals(other.plusString) &&
+        approximatelyString.equals(other.approximatelyString) &&
+        exponentSeparator.equals(other.exponentSeparator) &&
+        monetarySeparator == other.monetarySeparator &&
+        monetaryGroupingSeparator == other.monetaryGroupingSeparator &&
+        exponentMultiplicationSign.equals(other.exponentMultiplicationSign));
     }
 
     /**
@@ -1248,44 +1222,43 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = digits[0];
-        result = result * 37 + groupingSeparator;
-        result = result * 37 + decimalSeparator;
-        return result;
+            int result = digits[0];
+            result = result * 37 + groupingSeparator;
+            result = result * 37 + decimalSeparator;
+            return result;
     }
 
     /**
-     * List of field names to be loaded from the data files. The indices of each name into the array
-     * correspond to the position of that item in the numberElements array.
+     * List of field names to be loaded from the data files.
+     * The indices of each name into the array correspond to the position of that item in the
+     * numberElements array.
      */
     private static final String[] SYMBOL_KEYS = {
-        "decimal",
-        "group",
-        "percentSign",
-        "minusSign",
-        "plusSign",
-        "exponential",
-        "perMille",
-        "infinity",
-        "nan",
-        "currencyDecimal",
-        "currencyGroup",
-        "superscriptingExponent",
-        "approximatelySign",
-        // Android-added: Libcore bridge needs localized pattern separator. http://b/112080617
-        "list",
+            "decimal",
+            "group",
+            "percentSign",
+            "minusSign",
+            "plusSign",
+            "exponential",
+            "perMille",
+            "infinity",
+            "nan",
+            "currencyDecimal",
+            "currencyGroup",
+            "superscriptingExponent",
+            "approximatelySign",
+    // Android-added: Libcore bridge needs localized pattern separator. http://b/112080617
+            "list",
     };
 
     /*
      * Default digits
      */
-    private static final String[] DEF_DIGIT_STRINGS_ARRAY = {
-        "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"
-    };
+    private static final String[] DEF_DIGIT_STRINGS_ARRAY =
+        {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
 
-    private static final char[] DEF_DIGIT_CHARS_ARRAY = {
-        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'
-    };
+    private static final char[] DEF_DIGIT_CHARS_ARRAY =
+        {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 
     /*
      *  Default symbol characters, used for fallbacks.
@@ -1297,36 +1270,38 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     private static final char DEF_PLUS_SIGN = '+';
     private static final char DEF_PERMILL = '\u2030';
 
-    /** List of default values for the symbols. */
-    private static final String[] SYMBOL_DEFAULTS =
-            new String[] {
-                String.valueOf(DEF_DECIMAL_SEPARATOR), // decimal
-                String.valueOf(DEF_GROUPING_SEPARATOR), // group
-                String.valueOf(DEF_PERCENT), // percentSign
-                String.valueOf(DEF_MINUS_SIGN), // minusSign
-                String.valueOf(DEF_PLUS_SIGN), // plusSign
-                "E", // exponential
-                String.valueOf(DEF_PERMILL), // perMille
-                "\u221e", // infinity
-                "NaN", // NaN
-                null, // currency decimal
-                null, // currency group
-                "\u00D7", // superscripting exponent
-                "~", // // approximately sign
-            };
+    /**
+     * List of default values for the symbols.
+     */
+    private static final String[] SYMBOL_DEFAULTS = new String[] {
+            String.valueOf(DEF_DECIMAL_SEPARATOR),  // decimal
+            String.valueOf(DEF_GROUPING_SEPARATOR), // group
+            String.valueOf(DEF_PERCENT),    // percentSign
+            String.valueOf(DEF_MINUS_SIGN), // minusSign
+            String.valueOf(DEF_PLUS_SIGN),  // plusSign
+            "E", // exponential
+            String.valueOf(DEF_PERMILL),    // perMille
+            "\u221e", // infinity
+            "NaN", // NaN
+            null, // currency decimal
+            null, // currency group
+            "\u00D7", // superscripting exponent
+            "~", // // approximately sign
+        };
 
-    /** Constants for path names in the data bundles. */
+    /**
+     * Constants for path names in the data bundles.
+     */
     private static final String LATIN_NUMBERING_SYSTEM = "latn";
-
     private static final String NUMBER_ELEMENTS = "NumberElements";
     private static final String SYMBOLS = "symbols";
 
     /**
-     * Sink for enumerating all of the decimal format symbols (more specifically, anything under the
-     * "NumberElements.symbols" tree).
+     * Sink for enumerating all of the decimal format symbols (more specifically, anything
+     * under the "NumberElements.symbols" tree).
      *
-     * <p>More specific bundles (en_GB) are enumerated before their parents (en_001, en, root): Only
-     * store a value if it is still missing, that is, it has not been overridden.
+     * More specific bundles (en_GB) are enumerated before their parents (en_001, en, root):
+     * Only store a value if it is still missing, that is, it has not been overridden.
      */
     private static final class DecFmtDataSink extends UResource.Sink {
 
@@ -1370,7 +1345,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
     // END Android-added: Libcore bridge needs localized pattern separator. http://b/112080617
 
-    /** Initializes the symbols from the locale data. */
+    /**
+     * Initializes the symbols from the locale data.
+     */
     private void initialize(ULocale locale, NumberingSystem ns) {
         this.requestedLocale = locale.toLocale();
         this.ulocale = locale;
@@ -1399,9 +1376,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
         setExponentMultiplicationSign(numberElements[11]);
         setApproximatelySignString(numberElements[12]);
 
-        digit = '#'; // Localized pattern character no longer in CLDR
+        digit = '#';  // Localized pattern character no longer in CLDR
         padEscape = '*';
-        sigDigit = '@';
+        sigDigit  = '@';
 
         CurrencyDisplayInfo displayInfo = CurrencyData.provider.getInstance(ulocale, true);
         initSpacingInfo(displayInfo.getSpacingInfo());
@@ -1414,10 +1391,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
         // Attempt to set the decimal digits based on the numbering system for the requested locale.
         NumberingSystem ns = NumberingSystem.getInstance(locale);
         String[] digits = new String[10];
-        if (ns != null
-                && ns.getRadix() == 10
-                && !ns.isAlgorithmic()
-                && NumberingSystem.isValidDigitString(ns.getDescription())) {
+        if (ns != null && ns.getRadix() == 10 && !ns.isAlgorithmic() &&
+                NumberingSystem.isValidDigitString(ns.getDescription())) {
             String digitString = ns.getDescription();
 
             for (int i = 0, offset = 0; i < 10; i++) {
@@ -1435,9 +1410,8 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
         // Open the resource bundle and get the locale IDs.
         // TODO: Is there a better way to get the locale than making an ICUResourceBundle instance?
-        ICUResourceBundle rb =
-                (ICUResourceBundle)
-                        UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, locale);
+        ICUResourceBundle rb = (ICUResourceBundle)UResourceBundle.
+                getBundleInstance(ICUData.ICU_BASE_NAME, locale);
         // TODO: Determine actual and valid locale correctly.
         ULocale validLocale = rb.getULocale();
 
@@ -1461,8 +1435,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
             }
         }
         if (hasNull && !nsName.equals(LATIN_NUMBERING_SYSTEM)) {
-            rb.getAllItemsWithFallback(
-                    NUMBER_ELEMENTS + "/" + LATIN_NUMBERING_SYSTEM + "/" + SYMBOLS, sink);
+            rb.getAllItemsWithFallback(NUMBER_ELEMENTS + "/" + LATIN_NUMBERING_SYSTEM + "/" + SYMBOLS, sink);
         }
 
         // Fill in any remaining missing values
@@ -1490,18 +1463,21 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Reads the default serializable fields, then if <code>serialVersionOnStream</code> is less
-     * than 1, initialize <code>monetarySeparator</code> to be the same as <code>decimalSeparator
-     * </code> and <code>exponential</code> to be 'E'. Finally, sets serialVersionOnStream back to
-     * the maximum allowed value so that default serialization will work properly if this object is
-     * streamed out again.
+     * Reads the default serializable fields, then if <code>serialVersionOnStream</code>
+     * is less than 1, initialize <code>monetarySeparator</code> to be
+     * the same as <code>decimalSeparator</code> and <code>exponential</code>
+     * to be 'E'.
+     * Finally, sets serialVersionOnStream back to the maximum allowed value so that
+     * default serialization will work properly if this object is streamed out again.
      */
-    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream)
+        throws IOException, ClassNotFoundException {
 
         // TODO: it looks to me {dlf} that the serialization code was never updated
         // to handle the actual/valid ulocale fields.
 
         stream.defaultReadObject();
+        //CLOVER:OFF
         // we don't have data for these old serialized forms any more
         if (serialVersionOnStream < 1) {
             // Didn't have monetarySeparator or exponential field;
@@ -1518,6 +1494,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
             // notation isn't supported by the old classes, even though the
             // symbol is there.
         }
+        //CLOVER:ON
         if (serialVersionOnStream < 3) {
             // Resurrected objects from old streams will have no
             // locale.  There is no 100% fix for this.  A
@@ -1537,10 +1514,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
         if (serialVersionOnStream < 6) {
             // Set null to CurrencySpacing related fields.
             if (currencySpcBeforeSym == null) {
-                currencySpcBeforeSym = new String[CURRENCY_SPC_INSERT + 1];
+                currencySpcBeforeSym = new String[CURRENCY_SPC_INSERT+1];
             }
             if (currencySpcAfterSym == null) {
-                currencySpcAfterSym = new String[CURRENCY_SPC_INSERT + 1];
+                currencySpcAfterSym = new String[CURRENCY_SPC_INSERT+1];
             }
             initSpacingInfo(CurrencyData.CurrencySpacingInfo.DEFAULT);
         }
@@ -1615,20 +1592,21 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     }
 
     /**
-     * Character used for zero. This remains only for backward compatibility purposes. The digits
-     * array below is now used to actively store the digits.
+     * Character used for zero.  This remains only for backward compatibility
+     * purposes.  The digits array below is now used to actively store the digits.
      *
      * @serial
      * @see #getZeroDigit
      */
-    private char zeroDigit;
+    private  char    zeroDigit;
 
-    /** Array of characters used for the digits 0-9 in order. */
-    private char digits[];
+    /**
+     * Array of characters used for the digits 0-9 in order.
+     */
+    private  char    digits[];
 
     /**
      * Array of Strings used for the digits 0-9 in order.
-     *
      * @serial
      */
     private String digitStrings[];
@@ -1655,11 +1633,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * @serial
      * @see #getGroupingSeparator
      */
-    private char groupingSeparator;
+    private  char    groupingSeparator;
 
     /**
      * String used for thousands separator.
-     *
      * @serial
      */
     private String groupingSeparatorString;
@@ -1670,11 +1647,10 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * @serial
      * @see #getDecimalSeparator
      */
-    private char decimalSeparator;
+    private  char    decimalSeparator;
 
     /**
      * String used for decimal sign.
-     *
      * @serial
      */
     private String decimalSeparatorString;
@@ -1685,26 +1661,23 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * @serial
      * @see #getPerMill
      */
-    private char perMill;
+    private  char    perMill;
 
     /**
      * String used for mille percent sign.
-     *
      * @serial
      */
     private String perMillString;
 
     /**
      * Character used for percent sign.
-     *
      * @serial
      * @see #getPercent
      */
-    private char percent;
+    private  char    percent;
 
     /**
      * String used for percent sign.
-     *
      * @serial
      */
     private String percentString;
@@ -1715,7 +1688,7 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * @serial
      * @see #getDigit
      */
-    private char digit;
+    private  char    digit;
 
     /**
      * Character used for a significant digit in a pattern.
@@ -1723,157 +1696,143 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
      * @serial
      * @see #getSignificantDigit
      */
-    private char sigDigit;
+    private  char    sigDigit;
 
     /**
-     * Character used to separate positive and negative subpatterns in a pattern.
+     * Character used to separate positive and negative subpatterns
+     * in a pattern.
      *
      * @serial
      * @see #getPatternSeparator
      */
-    private char patternSeparator;
+    private  char    patternSeparator;
 
     /**
      * Character used to represent infinity.
-     *
      * @serial
      * @see #getInfinity
      */
-    private String infinity;
+    private  String  infinity;
 
     /**
      * Character used to represent NaN.
-     *
      * @serial
      * @see #getNaN
      */
-    private String NaN;
+    private  String  NaN;
 
     /**
      * Character used to represent minus sign.
-     *
      * @serial
      * @see #getMinusSign
      */
-    private char minusSign;
+    private  char    minusSign;
 
     /**
      * String versions of minus sign.
-     *
      * @serial
      */
     private String minusString;
 
     /**
      * The character used to indicate a plus sign.
-     *
      * @serial
      */
     private char plusSign;
 
     /**
      * String versions of plus sign.
-     *
      * @serial
      */
     private String plusString;
 
     /**
      * The string used to indicate an approximately sign.
-     *
      * @serial
      */
     private String approximatelyString;
 
     /**
      * String denoting the local currency, e.g. "$".
-     *
      * @serial
      * @see #getCurrencySymbol
      */
-    private String currencySymbol;
+    private  String  currencySymbol;
 
     /**
      * International string denoting the local currency, e.g. "USD".
-     *
      * @serial
      * @see #getInternationalCurrencySymbol
      */
-    private String intlCurrencySymbol;
+    private  String  intlCurrencySymbol;
 
     /**
      * The decimal separator character used when formatting currency values.
-     *
      * @serial
      * @see #getMonetaryDecimalSeparator
      */
-    private char monetarySeparator; // Field new in JDK 1.1.6
+    private  char    monetarySeparator; // Field new in JDK 1.1.6
 
     /**
      * The decimal separator string used when formatting currency values.
-     *
      * @serial
      */
     private String monetarySeparatorString;
 
     /**
      * The grouping separator character used when formatting currency values.
-     *
      * @serial
      * @see #getMonetaryGroupingSeparator
      */
-    private char monetaryGroupingSeparator; // Field new in JDK 1.1.6
+    private  char    monetaryGroupingSeparator; // Field new in JDK 1.1.6
 
     /**
      * The grouping separator string used when formatting currency values.
-     *
      * @serial
      */
     private String monetaryGroupingSeparatorString;
 
     /**
-     * The character used to distinguish the exponent in a number formatted in exponential notation,
-     * e.g. 'E' for a number such as "1.23E45".
-     *
-     * <p>Note that this field has been superseded by <code>exponentSeparator</code>. It is retained
-     * for backward compatibility.
+     * The character used to distinguish the exponent in a number formatted
+     * in exponential notation, e.g. 'E' for a number such as "1.23E45".
+     * <p>
+     * Note that this field has been superseded by <code>exponentSeparator</code>.
+     * It is retained for backward compatibility.
      *
      * @serial
      */
-    private char exponential; // Field new in JDK 1.1.6
+    private  char    exponential;       // Field new in JDK 1.1.6
 
     /**
-     * The string used to separate the mantissa from the exponent. Examples: "x10^" for 1.23x10^4,
-     * "E" for 1.23E4.
-     *
-     * <p>Note that this supersedes the <code>exponential</code> field.
+     * The string used to separate the mantissa from the exponent.
+     * Examples: "x10^" for 1.23x10^4, "E" for 1.23E4.
+     * <p>
+     * Note that this supersedes the <code>exponential</code> field.
      *
      * @serial
      */
     private String exponentSeparator;
 
     /**
-     * The character used to indicate a padding character in a format, e.g., '*' in a pattern such
-     * as "$*_#,##0.00".
-     *
+     * The character used to indicate a padding character in a format,
+     * e.g., '*' in a pattern such as "$*_#,##0.00".
      * @serial
      */
     private char padEscape;
 
     /**
-     * The locale for which this object was constructed. Set to the default locale for objects
-     * resurrected from old streams.
+     * The locale for which this object was constructed.  Set to the
+     * default locale for objects resurrected from old streams.
      */
     private Locale requestedLocale;
 
     /**
-     * The requested ULocale. We keep the old locale for serialization compatibility.
+     * The requested ULocale.  We keep the old locale for serialization compatibility.
      */
     private ULocale ulocale;
 
     /**
      * Exponent multiplication sign. e.g "x"
-     *
      * @serial
      */
     private String exponentMultiplicationSign = null;
@@ -1898,56 +1857,64 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     private static final int currentSerialVersion = 10;
 
     /**
-     * Describes the version of <code>DecimalFormatSymbols</code> present on the stream. Possible
-     * values are:
-     *
+     * Describes the version of <code>DecimalFormatSymbols</code> present on the stream.
+     * Possible values are:
      * <ul>
-     *   <li><b>0</b> (or uninitialized): versions prior to JDK 1.1.6.
-     *   <li><b>1</b>: Versions written by JDK 1.1.6 or later, which includes two new fields: <code>
-     *       monetarySeparator</code> and <code>exponential</code>.
-     *   <li><b>2</b>: Version for AlphaWorks. Adds padEscape, exponentSeparator, and plusSign.
-     *   <li><b>3</b>: Version for ICU 2.2, which adds locale.
-     *   <li><b>4</b>: Version for ICU 3.2, which adds ulocale.
-     *   <li><b>5</b>: Version for ICU 3.6, which adds monetaryGroupingSeparator.
-     *   <li><b>6</b>: Version for ICU 4.2, which adds currencySpcBeforeSym and currencySpcAfterSym.
-     *   <li><b>7</b>: Version for ICU 52, which adds minusString and plusString.
-     * </ul>
+     * <li><b>0</b> (or uninitialized): versions prior to JDK 1.1.6.
      *
-     * When streaming out a <code>DecimalFormatSymbols</code>, the most recent format (corresponding
-     * to the highest allowable <code>serialVersionOnStream</code>) is always written.
+     * <li><b>1</b>: Versions written by JDK 1.1.6 or later, which includes
+     *      two new fields: <code>monetarySeparator</code> and <code>exponential</code>.
+     * <li><b>2</b>: Version for AlphaWorks.  Adds padEscape, exponentSeparator,
+     *      and plusSign.
+     * <li><b>3</b>: Version for ICU 2.2, which adds locale.
+     * <li><b>4</b>: Version for ICU 3.2, which adds ulocale.
+     * <li><b>5</b>: Version for ICU 3.6, which adds monetaryGroupingSeparator.
+     * <li><b>6</b>: Version for ICU 4.2, which adds currencySpcBeforeSym and
+     *      currencySpcAfterSym.
+     * <li><b>7</b>: Version for ICU 52, which adds minusString and plusString.
+     * </ul>
+     * When streaming out a <code>DecimalFormatSymbols</code>, the most recent format
+     * (corresponding to the highest allowable <code>serialVersionOnStream</code>)
+     * is always written.
      *
      * @serial
      */
     private int serialVersionOnStream = currentSerialVersion;
 
-    /** cache to hold the NumberElements of a Locale. */
+    /**
+     * cache to hold the NumberElements of a Locale.
+     */
     private static final CacheBase<ULocale, CacheData, Void> cachedLocaleData =
-            new SoftCache<ULocale, CacheData, Void>() {
-                @Override
-                protected CacheData createInstance(ULocale locale, Void unused) {
-                    return DecimalFormatSymbols.loadData(locale);
-                }
-            };
+        new SoftCache<ULocale, CacheData, Void>() {
+            @Override
+            protected CacheData createInstance(ULocale locale, Void unused) {
+                return DecimalFormatSymbols.loadData(locale);
+            }
+        };
 
-    /** */
-    private String currencyPattern = null;
+    /**
+     *
+     */
+    private String  currencyPattern = null;
 
     // -------- BEGIN ULocale boilerplate --------
 
     /**
-     * <strong>[icu]</strong> Returns the locale that was used to create this object, or null. This may may differ
-     * from the locale requested at the time of this object's creation. For example, if an object is
-     * created for locale {@code en_US_CALIFORNIA}, the actual data may be drawn from {@code en}
-     * (the <i>actual</i> locale), and {@code en_US} may be the most specific locale that exists
-     * (the <i>valid</i> locale).
+     * <strong>[icu]</strong> Returns the locale that was used to create this object, or null.
+     * This may may differ from the locale requested at the time of
+     * this object's creation.  For example, if an object is created
+     * for locale {@code en_US_CALIFORNIA}, the actual data may be
+     * drawn from {@code en} (the <i>actual</i> locale), and
+     * {@code en_US} may be the most specific locale that exists (the
+     * <i>valid</i> locale).
      *
-     * <p>Note: The <i>actual</i> locale is returned correctly, but the <i>valid</i> locale is not,
-     * in most cases.
-     *
+     * <p>Note: The <i>actual</i> locale is returned correctly, but the <i>valid</i>
+     * locale is not, in most cases.
      * @param type type of information requested, either {@link
-     *     android.icu.util.ULocale#VALID_LOCALE} or {@link android.icu.util.ULocale#ACTUAL_LOCALE}.
-     * @return the information specified by <i>type</i>, or null if this object was not constructed
-     *     from locale data.
+     * android.icu.util.ULocale#VALID_LOCALE} or {@link
+     * android.icu.util.ULocale#ACTUAL_LOCALE}.
+     * @return the information specified by <i>type</i>, or null if
+     * this object was not constructed from locale data.
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#VALID_LOCALE
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
@@ -1955,18 +1922,22 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     @android.compat.annotation.UnsupportedAppUsage(maxTargetSdk = 30, trackingBug = 170729553)
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     public final ULocale getLocale(ULocale.Type type) {
-        return type == ULocale.ACTUAL_LOCALE ? this.actualLocale : this.validLocale;
+        return type == ULocale.ACTUAL_LOCALE ?
+            this.actualLocale : this.validLocale;
     }
 
     /**
-     * <strong>[icu]</strong> Sets information about the locales that were used to create this object. If the object
-     * was not constructed from locale data, both arguments should be set to null. Otherwise,
-     * neither should be null. The actual locale must be at the same level or less specific than the
-     * valid locale. This method is intended for use by factories or other entities that create
-     * objects of this class.
-     *
-     * @param valid the most specific locale containing any resource data, or null
-     * @param actual the locale containing data used to construct this object, or null
+     * <strong>[icu]</strong> Sets information about the locales that were used to create this
+     * object.  If the object was not constructed from locale data,
+     * both arguments should be set to null.  Otherwise, neither
+     * should be null.  The actual locale must be at the same level or
+     * less specific than the valid locale.  This method is intended
+     * for use by factories or other entities that create objects of
+     * this class.
+     * @param valid the most specific locale containing any resource
+     * data, or null
+     * @param actual the locale containing data used to construct this
+     * object, or null
      * @see android.icu.util.ULocale
      * @see android.icu.util.ULocale#VALID_LOCALE
      * @see android.icu.util.ULocale#ACTUAL_LOCALE
@@ -1974,7 +1945,9 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
     final void setLocale(ULocale valid, ULocale actual) {
         // Change the following to an assertion later
         if ((valid == null) != (actual == null)) {
+            //CLOVER:OFF
             throw new IllegalArgumentException();
+            //CLOVER:ON
         }
         // Another check we could do is that the actual locale is at
         // the same level or less specific than the valid locale.
@@ -1984,14 +1957,13 @@ public class DecimalFormatSymbols implements Cloneable, Serializable {
 
     /**
      * The most specific locale containing any resource data, or null.
-     *
      * @see android.icu.util.ULocale
      */
     private ULocale validLocale;
 
     /**
-     * The locale containing data used to construct this object, or null.
-     *
+     * The locale containing data used to construct this object, or
+     * null.
      * @see android.icu.util.ULocale
      */
     private ULocale actualLocale;

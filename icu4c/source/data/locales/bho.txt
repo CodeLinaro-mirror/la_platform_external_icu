@@ -48,10 +48,6 @@ bho{
                 "yMMMd",
                 "yMMdd",
             }
-            availableFormats{
-                yMMMMEd{"y MMMM d, EEE"}
-                yMMMMd{"y MMMM d"}
-            }
             dayNames{
                 format{
                     wide{
@@ -64,6 +60,9 @@ bho{
                         "सनीचर",
                     }
                 }
+            }
+            intervalFormats{
+                fallback{"{0} – {1}"}
             }
             monthNames{
                 format{

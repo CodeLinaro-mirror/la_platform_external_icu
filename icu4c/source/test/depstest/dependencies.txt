@@ -141,16 +141,8 @@ group: cplusplus
     # "Calls the current terminate handler."
     std::terminate()
 
-    # From std::array::at in libstdc++.  Note that we never call std::array::at, only operator[]
-    # which is noexcept.
-    "std::__throw_out_of_range_fmt(char const*, ...)"
-
-    # From std::function.  We never call null functions.
-    std::__throw_bad_function_call()
-
 group: iostream
     "std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)"
-    "std::basic_ios<char, std::char_traits<char>>::clear(std::_Ios_Iostate)"
     "std::basic_ios<char, std::char_traits<char> >::eof() const"
     "std::basic_ios<char, std::char_traits<char> >::fail() const"
     "std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)"
@@ -161,7 +153,6 @@ group: iostream
     std::istream::putback(char)
     # Additional symbols in an optimized build.
     "std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)"
-    "std::basic_ostream<char, std::char_traits<char>>& std::__ostream_insert<char, std::char_traits<char>>(std::basic_ostream<char, std::char_traits<char>>&, char const*, long)"
 
 # ICU common library --------------------------------------------------------- #
 
@@ -895,7 +886,7 @@ library: i18n
     formatting formattable_cnv regex regex_cnv translit
     double_conversion number_representation number_output numberformatter
     number_skeletons number_usageprefs numberparser
-    units unitsformatter
+    units_extra unitsformatter
     universal_time_scale
     uclean_i18n
     display_options
@@ -1060,7 +1051,7 @@ group: number_skeletons
     number_skeletons.o number_capi.o number_asformat.o numrange_capi.o
   deps
     numberformatter
-    units
+    units_extra
 
 group: number_symbolswrapper
     number_symbolswrapper.o
@@ -1131,16 +1122,21 @@ group: sharedbreakiterator
   deps
     breakiterator
 
-group: units
-    measunit.o currunit.o measunit_extra.o
+group: units_extra
+    measunit_extra.o
   deps
-    stringenumeration errorcode bytestriebuilder bytestrie resourcebundle uclean_i18n
+    units bytestriebuilder bytestrie resourcebundle uclean_i18n
     double_conversion
+
+group: units
+    measunit.o currunit.o
+  deps
+    stringenumeration errorcode
 
 group: unitsformatter
     units_data.o units_converter.o units_complexconverter.o units_router.o
   deps
-    resourcebundle units double_conversion number_representation formattable sort
+    resourcebundle units_extra double_conversion number_representation formattable sort
     number_rounding
 
 group: decnumber

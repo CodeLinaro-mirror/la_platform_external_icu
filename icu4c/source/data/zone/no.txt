@@ -150,6 +150,9 @@ no{
         "Europe:Copenhagen"{
             ec{"København"}
         }
+        "Europe:Dublin"{
+            ld{"irsk sommertid"}
+        }
         "Europe:Helsinki"{
             ec{"Helsingfors"}
         }
@@ -158,6 +161,9 @@ no{
         }
         "Europe:Lisbon"{
             ec{"Lisboa"}
+        }
+        "Europe:London"{
+            ld{"britisk sommertid"}
         }
         "Europe:Luxembourg"{
             ec{"Luxemburg"}
@@ -214,29 +220,37 @@ no{
             ec{"Norfolkøya"}
         }
         "meta:Acre"{
-            ld{"sommertid for Acre"}
-            lg{"tidssone for Acre"}
-            ls{"normaltid for Acre"}
+            ld{"Acre sommertid"}
+            lg{"Acre-tid"}
+            ls{"Acre normaltid"}
         }
         "meta:Afghanistan"{
-            ls{"tidssone for Afghanistan"}
+            ls{"afghansk tid"}
         }
         "meta:Africa_Central"{
-            ls{"tidssone for Sentral-Afrika"}
+            ls{"sentralafrikansk tid"}
         }
         "meta:Africa_Eastern"{
-            ls{"tidssone for Øst-Afrika"}
+            ls{"østafrikansk tid"}
         }
         "meta:Africa_Southern"{
-            ls{"tidssone for Sør-Afrika"}
+            ls{"sørafrikansk tid"}
         }
         "meta:Africa_Western"{
-            ls{"tidssone for Vest-Afrika"}
+            ls{"vestafrikansk tid"}
         }
         "meta:Alaska"{
-            ld{"sommertid for Alaska"}
-            lg{"tidssone for Alaska"}
-            ls{"normaltid for Alaska"}
+            ld{"alaskisk sommertid"}
+            lg{"alaskisk tid"}
+            ls{"alaskisk normaltid"}
+            sd{"AKDT"}
+            sg{"AKT"}
+            ss{"AKST"}
+        }
+        "meta:Almaty"{
+            ld{"Almaty, sommertid"}
+            lg{"Almaty-tid"}
+            ls{"Almaty, standardtid"}
         }
         "meta:Amazon"{
             ld{"sommertid for Amazonas"}
@@ -247,21 +261,33 @@ no{
             ld{"sommertid for det sentrale Nord-Amerika"}
             lg{"tidssone for det sentrale Nord-Amerika"}
             ls{"normaltid for det sentrale Nord-Amerika"}
+            sd{"CDT"}
+            sg{"CT"}
+            ss{"CST"}
         }
         "meta:America_Eastern"{
             ld{"sommertid for den nordamerikanske østkysten"}
             lg{"tidssone for den nordamerikanske østkysten"}
             ls{"normaltid for den nordamerikanske østkysten"}
+            sd{"EDT"}
+            sg{"ET"}
+            ss{"EST"}
         }
         "meta:America_Mountain"{
             ld{"sommertid for Rocky Mountains (USA)"}
             lg{"tidssone for Rocky Mountains (USA)"}
             ls{"normaltid for Rocky Mountains (USA)"}
+            sd{"MDT"}
+            sg{"MT"}
+            ss{"MST"}
         }
         "meta:America_Pacific"{
             ld{"sommertid for den nordamerikanske Stillehavskysten"}
             lg{"tidssone for den nordamerikanske Stillehavskysten"}
             ls{"normaltid for den nordamerikanske Stillehavskysten"}
+            sd{"PDT"}
+            sg{"PT"}
+            ss{"PST"}
         }
         "meta:Anadyr"{
             ld{"Russisk (Anadyr) sommertid"}
@@ -269,14 +295,24 @@ no{
             ls{"Russisk (Anadyr) normaltid"}
         }
         "meta:Apia"{
-            ld{"sommertid for Samoa"}
-            lg{"tidssone for Samoa"}
-            ls{"normaltid for Samoa"}
+            ld{"sommertid for Apia"}
+            lg{"tidssone for Apia"}
+            ls{"normaltid for Apia"}
+        }
+        "meta:Aqtau"{
+            ld{"Aqtau, sommertid"}
+            lg{"Aqtau-tid"}
+            ls{"Aqtau, standardtid"}
+        }
+        "meta:Aqtobe"{
+            ld{"Aqtobe, sommertid"}
+            lg{"Aqtobe-tid"}
+            ls{"Aqtobe, standardtid"}
         }
         "meta:Arabian"{
-            ld{"sommertid for Saudi-Arabia"}
-            lg{"tidssone for Saudi-Arabia"}
-            ls{"normaltid for Saudi-Arabia"}
+            ld{"arabisk sommertid"}
+            lg{"arabisk tid"}
+            ls{"arabisk standardtid"}
         }
         "meta:Argentina"{
             ld{"argentinsk sommertid"}
@@ -289,52 +325,55 @@ no{
             ls{"vestargentinsk normaltid"}
         }
         "meta:Armenia"{
-            ld{"sommertid for Armenia"}
-            lg{"tidssone for Armenia"}
-            ls{"normaltid for Armenia"}
+            ld{"armensk sommertid"}
+            lg{"armensk tid"}
+            ls{"armensk normaltid"}
         }
         "meta:Atlantic"{
             ld{"sommertid for den nordamerikanske atlanterhavskysten"}
             lg{"tidssone for den nordamerikanske atlanterhavskysten"}
             ls{"normaltid for den nordamerikanske atlanterhavskysten"}
+            sd{"ADT"}
+            sg{"AT"}
+            ss{"AST"}
         }
         "meta:Australia_Central"{
-            ld{"sommertid for Sentral-Australia"}
-            lg{"tidssone for Sentral-Australia"}
-            ls{"normaltid for Sentral-Australia"}
+            ld{"sentralaustralsk sommertid"}
+            lg{"sentralaustralsk tid"}
+            ls{"sentralaustralsk normaltid"}
         }
         "meta:Australia_CentralWestern"{
-            ld{"sommertid for Sentralvest-Australia"}
-            lg{"tidssone for Sentralvest-Australia"}
-            ls{"normaltid for Sentralvest-Australia"}
+            ld{"vest-sentralaustralsk sommertid"}
+            lg{"vest-sentralaustralsk tid"}
+            ls{"vest-sentralaustralsk normaltid"}
         }
         "meta:Australia_Eastern"{
-            ld{"sommertid for Øst-Australia"}
-            lg{"tidssone for Øst-Australia"}
-            ls{"normaltid for Øst-Australia"}
+            ld{"østaustralsk sommertid"}
+            lg{"østaustralsk tid"}
+            ls{"østaustralsk normaltid"}
         }
         "meta:Australia_Western"{
-            ld{"sommertid for Vest-Australia"}
-            lg{"tidssone for Vest-Australia"}
-            ls{"normaltid for Vest-Australia"}
+            ld{"vestaustralsk sommertid"}
+            lg{"vestaustralsk tid"}
+            ls{"vestaustralsk normaltid"}
         }
         "meta:Azerbaijan"{
-            ld{"sommertid for Aserbajdsjan"}
-            lg{"tidssone for Aserbajdsjan"}
-            ls{"normaltid for Aserbajdsjan"}
+            ld{"aserbajdsjansk sommertid"}
+            lg{"aserbajdsjansk tid"}
+            ls{"aserbajdsjansk normaltid"}
         }
         "meta:Azores"{
-            ld{"sommertid for Asorene"}
-            lg{"tidssone for Asorene"}
-            ls{"normaltid for Asorene"}
+            ld{"asorisk sommertid"}
+            lg{"asorisk tid"}
+            ls{"asorisk normaltid"}
         }
         "meta:Bangladesh"{
-            ld{"sommertid for Bangladesh"}
-            lg{"tidssone for Bangladesh"}
-            ls{"normaltid for Bangladesh"}
+            ld{"bangladeshisk sommertid"}
+            lg{"bangladeshisk tid"}
+            ls{"bangladeshisk normaltid"}
         }
         "meta:Bhutan"{
-            ls{"tidssone for Bhutan"}
+            ls{"bhutansk tid"}
         }
         "meta:Bolivia"{
             ls{"boliviansk tid"}
@@ -344,17 +383,13 @@ no{
             lg{"tidssone for Brasilia"}
             ls{"normaltid for Brasilia"}
         }
-        "meta:British"{
-            ld{"sommertid for Storbritannia"}
-            lg{"tidssone for Storbritannia"}
-        }
         "meta:Brunei"{
-            ls{"tidssone for Brunei"}
+            ls{"tidssone for Brunei Darussalam"}
         }
         "meta:Cape_Verde"{
-            ld{"sommertid for Kapp Verde"}
-            lg{"tidssone for Kapp Verde"}
-            ls{"normaltid for Kapp Verde"}
+            ld{"kappverdisk sommertid"}
+            lg{"kappverdisk tid"}
+            ls{"kappverdisk normaltid"}
         }
         "meta:Casey"{
             ls{"Casey-tid"}
@@ -373,9 +408,9 @@ no{
             ls{"chilensk normaltid"}
         }
         "meta:China"{
-            ld{"sommertid for Kina"}
-            lg{"tidssone for Kina"}
-            ls{"normaltid for Kina"}
+            ld{"kinesisk sommertid"}
+            lg{"kinesisk tid"}
+            ls{"kinesisk normaltid"}
         }
         "meta:Christmas"{
             ls{"tidssone for Christmasøya"}
@@ -389,14 +424,14 @@ no{
             ls{"colombiansk normaltid"}
         }
         "meta:Cook"{
-            ld{"sommertid for Cookøyene"}
+            ld{"halv sommertid for Cookøyene"}
             lg{"tidssone for Cookøyene"}
             ls{"normaltid for Cookøyene"}
         }
         "meta:Cuba"{
-            ld{"sommertid for Cuba"}
-            lg{"tidssone for Cuba"}
-            ls{"normaltid for Cuba"}
+            ld{"cubansk sommertid"}
+            lg{"cubansk tid"}
+            ls{"cubansk normaltid"}
         }
         "meta:Davis"{
             ls{"tidssone for Davis"}
@@ -405,7 +440,7 @@ no{
             ls{"tidssone for Dumont d’Urville"}
         }
         "meta:East_Timor"{
-            ls{"tidssone for Øst-Timor"}
+            ls{"østtimoresisk tid"}
         }
         "meta:Easter"{
             ld{"sommertid for Påskeøya"}
@@ -416,28 +451,28 @@ no{
             ls{"ecuadoriansk tid"}
         }
         "meta:Europe_Central"{
-            ld{"sommertid for Sentral-Europa"}
-            lg{"tidssone for Sentral-Europa"}
-            ls{"normaltid for Sentral-Europa"}
+            ld{"sentraleuropeisk sommertid"}
+            lg{"sentraleuropeisk tid"}
+            ls{"sentraleuropeisk normaltid"}
             sd{"CEST"}
             sg{"CET"}
             ss{"CET"}
         }
         "meta:Europe_Eastern"{
-            ld{"sommertid for Øst-Europa"}
-            lg{"tidssone for Øst-Europa"}
-            ls{"normaltid for Øst-Europa"}
+            ld{"østeuropeisk sommertid"}
+            lg{"østeuropeisk tid"}
+            ls{"østeuropeisk normaltid"}
             sd{"EEST"}
             sg{"EET"}
             ss{"EET"}
         }
         "meta:Europe_Further_Eastern"{
-            ls{"tidssone for østlige Øst-Europa"}
+            ls{"fjern-østeuropeisk tid"}
         }
         "meta:Europe_Western"{
-            ld{"sommertid for Vest-Europa"}
-            lg{"tidssone for Vest-Europa"}
-            ls{"normaltid for Vest-Europa"}
+            ld{"vesteuropeisk sommertid"}
+            lg{"vesteuropeisk tid"}
+            ls{"vesteuropeisk normaltid"}
             sd{"WEST"}
             sg{"WET"}
             ss{"WET"}
@@ -448,9 +483,9 @@ no{
             ls{"normaltid for Falklandsøyene"}
         }
         "meta:Fiji"{
-            ld{"sommertid for Fiji"}
-            lg{"tidssone for Fiji"}
-            ls{"normaltid for Fiji"}
+            ld{"fijiansk sommertid"}
+            lg{"fijiansk tid"}
+            ls{"fijiansk normaltid"}
         }
         "meta:French_Guiana"{
             ls{"tidssone for Fransk Guyana"}
@@ -469,27 +504,25 @@ no{
             ls{"tidssone for Gambier"}
         }
         "meta:Georgia"{
-            ld{"sommertid for Georgia"}
-            lg{"tidssone for Georgia"}
-            ls{"normaltid for Georgia"}
+            ld{"georgisk sommertid"}
+            lg{"georgisk tid"}
+            ls{"georgisk normaltid"}
         }
         "meta:Gilbert_Islands"{
             ls{"tidssone for Gilbertøyene"}
         }
-        "meta:Greenland"{
-            ld{"sommertid for Grønland"}
-            lg{"tidssone for Grønland"}
-            ls{"normaltid for Grønland"}
-        }
         "meta:Greenland_Eastern"{
-            ld{"sommertid for Østgrønland"}
-            lg{"tidssone for Østgrønland"}
-            ls{"normaltid for Østgrønland"}
+            ld{"østgrønlandsk sommertid"}
+            lg{"østgrønlandsk tid"}
+            ls{"østgrønlandsk normaltid"}
         }
         "meta:Greenland_Western"{
-            ld{"sommertid for Vestgrønland"}
-            lg{"tidssone for Vestgrønland"}
-            ls{"normaltid for Vestgrønland"}
+            ld{"vestgrønlandsk sommertid"}
+            lg{"vestgrønlandsk tid"}
+            ls{"vestgrønlandsk normaltid"}
+        }
+        "meta:Guam"{
+            ls{"Guam-tid"}
         }
         "meta:Gulf"{
             ls{"tidssone for Persiabukta"}
@@ -498,12 +531,16 @@ no{
             ls{"guyansk tid"}
         }
         "meta:Hawaii"{
-            ls{"normaltid for Hawaii/Aleutene"}
+            ls{"normaltid for Hawaii og Aleutene"}
+            ss{"HAST"}
         }
         "meta:Hawaii_Aleutian"{
             ld{"sommertid for Hawaii og Aleutene"}
             lg{"tidssone for Hawaii og Aleutene"}
             ls{"normaltid for Hawaii og Aleutene"}
+            sd{"HADT"}
+            sg{"HAT"}
+            ss{"HAST"}
         }
         "meta:Hong_Kong"{
             ld{"sommertid for Hongkong"}
@@ -516,31 +553,27 @@ no{
             ls{"normaltid for Khovd"}
         }
         "meta:India"{
-            ls{"normaltid for India"}
+            ls{"indisk tid"}
         }
         "meta:Indian_Ocean"{
             ls{"tidssone for Indiahavet"}
         }
         "meta:Indochina"{
-            ls{"tidssone for Indokina"}
+            ls{"indokinesisk tid"}
         }
         "meta:Indonesia_Central"{
-            ls{"tidssone for Sentral-Indonesia"}
+            ls{"sentralindonesisk tid"}
         }
         "meta:Indonesia_Eastern"{
-            ls{"tidssone for Øst-Indonesia"}
+            ls{"østindonesisk tid"}
         }
         "meta:Indonesia_Western"{
-            ls{"tidssone for Vest-Indonesia"}
+            ls{"vestindonesisk tid"}
         }
         "meta:Iran"{
-            ld{"sommertid for Iran"}
-            lg{"tidssone for Iran"}
-            ls{"normaltid for Iran"}
-        }
-        "meta:Irish"{
-            ld{"normaltid for Irland"}
-            lg{"tidssone for Irland"}
+            ld{"iransk sommertid"}
+            lg{"iransk tid"}
+            ls{"iransk normaltid"}
         }
         "meta:Irkutsk"{
             ld{"sommertid for Irkutsk"}
@@ -548,33 +581,33 @@ no{
             ls{"normaltid for Irkutsk"}
         }
         "meta:Israel"{
-            ld{"sommertid for Israel"}
-            lg{"tidssone for Israel"}
-            ls{"normaltid for Israel"}
+            ld{"israelsk sommertid"}
+            lg{"israelsk tid"}
+            ls{"israelsk normaltid"}
         }
         "meta:Japan"{
-            ld{"sommertid for Japan"}
-            lg{"tidssone for Japan"}
-            ls{"normaltid for Japan"}
+            ld{"japansk sommertid"}
+            lg{"japansk tid"}
+            ls{"japansk normaltid"}
         }
         "meta:Kamchatka"{
-            ld{"sommertid for Kamsjatka"}
-            lg{"tidssone for Kamsjatka"}
-            ls{"normaltid for Kamsjatka"}
+            ld{"Russisk (Petropavlovsk-Kamtsjatskij) sommertid"}
+            lg{"Russisk (Petropavlovsk-Kamtsjatskij) tid"}
+            ls{"Russisk (Petropavlovsk-Kamtsjatskij) normaltid"}
         }
         "meta:Kazakhstan"{
-            ls{"tidssone for Kasakhstan"}
+            ls{"kasakhstansk tid"}
         }
         "meta:Kazakhstan_Eastern"{
-            ls{"tidssone for Øst-Kasakhstan"}
+            ls{"østkasakhstansk tid"}
         }
         "meta:Kazakhstan_Western"{
-            ls{"tidssone for Vest-Kasakhstan"}
+            ls{"vestkasakhstansk tid"}
         }
         "meta:Korea"{
-            ld{"sommertid for Korea"}
-            lg{"tidssone for Korea"}
-            ls{"normaltid for Korea"}
+            ld{"koreansk sommertid"}
+            lg{"koreansk tid"}
+            ls{"koreansk normaltid"}
         }
         "meta:Kosrae"{
             ls{"tidssone for Kosrae"}
@@ -585,7 +618,10 @@ no{
             ls{"normaltid for Krasnojarsk"}
         }
         "meta:Kyrgystan"{
-            ls{"tidssone for Kirgisistan"}
+            ls{"kirgisisk tid"}
+        }
+        "meta:Lanka"{
+            ls{"Lanka-tid"}
         }
         "meta:Line_Islands"{
             ls{"tidssone for Linjeøyene"}
@@ -595,27 +631,32 @@ no{
             lg{"tidssone for Lord Howe-øya"}
             ls{"normaltid for Lord Howe-øya"}
         }
+        "meta:Macau"{
+            ld{"Macau, sommertid"}
+            lg{"Macau-tid"}
+            ls{"Macau, standardtid"}
+        }
         "meta:Magadan"{
             ld{"sommertid for Magadan"}
             lg{"tidssone for Magadan"}
             ls{"normaltid for Magadan"}
         }
         "meta:Malaysia"{
-            ls{"tidssone for Malaysia"}
+            ls{"malaysisk tid"}
         }
         "meta:Maldives"{
-            ls{"tidssone for Maldivene"}
+            ls{"maldivisk tid"}
         }
         "meta:Marquesas"{
             ls{"tidssone for Marquesasøyene"}
         }
         "meta:Marshall_Islands"{
-            ls{"tidssone for Marshalløyene"}
+            ls{"marshallesisk tid"}
         }
         "meta:Mauritius"{
-            ld{"sommertid for Mauritius"}
-            lg{"tidssone for Mauritius"}
-            ls{"normaltid for Mauritius"}
+            ld{"mauritisk sommertid"}
+            lg{"mauritisk tid"}
+            ls{"mauritisk normaltid"}
         }
         "meta:Mawson"{
             ls{"tidssone for Mawson"}
@@ -636,23 +677,23 @@ no{
             ls{"normaltid for Moskva"}
         }
         "meta:Myanmar"{
-            ls{"tidssone for Myanmar"}
+            ls{"myanmarsk tid"}
         }
         "meta:Nauru"{
-            ls{"tidssone for Nauru"}
+            ls{"naurisk tid"}
         }
         "meta:Nepal"{
-            ls{"tidssone for Nepal"}
+            ls{"nepalsk tid"}
         }
         "meta:New_Caledonia"{
-            ld{"sommertid for Ny-Caledonia"}
-            lg{"tidssone for Ny-Caledonia"}
-            ls{"normaltid for Ny-Caledonia"}
+            ld{"kaledonsk sommertid"}
+            lg{"kaledonsk tid"}
+            ls{"kaledonsk normaltid"}
         }
         "meta:New_Zealand"{
-            ld{"sommertid for New Zealand"}
-            lg{"tidssone for New Zealand"}
-            ls{"normaltid for New Zealand"}
+            ld{"newzealandsk sommertid"}
+            lg{"newzealandsk tid"}
+            ls{"newzealandsk normaltid"}
         }
         "meta:Newfoundland"{
             ld{"sommertid for Newfoundland"}
@@ -672,6 +713,9 @@ no{
             lg{"tidssone for Fernando de Noronha"}
             ls{"normaltid for Fernando de Noronha"}
         }
+        "meta:North_Mariana"{
+            ls{"Nord-Marianene-tid"}
+        }
         "meta:Novosibirsk"{
             ld{"sommertid for Novosibirsk"}
             lg{"tidssone for Novosibirsk"}
@@ -683,15 +727,15 @@ no{
             ls{"normaltid for Omsk"}
         }
         "meta:Pakistan"{
-            ld{"sommertid for Pakistan"}
-            lg{"tidssone for Pakistan"}
-            ls{"normaltid for Pakistan"}
+            ld{"pakistansk sommertid"}
+            lg{"pakistansk tid"}
+            ls{"pakistansk normaltid"}
         }
         "meta:Palau"{
-            ls{"tidssone for Palau"}
+            ls{"palauisk tid"}
         }
         "meta:Papua_New_Guinea"{
-            ls{"tidssone for Papua Ny-Guinea"}
+            ls{"papuansk tid"}
         }
         "meta:Paraguay"{
             ld{"paraguayansk sommertid"}
@@ -704,9 +748,9 @@ no{
             ls{"peruansk normaltid"}
         }
         "meta:Philippines"{
-            ld{"sommertid for Filippinene"}
-            lg{"tidssone for Filippinene"}
-            ls{"normaltid for Filippinene"}
+            ld{"filippinsk sommertid"}
+            lg{"filippinsk tid"}
+            ls{"filippinsk normaltid"}
         }
         "meta:Phoenix_Islands"{
             ls{"tidssone for Phoenixøyene"}
@@ -725,6 +769,11 @@ no{
         "meta:Pyongyang"{
             ls{"tidssone for Pyongyang"}
         }
+        "meta:Qyzylorda"{
+            ld{"Qyzylorda, sommertid"}
+            lg{"Qyzylorda-tid"}
+            ls{"Qyzylorda, standardtid"}
+        }
         "meta:Reunion"{
             ls{"tidssone for Réunion"}
         }
@@ -737,21 +786,23 @@ no{
             ls{"normaltid for Sakhalin"}
         }
         "meta:Samara"{
-            ld{"sommertid for Samara"}
-            lg{"tidssone for Samara"}
-            ls{"normaltid for Samara"}
+            ld{"Russisk (Samara) sommertid"}
+            lg{"Russisk (Samara) tid"}
+            ls{"Russisk (Samara) normaltid"}
         }
         "meta:Samoa"{
-            ls{"tidssone for Amerikansk Samoa"}
+            ld{"samoansk sommertid"}
+            lg{"samoansk tid"}
+            ls{"samoansk normaltid"}
         }
         "meta:Seychelles"{
-            ls{"tidssone for Seychellene"}
+            ls{"seychellisk tid"}
         }
         "meta:Singapore"{
-            ls{"tidssone for Singapore"}
+            ls{"singaporsk tid"}
         }
         "meta:Solomon"{
-            ls{"tidssone for Salomonøyene"}
+            ls{"salomonsk tid"}
         }
         "meta:South_Georgia"{
             ls{"tidssone for Sør-Georgia"}
@@ -763,7 +814,7 @@ no{
             ls{"tidssone for Syowa"}
         }
         "meta:Tahiti"{
-            ls{"tidssone for Tahiti"}
+            ls{"tahitisk tid"}
         }
         "meta:Taipei"{
             ld{"sommertid for Taipei"}
@@ -771,49 +822,41 @@ no{
             ls{"normaltid for Taipei"}
         }
         "meta:Tajikistan"{
-            ls{"tidssone for Tadsjikistan"}
+            ls{"tadsjikisk tid"}
         }
         "meta:Tokelau"{
             ls{"tidssone for Tokelau"}
         }
         "meta:Tonga"{
-            ld{"sommertid for Tonga"}
-            lg{"tidssone for Tonga"}
-            ls{"normaltid for Tonga"}
+            ld{"tongansk sommertid"}
+            lg{"tongansk tid"}
+            ls{"tongansk normaltid"}
         }
         "meta:Truk"{
             ls{"tidssone for Chuukøyene"}
         }
-        "meta:Turkey"{
-            ld{"sommertid for Tyrkia"}
-            lg{"tidssone for Tyrkia"}
-            ls{"normaltid for Tyrkia"}
-        }
         "meta:Turkmenistan"{
-            ld{"sommertid for Turkmenistan"}
-            lg{"tidssone for Turkmenistan"}
-            ls{"normaltid for Turkmenistan"}
+            ld{"turkmensk sommertid"}
+            lg{"turkmensk tid"}
+            ls{"turkmensk normaltid"}
         }
         "meta:Tuvalu"{
-            ls{"tidssone for Tuvalu"}
+            ls{"tuvalsk tid"}
         }
         "meta:Uruguay"{
             ld{"uruguayansk sommertid"}
             lg{"uruguayansk tid"}
             ls{"uruguayansk normaltid"}
         }
-        "meta:Urumqi"{
-            ls{"tidssone for Ürümqi"}
-        }
         "meta:Uzbekistan"{
-            ld{"sommertid for Usbekistan"}
-            lg{"tidssone for Usbekistan"}
-            ls{"normaltid for Usbekistan"}
+            ld{"usbekisk sommertid"}
+            lg{"usbekisk tid"}
+            ls{"usbekisk normaltid"}
         }
         "meta:Vanuatu"{
-            ld{"sommertid for Vanuatu"}
-            lg{"tidssone for Vanuatu"}
-            ls{"normaltid for Vanuatu"}
+            ld{"vanuatisk sommertid"}
+            lg{"vanuatisk tid"}
+            ls{"vanuatisk normaltid"}
         }
         "meta:Venezuela"{
             ls{"venezuelansk tid"}

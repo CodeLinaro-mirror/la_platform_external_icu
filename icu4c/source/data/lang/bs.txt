@@ -11,35 +11,19 @@ bs{
         colCaseLevel{"Sortiranje u skladu s veličinom slova"}
         colNormalization{"Normalizirano sortiranje"}
         colNumeric{"Numeričko sortiranje"}
-        colReorder{"Promjena redoslijeda pisma/bloka"}
         colStrength{"Jačina sortiranja"}
         collation{"Sortiranje"}
         currency{"Valuta"}
-        d0{"Transformacija odredišta"}
-        dx{"Izuzeci od pretraživanja rječnika"}
-        em{"Prezentacija emojija"}
-        fw{"Prvi dan u sedmici"}
-        h0{"Mješovito"}
+        em{"Emoji prezentacija"}
         hc{"Format vremena (12 ili 24)"}
-        i0{"Način unosa"}
-        k0{"Tastatura"}
-        kv{"Najviše ignorirano"}
-        lb{"Stil preloma reda"}
+        lb{"Stil prijeloma reda"}
         lw{"Prelom reda u riječi"}
-        m0{"Transformacija pravila"}
         ms{"Mjerni sistem"}
-        mu{"Mjerna jedinica"}
         numbers{"Brojevi"}
-        rg{"Područje za dodatne podatke"}
-        s0{"Transformacija izvora"}
-        sd{"Pododjeljak područja"}
         ss{"Prelom rečenice nakon skraćenice"}
-        t{"Transformacija"}
-        t0{"Mašinski prevedeno"}
         timezone{"Vremenska zona"}
         va{"Varijanta zemlje/jezika"}
         x{"Privatna upotreba"}
-        x0{"Transformacija za privatnu upotrebu"}
     }
     Languages{
         aa{"afarski"}
@@ -436,7 +420,6 @@ bs{
         pi{"pali"}
         pis{"pidžin"}
         pl{"poljski"}
-        pms{"pijemontski"}
         pon{"ponpejski"}
         pqm{"malisit-pasamakvodi"}
         prg{"pruski"}
@@ -841,19 +824,19 @@ bs{
             coptic{"koptski kalendar"}
             dangi{"dangi kalendar"}
             ethiopic{"etiopski kalendar"}
-            ethiopic-amete-alem{"etiopski kalendar Amete Alem"}
+            ethiopic-amete-alem{"etiopski kalendar \u0022Amete Alem\u0022"}
             gregorian{"gregorijanski kalendar"}
             hebrew{"hebrejski kalendar"}
             indian{"indijski nacionalni kalendar"}
-            islamic{"hidžretski kalendar"}
-            islamic-civil{"hidžretski kalendar (tabularni, građanska epoha)"}
+            islamic{"islamski kalendar"}
+            islamic-civil{"islamski građanski kalendar, tabelarni"}
             islamic-rgsa{"islamski kalendar za Saudijsku Arabiju"}
             islamic-tbla{"islamski kalendar, tabelarni, astronomska epoha"}
-            islamic-umalqura{"hidžretski kalendar (Umm al-Qura)"}
+            islamic-umalqura{"islamski kalendar, Umm al-Qura"}
             iso8601{"kalendar ISO-8601"}
             japanese{"japanski kalendar"}
             persian{"perzijski kalendar"}
-            roc{"minguo kalendar"}
+            roc{"kalendar Republike Kine"}
         }
         calendar%core{
             buddhist{"budistički"}
@@ -864,24 +847,20 @@ bs{
             ethiopic-amete-alem{"etiopski Amete Alem"}
             gregorian{"gregorijanski"}
             hebrew{"hebrejski"}
-            indian{"indijski nacionalni"}
-            islamic{"hidžretski"}
-            islamic-civil{"hidžretski (tabularni, građanska epoha)"}
-            islamic-rgsa{"hidžretski, Saudijska Arabija"}
-            islamic-tbla{"hidžretski (tabularni, astronomska epoha)"}
-            islamic-umalqura{"hidžretski (Umm al-Qura)"}
-            iso8601{"gregorijanski"}
+            islamic{"islamski"}
+            islamic-civil{"islamski (tabelarni, građanski)"}
+            islamic-umalqura{"islamski (Umm al-Qura)"}
             japanese{"japanski"}
             persian{"perzijski"}
-            roc{"minguo"}
+            roc{"Republika Kina"}
         }
         cf{
             account{"računovodstveni format valute"}
             standard{"standardni format valute"}
         }
         cf%core{
-            account{"računovodstveni"}
-            standard{"standardni"}
+            account{"Računovodstvo"}
+            standard{"Standardno"}
         }
         colAlternate{
             non-ignorable{"Poredaj simbole"}
@@ -896,11 +875,6 @@ bs{
             no{"Poredaj po normalnom poretku veličine slova"}
             upper{"Poredaj prvo velika slova"}
         }
-        colCaseFirst%core{
-            lower{"mala slova"}
-            no{"mala slova"}
-            upper{"velika slova"}
-        }
         colCaseLevel{
             no{"Poredaj zanemarujući veličinu"}
             yes{"Poredaj u skladu s veličinom slova"}
@@ -913,26 +887,12 @@ bs{
             no{"Poredaj cifre pojedinačno"}
             yes{"Poredaj cifre numerički"}
         }
-        colReorder%core{
-            currency{"valuta"}
-            digit{"znamenke"}
-            punct{"interpunkcija"}
-            space{"bjelina"}
-            symbol{"simbol"}
-        }
         colStrength{
             identical{"Poredaj sve"}
             primary{"Poredaj samo po osnovnim slovima"}
             quaternary{"Poredaj po naglascima/veličini/širini/pismu kana"}
             secondary{"Poredaj po naglasku"}
             tertiary{"Poredaj po naglascima/veličini/širini"}
-        }
-        colStrength%core{
-            identical{"sve"}
-            primary{"samo osnovna slova"}
-            quaternary{"osnova, naglasci, veličina, varijante, kana"}
-            secondary{"osnova, naglasci"}
-            tertiary{"osnova, naglasci, veličina, varijante"}
         }
         collation{
             compat{"Prethodno sortiranje radi usklađenosti"}
@@ -952,21 +912,9 @@ bs{
             zhuyin{"zhuyin sortiranje"}
         }
         collation%core{
-            compat{"kompatibilnost"}
-            dictionary{"rječnik"}
             ducet{"standardni Unicode"}
-            emoji{"emodži"}
-            eor{"evropska pravila"}
-            phonebook{"telefonski imenik"}
-            phonetic{"fonetski"}
-            pinyin{"pinyin"}
-            search{"pretraživanje"}
-            searchjl{"korejski početni suglasnik"}
+            search{"pretraga"}
             standard{"standardno"}
-            stroke{"potez"}
-            traditional{"tradicionalno"}
-            unihan{"korijen i potez"}
-            zhuyin{"zhuyin"}
         }
         d0{
             fwidth{"Široki"}
@@ -979,31 +927,21 @@ bs{
             text{"Tekst"}
         }
         hc{
-            c12{"12-satni format"}
-            c24{"24-satni format"}
             h11{"12-satni format (0–11)"}
             h12{"12-satni format (1–12)"}
             h23{"24-satni format (0–23)"}
             h24{"24-satni format (1–24)"}
         }
         hc%core{
-            c12{"12"}
-            c24{"24"}
             h11{"12 (0–11)"}
             h12{"12 (1–12)"}
             h23{"24 (0–23)"}
             h24{"24 (1–24)"}
         }
-        kv%core{
-            currency{"Prebacivanje praznina, interpunkcija, svi simboli"}
-            punct{"Prebacivanje praznina, interpunkcija"}
-            space{"Prebacivanje praznina, interpunkcija"}
-            symbol{"Prebacivanje praznina, interpunkcija, simboli koji nisu valute"}
-        }
         lb{
-            loose{"Slobodni stil preloma reda"}
-            normal{"Normalni stil preloma reda"}
-            strict{"Strogi stil preloma reda"}
+            loose{"Slobodni stil prijeloma reda"}
+            normal{"Normalni stil prijeloma reda"}
+            strict{"Strogi stil prijeloma reda"}
         }
         lb%core{
             loose{"Slobodni"}
@@ -1011,49 +949,49 @@ bs{
             strict{"Strogi"}
         }
         lw%core{
-            breakall{"Prelomi sve"}
-            keepall{"Zadrži sve"}
-            normal{"Normalno"}
-            phrase{"Zadrži u frazama"}
+            breakall{"podijeli sve"}
+            keepall{"zadrži sve"}
+            normal{"normalno"}
+            phrase{"zadrži u fazama"}
         }
         m0{
             bgn{"US BGN transliteracija"}
             ungegn{"UN GEGN transliteracija"}
         }
         ms{
-            metric{"Metrički sistem"}
-            uksystem{"Imperijalni mjerni sistem"}
-            ussystem{"Američki mjerni sistem"}
+            metric{"metrički sistem"}
+            uksystem{"britanski mjerni sistem"}
+            ussystem{"američki mjerni sistem"}
         }
         ms%core{
             metric{"Metrički"}
             uksystem{"UK"}
-            ussystem{"Američki"}
+            ussystem{"američki"}
         }
         numbers{
             ahom{"ahom cifre"}
-            arab{"arapsko-indijske cifre"}
-            arabext{"proširene arapsko-indijske cifre"}
+            arab{"arapsko-indijski brojevi"}
+            arabext{"prošireni arapsko-indijski brojevi"}
             armn{"armenski brojevi"}
             armnlow{"mali armenski brojevi"}
             bali{"balijske cifre"}
-            beng{"bengalske cifre"}
+            beng{"bengalski brojevi"}
             brah{"brahmi cifre"}
             cakm{"čakma cifre"}
             cham{"čam cifre"}
             cyrl{"ćirilični brojevi"}
-            deva{"devanagari cifre"}
+            deva{"brojevi pisma devanagari"}
             diak{"dives akuru cifre"}
             ethi{"etiopski brojevi"}
             finance{"Finansijski brojevi"}
-            fullwide{"široke cifre"}
+            fullwide{"široki brojevi"}
             geor{"gruzijski brojevi"}
             gong{"gundžala bondi cifre"}
             gonm{"masaram gondi cifre"}
             grek{"grčki brojevi"}
             greklow{"mali grčki brojevi"}
-            gujr{"gudžarati cifre"}
-            guru{"gurmuki cifre"}
+            gujr{"brojevi pisma gudžarati"}
+            guru{"brojevi pisma gurmuki"}
             hanidec{"kineski decimalni brojevi"}
             hans{"pojednostavljeni kineski brojevi"}
             hansfin{"pojednostavljeni kineski finansijski brojevi"}
@@ -1067,12 +1005,12 @@ bs{
             jpanfin{"japanski finansijski brojevi"}
             kali{"kajah li brojevi"}
             kawi{"kawi cifre"}
-            khmr{"kmerske cifre"}
-            knda{"kanada cifre"}
+            khmr{"kmerski brojevi"}
+            knda{"brojevi pisma kanada"}
             lana{"tai tam hora brojevi"}
             lanatham{"tai tam tam brojevi"}
-            laoo{"laoske cifre"}
-            latn{"arapske cifre"}
+            laoo{"laoski brojevi"}
+            latn{"arapski brojevi"}
             lepc{"lepča brojevi"}
             limb{"limbu brojevi"}
             mathbold{"matematički podebljani brojevi"}
@@ -1080,19 +1018,19 @@ bs{
             mathmono{"matematičke monospace cifre"}
             mathsanb{"matematičke sans-serif podebljane cifre"}
             mathsans{"matematičke sans-serif cifre"}
-            mlym{"malajalamske cifre"}
+            mlym{"malajalamski brojevi"}
             modi{"modi cifre"}
             mong{"Mongolske cifre"}
             mroo{"mro cifre"}
             mtei{"mitei majek cifre"}
-            mymr{"mjanmarske cifre"}
+            mymr{"mijanmarski brojevi"}
             mymrshan{"mijanmarske šan cifre"}
             mymrtlng{"mijanmarske tai laing cifre"}
             nagm{"nag mundari cifre"}
-            native{"izvorne cifre"}
+            native{"izvorni brojevi"}
             nkoo{"n’ko cifre"}
             olck{"ol čiki cifre"}
-            orya{"orijske cifre"}
+            orya{"orijski brojevi"}
             osma{"osmanjske cifre"}
             rohg{"hanifi rohingaja cifre"}
             roman{"rimski brojevi"}
@@ -1106,59 +1044,20 @@ bs{
             takr{"takri cifre"}
             talu{"nove tai lue cifre"}
             taml{"tradicionalni tamilski brojevi"}
-            tamldec{"tamilske cifre"}
-            telu{"telugu cifre"}
-            thai{"tajlandske cifre"}
-            tibt{"tibetanske cifre"}
+            tamldec{"tamilski brojevi"}
+            telu{"brojevi pisma telugu"}
+            thai{"tajlandski brojevi"}
+            tibt{"tibetanski brojevi"}
             tirh{"tirhutanske cifre"}
             tnsa{"tangsa cifre"}
             traditional{"Tradicionalni brojevi"}
-            vaii{"vai cifre"}
+            vaii{"Vai cifre"}
             wara{"warang citi cifre"}
             wcho{"vančo cifre"}
-        }
-        numbers%core{
-            arabext{"prošireno arapsko-indijski"}
-            armnlow{"armenski mali"}
-            finance{"finansijski"}
-            fullwide{"puna širina"}
-            greklow{"mali grčki"}
-            hanidays{"numeracija han znakova dana u mjesecu za tradicionalne kalendare"}
-            hanidec{
-                "pozicijski decimalni sistem koji koristi ideografe kineskih brojeva "
-                "kao cifre"
-            }
-            hansfin{"pojednostavljeni kineski finansijski"}
-            hantfin{"tradicionalni kineski finansijski"}
-            jpanfin{"japanski finansijski"}
-            jpanyear{"japanska numeracija prve godine (Gannen)"}
-            lanatham{"Tai Tham (liturgijsko pismo)"}
-            mathbold{"matematički podebljano"}
-            mathdbl{"matematički s dvostrukim crtama"}
-            mathmono{"matematički fiksne širine"}
-            mathsanb{"matematički podebljani sans-serif"}
-            mathsans{"matematički sans-serif"}
-            mymrepka{"mjanmarski istočni Pwo Karen"}
-            mymrpao{"mjanmarski Pao"}
-            mymrshan{"mjanmarski Shan"}
-            mymrtlng{"mjanmarski Tai Laing"}
-            native{"izvorne cifre"}
-            outlined{"obrubljeno"}
-            roman{"rimski veliki"}
-            romanlow{"mali rimski"}
-            segment{"segmentirano"}
-            tamldec{"moderni tamilski"}
-            traditional{"tradicionalni brojevi"}
         }
         ss%core{
             none{"Uključeno"}
             standard{"Isključeno"}
-        }
-        t0{
-            und{"Neodređeni mašinski prevod"}
-        }
-        va%core{
-            posix{"Varijanta POSIX-a"}
         }
     }
     Variants{

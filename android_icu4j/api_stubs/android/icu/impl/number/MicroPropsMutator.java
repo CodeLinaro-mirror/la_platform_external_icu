@@ -5,9 +5,11 @@ package android.icu.impl.number;
 
 /**
  * @author sffc
+ *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public interface MicroPropsMutator<T> {
 
     public void mutateMicros(MicroProps micros, T value);
+
 }

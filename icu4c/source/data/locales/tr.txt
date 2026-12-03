@@ -16,6 +16,7 @@ tr{
                 accountingFormat%alphaNextToNumber{"¤ #,##0.00;(¤ #,##0.00)"}
                 accountingFormat%noCurrency{"#,##0.00;(#,##0.00)"}
                 currencyFormat{"¤#,##0.00"}
+                currencyFormat%alphaNextToNumber{"¤ #,##0.00"}
                 percentFormat{"%#,##0"}
             }
             patternsLong{
@@ -310,7 +311,6 @@ tr{
                 Bh{"B h"}
                 Bhm{"B h:mm"}
                 Bhms{"B h:mm:ss"}
-                EBh{"E B h"}
                 EBhm{"E B h:mm"}
                 EBhms{"E B h:mm:ss"}
                 Ed{"d E"}
@@ -321,7 +321,7 @@ tr{
                 GyMMM{"G MMM y"}
                 GyMMMEd{"G d MMM y E"}
                 GyMMMd{"G d MMM y"}
-                GyMd{"G dd.MM.y"}
+                GyMd{"d/M/y GGGGG"}
                 MEd{"dd/MM E"}
                 MMMEd{"d MMM E"}
                 MMMMEd{"dd MMMM E"}
@@ -338,7 +338,7 @@ tr{
                 yyyyMMMEd{"G d MMM y E"}
                 yyyyMMMM{"G MMMM y"}
                 yyyyMMMd{"G dd MMM y"}
-                yyyyMd{"G dd.MM.y"}
+                yyyyMd{"GGGGG dd.MM.y"}
                 yyyyQQQ{"G y/QQQ"}
                 yyyyQQQQ{"G y/QQQQ"}
             }
@@ -396,10 +396,6 @@ tr{
                 MMMEd{
                     M{"d MMM E – d MMM E"}
                     d{"d MMM E – d MMM E"}
-                }
-                MMMMd{
-                    M{"d MMMM – d MMMM"}
-                    d{"d – d MMMM"}
                 }
                 MMMd{
                     M{"d MMM – d MMM"}
@@ -487,28 +483,22 @@ tr{
                 "yMMMd",
                 "yMMd",
             }
-            appendItems{
-                Day-Of-Week{"{0} {1}"}
-            }
             availableFormats{
                 Bh{"B h"}
                 Bhm{"B h:mm"}
                 Bhms{"B h:mm:ss"}
-                EBh{"E B h"}
                 EBhm{"E B h:mm"}
                 EBhms{"E B h:mm:ss"}
                 Ed{"d E"}
                 Ehm{"E a h:mm"}
                 Ehms{"E a h:mm:ss"}
-                GyM{"G M/y"}
-                GyMEd{"G d.M.y E"}
+                GyM{"MM/y G"}
+                GyMEd{"G dd.MM.y E"}
                 GyMMM{"G MMM y"}
                 GyMMMEd{"G d MMM y E"}
-                GyMMMM{"G MMMM y"}
-                GyMMMMEd{"G d MMMM y E"}
-                GyMMMMd{"G d MMMM y"}
                 GyMMMd{"G d MMM y"}
-                GyMd{"G d.M.y"}
+                GyMd{"G dd.MM.y"}
+                Hv{"HH v"}
                 MEd{"d/M E"}
                 MMMEd{"d MMM E"}
                 MMMMEd{"d MMMM E"}
@@ -524,7 +514,6 @@ tr{
                 hms{"a h:mm:ss"}
                 hmsv{"a h:mm:ss v"}
                 hmv{"a h:mm v"}
-                hv{"a h v"}
                 mmss{"mm:ss"}
                 yM{"MM/y"}
                 yMEd{"d.M.y E"}
@@ -532,10 +521,8 @@ tr{
                 yMMM{"MMM y"}
                 yMMMEd{"d MMM y E"}
                 yMMMM{"MMMM y"}
-                yMMMMEd{"d MMMM y E"}
-                yMMMMd{"d MMMM y"}
                 yMMMd{"d MMM y"}
-                yMd{"d.M.y"}
+                yMd{"dd.MM.y"}
                 yw{
                     one{"Y 'yılının' w. 'haftası'"}
                     other{"Y 'yılının' w. 'haftası'"}
@@ -683,10 +670,6 @@ tr{
                     M{"d MMM E – d MMM E"}
                     d{"d MMM E – d MMM E"}
                 }
-                MMMMd{
-                    M{"d MMMM – d MMMM"}
-                    d{"d – d MMMM"}
-                }
                 MMMd{
                     M{"d MMM – d MMM"}
                     d{"d – d MMM"}
@@ -705,12 +688,12 @@ tr{
                     m{"a h:mm–h:mm"}
                 }
                 hmv{
-                    a{"a h:mm–a h:mm v"}
+                    a{"a h:mm – a h:mm v"}
                     h{"a h:mm–h:mm v"}
                     m{"a h:mm–h:mm v"}
                 }
                 hv{
-                    a{"a h–a h v"}
+                    a{"a h – a h v"}
                     h{"a h–h v"}
                 }
                 yM{
@@ -843,6 +826,7 @@ tr{
         }
         islamic{
             availableFormats{
+                GyM{"G M.y"}
                 GyMEd{"G d/M/y E"}
                 GyMd{"G d/M/y"}
             }
