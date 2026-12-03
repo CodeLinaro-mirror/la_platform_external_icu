@@ -9,12 +9,11 @@
  */
 package android.icu.impl;
 
-import java.util.Collections;
-import java.util.Map;
-
 import android.icu.text.CurrencyDisplayNames;
 import android.icu.text.DecimalFormatSymbols;
 import android.icu.util.ULocale;
+import java.util.Collections;
+import java.util.Map;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class CurrencyData {
@@ -26,13 +25,16 @@ public class CurrencyData {
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static interface CurrencyDisplayInfoProvider {
         CurrencyDisplayInfo getInstance(ULocale locale, boolean withFallback);
+
         boolean hasData();
     }
 
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
-    public static abstract class CurrencyDisplayInfo extends CurrencyDisplayNames {
+    public abstract static class CurrencyDisplayInfo extends CurrencyDisplayNames {
         public abstract Map<String, String> getUnitPatterns();
+
         public abstract CurrencyFormatInfo getFormatInfo(String isoCode);
+
         public abstract CurrencySpacingInfo getSpacingInfo();
     }
 
@@ -43,7 +45,10 @@ public class CurrencyData {
         public final String monetaryDecimalSeparator;
         public final String monetaryGroupingSeparator;
 
-        public CurrencyFormatInfo(String isoCode, String currencyPattern, String monetarySeparator,
+        public CurrencyFormatInfo(
+                String isoCode,
+                String currencyPattern,
+                String monetarySeparator,
                 String monetaryGroupingSeparator) {
             this.isoCode = isoCode;
             this.currencyPattern = currencyPattern;
@@ -54,13 +59,19 @@ public class CurrencyData {
 
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static final class CurrencySpacingInfo {
-        private final String[][] symbols = new String[SpacingType.COUNT.ordinal()][SpacingPattern.COUNT.ordinal()];
+        private final String[][] symbols =
+                new String[SpacingType.COUNT.ordinal()][SpacingPattern.COUNT.ordinal()];
 
         public boolean hasBeforeCurrency = false;
         public boolean hasAfterCurrency = false;
 
         @android.annotation.Hide // Only a subset of ICU is exposed in Android
-        public static enum SpacingType { BEFORE, AFTER, COUNT };
+        public static enum SpacingType {
+            BEFORE,
+            AFTER,
+            COUNT
+        };
+
         @android.annotation.Hide // Only a subset of ICU is exposed in Android
         public static enum SpacingPattern {
             CURRENCY_MATCH(DecimalFormatSymbols.CURRENCY_SPC_CURRENCY_MATCH),
@@ -69,7 +80,10 @@ public class CurrencyData {
             COUNT;
 
             SpacingPattern() {}
-            SpacingPattern(int value) { assert value == ordinal(); }
+
+            SpacingPattern(int value) {
+                assert value == ordinal();
+            }
         };
 
         public CurrencySpacingInfo() {}
@@ -78,8 +92,8 @@ public class CurrencyData {
             assert strings.length == 6;
 
             int k = 0;
-            for (int i=0; i<SpacingType.COUNT.ordinal(); i++) {
-                for (int j=0; j<SpacingPattern.COUNT.ordinal(); j++) {
+            for (int i = 0; i < SpacingType.COUNT.ordinal(); i++) {
+                for (int j = 0; j < SpacingPattern.COUNT.ordinal(); j++) {
                     symbols[i][j] = strings[k];
                     k++;
                 }
@@ -106,9 +120,14 @@ public class CurrencyData {
         private static final String DEFAULT_CTX_MATCH = "[:digit:]";
         private static final String DEFAULT_INSERT = " ";
 
-        public static final CurrencySpacingInfo DEFAULT = new CurrencySpacingInfo(
-                DEFAULT_CUR_MATCH, DEFAULT_CTX_MATCH, DEFAULT_INSERT,
-                DEFAULT_CUR_MATCH, DEFAULT_CTX_MATCH, DEFAULT_INSERT);
+        public static final CurrencySpacingInfo DEFAULT =
+                new CurrencySpacingInfo(
+                        DEFAULT_CUR_MATCH,
+                        DEFAULT_CTX_MATCH,
+                        DEFAULT_INSERT,
+                        DEFAULT_CUR_MATCH,
+                        DEFAULT_CTX_MATCH,
+                        DEFAULT_INSERT);
     }
 
     static {
@@ -117,17 +136,19 @@ public class CurrencyData {
             Class<?> clzz = Class.forName("android.icu.impl.ICUCurrencyDisplayInfoProvider");
             temp = (CurrencyDisplayInfoProvider) clzz.newInstance();
         } catch (Throwable t) {
-            temp = new CurrencyDisplayInfoProvider() {
-                @Override
-                public CurrencyDisplayInfo getInstance(ULocale locale, boolean withFallback) {
-                    return DefaultInfo.getWithFallback(withFallback);
-                }
+            temp =
+                    new CurrencyDisplayInfoProvider() {
+                        @Override
+                        public CurrencyDisplayInfo getInstance(
+                                ULocale locale, boolean withFallback) {
+                            return DefaultInfo.getWithFallback(withFallback);
+                        }
 
-                @Override
-                public boolean hasData() {
-                    return false;
-                }
-            };
+                        @Override
+                        public boolean hasData() {
+                            return false;
+                        }
+                    };
         }
         provider = temp;
     }

@@ -15,11 +15,13 @@ import java.util.ListResourceBundle;
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class HolidayBundle_iw extends ListResourceBundle {
 
-    static private final Object[][] fContents = {
-        {   "", ""  },      // Can't be empty!
+    private static final Object[][] fContents = {
+        {"", ""}, // Can't be empty!
     };
 
+    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
-    public synchronized Object[][] getContents() { return fContents; }
-
+    public synchronized Object[][] getContents() {
+        return fContents;
+    }
 }

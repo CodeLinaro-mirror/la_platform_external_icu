@@ -3,27 +3,24 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.dev.test.rbbi;
 
+import android.icu.dev.test.CoreTestFmwk;
+import android.icu.dev.test.TestFmwk;
+import android.icu.text.BreakIterator;
 import java.text.CharacterIterator;
-
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
-
-import android.icu.dev.test.CoreTestFmwk;
-import android.icu.dev.test.TestFmwk;
-import android.icu.text.BreakIterator;
 import android.icu.testsharding.MainTestShard;
 
 /**
  * @author sgill
- *
  */
 @MainTestShard
 @RunWith(JUnit4.class)
 public class AbstractBreakIteratorTests extends CoreTestFmwk {
 
-    private class AbstractBreakIterator extends BreakIterator {
+    private static class AbstractBreakIterator extends BreakIterator {
         private int position = 0;
         private static final int LIMIT = 100;
 
@@ -81,9 +78,7 @@ public class AbstractBreakIteratorTests extends CoreTestFmwk {
         }
 
         @Override
-        public void setText(CharacterIterator newText) {
-        }
-
+        public void setText(CharacterIterator newText) {}
     }
 
     private BreakIterator bi;
@@ -96,7 +91,8 @@ public class AbstractBreakIteratorTests extends CoreTestFmwk {
     @Test
     public void testPreceding() {
         int pos = bi.preceding(0);
-        TestFmwk.assertEquals("BreakIterator preceding position not correct", BreakIterator.DONE, pos);
+        TestFmwk.assertEquals(
+                "BreakIterator preceding position not correct", BreakIterator.DONE, pos);
 
         pos = bi.preceding(5);
         TestFmwk.assertEquals("BreakIterator preceding position not correct", 4, pos);
@@ -110,5 +106,4 @@ public class AbstractBreakIteratorTests extends CoreTestFmwk {
         b = bi.isBoundary(5);
         TestFmwk.assertTrue("BreakIterator is boundary not correct", b);
     }
-
 }

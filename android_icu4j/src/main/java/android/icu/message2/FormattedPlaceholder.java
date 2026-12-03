@@ -7,9 +7,8 @@ package android.icu.message2;
 import android.icu.text.FormattedValue;
 
 /**
- * An immutable, richer formatting result, encapsulating a {@link FormattedValue},
- * the original value to format, and we are considering adding some more info.
- * Very preliminary.
+ * An immutable, richer formatting result, encapsulating a {@link FormattedValue}, the original
+ * value to format, and we are considering adding some more info. Very preliminary.
  *
  * @deprecated This API is for ICU internal use only.
  */
@@ -27,13 +26,16 @@ public class FormattedPlaceholder {
      * @param inputValue the original value to be formatted.
      * @param formattedValue the result of formatting the placeholder.
      * @param directionality the directionality of the formatted placeholder.
-     * @param isolate true if the placeholder should be considered a bidi isolate. 
-     *
+     * @param isolate true if the placeholder should be considered a bidi isolate.
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public FormattedPlaceholder(Object inputValue, FormattedValue formattedValue, Directionality directionality, boolean isolate) {
+    public FormattedPlaceholder(
+            Object inputValue,
+            FormattedValue formattedValue,
+            Directionality directionality,
+            boolean isolate) {
         if (formattedValue == null) {
             throw new IllegalAccessError("Should not try to wrap a null formatted value");
         }
@@ -48,7 +50,6 @@ public class FormattedPlaceholder {
      *
      * @param inputValue the original value to be formatted.
      * @param formattedValue the result of formatting the placeholder.
-     *
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -61,7 +62,6 @@ public class FormattedPlaceholder {
      * Retrieve the original input value that was formatted.
      *
      * @return the original value to be formatted.
-     *
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -74,7 +74,6 @@ public class FormattedPlaceholder {
      * Retrieve the formatted value.
      *
      * @return the result of formatting the placeholder.
-     *
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -87,7 +86,6 @@ public class FormattedPlaceholder {
      * Retrieve the directionality of the formatted the placeholder.
      *
      * @return the directionality.
-     *
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -100,7 +98,6 @@ public class FormattedPlaceholder {
      * Retrieve the BiDi isolate setting of the formatted the placeholder.
      *
      * @return the BiDi isolate setting.
-     *
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
@@ -110,11 +107,10 @@ public class FormattedPlaceholder {
     }
 
     /**
-     * Returns a string representation of the object.
-     * It can be null, which is unusual, and we plan to change that.
+     * Returns a string representation of the object. It can be null, which is unusual, and we plan
+     * to change that.
      *
      * @return a string representation of the object.
-     *
      * @deprecated This API is for ICU internal use only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android

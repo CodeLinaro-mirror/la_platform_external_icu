@@ -10,12 +10,11 @@
 
 package android.icu.dev.test.normalizer;
 
+import android.icu.dev.test.CoreTestFmwk;
+import android.icu.text.Normalizer;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
-
-import android.icu.dev.test.CoreTestFmwk;
-import android.icu.text.Normalizer;
 import android.icu.testsharding.MainTestShard;
 
 @MainTestShard

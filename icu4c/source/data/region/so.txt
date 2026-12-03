@@ -68,7 +68,7 @@ so{
         BR{"Baraasiil"}
         BS{"Bahaamas"}
         BT{"Buutan"}
-        BV{"Buufet Island"}
+        BV{"Jasiiradda Bouvet"}
         BW{"Botuswaana"}
         BY{"Belarus"}
         BZ{"Beliis"}
@@ -112,7 +112,7 @@ so{
         EZ{"Yurusoon"}
         FI{"Finland"}
         FJ{"Fiji"}
-        FK{"Jasiiradaha Fookland"}
+        FK{"Jasiiradaha Fookland (Islas Malvinas)"}
         FM{"Mikroneesiya"}
         FO{"Jasiiradda Faroo"}
         FR{"Faransiis"}

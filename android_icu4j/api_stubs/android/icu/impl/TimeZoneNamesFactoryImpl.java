@@ -10,14 +10,11 @@
 package android.icu.impl;
 
 import android.icu.text.TimeZoneNames;
-import android.icu.text.TimeZoneNames.Factory;
 import android.icu.util.ULocale;
 
-/**
- * The implementation class of <code>TimeZoneNames.Factory</code>
- */
+/** The implementation class of <code>TimeZoneNames.Factory</code> */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
-public class TimeZoneNamesFactoryImpl extends Factory {
+public class TimeZoneNamesFactoryImpl extends TimeZoneNames.Factory {
 
     /* (non-Javadoc)
      * @see android.icu.text.TimeZoneNames.Factory#getTimeZoneNames(android.icu.util.ULocale)
@@ -26,5 +23,4 @@ public class TimeZoneNamesFactoryImpl extends Factory {
     public TimeZoneNames getTimeZoneNames(ULocale locale) {
         return new TimeZoneNamesImpl(locale);
     }
-
 }

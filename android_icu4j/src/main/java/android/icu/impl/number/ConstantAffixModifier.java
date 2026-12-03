@@ -3,13 +3,10 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.impl.number;
 
+import android.icu.impl.FormattedStringBuilder;
 import java.text.Format.Field;
 
-import android.icu.impl.FormattedStringBuilder;
-
-/**
- * The canonical implementation of {@link Modifier}, containing a prefix and suffix string.
- */
+/** The canonical implementation of {@link Modifier}, containing a prefix and suffix string. */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class ConstantAffixModifier implements Modifier {
 
@@ -24,18 +21,13 @@ public class ConstantAffixModifier implements Modifier {
     /**
      * Constructs an instance with the given strings.
      *
-     * <p>
-     * The arguments need to be Strings, not CharSequences, because Strings are immutable but
+     * <p>The arguments need to be Strings, not CharSequences, because Strings are immutable but
      * CharSequences are not.
      *
-     * @param prefix
-     *            The prefix string.
-     * @param suffix
-     *            The suffix string.
-     * @param field
-     *            The field type to be associated with this modifier. Can be null.
-     * @param strong
-     *            Whether this modifier should be strongly applied.
+     * @param prefix The prefix string.
+     * @param suffix The suffix string.
+     * @param field The field type to be associated with this modifier. Can be null.
+     * @param strong Whether this modifier should be strongly applied.
      * @see Field
      */
     public ConstantAffixModifier(String prefix, String suffix, Field field, boolean strong) {
@@ -70,7 +62,8 @@ public class ConstantAffixModifier implements Modifier {
 
     @Override
     public int getCodePointCount() {
-        return prefix.codePointCount(0, prefix.length()) + suffix.codePointCount(0, suffix.length());
+        return prefix.codePointCount(0, prefix.length())
+                + suffix.codePointCount(0, suffix.length());
     }
 
     @Override
@@ -91,12 +84,15 @@ public class ConstantAffixModifier implements Modifier {
     }
 
     @Override
+    @SuppressWarnings("ReferenceEquality")
     public boolean strictEquals(Modifier other) {
         if (!(other instanceof ConstantAffixModifier)) {
             return false;
         }
         ConstantAffixModifier _other = (ConstantAffixModifier) other;
-        return prefix.equals(_other.prefix) && suffix.equals(_other.suffix) && field == _other.field
+        return prefix.equals(_other.prefix)
+                && suffix.equals(_other.suffix)
+                && field == _other.field
                 && strong == _other.strong;
     }
 

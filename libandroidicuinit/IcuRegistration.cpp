@@ -257,7 +257,7 @@ bool IcuRegistration::pathExists(const std::string& path) {
 
 // Identical to TzDataSetVersion#CURRENT_MAJOR_FORMAT_VERSION.
 // LINT.IfChange
-#define CURRENT_MAJOR_FORMAT_VERSION "10"
+#define CURRENT_MAJOR_FORMAT_VERSION "11"
 // LINT.ThenChange(/android_icu4j/libcore_bridge/src/java/com/android/i18n/timezone/TzDataSetVersion.java)
 
 std::string IcuRegistration::getTimeZoneModulePath() {

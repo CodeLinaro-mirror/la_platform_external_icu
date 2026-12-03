@@ -177,6 +177,10 @@ public class RecordPublicApiRules implements RuleSet {
   }
 
   private static boolean isExplicitlyHidden(BodyDeclaration node) {
+    if (com.google.currysrc.processors.BaseAddAnnotation.hasAnnotation(
+        node, com.google.currysrc.processors.HidePublicClasses.HIDE)) {
+      return true;
+    }
     // Don't visit AST or use ASTVisitor here as the caller is visiting the node.
     Javadoc javadoc = node.getJavadoc();
     if (javadoc == null) {

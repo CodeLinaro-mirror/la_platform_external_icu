@@ -1,63 +1,62 @@
---- android_icu4j/src/main/java/android/icu/util/ULocale.java	2026-03-19 14:49:05.713002260 +0000
-+++ android_icu4j/src/main/java/android/icu/util/ULocale.java	2026-03-19 14:49:22.917542499 +0000
-@@ -2475,15 +2475,11 @@
-      * availableLocales matched).  No ULocale array element should be null; behavior is
-      * undefined if this is the case.
+--- android_icu4j/src/main/java/android/icu/util/ULocale.java	2026-10-28 14:55:28.052703817 +0000
++++ android_icu4j/src/main/java/android/icu/util/ULocale.java	2026-10-28 14:55:48.510842781 +0000
+@@ -2745,15 +2745,11 @@
+      * (because nothing else in availableLocales matched). No ULocale array element should be null;
+      * behavior is undefined if this is the case.
       *
 -     * <p>This is a thin wrapper over {@link LocalePriorityList} + {@link LocaleMatcher}.
 -     *
       * @param acceptLanguageList list in HTTP "Accept-Language:" format of acceptable locales
       * @param availableLocales list of available locales. One of these will be returned.
-      * @param fallback if non-null, a 1-element array containing a boolean to be set with
-      * the fallback status
+      * @param fallback if non-null, a 1-element array containing a boolean to be set with the
+      *     fallback status
       * @return one of the locales from the availableLocales list, or null if none match
 -     * @see LocaleMatcher
 -     * @see LocalePriorityList
       */
-     public static ULocale acceptLanguage(String acceptLanguageList, ULocale[] availableLocales,
-             boolean[] fallback) {
-@@ -2520,14 +2516,11 @@
-      * locale was used as a fallback (because nothing else in availableLocales matched).
-      * No ULocale array element should be null; behavior is undefined if this is the case.
+     public static ULocale acceptLanguage(
+             String acceptLanguageList, ULocale[] availableLocales, boolean[] fallback) {
+@@ -2791,14 +2787,11 @@
+      * nothing else in availableLocales matched). No ULocale array element should be null; behavior
+      * is undefined if this is the case.
       *
 -     * <p>This is a thin wrapper over {@link LocaleMatcher}.
 -     *
       * @param acceptLanguageList list of acceptable locales
       * @param availableLocales list of available locales. One of these will be returned.
-      * @param fallback if non-null, a 1-element array containing a boolean to be set with
-      * the fallback status
+      * @param fallback if non-null, a 1-element array containing a boolean to be set with the
+      *     fallback status
       * @return one of the locales from the availableLocales list, or null if none match
 -     * @see LocaleMatcher
       */
- 
-     public static ULocale acceptLanguage(ULocale[] acceptLanguageList, ULocale[] availableLocales,
-@@ -2566,15 +2559,11 @@
-      * undefined if this is the case.  This function will choose a locale from the
+     public static ULocale acceptLanguage(
+             ULocale[] acceptLanguageList, ULocale[] availableLocales, boolean[] fallback) {
+@@ -2836,14 +2829,10 @@
+      * behavior is undefined if this is the case. This function will choose a locale from the
       * ULocale.getAvailableLocales() list as available.
       *
 -     * <p>This is a thin wrapper over {@link LocalePriorityList} + {@link LocaleMatcher}.
 -     *
       * @param acceptLanguageList list in HTTP "Accept-Language:" format of acceptable locales
-      * @param fallback if non-null, a 1-element array containing a boolean to be set with
-      * the fallback status
-      * @return one of the locales from the ULocale.getAvailableLocales() list, or null if
-      * none match
+      * @param fallback if non-null, a 1-element array containing a boolean to be set with the
+      *     fallback status
+      * @return one of the locales from the ULocale.getAvailableLocales() list, or null if none match
 -     * @see LocaleMatcher
 -     * @see LocalePriorityList
       */
      public static ULocale acceptLanguage(String acceptLanguageList, boolean[] fallback) {
-         return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(),
-@@ -2592,13 +2581,10 @@
-      * undefined if this is the case.  This function will choose a locale from the
+         return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(), fallback);
+@@ -2859,13 +2848,10 @@
+      * behavior is undefined if this is the case. This function will choose a locale from the
       * ULocale.getAvailableLocales() list as available.
       *
 -     * <p>This is a thin wrapper over {@link LocaleMatcher}.
 -     *
       * @param acceptLanguageList ordered array of acceptable locales (preferred are listed first)
-      * @param fallback if non-null, a 1-element array containing a boolean to be set with
-      * the fallback status
+      * @param fallback if non-null, a 1-element array containing a boolean to be set with the
+      *     fallback status
       * @return one of the locales from the ULocale.getAvailableLocales() list, or null if none match
 -     * @see LocaleMatcher
       */
      public static ULocale acceptLanguage(ULocale[] acceptLanguageList, boolean[] fallback) {
-         return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(),
+         return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(), fallback);
