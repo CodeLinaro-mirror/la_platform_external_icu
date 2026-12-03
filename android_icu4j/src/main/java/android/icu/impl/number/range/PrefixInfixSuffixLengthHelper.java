@@ -3,9 +3,7 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.impl.number.range;
 
-/**
- * A small, mutable internal helper class for keeping track of offsets on range patterns.
- */
+/** A small, mutable internal helper class for keeping track of offsets on range patterns. */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class PrefixInfixSuffixLengthHelper {
     public int lengthPrefix = 0;

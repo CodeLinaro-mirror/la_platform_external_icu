@@ -7,9 +7,8 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.ibm.icu</groupId>
-    <artifactId>icu4j-root</artifactId>
-    <version>78.3</version>
-    <relativePath>../../pom.xml</relativePath>
+    <artifactId>icu4j-tools</artifactId>
+    <version>79.1</version>
   </parent>
 
   <artifactId>tools_taglets</artifactId>

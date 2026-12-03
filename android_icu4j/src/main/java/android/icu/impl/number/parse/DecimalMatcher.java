@@ -4,7 +4,6 @@
 package android.icu.impl.number.parse;
 
 import android.icu.impl.StaticUnicodeSets;
-import android.icu.impl.StaticUnicodeSets.Key;
 import android.icu.impl.StringSegment;
 import android.icu.impl.number.DecimalQuantity_DualStorageBCD;
 import android.icu.impl.number.Grouper;
@@ -14,7 +13,6 @@ import android.icu.text.UnicodeSet;
 
 /**
  * @author sffc
- *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class DecimalMatcher implements NumberParseMatcher {
@@ -38,7 +36,8 @@ public class DecimalMatcher implements NumberParseMatcher {
     private final String groupingSeparator;
     private final String decimalSeparator;
 
-    // Assumption: these sets all consist of single code points. If this assumption needs to be broken,
+    // Assumption: these sets all consist of single code points. If this assumption needs to be
+    // broken,
     // fix getLeadCodePoints() as well as matching logic. Be careful of the performance impact.
     private final UnicodeSet groupingUniSet;
     private final UnicodeSet decimalUniSet;
@@ -47,9 +46,7 @@ public class DecimalMatcher implements NumberParseMatcher {
     private final String[] digitStrings;
 
     public static DecimalMatcher getInstance(
-            DecimalFormatSymbols symbols,
-            Grouper grouper,
-            int parseFlags) {
+            DecimalFormatSymbols symbols, Grouper grouper, int parseFlags) {
         // TODO: Cache popular instances?
         return new DecimalMatcher(symbols, grouper, parseFlags);
     }
@@ -69,12 +66,19 @@ public class DecimalMatcher implements NumberParseMatcher {
         // like an ignorable grouping separator, and we want it to be excluded.
         // We keep the public behavior when strictParse is false, but when it is true
         // we restrict grouping separators to the smaller set of equivalents.
-        Key groupingKey = StaticUnicodeSets.chooseFrom(groupingSeparator,
-                strictSeparators ? Key.STRICT_COMMA : Key.ALL_SEPARATORS,
-                strictSeparators ? Key.STRICT_PERIOD : Key.ALL_SEPARATORS);
+        StaticUnicodeSets.Key groupingKey =
+                StaticUnicodeSets.chooseFrom(
+                        groupingSeparator,
+                        strictSeparators
+                                ? StaticUnicodeSets.Key.STRICT_COMMA
+                                : StaticUnicodeSets.Key.ALL_SEPARATORS,
+                        strictSeparators
+                                ? StaticUnicodeSets.Key.STRICT_PERIOD
+                                : StaticUnicodeSets.Key.ALL_SEPARATORS);
         if (groupingKey == null) {
-            groupingKey = StaticUnicodeSets.chooseFrom(
-                groupingSeparator, Key.OTHER_GROUPING_SEPARATORS);
+            groupingKey =
+                    StaticUnicodeSets.chooseFrom(
+                            groupingSeparator, StaticUnicodeSets.Key.OTHER_GROUPING_SEPARATORS);
         }
         if (groupingKey != null) {
             // Attempt to find separators in the static cache
@@ -85,9 +89,15 @@ public class DecimalMatcher implements NumberParseMatcher {
             groupingUniSet = UnicodeSet.EMPTY;
         }
 
-        Key decimalKey = StaticUnicodeSets.chooseFrom(decimalSeparator,
-                strictSeparators ? Key.STRICT_COMMA : Key.COMMA,
-                strictSeparators ? Key.STRICT_PERIOD : Key.PERIOD);
+        StaticUnicodeSets.Key decimalKey =
+                StaticUnicodeSets.chooseFrom(
+                        decimalSeparator,
+                        strictSeparators
+                                ? StaticUnicodeSets.Key.STRICT_COMMA
+                                : StaticUnicodeSets.Key.COMMA,
+                        strictSeparators
+                                ? StaticUnicodeSets.Key.STRICT_PERIOD
+                                : StaticUnicodeSets.Key.PERIOD);
         if (decimalKey != null) {
             decimalUniSet = StaticUnicodeSets.get(decimalKey);
         } else if (!decimalSeparator.isEmpty()) {
@@ -99,8 +109,11 @@ public class DecimalMatcher implements NumberParseMatcher {
         if (groupingKey != null && decimalKey != null) {
             // Everything is available in the static cache
             separatorSet = groupingUniSet;
-            leadSet = StaticUnicodeSets.get(strictSeparators ? Key.DIGITS_OR_ALL_SEPARATORS
-                    : Key.DIGITS_OR_STRICT_ALL_SEPARATORS);
+            leadSet =
+                    StaticUnicodeSets.get(
+                            strictSeparators
+                                    ? StaticUnicodeSets.Key.DIGITS_OR_ALL_SEPARATORS
+                                    : StaticUnicodeSets.Key.DIGITS_OR_STRICT_ALL_SEPARATORS);
         } else {
             separatorSet = new UnicodeSet().addAll(groupingUniSet).addAll(decimalUniSet).freeze();
             leadSet = null;
@@ -130,10 +143,10 @@ public class DecimalMatcher implements NumberParseMatcher {
     }
 
     /**
-     * @param exponentSign
-     *            -1 means a negative exponent; +1 means a positive exponent; 0 means NO exponent. If -1
-     *            or +1, the number will be saved by scaling the pre-existing DecimalQuantity in the
-     *            ParsedNumber. If 0, a new DecimalQuantity will be created to store the number.
+     * @param exponentSign -1 means a negative exponent; +1 means a positive exponent; 0 means NO
+     *     exponent. If -1 or +1, the number will be saved by scaling the pre-existing
+     *     DecimalQuantity in the ParsedNumber. If 0, a new DecimalQuantity will be created to store
+     *     the number.
      */
     public boolean match(StringSegment segment, ParsedNumber result, int exponentSign) {
         if (result.seenNumber() && exponentSign == 0) {
