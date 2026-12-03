@@ -9,17 +9,17 @@ third_party {
     type: GIT
     value: "https://github.com/unicode-org/icu"
   }
-  version: "79"
+  version: "78"
   license_type: RECIPROCAL
   security {
-    tag: "NVD-CPE2.3:cpe:/a:unicode:international_components_for_unicode:79.1"
+    tag: "NVD-CPE2.3:cpe:/a:unicode:international_components_for_unicode:78.1"
     tag: "android:on_device_usage"
     tag: "android:privilege_level:privileged"
     tag: "android:untrusted_input"
   }
   last_upgrade_date {
-    year: 2026
-    month: 11
-    day: 10
+    year: 2025
+    month: 12
+    day: 24
   }
 }
