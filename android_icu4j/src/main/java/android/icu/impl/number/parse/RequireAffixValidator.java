@@ -5,6 +5,7 @@ package android.icu.impl.number.parse;
 
 /**
  * @author sffc
+ *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class RequireAffixValidator extends ValidationMatcher {
@@ -21,4 +22,5 @@ public class RequireAffixValidator extends ValidationMatcher {
     public String toString() {
         return "<RequireAffix>";
     }
+
 }

@@ -3,6 +3,9 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.number;
 
+import java.math.BigDecimal;
+import java.text.AttributedCharacterIterator;
+
 import android.icu.impl.FormattedStringBuilder;
 import android.icu.impl.FormattedValueStringBuilderImpl;
 import android.icu.impl.Utility;
@@ -12,14 +15,12 @@ import android.icu.text.DisplayOptions;
 import android.icu.text.FormattedValue;
 import android.icu.text.PluralRules.IFixedDecimal;
 import android.icu.util.MeasureUnit;
-import java.math.BigDecimal;
-import java.text.AttributedCharacterIterator;
 
 /**
- * The result of a number formatting operation. This class allows the result to be exported in
- * several data types, including a String, an AttributedCharacterIterator, and a BigDecimal.
+ * The result of a number formatting operation. This class allows the result to be exported in several
+ * data types, including a String, an AttributedCharacterIterator, and a BigDecimal.
  *
- * <p>Instances of this class are immutable and thread-safe.
+ * Instances of this class are immutable and thread-safe.
  *
  * @see NumberFormatter
  */
@@ -31,8 +32,7 @@ public class FormattedNumber implements FormattedValue {
     // Grammatical gender of the formatted result.
     final String gender;
 
-    FormattedNumber(
-            FormattedStringBuilder nsb, DecimalQuantity fq, MeasureUnit outputUnit, String gender) {
+    FormattedNumber(FormattedStringBuilder nsb, DecimalQuantity fq, MeasureUnit outputUnit, String gender) {
         this.string = nsb;
         this.fq = fq;
         this.outputUnit = outputUnit;
@@ -109,11 +109,11 @@ public class FormattedNumber implements FormattedValue {
 
     /**
      * Gets the resolved output unit.
-     *
-     * <p>The output unit is dependent upon the localized preferences for the usage specified via
-     * NumberFormatterSettings.usage(), and may be a unit with MeasureUnit.Complexity.MIXED unit
-     * complexity (MeasureUnit.getComplexity()), such as "foot-and-inch" or
-     * "hour-and-minute-and-second".
+     * <p>
+     * The output unit is dependent upon the localized preferences for the usage
+     * specified via NumberFormatterSettings.usage(), and may be a unit with
+     * MeasureUnit.Complexity.MIXED unit complexity (MeasureUnit.getComplexity()), such
+     * as "foot-and-inch" or "hour-and-minute-and-second".
      *
      * @return {@code MeasureUnit}.
      */
@@ -122,8 +122,8 @@ public class FormattedNumber implements FormattedValue {
     }
 
     /**
-     * Gets the noun class of the formatted output. Returns {@code UNDEFINED} when the noun class is
-     * not supported yet.
+     * Gets the noun class of the formatted output. Returns {@code UNDEFINED} when the noun class is not
+     * supported yet.
      *
      * @return NounClass
      */

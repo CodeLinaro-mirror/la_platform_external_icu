@@ -270,8 +270,8 @@ namespace U_ICU_NAMESPACE_OR_INTERNAL {
 
 #ifndef U_FORCE_HIDE_INTERNAL_API
 /** \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. */
-template <typename T, typename = std::enable_if_t<std::is_same_v<T, UChar>>>
-inline const char16_t* uprv_char16PtrFromUChar(const T* p U_LIFETIME_BOUND) {
+template<typename T, typename = std::enable_if_t<std::is_same_v<T, UChar>>>
+inline const char16_t *uprv_char16PtrFromUChar(const T *p) {
     if constexpr (std::is_same_v<UChar, char16_t>) {
         return p;
     } else {
@@ -287,7 +287,7 @@ inline const char16_t* uprv_char16PtrFromUChar(const T* p U_LIFETIME_BOUND) {
 }
 #if !U_CHAR16_IS_TYPEDEF && (!defined(_LIBCPP_VERSION) || _LIBCPP_VERSION < 180000)
 /** \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. */
-inline const char16_t* uprv_char16PtrFromUint16(const uint16_t* p U_LIFETIME_BOUND) {
+inline const char16_t *uprv_char16PtrFromUint16(const uint16_t *p) {
 #if LIBICU_U_SHOW_CPLUSPLUS_API
     return ConstChar16Ptr(p).get();
 #else
@@ -300,7 +300,7 @@ inline const char16_t* uprv_char16PtrFromUint16(const uint16_t* p U_LIFETIME_BOU
 #endif
 #if U_SIZEOF_WCHAR_T==2
 /** \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. */
-inline const char16_t* uprv_char16PtrFromWchar(const wchar_t* p U_LIFETIME_BOUND) {
+inline const char16_t *uprv_char16PtrFromWchar(const wchar_t *p) {
 #if LIBICU_U_SHOW_CPLUSPLUS_API
     return ConstChar16Ptr(p).get();
 #else
@@ -320,7 +320,7 @@ inline const char16_t* uprv_char16PtrFromWchar(const wchar_t* p U_LIFETIME_BOUND
  * @return p as const UChar *
  * \xrefitem stable "Stable" "Stable List" ICU 59
  */
-inline const UChar* toUCharPtr(const char16_t* p U_LIFETIME_BOUND) {
+inline const UChar *toUCharPtr(const char16_t *p) {
 #ifdef U_ALIASING_BARRIER
     U_ALIASING_BARRIER(p);
 #endif
@@ -334,7 +334,7 @@ inline const UChar* toUCharPtr(const char16_t* p U_LIFETIME_BOUND) {
  * @return p as UChar *
  * \xrefitem stable "Stable" "Stable List" ICU 59
  */
-inline UChar* toUCharPtr(char16_t* p U_LIFETIME_BOUND) {
+inline UChar *toUCharPtr(char16_t *p) {
 #ifdef U_ALIASING_BARRIER
     U_ALIASING_BARRIER(p);
 #endif
@@ -348,7 +348,7 @@ inline UChar* toUCharPtr(char16_t* p U_LIFETIME_BOUND) {
  * @return p as const OldUChar *
  * \xrefitem stable "Stable" "Stable List" ICU 59
  */
-inline const OldUChar* toOldUCharPtr(const char16_t* p U_LIFETIME_BOUND) {
+inline const OldUChar *toOldUCharPtr(const char16_t *p) {
 #ifdef U_ALIASING_BARRIER
     U_ALIASING_BARRIER(p);
 #endif
@@ -362,7 +362,7 @@ inline const OldUChar* toOldUCharPtr(const char16_t* p U_LIFETIME_BOUND) {
  * @return p as OldUChar *
  * \xrefitem stable "Stable" "Stable List" ICU 59
  */
-inline OldUChar* toOldUCharPtr(char16_t* p U_LIFETIME_BOUND) {
+inline OldUChar *toOldUCharPtr(char16_t *p) {
 #ifdef U_ALIASING_BARRIER
     U_ALIASING_BARRIER(p);
 #endif
@@ -399,7 +399,7 @@ namespace internal {
  * Pass-through overload.
  * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only.
  */
-inline std::u16string_view toU16StringView(std::u16string_view sv U_LIFETIME_BOUND) { return sv; }
+inline std::u16string_view toU16StringView(std::u16string_view sv) { return sv; }
 
 #if !U_CHAR16_IS_TYPEDEF && (!defined(_LIBCPP_VERSION) || _LIBCPP_VERSION < 180000)
 /**
@@ -407,7 +407,7 @@ inline std::u16string_view toU16StringView(std::u16string_view sv U_LIFETIME_BOU
  * from std::basic_string_view<uint16_t> to std::u16string_view.
  * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only.
  */
-inline std::u16string_view toU16StringView(std::basic_string_view<uint16_t> sv U_LIFETIME_BOUND) {
+inline std::u16string_view toU16StringView(std::basic_string_view<uint16_t> sv) {
     return { ConstChar16Ptr(sv.data()), sv.length() };
 }
 #endif
@@ -418,7 +418,7 @@ inline std::u16string_view toU16StringView(std::basic_string_view<uint16_t> sv U
  * from std::wstring_view to std::u16string_view.
  * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only.
  */
-inline std::u16string_view toU16StringView(std::wstring_view sv U_LIFETIME_BOUND) {
+inline std::u16string_view toU16StringView(std::wstring_view sv) {
     return { ConstChar16Ptr(sv.data()), sv.length() };
 }
 #endif
@@ -429,7 +429,7 @@ inline std::u16string_view toU16StringView(std::wstring_view sv U_LIFETIME_BOUND
  */
 template <typename T,
           typename = typename std::enable_if_t<!std::is_pointer_v<std::remove_reference_t<T>>>>
-inline std::u16string_view toU16StringViewNullable(const T& text U_LIFETIME_BOUND) {
+inline std::u16string_view toU16StringViewNullable(const T& text) {
     return toU16StringView(text);
 }
 
@@ -440,7 +440,7 @@ inline std::u16string_view toU16StringViewNullable(const T& text U_LIFETIME_BOUN
 template <typename T,
           typename = typename std::enable_if_t<std::is_pointer_v<std::remove_reference_t<T>>>,
           typename = void>
-inline std::u16string_view toU16StringViewNullable(const T& text U_LIFETIME_BOUND) {
+inline std::u16string_view toU16StringViewNullable(const T& text) {
     if (text == nullptr) return {};  // For backward compatibility.
     return toU16StringView(text);
 }

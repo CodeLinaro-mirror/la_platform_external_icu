@@ -1,5 +1,5 @@
 # Test data for Person Name Data
-#  Copyright © 1991-2026 Unicode, Inc.
+#  Copyright © 1991-2025 Unicode, Inc.
 #  For terms of use, see http://www.unicode.org/copyright.html
 #  SPDX-License-Identifier: Unicode-3.0
 #  CLDR data files are interpreted according to the LDML specification (http://unicode.org/reports/tr35/)
@@ -114,10 +114,10 @@ endName
 
 # nativeGS
 name ; given; ललित
-name ; surname; कुमार
+name ; surname; शर्मा
 name ; locale; hi_AQ
 
-expectedResult; कुमार, ललित
+expectedResult; शर्मा, ललित
 
 parameters; sorting; long; referring; formal
 parameters; sorting; long; referring; informal
@@ -125,35 +125,35 @@ parameters; sorting; medium; referring; formal
 parameters; sorting; medium; referring; informal
 parameters; sorting; short; referring; informal
 
-expectedResult; कुमार ललित
-
-parameters; surnameFirst; long; referring; formal
-parameters; surnameFirst; long; referring; informal
-parameters; surnameFirst; medium; referring; informal
-
-expectedResult; ललित कुमार
+expectedResult; ललित शर्मा
 
 parameters; givenFirst; long; referring; formal
 parameters; givenFirst; long; referring; informal
 parameters; givenFirst; medium; referring; informal
 parameters; givenFirst; short; referring; informal
 
-expectedResult; कुमार, ल॰
+expectedResult; शर्मा ललित
+
+parameters; surnameFirst; long; referring; formal
+parameters; surnameFirst; long; referring; informal
+parameters; surnameFirst; medium; referring; informal
+
+expectedResult; शर्मा, ल॰
 
 parameters; sorting; short; referring; formal
 
-expectedResult; कुमार ल॰
+expectedResult; ल॰ शर्मा
+
+parameters; givenFirst; medium; referring; formal
+parameters; givenFirst; short; referring; formal
+
+expectedResult; शर्मा ल॰
 
 parameters; surnameFirst; medium; referring; formal
 parameters; surnameFirst; short; referring; formal
 parameters; surnameFirst; short; referring; informal
 
-expectedResult; ल॰ कुमार
-
-parameters; givenFirst; medium; referring; formal
-parameters; givenFirst; short; referring; formal
-
-expectedResult; कुमार
+expectedResult; शर्मा
 
 parameters; givenFirst; long; addressing; formal
 parameters; givenFirst; medium; addressing; formal
@@ -171,20 +171,15 @@ parameters; surnameFirst; long; addressing; informal
 parameters; surnameFirst; medium; addressing; informal
 parameters; surnameFirst; short; addressing; informal
 
-expectedResult; कुल
-
-parameters; surnameFirst; long; monogram; formal
-parameters; surnameFirst; long; monogram; informal
-
-expectedResult; लकु
+expectedResult; लश
 
 parameters; givenFirst; long; monogram; formal
 parameters; givenFirst; long; monogram; informal
 
-expectedResult; कु
+expectedResult; शल
 
-parameters; surnameFirst; medium; monogram; formal
-parameters; surnameFirst; short; monogram; formal
+parameters; surnameFirst; long; monogram; formal
+parameters; surnameFirst; long; monogram; informal
 
 expectedResult; ल
 
@@ -194,67 +189,72 @@ parameters; givenFirst; short; monogram; formal
 parameters; givenFirst; short; monogram; informal
 parameters; surnameFirst; medium; monogram; informal
 parameters; surnameFirst; short; monogram; informal
+
+expectedResult; श
+
+parameters; surnameFirst; medium; monogram; formal
+parameters; surnameFirst; short; monogram; formal
 
 endName
 
 # nativeGGS
 name ; given; ललित
 name ; given2; मोहन
-name ; surname; कुमार
+name ; surname; शर्मा
 name ; locale; hi_AQ
 
-expectedResult; कुमार, ललित मोहन
+expectedResult; शर्मा, ललित मोहन
 
 parameters; sorting; long; referring; formal
 
-expectedResult; कुमार ललित मोहन
-
-parameters; surnameFirst; long; referring; formal
-
-expectedResult; कुमार, ललित मो॰
-
-parameters; sorting; medium; referring; formal
-
-expectedResult; ललित मोहन कुमार
+expectedResult; ललित मोहन शर्मा
 
 parameters; givenFirst; long; referring; formal
 
-expectedResult; कुमार, ल॰ मो॰
+expectedResult; शर्मा ललित मोहन
+
+parameters; surnameFirst; long; referring; formal
+
+expectedResult; शर्मा, ललित मो॰
+
+parameters; sorting; medium; referring; formal
+
+expectedResult; शर्मा, ल॰ मो॰
 
 parameters; sorting; short; referring; formal
 
-expectedResult; कुमार ल॰ मो॰
-
-parameters; surnameFirst; medium; referring; formal
-parameters; surnameFirst; short; referring; formal
-
-expectedResult; ल॰ मो॰ कुमार
+expectedResult; ल॰ मो॰ शर्मा
 
 parameters; givenFirst; medium; referring; formal
 parameters; givenFirst; short; referring; formal
 
-expectedResult; कुमार, ललित
+expectedResult; शर्मा ल॰ मो॰
+
+parameters; surnameFirst; medium; referring; formal
+parameters; surnameFirst; short; referring; formal
+
+expectedResult; शर्मा, ललित
 
 parameters; sorting; long; referring; informal
 parameters; sorting; medium; referring; informal
 parameters; sorting; short; referring; informal
 
-expectedResult; कुमार ललित
-
-parameters; surnameFirst; long; referring; informal
-parameters; surnameFirst; medium; referring; informal
-
-expectedResult; ललित कुमार
+expectedResult; ललित शर्मा
 
 parameters; givenFirst; long; referring; informal
 parameters; givenFirst; medium; referring; informal
 parameters; givenFirst; short; referring; informal
 
-expectedResult; कुमार ल॰
+expectedResult; शर्मा ललित
+
+parameters; surnameFirst; long; referring; informal
+parameters; surnameFirst; medium; referring; informal
+
+expectedResult; शर्मा ल॰
 
 parameters; surnameFirst; short; referring; informal
 
-expectedResult; कुमार
+expectedResult; शर्मा
 
 parameters; givenFirst; long; addressing; formal
 parameters; givenFirst; medium; addressing; formal
@@ -263,11 +263,7 @@ parameters; surnameFirst; long; addressing; formal
 parameters; surnameFirst; medium; addressing; formal
 parameters; surnameFirst; short; addressing; formal
 
-expectedResult; कुलमो
-
-parameters; surnameFirst; long; monogram; formal
-
-expectedResult; लमोकु
+expectedResult; लमोश
 
 parameters; givenFirst; long; monogram; formal
 
@@ -280,18 +276,17 @@ parameters; surnameFirst; long; addressing; informal
 parameters; surnameFirst; medium; addressing; informal
 parameters; surnameFirst; short; addressing; informal
 
-expectedResult; कुल
+expectedResult; शलमो
 
-parameters; surnameFirst; long; monogram; informal
+parameters; surnameFirst; long; monogram; formal
 
-expectedResult; लकु
+expectedResult; लश
 
 parameters; givenFirst; long; monogram; informal
 
-expectedResult; कु
+expectedResult; शल
 
-parameters; surnameFirst; medium; monogram; formal
-parameters; surnameFirst; short; monogram; formal
+parameters; surnameFirst; long; monogram; informal
 
 expectedResult; ल
 
@@ -301,6 +296,11 @@ parameters; givenFirst; short; monogram; formal
 parameters; givenFirst; short; monogram; informal
 parameters; surnameFirst; medium; monogram; informal
 parameters; surnameFirst; short; monogram; informal
+
+expectedResult; श
+
+parameters; surnameFirst; medium; monogram; formal
+parameters; surnameFirst; short; monogram; formal
 
 endName
 

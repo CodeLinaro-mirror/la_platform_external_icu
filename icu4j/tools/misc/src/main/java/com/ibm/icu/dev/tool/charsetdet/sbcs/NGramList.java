@@ -15,85 +15,103 @@ import java.util.TreeMap;
 
 /**
  * @author emader
- *     <p>TODO To change the template for this generated type comment go to Window - Preferences -
- *     Java - Code Style - Code Templates
+ *
+ * TODO To change the template for this generated type comment go to
+ * Window - Preferences - Java - Code Style - Code Templates
  */
-public class NGramList<T> {
-    public interface NGramKeyMapper<T> {
-        T mapKey(String key);
+public class NGramList
+{
+    public interface NGramKeyMapper
+    {
+        Object mapKey(String key);
     }
-
-    public static final class NGram implements Comparable<NGram> {
+    
+    public static final class NGram implements Comparable<NGram>
+    {
         private String value;
         private int refCount;
-
-        public NGram(String theValue, int theRefCount) {
-            value = theValue;
+        
+        public NGram(String theValue, int theRefCount)
+        {
+            value    = theValue;
             refCount = theRefCount;
         }
-
-        public NGram(String theValue) {
+        
+        public NGram(String theValue)
+        {
             this(theValue, 1);
         }
-
-        public NGram(NGram other) {
+        
+        public NGram(NGram other)
+        {
             this(other.getValue(), other.getRefCount());
         }
-
-        public final String getValue() {
+        
+        public final String getValue()
+        {
             return value;
         }
-
-        public final int getRefCount() {
+        
+        public final int getRefCount()
+        {
             return refCount;
         }
-
-        public final void incrementRefCount() {
+        
+        public final void incrementRefCount()
+        {
             refCount += 1;
         }
-
+        
         // Note: This makes higher refCounts come *before* lower refCounts...
-        public int compareTo(NGram o) {
+        public int compareTo(NGram o)
+        {
             return o.getRefCount() - refCount;
         }
     }
-
-    protected TreeMap<T, NGram> ngrams;
+    
+    protected TreeMap ngrams;
     protected int totalNGrams;
     protected int uniqueNGrams;
 
     protected final int N_GRAM_SIZE = 3;
+    
+    private NGramKeyMapper keyMapper;
 
-    private NGramKeyMapper<T> keyMapper;
-
-    /** */
-    public NGramList(NGramKeyMapper<T> theMapper) {
+    /**
+     * 
+     */
+    public NGramList(NGramKeyMapper theMapper)
+    {
         keyMapper = theMapper;
-
-        ngrams = new TreeMap<>();
+        
+        ngrams = new TreeMap();
         totalNGrams = uniqueNGrams = 0;
     }
-
-    public void setMapper(NGramKeyMapper<T> nGramKeyMapper) {
+    
+    public void setMapper(NGramKeyMapper nGramKeyMapper)
+    {
         keyMapper = nGramKeyMapper;
     }
-
-    public NGram get(T mappedKey) {
-        return ngrams.get(mappedKey);
+    
+    public NGram get(Object mappedKey)
+    {
+        return (NGram) ngrams.get(mappedKey);
     }
-
-    public NGram get(String key) {
-        T mappedKey = keyMapper.mapKey(key);
-
+    
+    public NGram get(String key)
+    {
+        Object mappedKey = keyMapper.mapKey(key);
+        
         return get(mappedKey);
     }
-
-    public void put(String key) {
-        T mappedKey = keyMapper.mapKey(key);
+    
+    public void put(String key)
+    {
+        Object mappedKey = keyMapper.mapKey(key);
         NGram ngram = get(mappedKey);
-
+        
         totalNGrams += 1;
-
+        
         if (ngram == null) {
             uniqueNGrams += 1;
             ngrams.put(mappedKey, new NGram(key));
@@ -101,20 +119,24 @@ public class NGramList<T> {
             ngram.incrementRefCount();
         }
     }
-
-    public Collection<NGram> values() {
+    
+    public Collection values()
+    {
         return ngrams.values();
     }
-
-    public Collection<T> keys() {
+    
+    public Collection keys()
+    {
         return ngrams.keySet();
     }
-
-    public int getTotalNGrams() {
+    
+    public int getTotalNGrams()
+    {
         return totalNGrams;
     }
-
-    public int getUniqueNGrams() {
+    
+    public int getUniqueNGrams()
+    {
         return uniqueNGrams;
     }
 }

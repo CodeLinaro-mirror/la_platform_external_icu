@@ -15,15 +15,7 @@ gl{
         "\\& # † ‡ ′ ″]"
     }
     NumberElements{
-        deva{
-            miscPatterns{
-                range{"{0}-{1}"}
-            }
-        }
         latn{
-            miscPatterns{
-                range{"{0}-{1}"}
-            }
             patterns{
                 accountingFormat{"#,##0.00 ¤;(#,##0.00 ¤)"}
                 accountingFormat%alphaNextToNumber{"#,##0.00 ¤;(#,##0.00 ¤)"}
@@ -96,7 +88,7 @@ gl{
                         other{"00 M ¤"}
                     }
                     100000000{
-                        one{"000 M¤"}
+                        one{"000 M ¤"}
                         other{"000 M ¤"}
                     }
                     1000000000{
@@ -122,12 +114,6 @@ gl{
                     100000000000000{
                         one{"000 B ¤"}
                         other{"000 B ¤"}
-                    }
-                }
-                currencyFormat%alphaNextToNumber{
-                    100000000000{
-                        one{"000000 M ¤"}
-                        other{"000000 M¤"}
                     }
                 }
                 decimalFormat{
@@ -183,7 +169,7 @@ gl{
             }
             symbols{
                 decimal{","}
-                group{" "}
+                group{"."}
             }
         }
         minimalPairs{
@@ -191,7 +177,6 @@ gl{
                 other{"Colle a {0}.ª curva á dereita."}
             }
             plural{
-                many{"{0} de días"}
                 one{"{0} día"}
                 other{"{0} días"}
             }
@@ -240,6 +225,7 @@ gl{
                 GyMMMEd{"E, d 'de' MMM 'de' y G"}
                 GyMMMd{"d 'de' MMM 'de' y G"}
                 GyMd{"dd/MM/y GGGGG"}
+                Hv{"HH v"}
                 MEd{"E, dd/MM"}
                 MMMEd{"E, d 'de' MMM"}
                 MMMMEd{"E, d 'de' MMMM"}
@@ -323,10 +309,6 @@ gl{
                 MMMEd{
                     M{"E, d 'de' MMM – E, d 'de' MMM"}
                     d{"E, d 'de' MMM – E, d 'de' MMM"}
-                }
-                MMMMd{
-                    M{"d 'de' MMMM – d 'de' MMMM"}
-                    d{"d – d 'de' MMMM"}
                 }
                 MMMd{
                     M{"d 'de' MMM – d 'de' MMM"}
@@ -421,9 +403,6 @@ gl{
                 "yMMMd",
                 "yyMMdd",
             }
-            appendItems{
-                Era{"{0} {1}"}
-            }
             availableFormats{
                 EBh{"E, h B"}
                 EBhm{"E, h:mm B"}
@@ -439,14 +418,9 @@ gl{
                 GyMEd{"E, d/M/y G"}
                 GyMMM{"MMM 'de' y G"}
                 GyMMMEd{"E, d 'de' MMM 'de' y G"}
-                GyMMMM{"MMMM 'de' y G"}
-                GyMMMMEd{"E, d 'de' MMMM 'de' y G"}
-                GyMMMMd{"d 'de' MMMM 'de' y G"}
                 GyMMMd{"d 'de' MMM 'de' y G"}
                 GyMd{"d/M/y GGGGG"}
-                Hmsv{"HH:mm:ss, v"}
-                Hmv{"HH:mm, v"}
-                Hv{"HH, v"}
+                Hv{"HH v"}
                 MEd{"E, d/M"}
                 MMMEd{"E, d 'de' MMM"}
                 MMMMEd{"E, d 'de' MMMM"}
@@ -468,8 +442,6 @@ gl{
                 yMMM{"MMM 'de' y"}
                 yMMMEd{"E, d 'de' MMM 'de' y"}
                 yMMMM{"MMMM 'de' y"}
-                yMMMMEd{"E, d 'de' MMMM 'de' y"}
-                yMMMMd{"d 'de' MMMM 'de' y"}
                 yMMMd{"d 'de' MMM 'de' y"}
                 yMd{"d/M/y"}
                 yQQQ{"QQQ y"}
@@ -622,10 +594,6 @@ gl{
                 MMMEd{
                     M{"E, d 'de' MMM – E, d 'de' MMM"}
                     d{"E, d 'de' MMM – E, d 'de' MMM"}
-                }
-                MMMMd{
-                    M{"d 'de' MMMM – d 'de' MMMM"}
-                    d{"d–d 'de' MMMM"}
                 }
                 MMMd{
                     M{"d 'de' MMM – d 'de' MMM"}

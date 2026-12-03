@@ -3,7 +3,7 @@
 // Generated using tools/cldr/cldr-to-icu/
 sw{
     Countries{
-        001{"dunia"}
+        001{"Dunia"}
         002{"Afrika"}
         003{"Amerika Kaskazini"}
         005{"Amerika Kusini"}
@@ -24,7 +24,7 @@ sw{
         053{"Australasia"}
         054{"Melanesia"}
         057{"Eneo la Mikronesia"}
-        061{"Polinesia"}
+        061{"Polynesia"}
         142{"Asia"}
         143{"Asia ya Kati"}
         145{"Asia ya Magharibi"}
@@ -59,18 +59,18 @@ sw{
         BG{"Bulgaria"}
         BH{"Bahareni"}
         BI{"Burundi"}
-        BJ{"Benini"}
+        BJ{"Benin"}
         BL{"St. Barthelemy"}
         BM{"Bermuda"}
         BN{"Brunei"}
         BO{"Bolivia"}
         BQ{"Uholanzi ya Karibiani"}
-        BR{"Brazili"}
+        BR{"Brazil"}
         BS{"Bahama"}
         BT{"Bhutan"}
         BV{"Kisiwa cha Bouvet"}
         BW{"Botswana"}
-        BY{"Belarusi"}
+        BY{"Belarus"}
         BZ{"Belize"}
         CA{"Kanada"}
         CC{"Visiwa vya Cocos (Keeling)"}
@@ -101,7 +101,7 @@ sw{
         DO{"Jamhuri ya Dominika"}
         DZ{"Aljeria"}
         EA{"Ceuta na Melilla"}
-        EC{"Ekwado"}
+        EC{"Ecuador"}
         EE{"Estonia"}
         EG{"Misri"}
         EH{"Sahara Magharibi"}
@@ -116,7 +116,7 @@ sw{
         FM{"Mikronesia"}
         FO{"Visiwa vya Faroe"}
         FR{"Ufaransa"}
-        GA{"Goboni"}
+        GA{"Gabon"}
         GB{"Ufalme wa Muungano"}
         GD{"Grenada"}
         GE{"Jojia"}
@@ -175,11 +175,11 @@ sw{
         LR{"Liberia"}
         LS{"Lesoto"}
         LT{"Lithuania"}
-        LU{"Lasembagi"}
+        LU{"Luxembourg"}
         LV{"Latvia"}
         LY{"Libya"}
-        MA{"Moroko"}
-        MC{"Monako"}
+        MA{"Morocco"}
+        MC{"Monaco"}
         MD{"Moldova"}
         ME{"Montenegro"}
         MF{"St. Martin"}
@@ -213,22 +213,22 @@ sw{
         NR{"Nauru"}
         NU{"Niue"}
         NZ{"Nyuzilandi"}
-        OM{"Omani"}
+        OM{"Oman"}
         PA{"Panama"}
         PE{"Peru"}
         PF{"Polynesia ya Ufaransa"}
         PG{"Papua New Guinea"}
         PH{"Ufilipino"}
         PK{"Pakistani"}
-        PL{"Polandi"}
+        PL{"Poland"}
         PM{"Santapierre na Miquelon"}
         PN{"Visiwa vya Pitcairn"}
         PR{"Puerto Rico"}
         PS{"Palestina"}
         PT{"Ureno"}
         PW{"Palau"}
-        PY{"Paragwai"}
-        QA{"Katari"}
+        PY{"Paraguay"}
+        QA{"Qatar"}
         QO{"Oceania ya Nje"}
         RE{"Reunion"}
         RO{"Romania"}
@@ -238,7 +238,7 @@ sw{
         SA{"Saudia"}
         SB{"Visiwa vya Solomon"}
         SC{"Ushelisheli"}
-        SD{"Sudani"}
+        SD{"Sudan"}
         SE{"Uswidi"}
         SG{"Singapore"}
         SH{"St. Helena"}
@@ -254,11 +254,11 @@ sw{
         ST{"Sao Tome na Principe"}
         SV{"El Salvador"}
         SX{"Sint Maarten"}
-        SY{"Siria"}
+        SY{"Syria"}
         SZ{"Eswatini"}
         TA{"Tristan da Cunha"}
         TC{"Visiwa vya Turks na Caicos"}
-        TD{"Chadi"}
+        TD{"Chad"}
         TF{"Himaya za Kusini za Kifaranza"}
         TG{"Togo"}
         TH{"Tailandi"}
@@ -278,7 +278,7 @@ sw{
         UM{"Visiwa Vidogo vya Nje vya Marekani"}
         UN{"Umoja wa Mataifa"}
         US{"Marekani"}
-        UY{"Urugwai"}
+        UY{"Uruguay"}
         UZ{"Uzibekistani"}
         VA{"Mji wa Vatican"}
         VC{"St. Vincent na Grenadines"}
@@ -302,7 +302,7 @@ sw{
     Countries%variant{
         CD{"Kongo (DRC)"}
         CG{"Jamhuri ya Kongo"}
-        CI{"Kodivaa"}
+        CI{"Ivory Coast"}
         CZ{"Jamhuri ya Cheki"}
         NZ{"Aotearoa Nyuzilandi"}
         SZ{"Uswazi"}

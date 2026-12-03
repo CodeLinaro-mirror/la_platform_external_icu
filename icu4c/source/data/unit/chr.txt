@@ -186,6 +186,7 @@ chr{
                 other{"{0} ᎾᎿ ᎦᎷᎪᏏ"}
             }
             part{
+                dnam{"ᎢᎦᏛ"}
                 one{"{0} ᎢᎦᏛ"}
                 other{"{0} ᎢᎦᏛᎭ"}
             }
@@ -522,9 +523,7 @@ chr{
                 other{"{0} ᏧᏓᏓᎸ ᎢᏏᎳᏗᏍᏗ ᎢᏳᏓᎵ"}
             }
             em{
-                dnam{"ᎪᏪᎸ ems"}
-                one{"{0} em"}
-                other{"{0} ems"}
+                dnam{"ᎪᏪᎸ em"}
             }
             megapixel{
                 one{"{0} ᎤᏔᎾ ᏇᎦᏎᎵ"}
@@ -618,7 +617,7 @@ chr{
             }
             millimeter{
                 dnam{"ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᏗᏟᎶᏍᏗ"}
-                one{"{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎠᏟᎶᏍᏗ"}
+                one{"ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎠᏟᎶᏍᏗ"}
                 other{"{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᏗᏟᎶᏍᏗ"}
             }
             nanometer{
@@ -990,7 +989,7 @@ chr{
             }
             fluid-ounce-metric{
                 dnam{"ᎠᏂᎩᎸᏥ ᏂᏓᏳᏓᎴᏅᎯ ᏗᏎᏍᏗ ᎤᏓᏁᎯ ᎢᏯᎣᏂᏏ"}
-                one{"{0} ᎠᏂᎩᎸᏥ ᏂᏓᏳᏓᎴᏅᎯ ᏗᏎᏍᏗ ᎤᏓᏁᎯ ᎣᏂᏏ"}
+                one{"ᎠᏂᎩᎸᏥ ᏂᏓᏳᏓᎴᏅᎯ ᏗᏎᏍᏗ ᎤᏓᏁᎯ ᎣᏂᏏ"}
                 other{"{0} ᎠᏂᎩᎸᏥ ᏂᏓᏳᏓᎴᏅᎯ ᏗᏎᏍᏗ ᎤᏓᏁᎯ ᎢᏯᎣᏂᏏ"}
             }
             gallon{
@@ -1147,6 +1146,10 @@ chr{
                 one{"{0}kt"}
                 other{"{0}kt"}
             }
+            katal{
+                one{"{0} kat"}
+                other{"{0} kat"}
+            }
             milligram-ofglucose-per-deciliter{
                 one{"{0}mg/dL"}
                 other{"{0}mg/dL"}
@@ -1160,6 +1163,11 @@ chr{
                 dnam{"mol"}
                 one{"{0}mol"}
                 other{"{0}mol"}
+            }
+            part{
+                dnam{"ᎢᎦᏛ"}
+                one{"{0} ᎢᎦᏛ"}
+                other{"{0} ᎢᎦᏛ"}
             }
             part-per-1e6{
                 dnam{"ppm"}
@@ -1285,8 +1293,8 @@ chr{
                 other{"{0}Ꮡ"}
             }
             microsecond{
-                one{"{0}μᏗ"}
-                other{"{0}μᏗ"}
+                one{"{0}μs"}
+                other{"{0}μs"}
             }
             millisecond{
                 dnam{"ᏌᎠ"}
@@ -1361,6 +1369,11 @@ chr{
             calorie{
                 one{"{0}cal"}
                 other{"{0}cal"}
+            }
+            calorie-it{
+                dnam{"cal-IT"}
+                one{"{0} cal-IT"}
+                other{"{0} cal-IT"}
             }
             electronvolt{
                 dnam{"eV"}
@@ -1438,10 +1451,6 @@ chr{
                 one{"{0}dpi"}
                 other{"{0}dpi"}
             }
-            em{
-                one{"{0}em"}
-                other{"{0}em"}
-            }
             megapixel{
                 dnam{"MP"}
                 one{"{0}MP"}
@@ -1467,17 +1476,14 @@ chr{
                 other{"{0}au"}
             }
             centimeter{
-                dnam{"ᎢᏳ"}
-                one{"{0}ᎢᏳ"}
-                other{"{0}ᎢᏳ"}
-                per{"{0}/ᎢᏳ"}
+                one{"{0}cm"}
+                other{"{0}cm"}
             }
             decimeter{
                 one{"{0}ᏌᏟ"}
                 other{"{0}ᏌᏟ"}
             }
             earth-radius{
-                dnam{"ᎡᎶᎯ ᏯᏗ"}
                 one{"{0}R⊕"}
                 other{"{0}R⊕"}
             }
@@ -1843,8 +1849,8 @@ chr{
             }
             dessert-spoon-imperial{
                 dnam{"dsp Imp"}
-                one{"{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎤᎦᎾᏍᏓ-ᎠᏗᏙᏗ"}
-                other{"{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎤᎦᎾᏍᏓ-ᎠᏗᏙᏗ"}
+                one{"{0}dsp-Imp"}
+                other{"{0}dsp-Imp"}
             }
             dram{
                 dnam{"fl.dr."}
@@ -1866,16 +1872,16 @@ chr{
                 other{"{0}fl oz Im"}
             }
             gallon{
-                dnam{"ᎢᏧ"}
+                dnam{"gal"}
                 one{"{0}gal"}
                 other{"{0}gal"}
                 per{"{0}/gal"}
             }
             gallon-imperial{
                 dnam{"Imp gal"}
-                one{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ-ᎢᏧᎵᎶᏓ"}
-                other{"{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ"}
-                per{"{0}/ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ"}
+                one{"{0}galIm"}
+                other{"{0}galIm"}
+                per{"{0}/galIm"}
             }
             hectoliter{
                 one{"{0}hL"}
@@ -1900,9 +1906,9 @@ chr{
                 other{"{0}mL"}
             }
             pinch{
-                dnam{"ᏗᏓᏇ"}
-                one{"{0}ᏗᏓᏇ"}
-                other{"{0}ᏗᏓᏇ"}
+                dnam{"pn"}
+                one{"{0}pn"}
+                other{"{0}pn"}
             }
             pint{
                 dnam{"pt"}
@@ -1910,8 +1916,8 @@ chr{
                 other{"{0}pt"}
             }
             pint-metric{
-                one{"{0}mpt"}
-                other{"{0}mpt"}
+                one{"{0}mp"}
+                other{"{0}mp"}
             }
             quart{
                 dnam{"qt"}
@@ -1919,9 +1925,8 @@ chr{
                 other{"{0}qt"}
             }
             quart-imperial{
-                dnam{"ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᏅᎩ ᎢᏗᎧᎵᎢ"}
-                one{"{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᏅᎩ ᎢᏗᎧᎵᎢ"}
-                other{"{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᏅᎩ ᎢᏗᎧᎵᎢ"}
+                one{"{0}qt-Imp."}
+                other{"{0}qt-Imp."}
             }
             tablespoon{
                 one{"{0}tbsp"}
@@ -2130,8 +2135,6 @@ chr{
             }
             microsecond{
                 dnam{"μᏗᏎᏢ"}
-                one{"{0} μᏗ"}
-                other{"{0} μᏗ"}
             }
             millisecond{
                 dnam{"ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᏗᏎᏢ"}
@@ -2259,19 +2262,10 @@ chr{
             }
         }
         length{
-            centimeter{
-                dnam{"ᎢᏳ"}
-                one{"{0} ᎢᏳ"}
-                other{"{0} ᎢᏳ"}
-                per{"{0}/ᎢᏳ"}
-            }
             decimeter{
                 dnam{"ᏌᏟ"}
                 one{"{0} ᏌᏟ"}
                 other{"{0} ᏌᏟ"}
-            }
-            earth-radius{
-                dnam{"ᎡᎶᎯ ᏯᏗ"}
             }
             fathom{
                 dnam{"ᏑᏓᎵ ᎢᏗᎳᏏᏗ ᎠᏯᏱ"}
@@ -2430,19 +2424,9 @@ chr{
             cup{
                 dnam{"ᏧᎵᏍᏈᏗ"}
             }
-            dessert-spoon{
-                dnam{"ᎤᎦᎾᏍᏓ ᎠᏗᏙᏗ"}
-                one{"{0} dsp"}
-                other{"{0} dsp"}
-            }
-            dessert-spoon-imperial{
-                dnam{"ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎤᎦᎾᏍᏓ ᎠᏗᏙᏗ"}
-                one{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎤᎦᎾᏍᏓ-ᎠᏗᏙᏗ"}
-                other{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎤᎦᎾᏍᏓ-ᎠᏗᏙᏗ"}
-            }
             dram{
                 dnam{"ᏜᎹ ᎠᎹ"}
-                one{"{0} ᏜᎹ"}
+                one{"{0} ᏜᎹ ᎠᎹ"}
                 other{"{0} ᏜᎹ ᎠᎹ"}
             }
             drop{
@@ -2455,21 +2439,13 @@ chr{
                 one{"{0} fl oz"}
                 other{"{0} fl oz"}
             }
-            fluid-ounce-imperial{
-                dnam{"Imp. ᎤᏓᏁᎯ ᎣᏂᏏ"}
-                one{"{0} Imp. ᎤᏓᏁᎯ ᎣᏂᏏ"}
-                other{"{0} Imp. ᎤᏓᏁᎯ ᎣᏂᏏ"}
-            }
             gallon{
-                dnam{"ᎢᏧ"}
+                dnam{"ᎢᏧᎵᎶᏓ"}
                 one{"{0} gal"}
                 other{"{0} gal"}
             }
             gallon-imperial{
                 dnam{"ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏳᎵᎶᏓ ᎢᏳᏓᎵ"}
-                one{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ"}
-                other{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ"}
-                per{"{0}/ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏳᎵᎶᏓ ᎢᏳᏓᎵ"}
             }
             jigger{
                 dnam{"ᏥᎩᎳ"}
@@ -2480,23 +2456,17 @@ chr{
                 dnam{"ᎢᏧᏆᏗᏅᏛ"}
                 one{"{0} L"}
                 other{"{0} L"}
-                per{"{0}/L"}
             }
             pinch{
                 dnam{"ᏗᏓᏇᏄᎩᏍᏗ"}
-                one{"{0} ᏗᏓᏇ"}
-                other{"{0} ᏗᏓᏇ"}
+                one{"{0} ᏗᏓᏇᏄᎩᏍᏗ"}
+                other{"{0} ᏗᏓᏇᏄᎩᏍᏗ"}
             }
             pint{
                 dnam{"ᏔᎵ ᏧᎵᏍᏈᏗ ᎠᎧᎵ"}
             }
             quart{
                 dnam{"qts"}
-            }
-            quart-imperial{
-                dnam{"ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᏅᎩ ᎢᏗᎧᎵᎢ"}
-                one{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᏅᎩ ᎢᏗᎧᎵᎢ"}
-                other{"{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᏅᎩ ᎢᏗᎧᎵᎢ"}
             }
         }
     }

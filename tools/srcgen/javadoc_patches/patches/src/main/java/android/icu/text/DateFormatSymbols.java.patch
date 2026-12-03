@@ -1,10 +1,10 @@
---- android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2026-10-28 14:55:17.257102019 +0000
-+++ android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2026-10-28 14:55:48.295045062 +0000
-@@ -78,7 +78,6 @@
+--- android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2026-03-19 14:49:01.512526392 +0000
++++ android_icu4j/src/main/java/android/icu/text/DateFormatSymbols.java	2026-03-19 14:49:22.596272734 +0000
+@@ -82,7 +82,6 @@
   *
-  * @see DateFormat
-  * @see SimpleDateFormat
-- * @see android.icu.util.SimpleTimeZone
-  * @author Chen-Lieh Huang
+  * @see          DateFormat
+  * @see          SimpleDateFormat
+- * @see          android.icu.util.SimpleTimeZone
+  * @author       Chen-Lieh Huang
   */
  public class DateFormatSymbols implements Serializable, Cloneable {

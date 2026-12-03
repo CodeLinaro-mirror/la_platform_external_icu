@@ -461,7 +461,7 @@ fo{
         }
         QAR{
             "QAR",
-            "Katar rialur",
+            "Katar rial",
         }
         RON{
             "RON",
@@ -855,10 +855,6 @@ fo{
         PLN{
             one{"pólskur zloty"}
             other{"pólskir zloty"}
-        }
-        QAR{
-            one{"Katar rialur"}
-            other{"Katar rialar"}
         }
         RON{
             one{"Rumenia leu"}

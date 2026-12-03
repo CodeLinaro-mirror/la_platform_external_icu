@@ -186,7 +186,7 @@ gsw{
         io{"Ido"}
         is{"Iisländisch"}
         it{"Italiänisch"}
-        iu{"Inuktitut"}
+        iu{"Inukitut"}
         ja{"Japanisch"}
         jbo{"Lojbanisch"}
         jpr{"Jüüdisch-Persisch"}

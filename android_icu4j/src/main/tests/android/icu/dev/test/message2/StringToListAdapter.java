@@ -4,12 +4,13 @@
 
 package android.icu.dev.test.message2;
 
+import java.io.IOException;
+import java.util.ArrayList;
+
 import com.google.gson.TypeAdapter;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
-import java.io.IOException;
-import java.util.ArrayList;
 import android.icu.testsharding.MainTestShard;
 
 // Helper class that converts a single String to a List<String>
@@ -53,3 +54,4 @@ public class StringToListAdapter extends TypeAdapter<Sources> {
         writer.endArray();
     }
 }
+

@@ -1,27 +1,30 @@
---- android_icu4j/src/main/java/android/icu/text/Normalizer.java	2026-10-28 14:55:19.266049832 +0000
-+++ android_icu4j/src/main/java/android/icu/text/Normalizer.java	2026-10-28 14:55:48.342800819 +0000
-@@ -1119,8 +1119,6 @@
-      *     <p>- COMPARE_IGNORE_CASE Set to compare strings case-insensitively using case folding,
-      *     instead of case-sensitively. If set, then the following case folding options are used.
+--- android_icu4j/src/main/java/android/icu/text/Normalizer.java	2026-03-19 14:49:02.781423701 +0000
++++ android_icu4j/src/main/java/android/icu/text/Normalizer.java	2026-03-19 14:49:22.664728678 +0000
+@@ -1178,9 +1178,6 @@
+      *
+      *
       * @return &lt;0 or 0 or &gt;0 as usual for string comparisons
+-     *
 -     * @see #normalize
 -     * @see #FCD
       */
-     public static int compare(
-             char[] s1, int s1Start, int s1Limit, char[] s2, int s2Start, int s2Limit, int options) {
-@@ -1166,8 +1164,6 @@
-      *     <p>- COMPARE_IGNORE_CASE Set to compare strings case-insensitively using case folding,
-      *     instead of case-sensitively. If set, then the following case folding options are used.
+     public static int compare(char[] s1, int s1Start, int s1Limit,
+                               char[] s2, int s2Start, int s2Limit,
+@@ -1238,9 +1235,6 @@
+      *     If set, then the following case folding options are used.
+      *
       * @return &lt;0 or 0 or &gt;0 as usual for string comparisons
+-     *
 -     * @see #normalize
 -     * @see #FCD
       */
      public static int compare(String s1, String s2, int options) {
          return internalCompare(s1, s2, options);
-@@ -1188,8 +1184,6 @@
-      *     <p>- COMPARE_IGNORE_CASE Set to compare strings case-insensitively using case folding,
-      *     instead of case-sensitively. If set, then the following case folding options are used.
+@@ -1274,9 +1268,6 @@
+      *     If set, then the following case folding options are used.
+      *
       * @return &lt;0 or 0 or &gt;0 as usual for string comparisons
+-     *
 -     * @see #normalize
 -     * @see #FCD
       */

@@ -4,9 +4,8 @@
 en_IE{
     %%Parent{"en_001"}
     zoneStrings{
-        "meta:Irish"{
+        "Europe:Dublin"{
             sd{"IST"}
-            ss{"GMT"}
         }
     }
 }

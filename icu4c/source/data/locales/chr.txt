@@ -222,12 +222,6 @@ chr{
                 "{1}, {0}",
                 "{1}, {0}",
             }
-            DateTimePatterns%relative{
-                "{1} ᎤᎾᎢ {0}",
-                "{1} ᎤᎾᎢ {0}",
-                "{1}, {0}",
-                "{1}, {0}",
-            }
             DateTimeSkeletons{
                 "ahmmsszzzz",
                 "ahmmssz",
@@ -246,13 +240,12 @@ chr{
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
                 GyMMMd{"MMM d, y G"}
-                GyMd{"M/d/y G"}
+                GyMd{"M/d/y GGGGG"}
                 Hm{"H:mm"}
                 Hms{"H:mm:ss"}
                 MEd{"E, M/d"}
                 MMMEd{"E, MMM d"}
                 Md{"M/d"}
-                hm{"h:mm a"}
                 y{"y G"}
                 yyyy{"y G"}
                 yyyyM{"M/y GGGGG"}
@@ -267,109 +260,109 @@ chr{
             }
             intervalFormats{
                 Bh{
-                    h{"h – h B"}
+                    h{"h – h B"}
                 }
                 Bhm{
-                    h{"h:mm – h:mm B"}
-                    m{"h:mm – h:mm B"}
+                    h{"h:mm – h:mm B"}
+                    m{"h:mm – h:mm B"}
                 }
                 Gy{
-                    G{"y G – y G"}
-                    y{"y – y G"}
+                    G{"y G – y G"}
+                    y{"y – y G"}
                 }
                 GyM{
-                    G{"M/y G – M/y G"}
-                    M{"M/y – M/y G"}
-                    y{"M/y – M/y G"}
+                    G{"M/y GGGGG – M/y GGGGG"}
+                    M{"M/y – M/y GGGGG"}
+                    y{"M/y – M/y GGGGG"}
                 }
                 GyMEd{
-                    G{"E, M/d/y G – E, M/d/y G"}
-                    M{"E, M/d/y – E, M/d/y G"}
-                    d{"E, M/d/y – E, M/d/y G"}
-                    y{"E, M/d/y – E, M/d/y G"}
+                    G{"E, M/d/y – E, M/d/y GGGGG"}
+                    M{"E, M/d/y – E, M/d/y GGGGG"}
+                    d{"E, M/d/y – E, M/d/y GGGGG"}
+                    y{"E, M/d/y – E, M/d/y GGGGG"}
                 }
                 GyMMM{
-                    G{"MMM y G – MMM y G"}
-                    M{"MMM – MMM y G"}
-                    y{"MMM y – MMM y G"}
+                    G{"MMM y G – MMM y G"}
+                    M{"MMM – MMM y G"}
+                    y{"MMM y – MMM y G"}
                 }
                 GyMMMEd{
-                    G{"E, MMM d, y G – E, MMM d, y G"}
-                    M{"E, MMM d – E, MMM d, y G"}
-                    d{"E, MMM d – E, MMM d, y G"}
-                    y{"E, MMM d, y – E, MMM d, y G"}
+                    G{"E, MMM d, y G – E, MMM d, y G"}
+                    M{"E, MMM d – E, MMM d, y G"}
+                    d{"E, MMM d – E, MMM d, y G"}
+                    y{"E, MMM d, y – E, MMM d, y G"}
                 }
                 GyMMMd{
-                    G{"MMM d, y G – MMM d, y G"}
-                    M{"MMM d – MMM d, y G"}
-                    d{"MMM d – d, y G"}
-                    y{"MMM d, y – MMM d, y G"}
+                    G{"MMM d, y G – MMM d, y G"}
+                    M{"MMM d – MMM d, y G"}
+                    d{"MMM d – d, y G"}
+                    y{"MMM d, y – MMM d, y G"}
                 }
                 GyMd{
-                    G{"M/d/y G – M/d/y G"}
-                    M{"M/d/y – M/d/y G"}
-                    d{"M/d/y – M/d/y G"}
-                    y{"M/d/y – M/d/y G"}
+                    G{"M/d/y GGGGG – M/d/y GGGGG"}
+                    M{"M/d/y – M/d/y GGGGG"}
+                    d{"M/d/y – M/d/y GGGGG"}
+                    y{"M/d/y – M/d/y GGGGG"}
                 }
                 M{
-                    M{"M – M"}
+                    M{"M – M"}
                 }
                 MEd{
-                    M{"E, M/d – E, M/d"}
-                    d{"E, M/d – E, M/d"}
+                    M{"E, M/d – E, M/d"}
+                    d{"E, M/d – E, M/d"}
                 }
                 MMM{
-                    M{"MMM – MMM"}
+                    M{"MMM – MMM"}
                 }
                 MMMEd{
-                    M{"E, MMM d – E, MMM d"}
-                    d{"E, MMM d – E, MMM d"}
+                    M{"E, MMM d – E, MMM d"}
+                    d{"E, MMM d – E, MMM d"}
                 }
                 MMMd{
-                    d{"MMM d – d"}
+                    d{"MMM d – d"}
                 }
                 Md{
-                    M{"M/d – M/d"}
-                    d{"M/d – M/d"}
+                    M{"M/d – M/d"}
+                    d{"M/d – M/d"}
                 }
                 d{
-                    d{"d – d"}
+                    d{"d – d"}
                 }
                 fallback{"{0} – {1}"}
                 y{
-                    y{"y – y G"}
+                    y{"y – y G"}
                 }
                 yM{
-                    M{"M/y – M/y G"}
-                    y{"M/y – M/y G"}
+                    M{"M/y – M/y GGGGG"}
+                    y{"M/y – M/y GGGGG"}
                 }
                 yMEd{
-                    M{"E, M/d/y – E, M/d/y G"}
-                    d{"E, M/d/y – E, M/d/y G"}
-                    y{"E, M/d/y – E, M/d/y G"}
+                    M{"E, M/d/y – E, M/d/y GGGGG"}
+                    d{"E, M/d/y – E, M/d/y GGGGG"}
+                    y{"E, M/d/y – E, M/d/y GGGGG"}
                 }
                 yMMM{
-                    M{"MMM – MMM y G"}
-                    y{"MMM y – MMM y G"}
+                    M{"MMM – MMM y G"}
+                    y{"MMM y – MMM y G"}
                 }
                 yMMMEd{
-                    M{"E, MMM d – E, MMM d, y G"}
-                    d{"E, MMM d – E, MMM d, y G"}
-                    y{"E, MMM d, y – E, MMM d, y G"}
+                    M{"E, MMM d – E, MMM d, y G"}
+                    d{"E, MMM d – E, MMM d, y G"}
+                    y{"E, MMM d, y – E, MMM d, y G"}
                 }
                 yMMMM{
-                    M{"MMMM – MMMM y G"}
-                    y{"MMMM y – MMMM y G"}
+                    M{"MMMM – MMMM y G"}
+                    y{"MMMM y – MMMM y G"}
                 }
                 yMMMd{
-                    M{"MMM d – MMM d, y G"}
-                    d{"MMM d – d, y G"}
-                    y{"MMM d, y – MMM d, y G"}
+                    M{"MMM d – MMM d, y G"}
+                    d{"MMM d – d, y G"}
+                    y{"MMM d, y – MMM d, y G"}
                 }
                 yMd{
-                    M{"M/d/y – M/d/y G"}
-                    d{"M/d/y – M/d/y G"}
-                    y{"M/d/y – M/d/y G"}
+                    M{"M/d/y – M/d/y GGGGG"}
+                    d{"M/d/y – M/d/y GGGGG"}
+                    y{"M/d/y – M/d/y GGGGG"}
                 }
             }
         }
@@ -430,14 +423,10 @@ chr{
                 GyMEd{"E, M/d/y G"}
                 GyMMM{"MMM y G"}
                 GyMMMEd{"E, MMM d, y G"}
-                GyMMMM{"MMMM y G"}
-                GyMMMMEd{"E, MMMM d, y G"}
-                GyMMMMd{"MMMM d, y G"}
                 GyMMMd{"MMM d, y G"}
-                GyMd{"M/d/y G"}
+                GyMd{"M/d/y GGGGG"}
                 MEd{"E, M/d"}
                 MMMEd{"E, MMM d"}
-                MMMMEd{"E, MMMM d"}
                 MMMMW{
                     one{"ᏒᎾᏙᏓᏆᏍᏗ W ᎾᎿ MMMM"}
                     other{"ᏒᎾᏙᏓᏆᏍᏗ W ᎾᎿ MMMM"}
@@ -448,8 +437,6 @@ chr{
                 yMMM{"MMM y"}
                 yMMMEd{"E, MMM d, y"}
                 yMMMM{"MMMM y"}
-                yMMMMEd{"E, MMMM d, y"}
-                yMMMMd{"MMMM d, y"}
                 yMMMd{"MMM d, y"}
                 yMd{"M/d/y"}
                 yQQQ{"QQQ y"}
@@ -847,18 +834,6 @@ chr{
                 }
             }
         }
-        day-narrow{
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᎢᎦ"}
-                    other{"ᎾᎿ {0}ᎢᎦ"}
-                }
-                past{
-                    one{"{0}ᎢᎦ ᏥᎨᏒ"}
-                    other{"{0}ᎢᎦ ᏥᎨᏒ"}
-                }
-            }
-        }
         dayOfYear{
             dn{"ᎢᎦ ᎤᏕᏘᏴᏌᏗᏒᎢ"}
         }
@@ -875,7 +850,7 @@ chr{
             relative{
                 "-1"{"ᏧᎾᎩᎶᏍᏗ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏧᎾᎩᎶᏍᏗ"}
-                "1"{"ᏴᎢ ᏧᎾᎩᎶᏍᏗ"}
+                "1"{"ᏔᎵᏁ ᏧᎾᎩᎶᏍᏗ"}
             }
             relativeTime{
                 future{
@@ -892,7 +867,7 @@ chr{
             relative{
                 "-1"{"Ꮷ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ Ꮷ"}
-                "1"{"ᏴᎢ Ꮷ"}
+                "1"{"ᏔᎵᏁ Ꮷ"}
             }
             relativeTime{
                 future{
@@ -909,7 +884,7 @@ chr{
             relative{
                 "-1"{"ᏧᎾᎩ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏧᎾᎩ."}
-                "1"{"ᏴᎢ ᏧᎾᎩ."}
+                "1"{"ᏔᎵᏁ ᏧᎾᎩ."}
             }
             relativeTime{
                 future{
@@ -935,19 +910,6 @@ chr{
                 past{
                     one{"{0} ᏑᏟᎶᏓ ᏥᎨᏒ"}
                     other{"{0} ᎢᏳᏟᎶᏓ ᏥᎨᏒ"}
-                }
-            }
-        }
-        hour-narrow{
-            dn{"ᏑᏟ"}
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᏑᏟ"}
-                    other{"ᎾᎿ {0}ᏑᏟ"}
-                }
-                past{
-                    one{"{0}ᏑᏟ ᏥᎨᏒ"}
-                    other{"{0}ᏑᏟ ᏥᎨᏒ"}
                 }
             }
         }
@@ -980,19 +942,6 @@ chr{
                 }
             }
         }
-        minute-narrow{
-            dn{"ᎢᏯᏔ"}
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᎢᏯᏔ"}
-                    other{"ᎾᎿ {0}ᎢᏯᏔ"}
-                }
-                past{
-                    one{"{0}ᎢᏯᏔ ᏥᎨᏒ"}
-                    other{"{0}ᎢᏯᏔ ᏥᎨᏒ"}
-                }
-            }
-        }
         minute-short{
             dn{"ᎢᏯᏔ."}
             relativeTime{
@@ -1010,7 +959,7 @@ chr{
             relative{
                 "-1"{"ᎤᎾᏙᏓᏉᏅᎯ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎤᎾᏙᏓᏉᏅᎯ"}
-                "1"{"ᏴᎢ ᎤᎾᏙᏓᏉᏅᎯ"}
+                "1"{"ᏔᎵᏁ ᎤᎾᏙᏓᏉᏅᎯ"}
             }
             relativeTime{
                 future{
@@ -1027,7 +976,7 @@ chr{
             relative{
                 "-1"{"Ꮙ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ Ꮙ"}
-                "1"{"ᏴᎢ Ꮙ"}
+                "1"{"ᏔᎵᏁ Ꮙ"}
             }
             relativeTime{
                 future{
@@ -1044,7 +993,7 @@ chr{
             relative{
                 "-1"{"ᏉᏅᎯ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏉᏅᎯ."}
-                "1"{"ᏴᎢ ᏉᏅᎯ."}
+                "1"{"ᏔᎵᏁ ᏉᏅᎯ."}
             }
             relativeTime{
                 future{
@@ -1062,7 +1011,7 @@ chr{
             relative{
                 "-1"{"ᎧᎸᎢ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎧᎸᎢ"}
-                "1"{"BᎢ ᎧᎸᎢ"}
+                "1"{"ᏔᎵᏁ ᎧᎸᎢ"}
             }
             relativeTime{
                 future{
@@ -1076,21 +1025,10 @@ chr{
             }
         }
         month-narrow{
-            dn{"ᎧᎸ"}
             relative{
                 "-1"{"ᎧᎸ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎧᎸ."}
-                "1"{"ᏴᎢ ᎧᎸ."}
-            }
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᎧᎸ"}
-                    other{"ᎾᎿ {0}ᎧᎸ"}
-                }
-                past{
-                    one{"{0}ᎧᎸ ᏥᎨᏒ"}
-                    other{"{0}ᎧᎸ ᏥᎨᏒ"}
-                }
+                "1"{"ᏔᎵᏁ ᎧᎸ."}
             }
         }
         month-short{
@@ -1098,7 +1036,7 @@ chr{
             relative{
                 "-1"{"ᎧᎸ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎧᎸ."}
-                "1"{"ᏴᎢ ᎧᎸ."}
+                "1"{"ᎯᎠ ᎧᎸ."}
             }
             relativeTime{
                 future{
@@ -1116,7 +1054,7 @@ chr{
             relative{
                 "-1"{"ᎩᏄᏙᏗ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎩᏄᏙᏗ"}
-                "1"{"ᏴᎢ ᎩᏄᏙᏗ"}
+                "1"{"ᏔᎵᏁ ᎩᏄᏙᏗ"}
             }
             relativeTime{
                 future{
@@ -1126,19 +1064,6 @@ chr{
                 past{
                     one{"ᎾᎿ {0} ᎩᏄᏙᏗ ᏥᎨᏒ"}
                     other{"{0} ᎩᏄᏙᏗ ᏥᎨᏒ"}
-                }
-            }
-        }
-        quarter-narrow{
-            dn{"ᎩᏄᏘ"}
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᎩᏄᏘ"}
-                    other{"ᎾᎿ {0}ᎩᏄᏘ"}
-                }
-                past{
-                    one{"{0}ᎩᏄᏘ ᏥᎨᏒ"}
-                    other{"{0}ᎩᏄᏘ ᏥᎨᏒ"}
                 }
             }
         }
@@ -1159,7 +1084,7 @@ chr{
             relative{
                 "-1"{"ᎤᎾᏙᏓᏈᏕᎾ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎤᎾᏙᏓᏈᏕᎾ"}
-                "1"{"ᏴᎢ ᎤᎾᏙᏓᏈᏕᎾ"}
+                "1"{"ᏔᎵᏁ ᎤᎾᏙᏓᏈᏕᎾ"}
             }
             relativeTime{
                 future{
@@ -1176,7 +1101,7 @@ chr{
             relative{
                 "-1"{"ᏕᎾ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏕᎾ"}
-                "1"{"ᏴᎢ ᏕᎾ"}
+                "1"{"ᏔᎵᏁ ᏕᎾ"}
             }
             relativeTime{
                 future{
@@ -1193,7 +1118,7 @@ chr{
             relative{
                 "-1"{"ᏈᏕᎾ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏈᏕᎾ."}
-                "1"{"ᏴᎢ ᏈᏕᎾ."}
+                "1"{"ᏔᎵᏁ ᏈᏕᎾ."}
             }
             relativeTime{
                 future{
@@ -1222,19 +1147,6 @@ chr{
                 }
             }
         }
-        second-narrow{
-            dn{"ᎠᏎ"}
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᎠᏎ"}
-                    other{"ᎾᎿ {0}ᎠᏎ"}
-                }
-                past{
-                    one{"{0}ᎠᏎ ᏥᎨᏒ"}
-                    other{"{0}ᎠᏎ ᏥᎨᏒ"}
-                }
-            }
-        }
         second-short{
             dn{"ᎠᏎ."}
             relativeTime{
@@ -1252,7 +1164,7 @@ chr{
             relative{
                 "-1"{"ᎤᎾᏙᏓᏆᏍᎬ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᎤᎾᏙᏓᏆᏍᎬ"}
-                "1"{"ᏴᎢ ᎤᎾᏙᏓᏆᏍᎬ"}
+                "1"{"ᏔᎵᏁ ᎤᎾᏙᏓᏆᏍᎬ"}
             }
             relativeTime{
                 future{
@@ -1269,7 +1181,7 @@ chr{
             relative{
                 "-1"{"ᏍᎬ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏍᎬ"}
-                "1"{"ᏴᎢ ᏍᎬ"}
+                "1"{"ᏔᎵᏁ ᏍᎬ"}
             }
             relativeTime{
                 future{
@@ -1286,7 +1198,7 @@ chr{
             relative{
                 "-1"{"ᏆᏍᎬ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏆᏍᎬ."}
-                "1"{"ᏴᎢ ᏆᏍᎬ."}
+                "1"{"ᏔᎵᏁ ᏆᏍᎬ."}
             }
             relativeTime{
                 future{
@@ -1303,7 +1215,7 @@ chr{
             relative{
                 "-1"{"ᏅᎩᏁ ᎢᎦ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏅᎩᏁ ᎢᎦ"}
-                "1"{"ᏴᎢ ᏅᎩᏁ ᎢᎦ"}
+                "1"{"ᏔᎵᏁ ᏅᎩᏁ ᎢᎦ"}
             }
             relativeTime{
                 future{
@@ -1320,7 +1232,7 @@ chr{
             relative{
                 "-1"{"ᏅᎩ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏅᎩ"}
-                "1"{"ᏴᎢ ᏅᎩ"}
+                "1"{"ᏔᎵᏁ ᏅᎩ"}
             }
             relativeTime{
                 future{
@@ -1337,7 +1249,7 @@ chr{
             relative{
                 "-1"{"ᏅᎩᏁ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏅᎩᏁ."}
-                "1"{"ᏴᎢ ᏅᎩᏁ."}
+                "1"{"ᏔᎵᏁ ᏅᎩᏁ."}
             }
             relativeTime{
                 future{
@@ -1354,7 +1266,7 @@ chr{
             relative{
                 "-1"{"ᏔᎵᏁ ᎢᎦ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏔᎵᏁ ᎢᎦ"}
-                "1"{"ᏴᎢ ᏔᎵᏁ ᎢᎦ"}
+                "1"{"ᏔᎵᏁ ᏔᎵᏁ ᎢᎦ"}
             }
             relativeTime{
                 future{
@@ -1371,7 +1283,7 @@ chr{
             relative{
                 "-1"{"ᏔᎵ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏔᎵ"}
-                "1"{"ᏴᎢ ᏔᎵ"}
+                "1"{"ᏔᎵᏁ ᏔᎵ"}
             }
             relativeTime{
                 future{
@@ -1388,7 +1300,7 @@ chr{
             relative{
                 "-1"{"ᏔᎵᏁ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏔᎵᏁ."}
-                "1"{"ᏴᎢ ᏔᎵᏁ."}
+                "1"{"ᏔᎵᏁ ᏔᎵᏁ."}
             }
             relativeTime{
                 future{
@@ -1405,7 +1317,7 @@ chr{
             relative{
                 "-1"{"ᏦᎢᏁ ᎢᎦ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏦᎢᏁ ᎢᎦ"}
-                "1"{"ᏴᎢ ᏦᎢᏁ ᎢᎦ"}
+                "1"{"ᏔᎵᏁ ᏦᎢᏁ ᎢᎦ"}
             }
             relativeTime{
                 future{
@@ -1422,7 +1334,7 @@ chr{
             relative{
                 "-1"{"Ꮶ ᏥᎨᏒ"}
                 "0"{"ᎯᎠ Ꮶ"}
-                "1"{"ᏴᎢ Ꮶ"}
+                "1"{"ᏔᎵᏁ Ꮶ"}
             }
             relativeTime{
                 future{
@@ -1439,7 +1351,7 @@ chr{
             relative{
                 "-1"{"ᏦᎢᏁ. ᏥᎨᏒ"}
                 "0"{"ᎯᎠ ᏦᎢᏁ."}
-                "1"{"ᏴᎢ ᏦᎢᏁ."}
+                "1"{"ᏔᎵᏁ ᏦᎢᏁ."}
             }
             relativeTime{
                 future{
@@ -1455,9 +1367,9 @@ chr{
         week{
             dn{"ᏒᎾᏙᏓᏆᏍᏗ"}
             relative{
-                "-1"{"ᏥᎨᏒ ᏒᎾᏙᏓᏆᏍᏗ"}
-                "0"{"ᎯᎠ ᏒᎾᏙᏓᏆᏍᏗ"}
-                "1"{"ᏴᎢ ᏒᎾᏙᏓᏆᏍᏗ"}
+                "-1"{"ᏥᏛᎵᏱᎵᏒᎢ"}
+                "0"{"ᎯᎠ ᎠᎵᎵᏌ"}
+                "1"{"ᏐᏆᎴᏅᎲ"}
             }
             relativePeriod{"Ꮎ ᏒᎾᏙᏓᏆᏍᏗ ᎾᏍᎩ {0}"}
             relativeTime{
@@ -1471,30 +1383,12 @@ chr{
                 }
             }
         }
-        week-narrow{
-            dn{"ᏒᎾ"}
-            relative{
-                "-1"{"ᏥᎨᏒ ᏒᎾ."}
-                "0"{"ᎯᎠ ᏒᎾ."}
-                "1"{"ᏴᎢ ᏒᎾ."}
-            }
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᏒᎾ"}
-                    other{"ᎾᎿ {0}ᏒᎾ"}
-                }
-                past{
-                    one{"{0}ᏒᎾ ᏥᎨᏒ"}
-                    other{"{0}ᏒᎾ ᏥᎨᏒ"}
-                }
-            }
-        }
         week-short{
             dn{"ᏒᎾ."}
             relative{
-                "-1"{"ᏥᎨᏒ ᏒᎾ."}
-                "0"{"ᎯᎠ ᏒᎾ."}
-                "1"{"ᏴᎢ ᏒᎾ."}
+                "-1"{"ᏥᏛᎵᏱᎵᏒᎢ."}
+                "0"{"ᎯᎠ ᎠᎵᎵᏌ."}
+                "1"{"ᏐᏆᎴᏅᎲ."}
             }
             relativeTime{
                 future{
@@ -1528,9 +1422,9 @@ chr{
         year{
             dn{"ᎤᏕᏘᏴᏌᏗᏒᎢ"}
             relative{
-                "-1"{"ᏥᎨᏒ ᎤᏕᏘᏴᏌᏗᏒᎢ"}
-                "0"{"ᎯᎠ ᎤᏕᏘᏴᏌᏗᏒᎢ"}
-                "1"{"ᏴᎢ ᎤᏕᏘᏴᏌᏗᏒᎢ"}
+                "-1"{"ᎡᏘ ᏥᎨᏒ"}
+                "0"{"ᎯᎠ ᏧᏕᏘᏴᏒᏘ"}
+                "1"{"ᎡᏘᏴᎢ"}
             }
             relativeTime{
                 future{
@@ -1543,30 +1437,12 @@ chr{
                 }
             }
         }
-        year-narrow{
-            dn{"ᎤᏕ"}
-            relative{
-                "-1"{"ᎤᏕ. ᏥᎨᏒ"}
-                "0"{"ᎯᎠ ᎤᏕ."}
-                "1"{"ᎤᏕ. ᏴᎢ"}
-            }
-            relativeTime{
-                future{
-                    one{"ᎾᎿ {0}ᎤᏕ."}
-                    other{"ᎾᎿ {0}ᎤᏕ."}
-                }
-                past{
-                    one{"{0}ᎤᏕ. ᏥᎨᏒ"}
-                    other{"{0}ᎤᏕ. ᏥᎨᏒ"}
-                }
-            }
-        }
         year-short{
             dn{"ᎤᏕ."}
             relative{
-                "-1"{"ᎤᏕ. ᏥᎨᏒ"}
-                "0"{"ᎯᎠ ᎤᏕ."}
-                "1"{"ᎤᏕ. ᏴᎢ"}
+                "-1"{"ᎡᏘ. ᏥᎨᏒ"}
+                "0"{"ᎯᎠ ᏧᏕᏘᏴᏒᏘ."}
+                "1"{"ᎡᏘᏴᎢ."}
             }
             relativeTime{
                 future{

@@ -9,6 +9,21 @@
  */
 package android.icu.dev.test.util;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+import org.junit.Ignore;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+
 import android.icu.dev.test.CoreTestFmwk;
 import android.icu.impl.ICUResourceBundle;
 import android.icu.util.Calendar;
@@ -17,20 +32,6 @@ import android.icu.util.GregorianCalendar;
 import android.icu.util.TimeZone;
 import android.icu.util.ULocale;
 import android.icu.util.UResourceBundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
-import java.util.TreeSet;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 import android.icu.testsharding.MainTestShard;
 
 // TODO(junit): test is broken in main branch
@@ -44,11 +45,9 @@ public class DisplayNameTest extends CoreTestFmwk {
         public String get(ULocale locale, String code, Object context);
     }
 
-    static final int CODES_TO_NAME_COUNT = 10;
-    List<Map<String, String>> codeToName = new ArrayList<>(CODES_TO_NAME_COUNT);
-
+    Map<String, String>[] codeToName = new Map[10];
     {
-        for (int k = 0; k < CODES_TO_NAME_COUNT; ++k) codeToName.add(new HashMap<>());
+        for (int k = 0; k < codeToName.length; ++k) codeToName[k] = new HashMap<>();
     }
 
     static final Object[] zoneFormats = {0, 1, 2, 3, 4, 5, 6, 7};
@@ -65,13 +64,12 @@ public class DisplayNameTest extends CoreTestFmwk {
         JULY1 = cal.getTime();
     }
 
-    String[] countries = addUnknown(ULocale.getISOCountries(), 2);
-    String[] languages = addUnknown(ULocale.getISOLanguages(), 2);
-    String[] zones = addUnknown(getRealZoneIDs(), 5);
-    String[] scripts = addUnknown(getCodes(new ULocale("en", "US", ""), "Scripts"), 4);
+    String[] countries = addUnknown(ULocale.getISOCountries(),2);
+    String[] languages = addUnknown(ULocale.getISOLanguages(),2);
+    String[] zones = addUnknown(getRealZoneIDs(),5);
+    String[] scripts = addUnknown(getCodes(new ULocale("en","US",""), "Scripts"),4);
     // TODO fix once there is a way to get a list of all script codes
-    String[] currencies = addUnknown(getCodes(new ULocale("en", "", ""), "Currencies"), 3);
-
+    String[] currencies = addUnknown(getCodes(new ULocale("en","",""), "Currencies"),3);
     // TODO fix once there is a way to get a list of all currency codes
 
     @Ignore
@@ -106,69 +104,44 @@ public class DisplayNameTest extends CoreTestFmwk {
 
     private void checkLocale(ULocale locale) {
         logln("Checking " + locale);
-        check(
-                "Language",
-                locale,
-                languages,
-                null,
-                new DisplayNameGetter() {
-                    @Override
-                    public String get(ULocale loc, String code, Object context) {
-                        return ULocale.getDisplayLanguage(code, loc);
-                    }
-                });
-        check(
-                "Script",
-                locale,
-                scripts,
-                null,
-                new DisplayNameGetter() {
-                    @Override
-                    public String get(ULocale loc, String code, Object context) {
-                        // TODO This is kinda a hack; ought to be direct way.
-                        return ULocale.getDisplayScript("en_" + code, loc);
-                    }
-                });
-        check(
-                "Country",
-                locale,
-                countries,
-                null,
-                new DisplayNameGetter() {
-                    @Override
-                    public String get(ULocale loc, String code, Object context) {
-                        // TODO This is kinda a hack; ought to be direct way.
-                        return ULocale.getDisplayCountry("en_" + code, loc);
-                    }
-                });
-        check(
-                "Currencies",
-                locale,
-                currencies,
-                currencyFormats,
-                new DisplayNameGetter() {
-                    @Override
-                    public String get(ULocale loc, String code, Object context) {
-                        Currency s = Currency.getInstance(code);
-                        return s.getName(
-                                loc, ((Integer) context).intValue(), null /* isChoiceFormat */);
-                    }
-                });
+        check("Language", locale, languages, null, new DisplayNameGetter() {
+            @Override
+            public String get(ULocale loc, String code, Object context) {
+                return ULocale.getDisplayLanguage(code, loc);
+            }
+        });
+        check("Script", locale, scripts, null, new DisplayNameGetter() {
+            @Override
+            public String get(ULocale loc, String code, Object context) {
+                // TODO This is kinda a hack; ought to be direct way.
+                return ULocale.getDisplayScript("en_"+code, loc);
+            }
+        });
+        check("Country", locale, countries, null, new DisplayNameGetter() {
+            @Override
+            public String get(ULocale loc, String code, Object context) {
+                // TODO This is kinda a hack; ought to be direct way.
+                return ULocale.getDisplayCountry("en_"+code, loc);
+            }
+        });
+        check("Currencies", locale, currencies, currencyFormats, new DisplayNameGetter() {
+            @Override
+            public String get(ULocale loc, String code, Object context) {
+                Currency s = Currency.getInstance(code);
+                return s.getName(loc, ((Integer)context).intValue(), null /* isChoiceFormat */);
+            }
+        });
         // comment this out, because the zone string information is lost
         // we'd have to access the resources directly to test them
 
-        check(
-                "Zones",
-                locale,
-                zones,
-                zoneFormats,
-                new DisplayNameGetter() {
-                    // TODO replace once we have real API
-                    @Override
-                    public String get(ULocale loc, String code, Object context) {
-                        return getZoneString(loc, code, ((Integer) context).intValue());
-                    }
-                });
+        check("Zones", locale, zones, zoneFormats, new DisplayNameGetter() {
+            // TODO replace once we have real API
+            @Override
+            public String get(ULocale loc, String code, Object context) {
+                return getZoneString(loc, code, ((Integer)context).intValue());
+            }
+        });
+
     }
 
     Map<ULocale, Map<String, String[]>> zoneData = new HashMap<>();
@@ -179,12 +152,11 @@ public class DisplayNameTest extends CoreTestFmwk {
             data = new HashMap<>();
             if (SHOW_ALL) System.out.println();
             if (SHOW_ALL) System.out.println("zones for " + locale);
-            ICUResourceBundle bundle =
-                    (ICUResourceBundle) UResourceBundle.getBundleInstance(locale);
+            ICUResourceBundle bundle = (ICUResourceBundle)UResourceBundle.getBundleInstance(locale);
             ICUResourceBundle table = bundle.getWithFallback("zoneStrings");
             for (int i = 0; i < table.getSize(); ++i) {
                 UResourceBundle stringSet = table.get(i);
-                // ICUResourceBundle stringSet = table.getWithFallback(String.valueOf(i));
+                //ICUResourceBundle stringSet = table.getWithFallback(String.valueOf(i));
                 String key = stringSet.getString(0);
                 if (SHOW_ALL) System.out.println("key: " + key);
                 ArrayList<String> list = new ArrayList<>();
@@ -285,6 +257,9 @@ public class DisplayNameTest extends CoreTestFmwk {
         {"Mexico/BajaNorte", "Mexico/BajaNorte"},
         {"Mexico/BajaSur", "Mexico/BajaSur"},
         {"Mexico/General", "Mexico/General"},
+        {"Mideast/Riyadh87", "Mideast/Riyadh87"},
+        {"Mideast/Riyadh88", "Mideast/Riyadh88"},
+        {"Mideast/Riyadh89", "Mideast/Riyadh89"},
         {"NZ", "NZ"},
         {"NZ-CHAT", "NZ-CHAT"},
         {"Navajo", "Navajo"},
@@ -357,35 +332,33 @@ public class DisplayNameTest extends CoreTestFmwk {
 
     /**
      * Hack to get code list
-     *
      * @return
      */
     private static String[] getCodes(ULocale locale, String tableName) {
         // TODO remove Ugly Hack
         // get stuff
-        ICUResourceBundle bundle = (ICUResourceBundle) UResourceBundle.getBundleInstance(locale);
+        ICUResourceBundle bundle = (ICUResourceBundle)UResourceBundle.getBundleInstance(locale);
         ICUResourceBundle table = bundle.getWithFallback(tableName);
         // copy into array
         ArrayList<String> stuff = new ArrayList<>();
-        for (Enumeration<String> keys = table.getKeys(); keys.hasMoreElements(); ) {
+        for (Enumeration<String> keys = table.getKeys(); keys.hasMoreElements();) {
             stuff.add(keys.nextElement());
         }
         String[] result = new String[stuff.size()];
         return (String[]) stuff.toArray(result);
-        // return new String[] {"Latn", "Cyrl"};
+        //return new String[] {"Latn", "Cyrl"};
     }
 
     /**
      * Add two unknown strings, just to make sure they get passed through without colliding
-     *
      * @param strings
      * @return
      */
     private String[] addUnknown(String[] strings, int len) {
         String[] result = new String[strings.length + 2];
-        result[0] = "x1unknown".substring(0, len);
-        result[1] = "y1nknown".substring(0, len);
-        System.arraycopy(strings, 0, result, 2, strings.length);
+        result[0] = "x1unknown".substring(0,len);
+        result[1] = "y1nknown".substring(0,len);
+        System.arraycopy(strings,0,result,2,strings.length);
         return result;
     }
 
@@ -397,14 +370,10 @@ public class DisplayNameTest extends CoreTestFmwk {
         return bogusZones;
     }
 
-    private void check(
-            String type,
-            ULocale locale,
-            String[] codes,
-            Object[] contextList,
-            DisplayNameGetter getter) {
+    private void check(String type, ULocale locale,
+      String[] codes, Object[] contextList, DisplayNameGetter getter) {
         if (contextList == null) contextList = NO_CONTEXT;
-        for (int k = 0; k < contextList.length; ++k) codeToName.get(k).clear();
+        for (int k = 0; k < contextList.length; ++k) codeToName[k].clear();
         for (int j = 0; j < codes.length; ++j) {
             String code = codes[j];
             for (int k = 0; k < contextList.length; ++k) {
@@ -412,68 +381,31 @@ public class DisplayNameTest extends CoreTestFmwk {
                 String name = getter.get(locale, code, context);
                 if (name == null || name.length() == 0) {
                     errln(
-                            "Null or Zero-Length Display Name\t"
-                                    + type
-                                    + "\t("
-                                    + ((context != null) ? context : "")
-                                    + ")"
-                                    + ":\t"
-                                    + locale
-                                    + " ["
-                                    + locale.getDisplayName(ULocale.ENGLISH)
-                                    + "]"
-                                    + "\t"
-                                    + code
-                                    + " ["
-                                    + getter.get(ULocale.ENGLISH, code, context)
-                                    + "]");
+                        "Null or Zero-Length Display Name\t" + type
+                        + "\t(" + ((context != null) ? context : "") + ")"
+                        + ":\t" + locale + " [" + locale.getDisplayName(ULocale.ENGLISH) + "]"
+                        + "\t" + code + " [" + getter.get(ULocale.ENGLISH, code, context) + "]"
+                    );
                     continue;
                 }
-                String otherCode = codeToName.get(k).get(name);
+                String otherCode = (String) codeToName[k].get(name);
                 if (otherCode != null) {
                     errln(
-                            "Display Names collide for\t"
-                                    + type
-                                    + "\t("
-                                    + ((context != null) ? context : "")
-                                    + ")"
-                                    + ":\t"
-                                    + locale
-                                    + " ["
-                                    + locale.getDisplayName(ULocale.ENGLISH)
-                                    + "]"
-                                    + "\t"
-                                    + code
-                                    + " ["
-                                    + getter.get(ULocale.ENGLISH, code, context)
-                                    + "]"
-                                    + "\t& "
-                                    + otherCode
-                                    + " ["
-                                    + getter.get(ULocale.ENGLISH, otherCode, context)
-                                    + "]"
-                                    + "\t=> "
-                                    + name);
+                        "Display Names collide for\t" + type                        + "\t(" + ((context != null) ? context : "") + ")"
+                        + ":\t" + locale + " [" + locale.getDisplayName(ULocale.ENGLISH) + "]"
+                        + "\t" + code + " [" + getter.get(ULocale.ENGLISH, code, context) + "]"
+                        + "\t& " + otherCode + " [" + getter.get(ULocale.ENGLISH, otherCode, context) + "]"
+                        + "\t=> " + name
+                    );
                 } else {
-                    codeToName.get(k).put(name, code);
-                    if (SHOW_ALL)
-                        logln(
-                                type
-                                        + " ("
-                                        + ((context != null) ? context : "")
-                                        + ")"
-                                        + "\t"
-                                        + locale
-                                        + " ["
-                                        + locale.getDisplayName(ULocale.ENGLISH)
-                                        + "]"
-                                        + "\t"
-                                        + code
-                                        + "["
-                                        + getter.get(ULocale.ENGLISH, code, context)
-                                        + "]"
-                                        + "\t=> "
-                                        + name);
+                    codeToName[k].put(name, code);
+                    if (SHOW_ALL) logln(
+                        type
+                        + " (" + ((context != null) ? context : "") + ")"
+                        + "\t" + locale + " [" + locale.getDisplayName(ULocale.ENGLISH) + "]"
+                        + "\t" + code + "[" + getter.get(ULocale.ENGLISH, code, context) + "]"
+                        + "\t=> " + name
+                    );
                 }
             }
         }

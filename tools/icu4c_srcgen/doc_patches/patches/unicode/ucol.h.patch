@@ -1,5 +1,5 @@
---- libicu/ndk_headers/unicode/ucol.h	2026-10-28 16:56:42.767277759 +0000
-+++ libicu/ndk_headers/unicode/ucol.h	2026-10-28 16:56:42.870285716 +0000
+--- libicu/ndk_headers/unicode/ucol.h	2026-03-19 14:50:34.728434409 +0000
++++ libicu/ndk_headers/unicode/ucol.h	2026-03-19 14:50:34.856626593 +0000
 @@ -73,7 +73,7 @@
   * Possible values for a comparison result 
   * \xrefitem stable "Stable" "Stable List" ICU 2.0

@@ -2,12 +2,13 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package com.ibm.icu.text;
 
-import com.ibm.icu.util.ICUUncheckedIOException;
 import java.text.AttributedCharacterIterator;
 
+import com.ibm.icu.util.ICUUncheckedIOException;
+
 /**
- * An abstract formatted value: a string with associated field attributes. Many formatters format to
- * classes implementing FormattedValue.
+ * An abstract formatted value: a string with associated field attributes.
+ * Many formatters format to classes implementing FormattedValue.
  *
  * @author sffc
  * @stable ICU 64
@@ -16,7 +17,7 @@ public interface FormattedValue extends CharSequence {
     /**
      * Returns the formatted string as a Java String.
      *
-     * <p>Consider using {@link #appendTo} for greater efficiency.
+     * Consider using {@link #appendTo} for greater efficiency.
      *
      * @return The formatted string.
      * @stable ICU 64
@@ -26,9 +27,9 @@ public interface FormattedValue extends CharSequence {
 
     /**
      * Appends the formatted string to an Appendable.
-     *
-     * <p>If an IOException occurs when appending to the Appendable, an unchecked {@link
-     * ICUUncheckedIOException} is thrown instead.
+     * <p>
+     * If an IOException occurs when appending to the Appendable, an unchecked
+     * {@link ICUUncheckedIOException} is thrown instead.
      *
      * @param appendable The Appendable to which to append the string output.
      * @return The same Appendable, for chaining.
@@ -38,10 +39,10 @@ public interface FormattedValue extends CharSequence {
     public <A extends Appendable> A appendTo(A appendable);
 
     /**
-     * Iterates over field positions in the FormattedValue. This lets you determine the position of
-     * specific types of substrings, like a month or a decimal separator.
+     * Iterates over field positions in the FormattedValue. This lets you determine the position
+     * of specific types of substrings, like a month or a decimal separator.
      *
-     * <p>To loop over all field positions:
+     * To loop over all field positions:
      *
      * <pre>
      *     ConstrainedFieldPosition cfpos = new ConstrainedFieldPosition();
@@ -50,17 +51,19 @@ public interface FormattedValue extends CharSequence {
      *     }
      * </pre>
      *
-     * @param cfpos The object used for iteration state. This can provide constraints to iterate
-     *     over only one specific field; see {@link ConstrainedFieldPosition#constrainField}.
-     * @return true if a new occurrence of the field was found; false otherwise.
+     * @param cfpos
+     *         The object used for iteration state. This can provide constraints to iterate over
+     *         only one specific field; see {@link ConstrainedFieldPosition#constrainField}.
+     * @return true if a new occurrence of the field was found;
+     *         false otherwise.
      * @stable ICU 64
      */
     public boolean nextPosition(ConstrainedFieldPosition cfpos);
 
     /**
      * Exports the formatted number as an AttributedCharacterIterator.
-     *
-     * <p>Consider using {@link #nextPosition} if you are trying to get field information.
+     * <p>
+     * Consider using {@link #nextPosition} if you are trying to get field information.
      *
      * @return An AttributedCharacterIterator containing full field information.
      * @stable ICU 64

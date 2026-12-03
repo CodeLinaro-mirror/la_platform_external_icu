@@ -3,20 +3,25 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.dev.test.translit;
 
-import android.icu.dev.test.TestFmwk;
-import android.icu.text.Transliterator;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Enumeration;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
+
+import android.icu.dev.test.TestFmwk;
+import android.icu.text.Transliterator;
 import android.icu.testsharding.MainTestShard;
 
-/**
- * This test class uses JUnit parametrization to iterate over all transliterators and to execute a
- * sample operation.
- */
+/***********************************************************************
+
+This test class uses JUnit parametrization to iterate over all
+transliterators and to execute a sample operation.
+
+***********************************************************************/
+
 @MainTestShard
 @RunWith(Parameterized.class)
 public class TransliteratorInstantiateAllTest extends TestFmwk {
@@ -56,7 +61,8 @@ public class TransliteratorInstantiateAllTest extends TestFmwk {
                 rules = t.toRules(true);
                 Transliterator.createFromRules("x", rules, Transliterator.FORWARD);
             } catch (IllegalArgumentException ex2) {
-                errln("FAIL: " + "ID" + ".toRules() => bad rules: " + rules);
+                errln("FAIL: " + "ID" + ".toRules() => bad rules: " +
+                      rules);
                 throw ex2;
             }
         }

@@ -21,12 +21,11 @@ public class HolidayBundle_en extends ListResourceBundle {
     // For holidays where the key is _not_ the English name, e.g. in the
     // case of conflicts, the English name must be given here.
     //
-    private static final Object[][] fContents = {
-        {"", ""}, // Can't be empty!
+    static private final Object[][] fContents = {
+        {   "", ""  },      // Can't be empty!
     };
 
     @Override
-    public synchronized Object[][] getContents() {
-        return fContents;
-    }
+    public synchronized Object[][] getContents() { return fContents; }
+
 }

@@ -1,6 +1,6 @@
---- libicu/ndk_headers/unicode/utext.h	2026-10-28 16:56:42.756356019 +0000
-+++ libicu/ndk_headers/unicode/utext.h	2026-10-28 16:56:42.942286476 +0000
-@@ -633,787 +633,6 @@
+--- libicu/ndk_headers/unicode/utext.h	2026-03-19 14:50:34.717531712 +0000
++++ libicu/ndk_headers/unicode/utext.h	2026-03-19 14:50:34.956265126 +0000
+@@ -627,787 +627,6 @@
  
  
  

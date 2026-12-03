@@ -5,7 +5,9 @@ package android.icu.impl.number.parse;
 
 import android.icu.impl.StringSegment;
 
-/** A Matcher used only for post-process validation, not for consuming characters at runtime. */
+/**
+ * A Matcher used only for post-process validation, not for consuming characters at runtime.
+ */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class ValidationMatcher implements NumberParseMatcher {
 
@@ -18,4 +20,5 @@ public abstract class ValidationMatcher implements NumberParseMatcher {
     public boolean smokeTest(StringSegment segment) {
         return false;
     }
+
 }

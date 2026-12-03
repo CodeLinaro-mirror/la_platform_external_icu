@@ -1,12 +1,26 @@
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
-/*
+/**
  *******************************************************************************
  * Copyright (C) 2001-2016, International Business Machines Corporation and
  * others. All Rights Reserved.
  *******************************************************************************
  */
 package com.ibm.icu.util;
+
+import java.io.ObjectStreamException;
+import java.lang.ref.SoftReference;
+import java.text.ParsePosition;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.MissingResourceException;
+import java.util.Set;
 
 import com.ibm.icu.impl.CacheBase;
 import com.ibm.icu.impl.ICUCache;
@@ -23,34 +37,24 @@ import com.ibm.icu.text.CurrencyMetaInfo.CurrencyDigits;
 import com.ibm.icu.text.CurrencyMetaInfo.CurrencyFilter;
 import com.ibm.icu.text.UnicodeSet;
 import com.ibm.icu.util.ULocale.Category;
-import java.io.ObjectStreamException;
-import java.text.ParsePosition;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.MissingResourceException;
-import java.util.Set;
 
 /**
- * A class encapsulating a currency, as defined by ISO 4217. A {@code Currency} object can be
- * created given a {@code Locale} or given an ISO 4217 code. Once created, the {@code Currency}
- * object can return various data necessary to its proper display:
+ * A class encapsulating a currency, as defined by ISO 4217.  A
+ * {@code Currency} object can be created given a {@code Locale} or
+ * given an ISO 4217 code.  Once created, the {@code Currency} object
+ * can return various data necessary to its proper display:
  *
- * <ul>
- *   <li>A display symbol, for a specific locale
- *   <li>The number of fraction digits to display
- *   <li>A rounding increment
+ * <ul><li>A display symbol, for a specific locale
+ * <li>The number of fraction digits to display
+ * <li>A rounding increment
  * </ul>
  *
- * The {@code DecimalFormat} class uses these data to display currencies.
+ * The {@code DecimalFormat} class uses these data to display
+ * currencies.
  *
- * <p>Note: This class deliberately resembles {@code java.util.Currency} but it has a completely
- * independent implementation, and adds features not present in the JDK.
- *
+ * <p>Note: This class deliberately resembles
+ * {@code java.util.Currency} but it has a completely independent
+ * implementation, and adds features not present in the JDK.
  * @author Alan Liu
  * @stable ICU 2.2
  */
@@ -59,36 +63,37 @@ public class Currency extends MeasureUnit {
     private static final boolean DEBUG = ICUDebug.enabled("currency");
 
     // Cache to save currency name trie
-    private static final ICUCache<ULocale, List<TextTrieMap<CurrencyStringInfo>>>
-            CURRENCY_NAME_CACHE = new SimpleCache<>();
+    private static ICUCache<ULocale, List<TextTrieMap<CurrencyStringInfo>>> CURRENCY_NAME_CACHE =
+        new SimpleCache<>();
 
     /**
-     * Selector for getName() indicating a symbolic name for a currency, such as "$" for USD.
-     *
+     * Selector for getName() indicating a symbolic name for a
+     * currency, such as "$" for USD.
      * @stable ICU 2.6
      */
     public static final int SYMBOL_NAME = 0;
 
     /**
-     * Selector for getName() indicating the long name for a currency, such as "US Dollar" for USD.
-     *
+     * Selector for getName() indicating the long name for a
+     * currency, such as "US Dollar" for USD.
      * @stable ICU 2.6
      */
     public static final int LONG_NAME = 1;
 
     /**
-     * Selector for getName() indicating the plural long name for a currency, such as "US dollar"
-     * for USD in "1 US dollar", and "US dollars" for USD in "2 US dollars".
-     *
+     * Selector for getName() indicating the plural long name for a
+     * currency, such as "US dollar" for USD in "1 US dollar",
+     * and "US dollars" for USD in "2 US dollars".
      * @stable ICU 4.2
      */
     public static final int PLURAL_LONG_NAME = 2;
 
     /**
      * Selector for getName() indicating the narrow currency symbol.
-     *
-     * <p>The narrow currency symbol is similar to the regular currency symbol, but it always takes
-     * the shortest form; for example, "$" instead of "US$" for USD in en-CA.
+     * <p>
+     * The narrow currency symbol is similar to the regular currency symbol,
+     * but it always takes the shortest form;
+     * for example, "$" instead of "US$" for USD in en-CA.
      *
      * @stable ICU 61
      */
@@ -96,10 +101,10 @@ public class Currency extends MeasureUnit {
 
     /**
      * Selector for getName() indicating the formal currency symbol.
-     *
-     * <p>The formal currency symbol is similar to the regular currency symbol, but it always takes
-     * the form used in formal settings such as banking; for example, "NT$" instead of "$" for TWD
-     * in zh-TW.
+     * <p>
+     * The formal currency symbol is similar to the regular currency symbol,
+     * but it always takes the form used in formal settings such as banking;
+     * for example, "NT$" instead of "$" for TWD in zh-TW.
      *
      * @stable ICU 67
      */
@@ -107,9 +112,9 @@ public class Currency extends MeasureUnit {
 
     /**
      * Selector for getName() indicating the variant currency symbol.
-     *
-     * <p>The variant symbol for a currency is an alternative symbol that is not necessarily as
-     * widely used as the regular symbol.
+     * <p>
+     * The variant symbol for a currency is an alternative symbol that is not
+     * necessarily as widely used as the regular symbol.
      *
      * @stable ICU 67
      */
@@ -117,22 +122,19 @@ public class Currency extends MeasureUnit {
 
     /**
      * Currency Usage used for Decimal Format
-     *
      * @stable ICU 54
      */
-    public enum CurrencyUsage {
+    public enum CurrencyUsage{
         /**
-         * a setting to specify currency usage which determines currency digit and rounding for
-         * standard usage, for example: "50.00 NT$"
-         *
+         * a setting to specify currency usage which determines currency digit and rounding
+         * for standard usage, for example: "50.00 NT$"
          * @stable ICU 54
          */
         STANDARD,
 
         /**
-         * a setting to specify currency usage which determines currency digit and rounding for cash
-         * usage, for example: "50 NT$"
-         *
+         * a setting to specify currency usage which determines currency digit and rounding
+         * for cash usage, for example: "50 NT$"
          * @stable ICU 54
          */
         CASH
@@ -141,20 +143,15 @@ public class Currency extends MeasureUnit {
     // begin registry stuff
 
     // shim for service code
-    /* package */ abstract static class ServiceShim {
+    /* package */ static abstract class ServiceShim {
         abstract ULocale[] getAvailableULocales();
-
         abstract Locale[] getAvailableLocales();
-
         abstract Currency createInstance(ULocale l);
-
         abstract Object registerInstance(Currency c, ULocale l);
-
         abstract boolean unregister(Object f);
     }
 
     private static ServiceShim shim;
-
     private static ServiceShim getShim() {
         // Note: this instantiation is safe on loose-memory-model configurations
         // despite lack of synchronization, since the shim instance has no state--
@@ -163,9 +160,10 @@ public class Currency extends MeasureUnit {
         if (shim == null) {
             try {
                 Class<?> cls = Class.forName("com.ibm.icu.util.CurrencyServiceShim");
-                shim = (ServiceShim) cls.newInstance();
-            } catch (Exception e) {
-                if (DEBUG) {
+                shim = (ServiceShim)cls.newInstance();
+            }
+            catch (Exception e) {
+                if(DEBUG){
                     e.printStackTrace();
                 }
                 throw new RuntimeException(e.getMessage());
@@ -175,8 +173,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns a currency object for the default currency in the given locale.
-     *
+     * Returns a currency object for the default currency in the given
+     * locale.
      * @param locale the locale
      * @return the currency object for this locale
      * @stable ICU 2.2
@@ -186,8 +184,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns a currency object for the default currency in the given locale.
-     *
+     * Returns a currency object for the default currency in the given
+     * locale.
      * @stable ICU 3.2
      */
     public static Currency getInstance(ULocale locale) {
@@ -204,10 +202,10 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns an array of Strings which contain the currency identifiers that are valid for the
-     * given locale on the given date. If there are no such identifiers, returns null. Returned
-     * identifiers are in preference order.
-     *
+     * Returns an array of Strings which contain the currency
+     * identifiers that are valid for the given locale on the
+     * given date.  If there are no such identifiers, returns null.
+     * Returned identifiers are in preference order.
      * @param loc the locale for which to retrieve currency codes.
      * @param d the date for which to retrieve currency codes for the given locale.
      * @return The array of ISO currency codes.
@@ -226,10 +224,10 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns an array of Strings which contain the currency identifiers that are valid for the
-     * given {@link java.util.Locale} on the given date. If there are no such identifiers, returns
-     * null. Returned identifiers are in preference order.
-     *
+     * Returns an array of Strings which contain the currency
+     * identifiers that are valid for the given {@link java.util.Locale} on the
+     * given date.  If there are no such identifiers, returns null.
+     * Returned identifiers are in preference order.
      * @param loc the {@link java.util.Locale} for which to retrieve currency codes.
      * @param d the date for which to retrieve currency codes for the given locale.
      * @return The array of ISO currency codes.
@@ -245,7 +243,8 @@ public class Currency extends MeasureUnit {
      * affecting the available currencies in the runtime.
      *
      * @return The set of available currencies. The returned set could be empty if there is no
-     *     currency data available.
+     * currency data available.
+     *
      * @stable ICU 49
      */
     public static Set<Currency> getAvailableCurrencies() {
@@ -260,13 +259,15 @@ public class Currency extends MeasureUnit {
 
     private static final CacheBase<String, Currency, Void> regionCurrencyCache =
             new SoftCache<String, Currency, Void>() {
-                @Override
-                protected Currency createInstance(String key, Void unused) {
-                    return loadCurrency(key);
-                }
-            };
+        @Override
+        protected Currency createInstance(String key, Void unused) {
+            return loadCurrency(key);
+        }
+    };
 
-    /** Instantiate a currency from resource data. */
+    /**
+     * Instantiate a currency from resource data.
+     */
     /* package */ static Currency createCurrency(ULocale loc) {
         // Cache the currency by region.
         // Minimizes the size of the cache compared with caching by ULocale.
@@ -292,11 +293,11 @@ public class Currency extends MeasureUnit {
 
     /**
      * Returns a currency object given an ISO 4217 3-letter code.
-     *
      * @param theISOCode the iso code
      * @return the currency for this iso code
      * @throws NullPointerException if <code>theISOCode</code> is null.
-     * @throws IllegalArgumentException if <code>theISOCode</code> is not a 3-letter alpha code.
+     * @throws IllegalArgumentException if <code>theISOCode</code> is not a
+     *         3-letter alpha code.
      * @stable ICU 2.2
      */
     public static Currency getInstance(String theISOCode) {
@@ -307,9 +308,9 @@ public class Currency extends MeasureUnit {
             throw new IllegalArgumentException(
                     "The input currency code is not 3-letter alphabetic code.");
         }
-        return (Currency)
-                MeasureUnit.internalGetInstance("currency", theISOCode.toUpperCase(Locale.ENGLISH));
+        return (Currency) MeasureUnit.internalGetInstance("currency", theISOCode.toUpperCase(Locale.ENGLISH));
     }
+
 
     private static boolean isAlpha3Code(String code) {
         if (code.length() != 3) {
@@ -347,11 +348,12 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Registers a new currency for the provided locale. The returned object is a key that can be
-     * used to unregister this currency object.
+     * Registers a new currency for the provided locale.  The returned object
+     * is a key that can be used to unregister this currency object.
      *
-     * <p>Because ICU may choose to cache Currency objects internally, this must be called at
-     * application startup, prior to any calls to Currency.getInstance to avoid undefined behavior.
+     * <p>Because ICU may choose to cache Currency objects internally, this must
+     * be called at application startup, prior to any calls to
+     * Currency.getInstance to avoid undefined behavior.
      *
      * @param currency the currency to register
      * @param locale the ulocale under which to register the currency
@@ -364,8 +366,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Unregister the currency associated with this key (obtained from registerInstance).
-     *
+     * Unregister the currency associated with this key (obtained from
+     * registerInstance).
      * @param registryKey the registry key returned from registerInstance
      * @see #registerInstance
      * @stable ICU 2.6
@@ -381,8 +383,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Return an array of the locales for which a currency is defined.
-     *
+     * Return an array of the locales for which a currency
+     * is defined.
      * @return an array of the available locales
      * @stable ICU 2.2
      */
@@ -395,8 +397,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Return an array of the ulocales for which a currency is defined.
-     *
+     * Return an array of the ulocales for which a currency
+     * is defined.
      * @return an array of the available ulocales
      * @stable ICU 3.2
      */
@@ -411,33 +413,35 @@ public class Currency extends MeasureUnit {
     // end registry stuff
 
     /**
-     * Given a key and a locale, returns an array of values for the key for which data exists. If
-     * commonlyUsed is true, these are the values that typically are used with this locale,
-     * otherwise these are all values for which data exists. This is a common service API.
+     * Given a key and a locale, returns an array of values for the key for which data
+     * exists.  If commonlyUsed is true, these are the values that typically are used
+     * with this locale, otherwise these are all values for which data exists.
+     * This is a common service API.
+     * <p>
+     * The only supported key is "currency", other values return an empty array.
+     * <p>
+     * Currency information is based on the region of the locale.  If the locale does not
+     * indicate a region, {@link ULocale#addLikelySubtags(ULocale)} is used to infer a region,
+     * except for the 'und' locale.
+     * <p>
+     * If commonlyUsed is true, only the currencies known to be in use as of the current date
+     * are returned.  When there are more than one, these are returned in preference order
+     * (typically, this occurs when a country is transitioning to a new currency, and the
+     * newer currency is preferred), see
+     * <a href="http://unicode.org/reports/tr35/#Supplemental_Currency_Data">Unicode TR#35 Sec. C1</a>.
+     * If commonlyUsed is false, all currencies ever used in any locale are returned, in no
+     * particular order.
      *
-     * <p>The only supported key is "currency", other values return an empty array.
-     *
-     * <p>Currency information is based on the region of the locale. If the locale does not indicate
-     * a region, {@link ULocale#addLikelySubtags(ULocale)} is used to infer a region, except for the
-     * 'und' locale.
-     *
-     * <p>If commonlyUsed is true, only the currencies known to be in use as of the current date are
-     * returned. When there are more than one, these are returned in preference order (typically,
-     * this occurs when a country is transitioning to a new currency, and the newer currency is
-     * preferred), see <a href="http://unicode.org/reports/tr35/#Supplemental_Currency_Data">Unicode
-     * TR#35 Sec. C1</a>. If commonlyUsed is false, all currencies ever used in any locale are
-     * returned, in no particular order.
-     *
-     * @param key key whose values to look up. the only recognized key is "currency"
-     * @param locale the locale
-     * @param commonlyUsed if true, return only values that are currently used in the locale.
-     *     Otherwise returns all values.
-     * @return an array of values for the given key and the locale. If there is no data, the array
-     *     will be empty.
+     * @param key           key whose values to look up.  the only recognized key is "currency"
+     * @param locale        the locale
+     * @param commonlyUsed  if true, return only values that are currently used in the locale.
+     *                      Otherwise returns all values.
+     * @return an array of values for the given key and the locale.  If there is no data, the
+     *   array will be empty.
      * @stable ICU 4.2
      */
-    public static final String[] getKeywordValuesForLocale(
-            String key, ULocale locale, boolean commonlyUsed) {
+    public static final String[] getKeywordValuesForLocale(String key, ULocale locale,
+            boolean commonlyUsed) {
 
         // The only keyword we recognize is 'currency'
         if (!"currency".equals(key)) {
@@ -475,7 +479,6 @@ public class Currency extends MeasureUnit {
 
     /**
      * Returns the ISO 4217 3-letter code for this currency object.
-     *
      * @stable ICU 2.2
      */
     public String getCurrencyCode() {
@@ -484,21 +487,18 @@ public class Currency extends MeasureUnit {
 
     /**
      * Returns the ISO 4217 numeric code for this currency object.
-     *
-     * <p>Note: If the ISO 4217 numeric code is not assigned for the currency or the currency is
-     * unknown, this method returns 0.
-     *
+     * <p>Note: If the ISO 4217 numeric code is not assigned for the currency or
+     * the currency is unknown, this method returns 0.</p>
      * @return The ISO 4217 numeric code of this currency.
      * @stable ICU 49
      */
     public int getNumericCode() {
         int result = 0;
         try {
-            UResourceBundle bundle =
-                    UResourceBundle.getBundleInstance(
-                            ICUData.ICU_BASE_NAME,
-                            "currencyNumericCodes",
-                            ICUResourceBundle.ICU_DATA_CLASS_LOADER);
+            UResourceBundle bundle = UResourceBundle.getBundleInstance(
+                    ICUData.ICU_BASE_NAME,
+                    "currencyNumericCodes",
+                    ICUResourceBundle.ICU_DATA_CLASS_LOADER);
             UResourceBundle codeMap = bundle.get("codeMap");
             UResourceBundle numCode = codeMap.get(subType);
             result = numCode.getInt();
@@ -509,9 +509,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Convenience and compatibility override of getName that requests the symbol name for the
-     * default <code>DISPLAY</code> locale.
-     *
+     * Convenience and compatibility override of getName that
+     * requests the symbol name for the default <code>DISPLAY</code> locale.
      * @see #getName
      * @see Category#DISPLAY
      * @stable ICU 3.4
@@ -521,8 +520,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Convenience and compatibility override of getName that requests the symbol name.
-     *
+     * Convenience and compatibility override of getName that
+     * requests the symbol name.
      * @param loc the Locale for the symbol
      * @see #getName
      * @stable ICU 3.4
@@ -532,8 +531,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Convenience and compatibility override of getName that requests the symbol name.
-     *
+     * Convenience and compatibility override of getName that
+     * requests the symbol name.
      * @param uloc the ULocale for the symbol
      * @see #getName
      * @stable ICU 3.4
@@ -543,36 +542,47 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the display name for the given currency in the given locale. This is a convenient
-     * method for getName(ULocale, int, boolean[]);
+     * Returns the display name for the given currency in the
+     * given locale.
+     * This is a convenient method for
+     * getName(ULocale, int, boolean[]);
      *
      * @param locale locale in which to display currency
-     * @param nameStyle selector for which kind of name to return. The nameStyle should be
-     *     SYMBOL_NAME, NARROW_SYMBOL_NAME, or LONG_NAME. Otherwise, throw IllegalArgumentException.
-     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be
-     *     null; display names are static strings; since ICU 4.4, ChoiceFormat patterns are no
-     *     longer supported
-     * @return display string for this currency. If the resource data contains no entry for this
-     *     currency, then the ISO 4217 code is returned.
+     * @param nameStyle selector for which kind of name to return.
+     *                  The nameStyle should be SYMBOL_NAME, NARROW_SYMBOL_NAME,
+     *                  or LONG_NAME. Otherwise, throw IllegalArgumentException.
+     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be null;
+     *     display names are static strings;
+     *     since ICU 4.4, ChoiceFormat patterns are no longer supported
+     * @return display string for this currency.  If the resource data
+     * contains no entry for this currency, then the ISO 4217 code is
+     * returned.
      * @stable ICU 3.2
      */
-    public String getName(Locale locale, int nameStyle, boolean[] isChoiceFormat) {
+    public String getName(Locale locale,
+                          int nameStyle,
+                          boolean[] isChoiceFormat) {
         return getName(ULocale.forLocale(locale), nameStyle, isChoiceFormat);
     }
 
     /**
-     * Returns the display name for the given currency in the given locale. For example, the display
-     * name for the USD currency object in the en_US locale is "$".
+     * Returns the display name for the given currency in the
+     * given locale.  For example, the display name for the USD
+     * currency object in the en_US locale is "$".
      *
      * @param locale locale in which to display currency
-     * @param nameStyle selector for which kind of name to return. The nameStyle should be
-     *     SYMBOL_NAME, NARROW_SYMBOL_NAME, or LONG_NAME. Otherwise, throw IllegalArgumentException.
-     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be
-     *     null; display names are static strings; since ICU 4.4, ChoiceFormat patterns are no
-     *     longer supported
-     * @return display string for this currency. If the resource data contains no entry for this
-     *     currency, then the ISO 4217 code is returned.
-     * @throws IllegalArgumentException if the nameStyle is not SYMBOL_NAME or LONG_NAME.
+     * @param nameStyle selector for which kind of name to return.
+     *                  The nameStyle should be SYMBOL_NAME, NARROW_SYMBOL_NAME,
+     *                  or LONG_NAME. Otherwise, throw IllegalArgumentException.
+     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be null;
+     *     display names are static strings;
+     *     since ICU 4.4, ChoiceFormat patterns are no longer supported
+     * @return display string for this currency.  If the resource data
+     * contains no entry for this currency, then the ISO 4217 code is
+     * returned.
+     * <p>
+     * @throws  IllegalArgumentException  if the nameStyle is not SYMBOL_NAME
+     *                                    or LONG_NAME.
      * @see #getName(ULocale, int, String, boolean[])
      * @stable ICU 3.2
      */
@@ -585,61 +595,65 @@ public class Currency extends MeasureUnit {
 
         CurrencyDisplayNames names = CurrencyDisplayNames.getInstance(locale);
         switch (nameStyle) {
-            case SYMBOL_NAME:
-                return names.getSymbol(subType);
-            case NARROW_SYMBOL_NAME:
-                return names.getNarrowSymbol(subType);
-            case FORMAL_SYMBOL_NAME:
-                return names.getFormalSymbol(subType);
-            case VARIANT_SYMBOL_NAME:
-                return names.getVariantSymbol(subType);
-            case LONG_NAME:
-                return names.getName(subType);
-            default:
-                throw new IllegalArgumentException("bad name style: " + nameStyle);
+        case SYMBOL_NAME:
+            return names.getSymbol(subType);
+        case NARROW_SYMBOL_NAME:
+            return names.getNarrowSymbol(subType);
+        case FORMAL_SYMBOL_NAME:
+            return names.getFormalSymbol(subType);
+        case VARIANT_SYMBOL_NAME:
+            return names.getVariantSymbol(subType);
+        case LONG_NAME:
+            return names.getName(subType);
+        default:
+            throw new IllegalArgumentException("bad name style: " + nameStyle);
         }
     }
 
     /**
-     * Returns the display name for the given currency in the given locale. This is a convenience
-     * overload of getName(ULocale, int, String, boolean[]);
+     * Returns the display name for the given currency in the given locale.
+     * This is a convenience overload of getName(ULocale, int, String, boolean[]);
      *
      * @param locale locale in which to display currency
      * @param nameStyle selector for which kind of name to return
      * @param pluralCount plural count string for this locale
-     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be
-     *     null; display names are static strings; since ICU 4.4, ChoiceFormat patterns are no
-     *     longer supported
-     * @return display string for this currency. If the resource data contains no entry for this
-     *     currency, then the ISO 4217 code is returned.
+     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be null;
+     *     display names are static strings;
+     *     since ICU 4.4, ChoiceFormat patterns are no longer supported
+     * @return display string for this currency.  If the resource data
+     * contains no entry for this currency, then the ISO 4217 code is
+     * returned.
      * @stable ICU 4.2
      */
-    public String getName(
-            Locale locale, int nameStyle, String pluralCount, boolean[] isChoiceFormat) {
+    public String getName(Locale locale, int nameStyle, String pluralCount,
+            boolean[] isChoiceFormat) {
         return getName(ULocale.forLocale(locale), nameStyle, pluralCount, isChoiceFormat);
     }
 
     /**
-     * Returns the display name for the given currency in the given locale. For example, the
-     * SYMBOL_NAME for the USD currency object in the en_US locale is "$". The PLURAL_LONG_NAME for
-     * the USD currency object when the currency amount is plural is "US dollars", such as in "3.00
-     * US dollars"; while the PLURAL_LONG_NAME for the USD currency object when the currency amount
-     * is singular is "US dollar", such as in "1.00 US dollar".
+     * Returns the display name for the given currency in the
+     * given locale.  For example, the SYMBOL_NAME for the USD
+     * currency object in the en_US locale is "$".
+     * The PLURAL_LONG_NAME for the USD currency object when the currency
+     * amount is plural is "US dollars", such as in "3.00 US dollars";
+     * while the PLURAL_LONG_NAME for the USD currency object when the currency
+     * amount is singular is "US dollar", such as in "1.00 US dollar".
      *
      * @param locale locale in which to display currency
      * @param nameStyle selector for which kind of name to return
      * @param pluralCount plural count string for this locale
-     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be
-     *     null; display names are static strings; since ICU 4.4, ChoiceFormat patterns are no
-     *     longer supported
-     * @return display string for this currency. If the resource data contains no entry for this
-     *     currency, then the ISO 4217 code is returned.
-     * @throws IllegalArgumentException if the nameStyle is not SYMBOL_NAME, LONG_NAME, or
-     *     PLURAL_LONG_NAME.
+     * @param isChoiceFormat isChoiceFormat[0] is always set to false, or isChoiceFormat can be null;
+     *     display names are static strings;
+     *     since ICU 4.4, ChoiceFormat patterns are no longer supported
+     * @return display string for this currency.  If the resource data
+     * contains no entry for this currency, then the ISO 4217 code is
+     * returned.
+     * @throws  IllegalArgumentException  if the nameStyle is not SYMBOL_NAME,
+     *                                    LONG_NAME, or PLURAL_LONG_NAME.
      * @stable ICU 4.2
      */
-    public String getName(
-            ULocale locale, int nameStyle, String pluralCount, boolean[] isChoiceFormat) {
+    public String getName(ULocale locale, int nameStyle, String pluralCount,
+            boolean[] isChoiceFormat) {
         if (nameStyle != PLURAL_LONG_NAME) {
             return getName(locale, nameStyle, isChoiceFormat);
         }
@@ -654,12 +668,13 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the display name for this currency in the default locale. If the resource data for
-     * the default locale contains no entry for this currency, then the ISO 4217 code is returned.
-     *
-     * <p>Note: This method is a convenience equivalent for {@link
-     * java.util.Currency#getDisplayName()} and is equivalent to <code>
-     * getName(Locale.getDefault(), LONG_NAME, null)</code>.
+     * Returns the display name for this currency in the default locale.
+     * If the resource data for the default locale contains no entry for this currency,
+     * then the ISO 4217 code is returned.
+     * <p>
+     * Note: This method is a convenience equivalent for
+     * {@link java.util.Currency#getDisplayName()} and is equivalent to
+     * <code>getName(Locale.getDefault(), LONG_NAME, null)</code>.
      *
      * @return The display name of this currency
      * @see #getDisplayName(Locale)
@@ -671,12 +686,13 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the display name for this currency in the given locale. If the resource data for the
-     * given locale contains no entry for this currency, then the ISO 4217 code is returned.
-     *
-     * <p>Note: This method is a convenience equivalent for {@link
-     * java.util.Currency#getDisplayName(java.util.Locale)} and is equivalent to <code>
-     * getName(locale, LONG_NAME, null)</code>.
+     * Returns the display name for this currency in the given locale.
+     * If the resource data for the given locale contains no entry for this currency,
+     * then the ISO 4217 code is returned.
+     * <p>
+     * Note: This method is a convenience equivalent for
+     * {@link java.util.Currency#getDisplayName(java.util.Locale)} and is equivalent
+     * to <code>getName(locale, LONG_NAME, null)</code>.
      *
      * @param locale locale in which to display currency
      * @return The display name of this currency for the specified locale
@@ -689,18 +705,23 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Attempt to parse the given string as a currency, either as a display name in the given
-     * locale, or as a 3-letter ISO 4217 code. If multiple display names match, then the longest one
-     * is selected. If both a display name and a 3-letter ISO code match, then the display name is
-     * preferred, unless it's length is less than 3.
+     * Attempt to parse the given string as a currency, either as a
+     * display name in the given locale, or as a 3-letter ISO 4217
+     * code.  If multiple display names match, then the longest one is
+     * selected.  If both a display name and a 3-letter ISO code
+     * match, then the display name is preferred, unless it's length
+     * is less than 3.
      *
      * @param locale the locale of the display names to match
      * @param text the text to parse
      * @param type parse against currency type: LONG_NAME only or not
-     * @param pos input-output position; on input, the position within text to match; must have 0
-     *     &lt;= pos.getIndex() &lt; text.length(); on output, the position after the last matched
-     *     character. If the parse fails, the position in unchanged upon output.
-     * @return the ISO 4217 code, as a string, of the best match, or null if there is no match
+     * @param pos input-output position; on input, the position within
+     * text to match; must have 0 &lt;= pos.getIndex() &lt; text.length();
+     * on output, the position after the last matched character. If
+     * the parse fails, the position in unchanged upon output.
+     * @return the ISO 4217 code, as a string, of the best match, or
+     * null if there is no match
+     *
      * @internal
      * @deprecated This API is ICU internal only.
      */
@@ -710,14 +731,14 @@ public class Currency extends MeasureUnit {
         int maxLength = 0;
         String isoResult = null;
 
-        // look for the names
+          // look for the names
         TextTrieMap<CurrencyStringInfo> currencyNameTrie = currencyTrieVec.get(1);
         CurrencyNameResultHandler handler = new CurrencyNameResultHandler();
         currencyNameTrie.find(text, pos.getIndex(), handler);
         isoResult = handler.getBestCurrencyISOCode();
         maxLength = handler.getBestMatchLength();
 
-        if (type != Currency.LONG_NAME) { // not long name only
+        if (type != Currency.LONG_NAME) {  // not long name only
             TextTrieMap<CurrencyStringInfo> currencySymbolTrie = currencyTrieVec.get(0);
             handler = new CurrencyNameResultHandler();
             currencySymbolTrie.find(text, pos.getIndex(), handler);
@@ -748,8 +769,10 @@ public class Currency extends MeasureUnit {
     private static List<TextTrieMap<CurrencyStringInfo>> getCurrencyTrieVec(ULocale locale) {
         List<TextTrieMap<CurrencyStringInfo>> currencyTrieVec = CURRENCY_NAME_CACHE.get(locale);
         if (currencyTrieVec == null) {
-            TextTrieMap<CurrencyStringInfo> currencyNameTrie = new TextTrieMap<>(true);
-            TextTrieMap<CurrencyStringInfo> currencySymbolTrie = new TextTrieMap<>(false);
+            TextTrieMap<CurrencyStringInfo> currencyNameTrie =
+                new TextTrieMap<>(true);
+            TextTrieMap<CurrencyStringInfo> currencySymbolTrie =
+                new TextTrieMap<>(false);
             currencyTrieVec = new ArrayList<>();
             currencyTrieVec.add(currencySymbolTrie);
             currencyTrieVec.add(currencyNameTrie);
@@ -759,8 +782,8 @@ public class Currency extends MeasureUnit {
         return currencyTrieVec;
     }
 
-    private static void setupCurrencyTrieVec(
-            ULocale locale, List<TextTrieMap<CurrencyStringInfo>> trieVec) {
+    private static void setupCurrencyTrieVec(ULocale locale,
+            List<TextTrieMap<CurrencyStringInfo>> trieVec) {
 
         TextTrieMap<CurrencyStringInfo> symTrie = trieVec.get(0);
         TextTrieMap<CurrencyStringInfo> trie = trieVec.get(1);
@@ -837,14 +860,12 @@ public class Currency extends MeasureUnit {
         private String bestCurrencyISOCode;
 
         // As the trie is traversed, handlePrefixMatch is called at each node. matchLength is the
-        // length length of the key at the current node; values is the list of all the values mapped
-        // to
+        // length length of the key at the current node; values is the list of all the values mapped to
         // that key. matchLength increases with each call as trie is traversed.
         @Override
         public boolean handlePrefixMatch(int matchLength, Iterator<CurrencyStringInfo> values) {
             if (values.hasNext()) {
-                // Since the best match criteria is only based on length of key in trie and since
-                // all the
+                // Since the best match criteria is only based on length of key in trie and since all the
                 // values are mapped to the same key, we only need to examine the first value.
                 bestCurrencyISOCode = values.next().getISOCode();
                 bestMatchLength = matchLength;
@@ -862,15 +883,18 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the number of the number of fraction digits that should be displayed for this
-     * currency. This is equivalent to getDefaultFractionDigits(CurrencyUsage.STANDARD);
+     * Returns the number of the number of fraction digits that should
+     * be displayed for this currency.
+     * This is equivalent to getDefaultFractionDigits(CurrencyUsage.STANDARD);
      *
-     * <p>Important: The number of fraction digits for a given currency is NOT guaranteed to be
-     * constant across versions of ICU or CLDR. For example, do NOT use this value as a mechanism
-     * for deciding the magnitude used to store currency values in a database. You should use this
-     * value for display purposes only.
+     * Important: The number of fraction digits for a given currency is NOT
+     * guaranteed to be constant across versions of ICU or CLDR. For example,
+     * do NOT use this value as a mechanism for deciding the magnitude used
+     * to store currency values in a database. You should use this value for
+     * display purposes only.
      *
-     * @return a non-negative number of fraction digits to be displayed
+     * @return a non-negative number of fraction digits to be
+     * displayed
      * @stable ICU 2.2
      */
     public int getDefaultFractionDigits() {
@@ -878,16 +902,18 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the number of the number of fraction digits that should be displayed for this
-     * currency with Usage.
+     * Returns the number of the number of fraction digits that should
+     * be displayed for this currency with Usage.
      *
-     * <p>Important: The number of fraction digits for a given currency is NOT guaranteed to be
-     * constant across versions of ICU or CLDR. For example, do NOT use this value as a mechanism
-     * for deciding the magnitude used to store currency values in a database. You should use this
-     * value for display purposes only.
+     * Important: The number of fraction digits for a given currency is NOT
+     * guaranteed to be constant across versions of ICU or CLDR. For example,
+     * do NOT use this value as a mechanism for deciding the magnitude used
+     * to store currency values in a database. You should use this value for
+     * display purposes only.
      *
      * @param Usage the usage of currency(Standard or Cash)
-     * @return a non-negative number of fraction digits to be displayed
+     * @return a non-negative number of fraction digits to be
+     * displayed
      * @stable ICU 54
      */
     public int getDefaultFractionDigits(CurrencyUsage Usage) {
@@ -897,9 +923,9 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the rounding increment for this currency, or 0.0 if no rounding is done by this
-     * currency. This is equivalent to getRoundingIncrement(CurrencyUsage.STANDARD);
-     *
+     * Returns the rounding increment for this currency, or 0.0 if no
+     * rounding is done by this currency.
+     * This is equivalent to getRoundingIncrement(CurrencyUsage.STANDARD);
      * @return the non-negative rounding increment, or 0.0 if none
      * @stable ICU 2.2
      */
@@ -908,9 +934,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Returns the rounding increment for this currency, or 0.0 if no rounding is done by this
-     * currency with the Usage.
-     *
+     * Returns the rounding increment for this currency, or 0.0 if no
+     * rounding is done by this currency with the Usage.
      * @param Usage the usage of currency(Standard or Cash)
      * @return the non-negative rounding increment, or 0.0 if none
      * @stable ICU 54
@@ -941,7 +966,6 @@ public class Currency extends MeasureUnit {
 
     /**
      * Returns the ISO 4217 code for this currency.
-     *
      * @stable ICU 2.2
      */
     @Override
@@ -950,8 +974,8 @@ public class Currency extends MeasureUnit {
     }
 
     /**
-     * Constructs a currency object for the given ISO 4217 3-letter code. This constructor assumes
-     * that the code is valid.
+     * Constructs a currency object for the given ISO 4217 3-letter
+     * code.  This constructor assumes that the code is valid.
      *
      * @param theISOCode The iso code used to construct the currency.
      * @stable ICU 3.4
@@ -969,50 +993,54 @@ public class Currency extends MeasureUnit {
         1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000
     };
 
-    // Holder class idiom (JLS 12.4.2): initialized on first access, thread-safe
-    // without synchronization. Currency data is loaded from ICU resource bundles
-    // and does not change at runtime, so permanent retention is appropriate.
-    // Replaces previous SoftReference-based caching; the data is small (~150 currency
-    // codes) and the simplicity of eliminating all synchronization outweighs the
-    // loss of GC reclaimability.
-    private static final class AllTenderCodesHolder {
-        // Filter out non-tender currencies which have "from" date set to 9999-12-31
-        // CurrencyFilter has "to" value set to 9998-12-31 in order to exclude them
-        // CurrencyFilter filter = CurrencyFilter.onDateRange(null, new Date(253373299200000L));
-        static final List<String> ALL_TENDER_CODES =
-                List.copyOf(getTenderCurrencies(CurrencyFilter.all()));
-    }
 
-    private static final class AllCodesAsSetHolder {
-        static final Set<String> ALL_CODES_AS_SET =
-                Set.copyOf(CurrencyMetaInfo.getInstance().currencies(CurrencyFilter.all()));
-    }
-
+    private static SoftReference<List<String>> ALL_TENDER_CODES;
+    private static SoftReference<Set<String>> ALL_CODES_AS_SET;
     /*
      * Returns an unmodifiable String list including all known tender currency codes.
      */
-    private static List<String> getAllTenderCurrencies() {
-        return AllTenderCodesHolder.ALL_TENDER_CODES;
+    private static synchronized List<String> getAllTenderCurrencies() {
+        List<String> all = (ALL_TENDER_CODES == null) ? null : ALL_TENDER_CODES.get();
+        if (all == null) {
+            // Filter out non-tender currencies which have "from" date set to 9999-12-31
+            // CurrencyFilter has "to" value set to 9998-12-31 in order to exclude them
+            //CurrencyFilter filter = CurrencyFilter.onDateRange(null, new Date(253373299200000L));
+            CurrencyFilter filter = CurrencyFilter.all();
+            all = Collections.unmodifiableList(getTenderCurrencies(filter));
+            ALL_TENDER_CODES = new SoftReference<>(all);
+        }
+        return all;
     }
 
-    private static Set<String> getAllCurrenciesAsSet() {
-        return AllCodesAsSetHolder.ALL_CODES_AS_SET;
+    private static synchronized Set<String> getAllCurrenciesAsSet() {
+        Set<String> all = (ALL_CODES_AS_SET == null) ? null : ALL_CODES_AS_SET.get();
+        if (all == null) {
+            CurrencyMetaInfo info = CurrencyMetaInfo.getInstance();
+            all = Collections.unmodifiableSet(
+                    new HashSet<>(info.currencies(CurrencyFilter.all())));
+            ALL_CODES_AS_SET = new SoftReference<>(all);
+        }
+        return all;
     }
 
     /**
      * Queries if the given ISO 4217 3-letter code is available on the specified date range.
+     * <p>
+     * Note: For checking availability of a currency on a specific date, specify the date on both <code>from</code> and
+     * <code>to</code>. When both <code>from</code> and <code>to</code> are null, this method checks if the specified
+     * currency is available all time.
      *
-     * <p>Note: For checking availability of a currency on a specific date, specify the date on both
-     * <code>from</code> and <code>to</code>. When both <code>from</code> and <code>to</code> are
-     * null, this method checks if the specified currency is available all time.
-     *
-     * @param code The ISO 4217 3-letter code.
-     * @param from The lower bound of the date range, inclusive. When <code>from</code> is null,
-     *     check the availability of the currency any date before <code>to</code>
-     * @param to The upper bound of the date range, inclusive. When <code>to</code> is null, check
-     *     the availability of the currency any date after <code>from</code>
+     * @param code
+     *            The ISO 4217 3-letter code.
+     * @param from
+     *            The lower bound of the date range, inclusive. When <code>from</code> is null, check the availability
+     *            of the currency any date before <code>to</code>
+     * @param to
+     *            The upper bound of the date range, inclusive. When <code>to</code> is null, check the availability of
+     *            the currency any date after <code>from</code>
      * @return true if the given ISO 4217 3-letter code is supported on the specified date range.
      * @throws IllegalArgumentException when <code>to</code> is before <code>from</code>.
+     *
      * @stable ICU 4.6
      */
     public static boolean isAvailable(String code, Date from, Date to) {
@@ -1034,14 +1062,13 @@ public class Currency extends MeasureUnit {
 
         // If caller passed a date range, we cannot rely solely on the cache
         CurrencyMetaInfo info = CurrencyMetaInfo.getInstance();
-        List<String> allActive =
-                info.currencies(CurrencyFilter.onDateRange(from, to).withCurrency(code));
+        List<String> allActive = info.currencies(
+                CurrencyFilter.onDateRange(from, to).withCurrency(code));
         return allActive.contains(code);
     }
 
     /**
      * Returns the list of remaining tender currencies after a filter is applied.
-     *
      * @param filter the filter to apply to the tender currencies
      * @return a list of tender currencies
      */
@@ -1055,7 +1082,9 @@ public class Currency extends MeasureUnit {
     }
 
     // For backward compatibility only
-    /** ISO 4217 3-letter code. */
+    /**
+     * ISO 4217 3-letter code.
+     */
     private final String isoCode;
 
     private Object readResolve() throws ObjectStreamException {
@@ -1063,4 +1092,4 @@ public class Currency extends MeasureUnit {
         return Currency.getInstance(isoCode);
     }
 }
-// eof
+//eof

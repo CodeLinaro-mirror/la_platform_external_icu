@@ -9,6 +9,7 @@ import android.icu.text.DecimalFormatSymbols;
 
 /**
  * @author sffc
+ *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class MinusSignMatcher extends SymbolMatcher {
@@ -16,8 +17,7 @@ public class MinusSignMatcher extends SymbolMatcher {
     private static final MinusSignMatcher DEFAULT = new MinusSignMatcher(false);
     private static final MinusSignMatcher DEFAULT_ALLOW_TRAILING = new MinusSignMatcher(true);
 
-    public static MinusSignMatcher getInstance(
-            DecimalFormatSymbols symbols, boolean allowTrailing) {
+    public static MinusSignMatcher getInstance(DecimalFormatSymbols symbols, boolean allowTrailing) {
         String symbolString = symbols.getMinusSignString();
         if (DEFAULT.uniSet.contains(symbolString)) {
             return allowTrailing ? DEFAULT_ALLOW_TRAILING : DEFAULT;

@@ -1,6 +1,6 @@
---- libicu/ndk_headers/unicode/ubidi.h	2026-10-28 16:56:42.776768791 +0000
-+++ libicu/ndk_headers/unicode/ubidi.h	2026-10-28 16:56:42.846285463 +0000
-@@ -293,6 +293,7 @@
+--- libicu/ndk_headers/unicode/ubidi.h	2026-03-19 14:50:34.737997052 +0000
++++ libicu/ndk_headers/unicode/ubidi.h	2026-03-19 14:50:34.817966587 +0000
+@@ -291,6 +291,7 @@
   */
  
  /*DOCXX_TAG*/

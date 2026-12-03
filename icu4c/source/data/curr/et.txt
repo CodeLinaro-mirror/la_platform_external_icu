@@ -1130,7 +1130,6 @@ et{
         }
     }
     Currencies%narrow{
-        CHF{"Fr"}
         TWD{"NT$"}
     }
     CurrencyPlurals{
@@ -1676,7 +1675,7 @@ et{
         }
         MGF{
             one{"Madagaskari frank"}
-            other{"Madagaskari frank"}
+            other{"Madagaskar franki"}
         }
         MKD{
             one{"Makedoonia dinaar"}

@@ -9,12 +9,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * This maps closely to the official specification. Since it is not final, we will not add javadoc
- * everywhere.
+ * This maps closely to the official specification.
+ * Since it is not final, we will not add javadoc everywhere.
  *
- * <p>See <a target="github"
- * href="https://github.com/unicode-org/message-format-wg/blob/main/spec/data-model/README.md">the
- * latest description</a>.
+ * <p>See <a target="github" href="https://github.com/unicode-org/message-format-wg/blob/main/spec/data-model/README.md">the
+ * latest description</a>.</p>
  *
  * @deprecated This API is for technology preview only.
  */
@@ -48,13 +47,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Declaration> declarations;
-
+        @Deprecated
+        public final List<Declaration> declarations;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Pattern pattern;
+        @Deprecated
+        public final Pattern pattern;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -77,19 +77,20 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Declaration> declarations;
-
+        @Deprecated
+        public final List<Declaration> declarations;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Expression> selectors;
-
+        @Deprecated
+        public final List<Expression> selectors;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Variant> variants;
+        @Deprecated
+        public final List<Variant> variants;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -125,13 +126,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
-
+        @Deprecated
+        public final String name;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final VariableExpression value;
+        @Deprecated
+        public final VariableExpression value;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -154,13 +156,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
-
+        @Deprecated
+        public final String name;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Expression value;
+        @Deprecated
+        public final Expression value;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -192,13 +195,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<LiteralOrCatchallKey> keys;
-
+        @Deprecated
+        public final List<LiteralOrCatchallKey> keys;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Pattern value;
+        @Deprecated
+        public final Pattern value;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -217,8 +221,7 @@ public class MFDataModel {
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     @Deprecated
     public static class CatchallKey implements LiteralOrCatchallKey {
-        static final String AS_KEY_STRING = "<<::CatchallKey::>>";
-
+        final static String AS_KEY_STRING = "<<::CatchallKey::>>";
         // String value; // Always '*' in MF2
 
         /**
@@ -229,7 +232,6 @@ public class MFDataModel {
         public static boolean isCatchAll(String key) {
             return AS_KEY_STRING.equals(key);
         }
-
         /**
          * @deprecated This API is for technology preview only.
          */
@@ -251,7 +253,8 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<PatternPart> parts;
+        @Deprecated
+        public final List<PatternPart> parts;
 
         Pattern() {
             this.parts = new ArrayList<>();
@@ -277,7 +280,8 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String value;
+        @Deprecated
+        public final String value;
 
         StringPart(String value) {
             this.value = value;
@@ -304,19 +308,20 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Literal arg;
-
+        @Deprecated
+        public final Literal arg;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final FunctionRef function;
-
+        @Deprecated
+        public final FunctionRef function;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Attribute> attributes;
+        @Deprecated
+        public final List<Attribute> attributes;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -340,19 +345,20 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final VariableRef arg;
-
+        @Deprecated
+        public final VariableRef arg;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final FunctionRef function;
-
+        @Deprecated
+        public final FunctionRef function;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Attribute> attributes;
+        @Deprecated
+        public final List<Attribute> attributes;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -377,13 +383,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
-
+        @Deprecated
+        public final String name;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Map<String, Option> options;
+        @Deprecated
+        public final Map<String, Option> options;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -406,13 +413,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final FunctionRef function;
-
+        @Deprecated
+        public final FunctionRef function;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Attribute> attributes;
+        @Deprecated
+        public final List<Attribute> attributes;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -435,13 +443,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
-
+        @Deprecated
+        public final String name;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final LiteralOrVariableRef value;
+        @Deprecated
+        public final LiteralOrVariableRef value;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -477,7 +486,8 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String value;
+        @Deprecated
+        public final String value;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -499,7 +509,8 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
+        @Deprecated
+        public final String name;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -521,13 +532,14 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
-
+        @Deprecated
+        public final String name;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final LiteralOrVariableRef value;
+        @Deprecated
+        public final LiteralOrVariableRef value;
 
         /**
          * @deprecated This API is for technology preview only.
@@ -558,25 +570,26 @@ public class MFDataModel {
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Kind kind;
-
+        @Deprecated
+        public final Kind kind;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final String name;
-
+        @Deprecated
+        public final String name;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final Map<String, Option> options;
-
+        @Deprecated
+        public final Map<String, Option> options;
         /**
          * @deprecated This API is for technology preview only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
-        @Deprecated public final List<Attribute> attributes;
+        @Deprecated
+        public final List<Attribute> attributes;
 
         /**
          * @deprecated This API is for technology preview only.

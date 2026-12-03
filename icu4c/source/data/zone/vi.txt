@@ -58,7 +58,10 @@ vi{
             ls{"Giờ Phối hợp Quốc tế"}
         }
         "Etc:Unknown"{
-            ec{"Vị trí không xác định"}
+            ec{"Thành phố không xác định"}
+        }
+        "Europe:Dublin"{
+            ld{"Giờ chuẩn Ai-len"}
         }
         "Europe:Isle_of_Man"{
             ec{"Đảo Man"}
@@ -66,14 +69,14 @@ vi{
         "Europe:Kiev"{
             ec{"Kiev"}
         }
+        "Europe:London"{
+            ld{"Giờ Mùa Hè Anh"}
+        }
         "Europe:Moscow"{
             ec{"Mát-xcơ-va"}
         }
         "Europe:Prague"{
             ec{"Praha"}
-        }
-        "Pacific:Easter"{
-            ec{"Đảo Phục Sinh"}
         }
         "Pacific:Enderbury"{
             ec{"Đảo Canton"}
@@ -82,9 +85,9 @@ vi{
             ec{"Honolulu"}
         }
         "meta:Acre"{
-            ld{"Giờ mùa hè Acre"}
+            ld{"Giờ Mùa Hè Acre"}
             lg{"Giờ Acre"}
-            ls{"Giờ chuẩn Acre"}
+            ls{"Giờ Chuẩn Acre"}
         }
         "meta:Afghanistan"{
             ls{"Giờ Afghanistan"}
@@ -96,40 +99,60 @@ vi{
             ls{"Giờ Đông Phi"}
         }
         "meta:Africa_Southern"{
-            ls{"Giờ chuẩn Nam Phi"}
+            ls{"Giờ Chuẩn Nam Phi"}
         }
         "meta:Africa_Western"{
             ls{"Giờ Tây Phi"}
         }
         "meta:Alaska"{
-            ld{"Giờ mùa hè Alaska"}
+            ld{"Giờ Mùa Hè Alaska"}
             lg{"Giờ Alaska"}
-            ls{"Giờ chuẩn Alaska"}
+            ls{"Giờ Chuẩn Alaska"}
+            sd{"AKDT"}
+            sg{"AKT"}
+            ss{"AKST"}
+        }
+        "meta:Almaty"{
+            ld{"Giờ Mùa Hè Almaty"}
+            lg{"Giờ Almaty"}
+            ls{"Giờ Chuẩn Almaty"}
         }
         "meta:Amazon"{
-            ld{"Giờ mùa hè Amazon"}
+            ld{"Giờ Mùa Hè Amazon"}
             lg{"Giờ Amazon"}
-            ls{"Giờ chuẩn Amazon"}
+            ls{"Giờ Chuẩn Amazon"}
         }
         "meta:America_Central"{
             ld{"Giờ mùa hè miền Trung"}
             lg{"Giờ miền Trung"}
             ls{"Giờ chuẩn miền Trung"}
+            sd{"CDT"}
+            sg{"CT"}
+            ss{"CST"}
         }
         "meta:America_Eastern"{
             ld{"Giờ mùa hè miền Đông"}
             lg{"Giờ miền Đông"}
             ls{"Giờ chuẩn miền Đông"}
+            sd{"EDT"}
+            sg{"ET"}
+            ss{"EST"}
         }
         "meta:America_Mountain"{
             ld{"Giờ mùa hè miền núi"}
             lg{"Giờ miền núi"}
             ls{"Giờ chuẩn miền núi"}
+            sd{"MDT"}
+            sg{"MT"}
+            ss{"MST"}
         }
         "meta:America_Pacific"{
             ld{"Giờ mùa hè Thái Bình Dương"}
             lg{"Giờ Thái Bình Dương"}
             ls{"Giờ chuẩn Thái Bình Dương"}
+            sd{"PDT"}
+            sg{"PT"}
+            ss{"PST"}
         }
         "meta:Anadyr"{
             ld{"Giờ mùa hè Anadyr"}
@@ -137,19 +160,29 @@ vi{
             ls{"Giờ Chuẩn Anadyr"}
         }
         "meta:Apia"{
-            ld{"Giờ mùa hè Apia"}
+            ld{"Giờ Mùa Hè Apia"}
             lg{"Giờ Apia"}
-            ls{"Giờ chuẩn Apia"}
+            ls{"Giờ Chuẩn Apia"}
+        }
+        "meta:Aqtau"{
+            ld{"Giờ Mùa Hè Aqtau"}
+            lg{"Giờ Aqtau"}
+            ls{"Giờ Chuẩn Aqtau"}
+        }
+        "meta:Aqtobe"{
+            ld{"Giờ Mùa Hè Aqtobe"}
+            lg{"Giờ Aqtobe"}
+            ls{"Giờ Chuẩn Aqtobe"}
         }
         "meta:Arabian"{
-            ld{"Giờ mùa hè Ả Rập"}
+            ld{"Giờ Mùa Hè Ả Rập"}
             lg{"Giờ Ả Rập"}
             ls{"Giờ chuẩn Ả Rập"}
         }
         "meta:Argentina"{
-            ld{"Giờ mùa hè Argentina"}
+            ld{"Giờ Mùa Hè Argentina"}
             lg{"Giờ Argentina"}
-            ls{"Giờ chuẩn Argentina"}
+            ls{"Giờ Chuẩn Argentina"}
         }
         "meta:Argentina_Western"{
             ld{"Giờ mùa hè miền tây Argentina"}
@@ -157,39 +190,42 @@ vi{
             ls{"Giờ chuẩn miền tây Argentina"}
         }
         "meta:Armenia"{
-            ld{"Giờ mùa hè Armenia"}
+            ld{"Giờ Mùa Hè Armenia"}
             lg{"Giờ Armenia"}
-            ls{"Giờ chuẩn Armenia"}
+            ls{"Giờ Chuẩn Armenia"}
         }
         "meta:Atlantic"{
             ld{"Giờ mùa hè Đại Tây Dương"}
             lg{"Giờ Đại Tây Dương"}
-            ls{"Giờ chuẩn Đại Tây Dương"}
+            ls{"Giờ Chuẩn Đại Tây Dương"}
+            sd{"ADT"}
+            sg{"AT"}
+            ss{"AST"}
         }
         "meta:Australia_Central"{
-            ld{"Giờ mùa hè Miền Trung Australia"}
+            ld{"Giờ Mùa Hè Miền Trung Australia"}
             lg{"Giờ Miền Trung Australia"}
-            ls{"Giờ chuẩn Miền Trung Australia"}
+            ls{"Giờ Chuẩn Miền Trung Australia"}
         }
         "meta:Australia_CentralWestern"{
-            ld{"Giờ mùa hè Miền Trung Tây Australia"}
+            ld{"Giờ Mùa Hè Miền Trung Tây Australia"}
             lg{"Giờ Miền Trung Tây Australia"}
-            ls{"Giờ chuẩn Miền Trung Tây Australia"}
+            ls{"Giờ Chuẩn Miền Trung Tây Australia"}
         }
         "meta:Australia_Eastern"{
-            ld{"Giờ mùa hè Miền Đông Australia"}
+            ld{"Giờ Mùa Hè Miền Đông Australia"}
             lg{"Giờ Miền Đông Australia"}
-            ls{"Giờ chuẩn Miền Đông Australia"}
+            ls{"Giờ Chuẩn Miền Đông Australia"}
         }
         "meta:Australia_Western"{
-            ld{"Giờ mùa hè Miền Tây Australia"}
+            ld{"Giờ Mùa Hè Miền Tây Australia"}
             lg{"Giờ Miền Tây Australia"}
-            ls{"Giờ chuẩn Miền Tây Australia"}
+            ls{"Giờ Chuẩn Miền Tây Australia"}
         }
         "meta:Azerbaijan"{
-            ld{"Giờ mùa hè Azerbaijan"}
+            ld{"Giờ Mùa Hè Azerbaijan"}
             lg{"Giờ Azerbaijan"}
-            ls{"Giờ chuẩn Azerbaijan"}
+            ls{"Giờ Chuẩn Azerbaijan"}
         }
         "meta:Azores"{
             ld{"Giờ mùa hè Azores"}
@@ -197,9 +233,9 @@ vi{
             ls{"Giờ chuẩn Azores"}
         }
         "meta:Bangladesh"{
-            ld{"Giờ mùa hè Bangladesh"}
+            ld{"Giờ Mùa Hè Bangladesh"}
             lg{"Giờ Bangladesh"}
-            ls{"Giờ chuẩn Bangladesh"}
+            ls{"Giờ Chuẩn Bangladesh"}
         }
         "meta:Bhutan"{
             ls{"Giờ Bhutan"}
@@ -208,19 +244,15 @@ vi{
             ls{"Giờ Bolivia"}
         }
         "meta:Brasilia"{
-            ld{"Giờ mùa hè Brasilia"}
+            ld{"Giờ Mùa Hè Brasilia"}
             lg{"Giờ Brasilia"}
-            ls{"Giờ chuẩn Brasilia"}
-        }
-        "meta:British"{
-            ld{"Giờ mùa hè Vương quốc Anh"}
-            lg{"Giờ Vương quốc Anh"}
+            ls{"Giờ Chuẩn Brasilia"}
         }
         "meta:Brunei"{
             ls{"Giờ Brunei Darussalam"}
         }
         "meta:Cape_Verde"{
-            ld{"Giờ mùa hè Cape Verde"}
+            ld{"Giờ Mùa Hè Cape Verde"}
             lg{"Giờ Cape Verde"}
             ls{"Giờ Chuẩn Cape Verde"}
         }
@@ -231,19 +263,19 @@ vi{
             ls{"Giờ Chamorro"}
         }
         "meta:Chatham"{
-            ld{"Giờ mùa hè Chatham"}
+            ld{"Giờ Mùa Hè Chatham"}
             lg{"Giờ Chatham"}
-            ls{"Giờ chuẩn Chatham"}
+            ls{"Giờ Chuẩn Chatham"}
         }
         "meta:Chile"{
-            ld{"Giờ mùa hè Chile"}
+            ld{"Giờ Mùa Hè Chile"}
             lg{"Giờ Chile"}
-            ls{"Giờ chuẩn Chile"}
+            ls{"Giờ Chuẩn Chile"}
         }
         "meta:China"{
-            ld{"Giờ mùa hè Trung Quốc"}
+            ld{"Giờ Mùa Hè Trung Quốc"}
             lg{"Giờ Trung Quốc"}
-            ls{"Giờ chuẩn Trung Quốc"}
+            ls{"Giờ Chuẩn Trung Quốc"}
         }
         "meta:Christmas"{
             ls{"Giờ Đảo Christmas"}
@@ -252,19 +284,19 @@ vi{
             ls{"Giờ Quần Đảo Cocos"}
         }
         "meta:Colombia"{
-            ld{"Giờ mùa hè Colombia"}
+            ld{"Giờ Mùa Hè Colombia"}
             lg{"Giờ Colombia"}
-            ls{"Giờ chuẩn Colombia"}
+            ls{"Giờ Chuẩn Colombia"}
         }
         "meta:Cook"{
-            ld{"Giờ mùa hè Quần Đảo Cook"}
+            ld{"Giờ Nửa Mùa Hè Quần Đảo Cook"}
             lg{"Giờ Quần Đảo Cook"}
-            ls{"Giờ chuẩn Quần Đảo Cook"}
+            ls{"Giờ Chuẩn Quần Đảo Cook"}
         }
         "meta:Cuba"{
-            ld{"Giờ mùa hè Cuba"}
+            ld{"Giờ Mùa Hè Cuba"}
             lg{"Giờ Cuba"}
-            ls{"Giờ chuẩn Cuba"}
+            ls{"Giờ Chuẩn Cuba"}
         }
         "meta:Davis"{
             ls{"Giờ Davis"}
@@ -276,9 +308,9 @@ vi{
             ls{"Giờ Đông Timor"}
         }
         "meta:Easter"{
-            ld{"Giờ mùa hè Đảo Phục Sinh"}
+            ld{"Giờ Mùa Hè Đảo Phục Sinh"}
             lg{"Giờ Đảo Phục Sinh"}
-            ls{"Giờ chuẩn Đảo Phục Sinh"}
+            ls{"Giờ Chuẩn Đảo Phục Sinh"}
         }
         "meta:Ecuador"{
             ls{"Giờ Ecuador"}
@@ -299,17 +331,17 @@ vi{
         "meta:Europe_Western"{
             ld{"Giờ mùa hè Tây Âu"}
             lg{"Giờ Tây Âu"}
-            ls{"Giờ chuẩn Tây Âu"}
+            ls{"Giờ Chuẩn Tây Âu"}
         }
         "meta:Falkland"{
-            ld{"Giờ mùa hè Quần đảo Falkland"}
-            lg{"Giờ Quần đảo Falkland"}
-            ls{"Giờ chuẩn Quần đảo Falkland"}
+            ld{"Giờ Mùa Hè Quần Đảo Falkland"}
+            lg{"Giờ Quần Đảo Falkland"}
+            ls{"Giờ Chuẩn Quần Đảo Falkland"}
         }
         "meta:Fiji"{
-            ld{"Giờ mùa hè Fiji"}
+            ld{"Giờ Mùa Hè Fiji"}
             lg{"Giờ Fiji"}
-            ls{"Giờ chuẩn Fiji"}
+            ls{"Giờ Chuẩn Fiji"}
         }
         "meta:French_Guiana"{
             ls{"Giờ Guiana thuộc Pháp"}
@@ -327,54 +359,56 @@ vi{
             ls{"Giờ Gambier"}
         }
         "meta:Georgia"{
-            ld{"Giờ mùa hè Georgia"}
+            ld{"Giờ Mùa Hè Georgia"}
             lg{"Giờ Georgia"}
-            ls{"Giờ chuẩn Georgia"}
+            ls{"Giờ Chuẩn Georgia"}
         }
         "meta:Gilbert_Islands"{
             ls{"Giờ Quần Đảo Gilbert"}
         }
-        "meta:Greenland"{
-            ld{"Giờ mùa hè Greenland"}
-            lg{"Giờ Greenland"}
-            ls{"Giờ chuẩn Greenland"}
-        }
         "meta:Greenland_Eastern"{
-            ld{"Giờ mùa hè miền đông Greenland"}
-            lg{"Giờ miền đông Greenland"}
-            ls{"Giờ chuẩn miền đông Greenland"}
+            ld{"Giờ Mùa Hè Miền Đông Greenland"}
+            lg{"Giờ Miền Đông Greenland"}
+            ls{"Giờ Chuẩn Miền Đông Greenland"}
         }
         "meta:Greenland_Western"{
-            ld{"Giờ mùa hè miền tây Greenland"}
-            lg{"Giờ miền tây Greenland"}
-            ls{"Giờ chuẩn miền tây Greenland"}
+            ld{"Giờ Mùa Hè Miền Tây Greenland"}
+            lg{"Giờ Miền Tây Greenland"}
+            ls{"Giờ Chuẩn Miền Tây Greenland"}
+        }
+        "meta:Guam"{
+            ls{"Giờ Chuẩn Guam"}
         }
         "meta:Gulf"{
-            ls{"Giờ chuẩn Vùng Vịnh"}
+            ls{"Giờ Chuẩn Vùng Vịnh"}
         }
         "meta:Guyana"{
             ls{"Giờ Guyana"}
         }
         "meta:Hawaii"{
-            ls{"Giờ Hawaii"}
+            ls{"Giờ Chuẩn Hawaii-Aleut"}
+            ss{"HAST"}
         }
         "meta:Hawaii_Aleutian"{
-            ld{"Giờ mùa hè Hawaii-Aleut"}
+            ld{"Giờ Mùa Hè Hawaii-Aleut"}
             lg{"Giờ Hawaii-Aleut"}
-            ls{"Giờ chuẩn Hawaii-Aleut"}
+            ls{"Giờ Chuẩn Hawaii-Aleut"}
+            sd{"HADT"}
+            sg{"HAT"}
+            ss{"HAST"}
         }
         "meta:Hong_Kong"{
-            ld{"Giờ mùa hè Hồng Kông"}
+            ld{"Giờ Mùa Hè Hồng Kông"}
             lg{"Giờ Hồng Kông"}
-            ls{"Giờ chuẩn Hồng Kông"}
+            ls{"Giờ Chuẩn Hồng Kông"}
         }
         "meta:Hovd"{
-            ld{"Giờ mùa hè Hovd"}
+            ld{"Giờ Mùa Hè Hovd"}
             lg{"Giờ Hovd"}
-            ls{"Giờ chuẩn Hovd"}
+            ls{"Giờ Chuẩn Hovd"}
         }
         "meta:India"{
-            ls{"Giờ chuẩn Ấn Độ"}
+            ls{"Giờ Chuẩn Ấn Độ"}
         }
         "meta:Indian_Ocean"{
             ls{"Giờ Ấn Độ Dương"}
@@ -392,28 +426,24 @@ vi{
             ls{"Giờ Miền Tây Indonesia"}
         }
         "meta:Iran"{
-            ld{"Giờ mùa hè Iran"}
+            ld{"Giờ Mùa Hè Iran"}
             lg{"Giờ Iran"}
-            ls{"Giờ chuẩn Iran"}
-        }
-        "meta:Irish"{
-            ld{"Giờ chuẩn Ireland"}
-            lg{"Giờ Ireland"}
+            ls{"Giờ Chuẩn Iran"}
         }
         "meta:Irkutsk"{
-            ld{"Giờ mùa hè Irkutsk"}
+            ld{"Giờ Mùa Hè Irkutsk"}
             lg{"Giờ Irkutsk"}
-            ls{"Giờ chuẩn Irkutsk"}
+            ls{"Giờ Chuẩn Irkutsk"}
         }
         "meta:Israel"{
-            ld{"Giờ mùa hè Israel"}
+            ld{"Giờ Mùa Hè Israel"}
             lg{"Giờ Israel"}
-            ls{"Giờ chuẩn Israel"}
+            ls{"Giờ Chuẩn Israel"}
         }
         "meta:Japan"{
-            ld{"Giờ mùa hè Nhật Bản"}
+            ld{"Giờ Mùa Hè Nhật Bản"}
             lg{"Giờ Nhật Bản"}
-            ls{"Giờ chuẩn Nhật Bản"}
+            ls{"Giờ Chuẩn Nhật Bản"}
         }
         "meta:Kamchatka"{
             ld{"Giờ mùa hè Petropavlovsk-Kamchatski"}
@@ -430,33 +460,41 @@ vi{
             ls{"Giờ Miền Tây Kazakhstan"}
         }
         "meta:Korea"{
-            ld{"Giờ mùa hè Hàn Quốc"}
+            ld{"Giờ Mùa Hè Hàn Quốc"}
             lg{"Giờ Hàn Quốc"}
-            ls{"Giờ chuẩn Hàn Quốc"}
+            ls{"Giờ Chuẩn Hàn Quốc"}
         }
         "meta:Kosrae"{
             ls{"Giờ Kosrae"}
         }
         "meta:Krasnoyarsk"{
-            ld{"Giờ mùa hè Krasnoyarsk"}
+            ld{"Giờ Mùa Hè Krasnoyarsk"}
             lg{"Giờ Krasnoyarsk"}
-            ls{"Giờ chuẩn Krasnoyarsk"}
+            ls{"Giờ Chuẩn Krasnoyarsk"}
         }
         "meta:Kyrgystan"{
             ls{"Giờ Kyrgystan"}
+        }
+        "meta:Lanka"{
+            ls{"Giờ Lanka"}
         }
         "meta:Line_Islands"{
             ls{"Giờ Quần Đảo Line"}
         }
         "meta:Lord_Howe"{
-            ld{"Giờ mùa hè Lord Howe"}
+            ld{"Giờ Mùa Hè Lord Howe"}
             lg{"Giờ Lord Howe"}
-            ls{"Giờ chuẩn Lord Howe"}
+            ls{"Giờ Chuẩn Lord Howe"}
+        }
+        "meta:Macau"{
+            ld{"Giờ Mùa Hè Ma Cao"}
+            lg{"Giờ Ma Cao"}
+            ls{"Giờ Chuẩn Ma Cao"}
         }
         "meta:Magadan"{
             ld{"Giờ mùa hè Magadan"}
             lg{"Giờ Magadan"}
-            ls{"Giờ chuẩn Magadan"}
+            ls{"Giờ Chuẩn Magadan"}
         }
         "meta:Malaysia"{
             ls{"Giờ Malaysia"}
@@ -471,17 +509,17 @@ vi{
             ls{"Giờ Quần Đảo Marshall"}
         }
         "meta:Mauritius"{
-            ld{"Giờ mùa hè Mauritius"}
+            ld{"Giờ Mùa Hè Mauritius"}
             lg{"Giờ Mauritius"}
-            ls{"Giờ chuẩn Mauritius"}
+            ls{"Giờ Chuẩn Mauritius"}
         }
         "meta:Mawson"{
             ls{"Giờ Mawson"}
         }
         "meta:Mexico_Pacific"{
-            ld{"Giờ mùa hè Thái Bình Dương Mexico"}
+            ld{"Giờ Mùa Hè Thái Bình Dương Mexico"}
             lg{"Giờ Thái Bình Dương Mexico"}
-            ls{"Giờ chuẩn Thái Bình Dương Mexico"}
+            ls{"Giờ Chuẩn Thái Bình Dương Mexico"}
         }
         "meta:Mongolia"{
             ld{"Giờ mùa hè Ulan Bator"}
@@ -489,9 +527,9 @@ vi{
             ls{"Giờ chuẩn Ulan Bator"}
         }
         "meta:Moscow"{
-            ld{"Giờ mùa hè Matxcơva"}
+            ld{"Giờ Mùa Hè Matxcơva"}
             lg{"Giờ Matxcơva"}
-            ls{"Giờ chuẩn Matxcơva"}
+            ls{"Giờ Chuẩn Matxcơva"}
         }
         "meta:Myanmar"{
             ls{"Giờ Myanmar"}
@@ -503,32 +541,35 @@ vi{
             ls{"Giờ Nepal"}
         }
         "meta:New_Caledonia"{
-            ld{"Giờ mùa hè New Caledonia"}
+            ld{"Giờ Mùa Hè New Caledonia"}
             lg{"Giờ New Caledonia"}
-            ls{"Giờ chuẩn New Caledonia"}
+            ls{"Giờ Chuẩn New Caledonia"}
         }
         "meta:New_Zealand"{
-            ld{"Giờ mùa hè New Zealand"}
+            ld{"Giờ Mùa Hè New Zealand"}
             lg{"Giờ New Zealand"}
-            ls{"Giờ chuẩn New Zealand"}
+            ls{"Giờ Chuẩn New Zealand"}
         }
         "meta:Newfoundland"{
-            ld{"Giờ mùa hè Newfoundland"}
+            ld{"Giờ Mùa Hè Newfoundland"}
             lg{"Giờ Newfoundland"}
-            ls{"Giờ chuẩn Newfoundland"}
+            ls{"Giờ Chuẩn Newfoundland"}
         }
         "meta:Niue"{
             ls{"Giờ Niue"}
         }
         "meta:Norfolk"{
-            ld{"Giờ mùa hè Đảo Norfolk"}
+            ld{"Giờ Mùa Hè Đảo Norfolk"}
             lg{"Giờ Đảo Norfolk"}
-            ls{"Giờ chuẩn Đảo Norfolk"}
+            ls{"Giờ Chuẩn Đảo Norfolk"}
         }
         "meta:Noronha"{
-            ld{"Giờ mùa hè Fernando de Noronha"}
+            ld{"Giờ Mùa Hè Fernando de Noronha"}
             lg{"Giờ Fernando de Noronha"}
-            ls{"Giờ chuẩn Fernando de Noronha"}
+            ls{"Giờ Chuẩn Fernando de Noronha"}
+        }
+        "meta:North_Mariana"{
+            ls{"Giờ Quần Đảo Bắc Mariana"}
         }
         "meta:Novosibirsk"{
             ld{"Giờ mùa hè Novosibirsk"}
@@ -541,9 +582,9 @@ vi{
             ls{"Giờ chuẩn Omsk"}
         }
         "meta:Pakistan"{
-            ld{"Giờ mùa hè Pakistan"}
+            ld{"Giờ Mùa Hè Pakistan"}
             lg{"Giờ Pakistan"}
-            ls{"Giờ chuẩn Pakistan"}
+            ls{"Giờ Chuẩn Pakistan"}
         }
         "meta:Palau"{
             ls{"Giờ Palau"}
@@ -552,19 +593,19 @@ vi{
             ls{"Giờ Papua New Guinea"}
         }
         "meta:Paraguay"{
-            ld{"Giờ mùa hè Paraguay"}
+            ld{"Giờ Mùa Hè Paraguay"}
             lg{"Giờ Paraguay"}
-            ls{"Giờ chuẩn Paraguay"}
+            ls{"Giờ Chuẩn Paraguay"}
         }
         "meta:Peru"{
-            ld{"Giờ mùa hè Peru"}
+            ld{"Giờ Mùa Hè Peru"}
             lg{"Giờ Peru"}
-            ls{"Giờ chuẩn Peru"}
+            ls{"Giờ Chuẩn Peru"}
         }
         "meta:Philippines"{
-            ld{"Giờ mùa hè Philippin"}
+            ld{"Giờ Mùa Hè Philippin"}
             lg{"Giờ Philippin"}
-            ls{"Giờ chuẩn Philippin"}
+            ls{"Giờ Chuẩn Philippin"}
         }
         "meta:Phoenix_Islands"{
             ls{"Giờ Quần Đảo Phoenix"}
@@ -572,7 +613,7 @@ vi{
         "meta:Pierre_Miquelon"{
             ld{"Giờ Mùa Hè Saint Pierre và Miquelon"}
             lg{"Giờ St. Pierre và Miquelon"}
-            ls{"Giờ chuẩn St. Pierre và Miquelon"}
+            ls{"Giờ Chuẩn St. Pierre và Miquelon"}
         }
         "meta:Pitcairn"{
             ls{"Giờ Pitcairn"}
@@ -583,6 +624,11 @@ vi{
         "meta:Pyongyang"{
             ls{"Giờ Bình Nhưỡng"}
         }
+        "meta:Qyzylorda"{
+            ld{"Giờ Mùa Hè Qyzylorda"}
+            lg{"Giờ Qyzylorda"}
+            ls{"Giờ Chuẩn Qyzylorda"}
+        }
         "meta:Reunion"{
             ls{"Giờ Reunion"}
         }
@@ -592,15 +638,17 @@ vi{
         "meta:Sakhalin"{
             ld{"Giờ mùa hè Sakhalin"}
             lg{"Giờ Sakhalin"}
-            ls{"Giờ chuẩn Sakhalin"}
+            ls{"Giờ Chuẩn Sakhalin"}
         }
         "meta:Samara"{
             ld{"Giờ mùa hè Samara"}
             lg{"Giờ Samara"}
-            ls{"Giờ chuẩn Samara"}
+            ls{"Giờ Chuẩn Samara"}
         }
         "meta:Samoa"{
-            ls{"Giờ chuẩn Samoa"}
+            ld{"Giờ ban ngày Samoa"}
+            lg{"Giờ Samoa"}
+            ls{"Giờ Chuẩn Samoa"}
         }
         "meta:Seychelles"{
             ls{"Giờ Seychelles"}
@@ -624,9 +672,9 @@ vi{
             ls{"Giờ Tahiti"}
         }
         "meta:Taipei"{
-            ld{"Giờ mùa hè Đài Bắc"}
+            ld{"Giờ Mùa Hè Đài Bắc"}
             lg{"Giờ Đài Bắc"}
-            ls{"Giờ chuẩn Đài Bắc"}
+            ls{"Giờ Chuẩn Đài Bắc"}
         }
         "meta:Tajikistan"{
             ls{"Giờ Tajikistan"}
@@ -635,43 +683,40 @@ vi{
             ls{"Giờ Tokelau"}
         }
         "meta:Tonga"{
-            ld{"Giờ mùa hè Tonga"}
+            ld{"Giờ Mùa Hè Tonga"}
             lg{"Giờ Tonga"}
-            ls{"Giờ chuẩn Tonga"}
+            ls{"Giờ Chuẩn Tonga"}
         }
         "meta:Truk"{
             ls{"Giờ Chuuk"}
         }
         "meta:Turkey"{
-            ld{"Giờ mùa hè Thổ Nhĩ Kỳ"}
+            ld{"Giờ Mùa Hè Thổ Nhĩ Kỳ"}
             lg{"Giờ Thổ Nhĩ Kỳ"}
-            ls{"Giờ chuẩn Thổ Nhĩ Kỳ"}
+            ls{"Giờ Chuẩn Thổ Nhĩ Kỳ"}
         }
         "meta:Turkmenistan"{
-            ld{"Giờ mùa hè Turkmenistan"}
+            ld{"Giờ Mùa Hè Turkmenistan"}
             lg{"Giờ Turkmenistan"}
-            ls{"Giờ chuẩn Turkmenistan"}
+            ls{"Giờ Chuẩn Turkmenistan"}
         }
         "meta:Tuvalu"{
             ls{"Giờ Tuvalu"}
         }
         "meta:Uruguay"{
-            ld{"Giờ mùa hè Uruguay"}
+            ld{"Giờ Mùa Hè Uruguay"}
             lg{"Giờ Uruguay"}
-            ls{"Giờ chuẩn Uruguay"}
-        }
-        "meta:Urumqi"{
-            ls{"Giờ Urumqi"}
+            ls{"Giờ Chuẩn Uruguay"}
         }
         "meta:Uzbekistan"{
-            ld{"Giờ mùa hè Uzbekistan"}
+            ld{"Giờ Mùa Hè Uzbekistan"}
             lg{"Giờ Uzbekistan"}
-            ls{"Giờ chuẩn Uzbekistan"}
+            ls{"Giờ Chuẩn Uzbekistan"}
         }
         "meta:Vanuatu"{
-            ld{"Giờ mùa hè Vanuatu"}
+            ld{"Giờ Mùa Hè Vanuatu"}
             lg{"Giờ Vanuatu"}
-            ls{"Giờ chuẩn Vanuatu"}
+            ls{"Giờ Chuẩn Vanuatu"}
         }
         "meta:Venezuela"{
             ls{"Giờ Venezuela"}
@@ -679,12 +724,12 @@ vi{
         "meta:Vladivostok"{
             ld{"Giờ mùa hè Vladivostok"}
             lg{"Giờ Vladivostok"}
-            ls{"Giờ chuẩn Vladivostok"}
+            ls{"Giờ Chuẩn Vladivostok"}
         }
         "meta:Volgograd"{
-            ld{"Giờ mùa hè Volgograd"}
+            ld{"Giờ Mùa Hè Volgograd"}
             lg{"Giờ Volgograd"}
-            ls{"Giờ chuẩn Volgograd"}
+            ls{"Giờ Chuẩn Volgograd"}
         }
         "meta:Vostok"{
             ls{"Giờ Vostok"}
@@ -698,12 +743,12 @@ vi{
         "meta:Yakutsk"{
             ld{"Giờ mùa hè Yakutsk"}
             lg{"Giờ Yakutsk"}
-            ls{"Giờ chuẩn Yakutsk"}
+            ls{"Giờ Chuẩn Yakutsk"}
         }
         "meta:Yekaterinburg"{
             ld{"Giờ mùa hè Yekaterinburg"}
             lg{"Giờ Yekaterinburg"}
-            ls{"Giờ chuẩn Yekaterinburg"}
+            ls{"Giờ Chuẩn Yekaterinburg"}
         }
         "meta:Yukon"{
             ls{"Giờ Yukon"}

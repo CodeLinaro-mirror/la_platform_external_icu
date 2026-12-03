@@ -12,20 +12,19 @@ ki{
         cs{"Kichecki"}
         de{"Kĩnjeremani"}
         el{"Kigiriki"}
-        en{"Gĩthũngũ"}
+        en{"Gĩthungũ"}
         es{"Kihispania"}
         fa{"Kiajemi"}
         fr{"Kĩbaranja"}
         ha{"Kihausa"}
         hi{"Kĩhĩndĩ"}
-        hi_Latn{"Kĩhĩndĩ (Kĩratini)"}
         hu{"Kihungari"}
         id{"Kiindonesia"}
         ig{"Kiigbo"}
         it{"Kĩtaliano"}
         ja{"Kĩnjabani"}
         jv{"Kijava"}
-        ki{"Gĩgĩkũyũ"}
+        ki{"Gikuyu"}
         km{"Kikambodia"}
         ko{"Kikorea"}
         ms{"Kimalesia"}
@@ -49,12 +48,5 @@ ki{
         yo{"Kiyoruba"}
         zh{"Kĩcaina"}
         zu{"Kizulu"}
-    }
-    Languages%variant{
-        hi_Latn{"Kĩhĩndĩ (Gĩthũngũ)"}
-    }
-    Scripts{
-        Arab{"Kĩarabu"}
-        Latn{"Kĩratini"}
     }
 }

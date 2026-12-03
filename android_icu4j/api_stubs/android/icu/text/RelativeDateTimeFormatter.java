@@ -9,6 +9,13 @@
  */
 package android.icu.text;
 
+import java.io.InvalidObjectException;
+import java.text.AttributedCharacterIterator;
+import java.text.Format;
+import java.text.FieldPosition;
+import java.util.EnumMap;
+import java.util.Locale;
+
 import android.icu.impl.CacheBase;
 import android.icu.impl.FormattedStringBuilder;
 import android.icu.impl.FormattedValueStringBuilderImpl;
@@ -26,33 +33,29 @@ import android.icu.util.Calendar;
 import android.icu.util.ICUException;
 import android.icu.util.ULocale;
 import android.icu.util.UResourceBundle;
-import java.io.InvalidObjectException;
-import java.text.AttributedCharacterIterator;
-import java.text.FieldPosition;
-import java.text.Format;
-import java.util.EnumMap;
-import java.util.Locale;
+
 
 /**
- * Formats simple relative dates. There are two types of relative dates that it handles:
- *
+ * Formats simple relative dates. There are two types of relative dates that
+ * it handles:
  * <ul>
- *   <li>relative dates with a quantity e.g "in 5 days"
- *   <li>relative dates without a quantity e.g "next Tuesday"
+ *   <li>relative dates with a quantity e.g "in 5 days"</li>
+ *   <li>relative dates without a quantity e.g "next Tuesday"</li>
  * </ul>
- *
- * <p>This API is very basic and is intended to be a building block for more fancy APIs. The caller
- * tells it exactly what to display in a locale independent way. While this class automatically
- * provides the correct plural forms, the grammatical form is otherwise as neutral as possible. It
- * is the caller's responsibility to handle cut-off logic such as deciding between displaying "in 7
- * days" or "in 1 week." This API supports relative dates involving one single unit. This API does
- * not support relative dates involving compound units. e.g "in 5 days and 4 hours" nor does it
- * support parsing. This class is both immutable and thread-safe.
- *
- * <p>Here are some examples of use:
- *
+ * <p>
+ * This API is very basic and is intended to be a building block for more
+ * fancy APIs. The caller tells it exactly what to display in a locale
+ * independent way. While this class automatically provides the correct plural
+ * forms, the grammatical form is otherwise as neutral as possible. It is the
+ * caller's responsibility to handle cut-off logic such as deciding between
+ * displaying "in 7 days" or "in 1 week." This API supports relative dates
+ * involving one single unit. This API does not support relative dates
+ * involving compound units.
+ * e.g "in 5 days and 4 hours" nor does it support parsing.
+ * This class is both immutable and thread-safe.
+ * <p>
+ * Here are some examples of use:
  * <blockquote>
- *
  * <pre>
  * RelativeDateTimeFormatter fmt = RelativeDateTimeFormatter.getInstance();
  * fmt.format(1, Direction.NEXT, RelativeUnit.DAYS); // "in 1 day"
@@ -70,17 +73,18 @@ import java.util.Locale;
  *
  * fmt.format(Direction.PLAIN, AbsoluteUnit.NOW); // "now"
  * </pre>
- *
  * </blockquote>
- *
- * <p>The Style parameter allows selection of different length styles: LONG ("3 seconds ago"), SHORT
- * ("3 sec. ago"), NARROW ("3s ago"). In the future, we may add more forms, such as relative day
- * periods ("yesterday afternoon"), etc.
+ * <p>
+ * The Style parameter allows selection of different length styles:
+ * LONG ("3 seconds ago"), SHORT ("3 sec. ago"), NARROW ("3s ago").
+ * In the future, we may add more forms, such as relative day periods
+ * ("yesterday afternoon"), etc.
  */
 public final class RelativeDateTimeFormatter {
 
     /**
      * The formatting style
+     *
      */
     public static enum Style {
 
@@ -99,11 +103,12 @@ public final class RelativeDateTimeFormatter {
          */
         NARROW;
 
-        private static final int INDEX_COUNT = 3; // NARROW.ordinal() + 1
+        private static final int INDEX_COUNT = 3;  // NARROW.ordinal() + 1
     }
 
     /**
-     * Represents the unit for formatting a relative date. e.g "in 5 days" or "in 3 months"
+     * Represents the unit for formatting a relative date. e.g "in 5 days"
+     * or "in 3 months"
      */
     public static enum RelativeUnit {
 
@@ -117,9 +122,9 @@ public final class RelativeDateTimeFormatter {
          */
         MINUTES,
 
-        /**
-         * Hours
-         */
+       /**
+        * Hours
+        */
         HOURS,
 
         /**
@@ -188,9 +193,9 @@ public final class RelativeDateTimeFormatter {
      */
     public static enum AbsoluteUnit {
 
-        /**
-         * Sunday
-         */
+       /**
+        * Sunday
+        */
         SUNDAY,
 
         /**
@@ -265,119 +270,130 @@ public final class RelativeDateTimeFormatter {
     }
 
     /**
-     * Represents a direction for an absolute unit e.g "Next Tuesday" or "Last Tuesday"
+     * Represents a direction for an absolute unit e.g "Next Tuesday"
+     * or "Last Tuesday"
      */
     public static enum Direction {
-        /**
-         * Two before. Not fully supported in every locale
-         */
-        LAST_2,
+          /**
+           * Two before. Not fully supported in every locale
+           */
+          LAST_2,
 
-        /**
-         * Last
-         */
-        LAST,
+          /**
+           * Last
+           */
+          LAST,
 
-        /**
-         * This
-         */
-        THIS,
+          /**
+           * This
+           */
+          THIS,
 
-        /**
-         * Next
-         */
-        NEXT,
+          /**
+           * Next
+           */
+          NEXT,
 
-        /**
-         * Two after. Not fully supported in every locale
-         */
-        NEXT_2,
+          /**
+           * Two after. Not fully supported in every locale
+           */
+          NEXT_2,
 
-        /**
-         * Plain, which means the absence of a qualifier
-         */
-        PLAIN,
+          /**
+           * Plain, which means the absence of a qualifier
+           */
+          PLAIN,
     }
 
     /**
-     * Represents the unit for formatting a relative date. e.g "in 5 days" or "next year"
+     * Represents the unit for formatting a relative date. e.g "in 5 days"
+     * or "next year"
      */
     public static enum RelativeDateTimeUnit {
         /**
-         * Specifies that relative unit is year, e.g. "last year", "in 5 years".
+         * Specifies that relative unit is year, e.g. "last year",
+         * "in 5 years".
          */
         YEAR,
         /**
-         * Specifies that relative unit is quarter, e.g. "last quarter", "in 5 quarters".
+         * Specifies that relative unit is quarter, e.g. "last quarter",
+         * "in 5 quarters".
          */
         QUARTER,
         /**
-         * Specifies that relative unit is month, e.g. "last month", "in 5 months".
+         * Specifies that relative unit is month, e.g. "last month",
+         * "in 5 months".
          */
         MONTH,
         /**
-         * Specifies that relative unit is week, e.g. "last week", "in 5 weeks".
+         * Specifies that relative unit is week, e.g. "last week",
+         * "in 5 weeks".
          */
         WEEK,
         /**
-         * Specifies that relative unit is day, e.g. "yesterday", "in 5 days".
+         * Specifies that relative unit is day, e.g. "yesterday",
+         * "in 5 days".
          */
         DAY,
         /**
-         * Specifies that relative unit is hour, e.g. "1 hour ago", "in 5 hours".
+         * Specifies that relative unit is hour, e.g. "1 hour ago",
+         * "in 5 hours".
          */
         HOUR,
         /**
-         * Specifies that relative unit is minute, e.g. "1 minute ago", "in 5 minutes".
+         * Specifies that relative unit is minute, e.g. "1 minute ago",
+         * "in 5 minutes".
          */
         MINUTE,
         /**
-         * Specifies that relative unit is second, e.g. "1 second ago", "in 5 seconds".
+         * Specifies that relative unit is second, e.g. "1 second ago",
+         * "in 5 seconds".
          */
         SECOND,
         /**
-         * Specifies that relative unit is Sunday, e.g. "last Sunday", "this Sunday", "next Sunday",
-         * "in 5 Sundays".
+         * Specifies that relative unit is Sunday, e.g. "last Sunday",
+         * "this Sunday", "next Sunday", "in 5 Sundays".
          */
         SUNDAY,
         /**
-         * Specifies that relative unit is Monday, e.g. "last Monday", "this Monday", "next Monday",
-         * "in 5 Mondays".
+         * Specifies that relative unit is Monday, e.g. "last Monday",
+         * "this Monday", "next Monday", "in 5 Mondays".
          */
         MONDAY,
         /**
-         * Specifies that relative unit is Tuesday, e.g. "last Tuesday", "this Tuesday", "next
-         * Tuesday", "in 5 Tuesdays".
+         * Specifies that relative unit is Tuesday, e.g. "last Tuesday",
+         * "this Tuesday", "next Tuesday", "in 5 Tuesdays".
          */
         TUESDAY,
         /**
-         * Specifies that relative unit is Wednesday, e.g. "last Wednesday", "this Wednesday", "next
-         * Wednesday", "in 5 Wednesdays".
+         * Specifies that relative unit is Wednesday, e.g. "last Wednesday",
+         * "this Wednesday", "next Wednesday", "in 5 Wednesdays".
          */
         WEDNESDAY,
         /**
-         * Specifies that relative unit is Thursday, e.g. "last Thursday", "this Thursday", "next
-         * Thursday", "in 5 Thursdays".
+         * Specifies that relative unit is Thursday, e.g. "last Thursday",
+         * "this Thursday", "next Thursday", "in 5 Thursdays".
          */
         THURSDAY,
         /**
-         * Specifies that relative unit is Friday, e.g. "last Friday", "this Friday", "next Friday",
-         * "in 5 Fridays".
+         * Specifies that relative unit is Friday, e.g. "last Friday",
+         * "this Friday", "next Friday", "in 5 Fridays".
          */
         FRIDAY,
         /**
-         * Specifies that relative unit is Saturday, e.g. "last Saturday", "this Saturday", "next
-         * Saturday", "in 5 Saturdays".
+         * Specifies that relative unit is Saturday, e.g. "last Saturday",
+         * "this Saturday", "next Saturday", "in 5 Saturdays".
          */
         SATURDAY,
     }
 
     /**
-     * Field constants used when accessing field information for relative datetime strings in
-     * FormattedValue.
-     *
-     * <p>There is no public constructor to this class; the only instances are the constants defined
-     * here.
+     * Field constants used when accessing field information for relative
+     * datetime strings in FormattedValue.
+     * <p>
+     * There is no public constructor to this class; the only instances are the
+     * constants defined here.
+     * <p>
      */
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public static class Field extends Format.Field {
@@ -406,20 +422,22 @@ public final class RelativeDateTimeFormatter {
         @Deprecated
         @Override
         protected Object readResolve() throws InvalidObjectException {
-            if (this.getName().equals(LITERAL.getName())) return LITERAL;
-            if (this.getName().equals(NUMERIC.getName())) return NUMERIC;
+            if (this.getName().equals(LITERAL.getName()))
+                return LITERAL;
+            if (this.getName().equals(NUMERIC.getName()))
+                return NUMERIC;
 
             throw new InvalidObjectException("An invalid object.");
         }
     }
 
     /**
-     * Represents the result of a formatting operation of a relative datetime. Access the string
-     * value or field information.
+     * Represents the result of a formatting operation of a relative datetime.
+     * Access the string value or field information.
      *
-     * <p>Instances of this class are immutable and thread-safe.
+     * Instances of this class are immutable and thread-safe.
      *
-     * <p>Not intended for public subclassing.
+     * Not intended for public subclassing.
      *
      * @author sffc
      */
@@ -492,8 +510,7 @@ public final class RelativeDateTimeFormatter {
      * Returns a RelativeDateTimeFormatter for the default locale.
      */
     public static RelativeDateTimeFormatter getInstance() {
-        return getInstance(
-                ULocale.getDefault(), null, Style.LONG, DisplayContext.CAPITALIZATION_NONE);
+        return getInstance(ULocale.getDefault(), null, Style.LONG, DisplayContext.CAPITALIZATION_NONE);
     }
 
     /**
@@ -521,8 +538,8 @@ public final class RelativeDateTimeFormatter {
      * NumberFormat object.
      *
      * @param locale the locale
-     * @param nf the number format object. It is defensively copied to ensure thread-safety and
-     *     immutability of this class.
+     * @param nf the number format object. It is defensively copied to ensure thread-safety
+     * and immutability of this class.
      * @return An instance of RelativeDateTimeFormatter.
      */
     public static RelativeDateTimeFormatter getInstance(ULocale locale, NumberFormat nf) {
@@ -534,13 +551,16 @@ public final class RelativeDateTimeFormatter {
      * NumberFormat object, style, and capitalization context
      *
      * @param locale the locale
-     * @param nf the number format object. It is defensively copied to ensure thread-safety and
-     *     immutability of this class. May be null.
+     * @param nf the number format object. It is defensively copied to ensure thread-safety
+     * and immutability of this class. May be null.
      * @param style the style.
      * @param capitalizationContext the capitalization context.
      */
     public static RelativeDateTimeFormatter getInstance(
-            ULocale locale, NumberFormat nf, Style style, DisplayContext capitalizationContext) {
+            ULocale locale,
+            NumberFormat nf,
+            Style style,
+            DisplayContext capitalizationContext) {
         RelativeDateTimeFormatterData data = cache.get(locale);
         if (nf == null) {
             nf = NumberFormat.getInstance(locale);
@@ -556,9 +576,8 @@ public final class RelativeDateTimeFormatter {
                 nf,
                 style,
                 capitalizationContext,
-                capitalizationContext == DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE
-                        ? BreakIterator.getSentenceInstance(locale)
-                        : null,
+                capitalizationContext == DisplayContext.CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE ?
+                    BreakIterator.getSentenceInstance(locale) : null,
                 locale);
     }
 
@@ -567,8 +586,8 @@ public final class RelativeDateTimeFormatter {
      * particular NumberFormat object.
      *
      * @param locale the {@link java.util.Locale}
-     * @param nf the number format object. It is defensively copied to ensure thread-safety and
-     *     immutability of this class.
+     * @param nf the number format object. It is defensively copied to ensure thread-safety
+     * and immutability of this class.
      * @return An instance of RelativeDateTimeFormatter.
      */
     public static RelativeDateTimeFormatter getInstance(Locale locale, NumberFormat nf) {
@@ -576,17 +595,20 @@ public final class RelativeDateTimeFormatter {
     }
 
     /**
-     * Formats a relative date with a quantity such as "in 5 days" or "3 months ago".
+     * Formats a relative date with a quantity such as "in 5 days" or
+     * "3 months ago".
      *
-     * <p>This method returns a String. To get more information about the formatting result, use
-     * formatToValue().
+     * This method returns a String. To get more information about the
+     * formatting result, use formatToValue().
      *
-     * @param quantity The numerical amount e.g 5. This value is formatted according to this
-     *     object's {@link NumberFormat} object.
-     * @param direction NEXT means a future relative date; LAST means a past relative date.
+     * @param quantity The numerical amount e.g 5. This value is formatted
+     * according to this object's {@link NumberFormat} object.
+     * @param direction NEXT means a future relative date; LAST means a past
+     * relative date.
      * @param unit the unit e.g day? month? year?
      * @return the formatted string
-     * @throws IllegalArgumentException if direction is something other than NEXT or LAST.
+     * @throws IllegalArgumentException if direction is something other than
+     * NEXT or LAST.
      */
     public String format(double quantity, Direction direction, RelativeUnit unit) {
         FormattedStringBuilder output = formatImpl(quantity, direction, unit);
@@ -594,27 +616,28 @@ public final class RelativeDateTimeFormatter {
     }
 
     /**
-     * Formats a relative date with a quantity such as "in 5 days" or "3 months ago".
+     * Formats a relative date with a quantity such as "in 5 days" or
+     * "3 months ago".
      *
-     * <p>This method returns a FormattedRelativeDateTime, which exposes more information than the
-     * String returned by format().
+     * This method returns a FormattedRelativeDateTime, which exposes more
+     * information than the String returned by format().
      *
-     * @param quantity The numerical amount e.g 5. This value is formatted according to this
-     *     object's {@link NumberFormat} object.
-     * @param direction NEXT means a future relative date; LAST means a past relative date.
+     * @param quantity The numerical amount e.g 5. This value is formatted
+     * according to this object's {@link NumberFormat} object.
+     * @param direction NEXT means a future relative date; LAST means a past
+     * relative date.
      * @param unit the unit e.g day? month? year?
      * @return the formatted relative datetime
-     * @throws IllegalArgumentException if direction is something other than NEXT or LAST.
+     * @throws IllegalArgumentException if direction is something other than
+     * NEXT or LAST.
      */
-    public FormattedRelativeDateTime formatToValue(
-            double quantity, Direction direction, RelativeUnit unit) {
+    public FormattedRelativeDateTime formatToValue(double quantity, Direction direction, RelativeUnit unit) {
         checkNoAdjustForContext();
         return new FormattedRelativeDateTime(formatImpl(quantity, direction, unit));
     }
 
     /** Implementation method for format and formatToValue with RelativeUnit */
-    private FormattedStringBuilder formatImpl(
-            double quantity, Direction direction, RelativeUnit unit) {
+    private FormattedStringBuilder formatImpl(double quantity, Direction direction, RelativeUnit unit) {
         if (direction != Direction.LAST && direction != Direction.NEXT) {
             throw new IllegalArgumentException("direction must be NEXT or LAST");
         }
@@ -627,34 +650,32 @@ public final class RelativeDateTimeFormatter {
             ((DecimalFormat) numberFormat).toNumberFormatter().formatImpl(dq, output);
             pluralKeyword = pluralRules.select(dq);
         } else {
-            String result;
-            synchronized (numberFormat) {
-                result = numberFormat.format(quantity);
-            }
+            String result = numberFormat.format(quantity);
             output.append(result, null);
             pluralKeyword = pluralRules.select(quantity);
         }
         StandardPlural pluralForm = StandardPlural.orOtherFromString(pluralKeyword);
 
-        String compiledPattern =
-                getRelativeUnitPluralPattern(style, unit, pastFutureIndex, pluralForm);
-        SimpleFormatterImpl.formatPrefixSuffix(
-                compiledPattern, Field.LITERAL, 0, output.length(), output);
+        String compiledPattern = getRelativeUnitPluralPattern(style, unit, pastFutureIndex, pluralForm);
+        SimpleFormatterImpl.formatPrefixSuffix(compiledPattern, Field.LITERAL, 0, output.length(), output);
         return output;
     }
 
     /**
-     * Format a combination of RelativeDateTimeUnit and numeric offset using a numeric style, e.g.
-     * "1 week ago", "in 1 week", "5 weeks ago", "in 5 weeks".
+     * Format a combination of RelativeDateTimeUnit and numeric offset
+     * using a numeric style, e.g. "1 week ago", "in 1 week",
+     * "5 weeks ago", "in 5 weeks".
      *
-     * <p>This method returns a String. To get more information about the formatting result, use
-     * formatNumericToValue().
+     * This method returns a String. To get more information about the
+     * formatting result, use formatNumericToValue().
      *
-     * @param offset The signed offset for the specified unit. This will be formatted according to
-     *     this object's NumberFormat object.
-     * @param unit The unit to use when formatting the relative date, e.g.
-     *     RelativeDateTimeUnit.WEEK, RelativeDateTimeUnit.FRIDAY.
-     * @return The formatted string (may be empty in case of error)
+     * @param offset    The signed offset for the specified unit. This
+     *                  will be formatted according to this object's
+     *                  NumberFormat object.
+     * @param unit      The unit to use when formatting the relative
+     *                  date, e.g. RelativeDateTimeUnit.WEEK,
+     *                  RelativeDateTimeUnit.FRIDAY.
+     * @return          The formatted string (may be empty in case of error)
      */
     public String formatNumeric(double offset, RelativeDateTimeUnit unit) {
         FormattedStringBuilder output = formatNumericImpl(offset, unit);
@@ -662,20 +683,22 @@ public final class RelativeDateTimeFormatter {
     }
 
     /**
-     * Format a combination of RelativeDateTimeUnit and numeric offset using a numeric style, e.g.
-     * "1 week ago", "in 1 week", "5 weeks ago", "in 5 weeks".
+     * Format a combination of RelativeDateTimeUnit and numeric offset
+     * using a numeric style, e.g. "1 week ago", "in 1 week",
+     * "5 weeks ago", "in 5 weeks".
      *
-     * <p>This method returns a FormattedRelativeDateTime, which exposes more information than the
-     * String returned by formatNumeric().
+     * This method returns a FormattedRelativeDateTime, which exposes more
+     * information than the String returned by formatNumeric().
      *
-     * @param offset The signed offset for the specified unit. This will be formatted according to
-     *     this object's NumberFormat object.
-     * @param unit The unit to use when formatting the relative date, e.g.
-     *     RelativeDateTimeUnit.WEEK, RelativeDateTimeUnit.FRIDAY.
-     * @return The formatted string (may be empty in case of error)
+     * @param offset    The signed offset for the specified unit. This
+     *                  will be formatted according to this object's
+     *                  NumberFormat object.
+     * @param unit      The unit to use when formatting the relative
+     *                  date, e.g. RelativeDateTimeUnit.WEEK,
+     *                  RelativeDateTimeUnit.FRIDAY.
+     * @return          The formatted string (may be empty in case of error)
      */
-    public FormattedRelativeDateTime formatNumericToValue(
-            double offset, RelativeDateTimeUnit unit) {
+    public FormattedRelativeDateTime formatNumericToValue(double offset, RelativeDateTimeUnit unit) {
         checkNoAdjustForContext();
         return new FormattedRelativeDateTime(formatNumericImpl(offset, unit));
     }
@@ -691,53 +714,24 @@ public final class RelativeDateTimeFormatter {
         // that is covered by https://unicode-org.atlassian.net/browse/ICU-12171.
         RelativeUnit relunit = RelativeUnit.SECONDS;
         switch (unit) {
-            case YEAR:
-                relunit = RelativeUnit.YEARS;
-                break;
-            case QUARTER:
-                relunit = RelativeUnit.QUARTERS;
-                break;
-            case MONTH:
-                relunit = RelativeUnit.MONTHS;
-                break;
-            case WEEK:
-                relunit = RelativeUnit.WEEKS;
-                break;
-            case DAY:
-                relunit = RelativeUnit.DAYS;
-                break;
-            case HOUR:
-                relunit = RelativeUnit.HOURS;
-                break;
-            case MINUTE:
-                relunit = RelativeUnit.MINUTES;
-                break;
-            case SECOND:
-                break; // set above
-            case SUNDAY:
-                relunit = RelativeUnit.SUNDAYS;
-                break;
-            case MONDAY:
-                relunit = RelativeUnit.MONDAYS;
-                break;
-            case TUESDAY:
-                relunit = RelativeUnit.TUESDAYS;
-                break;
-            case WEDNESDAY:
-                relunit = RelativeUnit.WEDNESDAYS;
-                break;
-            case THURSDAY:
-                relunit = RelativeUnit.THURSDAYS;
-                break;
-            case FRIDAY:
-                relunit = RelativeUnit.FRIDAYS;
-                break;
-            case SATURDAY:
-                relunit = RelativeUnit.SATURDAYS;
-                break;
+            case YEAR:      relunit = RelativeUnit.YEARS; break;
+            case QUARTER:   relunit = RelativeUnit.QUARTERS; break;
+            case MONTH:     relunit = RelativeUnit.MONTHS; break;
+            case WEEK:      relunit = RelativeUnit.WEEKS; break;
+            case DAY:       relunit = RelativeUnit.DAYS; break;
+            case HOUR:      relunit = RelativeUnit.HOURS; break;
+            case MINUTE:    relunit = RelativeUnit.MINUTES; break;
+            case SECOND:    break; // set above
+            case SUNDAY:    relunit = RelativeUnit.SUNDAYS; break;
+            case MONDAY:    relunit = RelativeUnit.MONDAYS; break;
+            case TUESDAY:   relunit = RelativeUnit.TUESDAYS; break;
+            case WEDNESDAY: relunit = RelativeUnit.WEDNESDAYS; break;
+            case THURSDAY:  relunit = RelativeUnit.THURSDAYS; break;
+            case FRIDAY:    relunit = RelativeUnit.FRIDAYS; break;
+            case SATURDAY:  relunit = RelativeUnit.SATURDAYS; break;
         }
         Direction direction = Direction.NEXT;
-        if (Double.compare(offset, 0.0) < 0) { // needed to handle -0.0
+        if (Double.compare(offset,0.0) < 0) { // needed to handle -0.0
             direction = Direction.LAST;
             offset = -offset;
         }
@@ -745,22 +739,22 @@ public final class RelativeDateTimeFormatter {
     }
 
     private int[] styleToDateFormatSymbolsWidth = {
-        DateFormatSymbols.WIDE, DateFormatSymbols.SHORT, DateFormatSymbols.NARROW
+                DateFormatSymbols.WIDE, DateFormatSymbols.SHORT, DateFormatSymbols.NARROW
     };
 
     /**
      * Formats a relative date without a quantity.
      *
-     * <p>This method returns a String. To get more information about the formatting result, use
-     * formatToValue().
+     * This method returns a String. To get more information about the
+     * formatting result, use formatToValue().
      *
      * @param direction NEXT, LAST, THIS, etc.
      * @param unit e.g SATURDAY, DAY, MONTH
-     * @return the formatted string. If direction has a value that is documented as not being fully
-     *     supported in every locale (for example NEXT_2 or LAST_2) then this function may return
-     *     null to signal that no formatted string is available.
-     * @throws IllegalArgumentException if the direction is incompatible with unit this can occur
-     *     with NOW which can only take PLAIN.
+     * @return the formatted string. If direction has a value that is documented as not being
+     *  fully supported in every locale (for example NEXT_2 or LAST_2) then this function may
+     *  return null to signal that no formatted string is available.
+     * @throws IllegalArgumentException if the direction is incompatible with
+     * unit this can occur with NOW which can only take PLAIN.
      */
     public String format(Direction direction, AbsoluteUnit unit) {
         String result = formatAbsoluteImpl(direction, unit);
@@ -770,16 +764,16 @@ public final class RelativeDateTimeFormatter {
     /**
      * Formats a relative date without a quantity.
      *
-     * <p>This method returns a FormattedRelativeDateTime, which exposes more information than the
-     * String returned by format().
+     * This method returns a FormattedRelativeDateTime, which exposes more
+     * information than the String returned by format().
      *
      * @param direction NEXT, LAST, THIS, etc.
      * @param unit e.g SATURDAY, DAY, MONTH
-     * @return the formatted string. If direction has a value that is documented as not being fully
-     *     supported in every locale (for example NEXT_2 or LAST_2) then this function may return
-     *     null to signal that no formatted string is available.
-     * @throws IllegalArgumentException if the direction is incompatible with unit this can occur
-     *     with NOW which can only take PLAIN.
+     * @return the formatted string. If direction has a value that is documented as not being
+     *  fully supported in every locale (for example NEXT_2 or LAST_2) then this function may
+     *  return null to signal that no formatted string is available.
+     * @throws IllegalArgumentException if the direction is incompatible with
+     * unit this can occur with NOW which can only take PLAIN.
      */
     public FormattedRelativeDateTime formatToValue(Direction direction, AbsoluteUnit unit) {
         checkNoAdjustForContext();
@@ -799,16 +793,13 @@ public final class RelativeDateTimeFormatter {
         }
         String result;
         // Get plain day of week names from DateFormatSymbols.
-        if ((direction == Direction.PLAIN)
-                && (AbsoluteUnit.SUNDAY.ordinal() <= unit.ordinal()
-                        && unit.ordinal() <= AbsoluteUnit.SATURDAY.ordinal())) {
+        if ((direction == Direction.PLAIN) &&  (AbsoluteUnit.SUNDAY.ordinal() <= unit.ordinal() &&
+                unit.ordinal() <= AbsoluteUnit.SATURDAY.ordinal())) {
             // Convert from AbsoluteUnit days to Calendar class indexing.
-            int dateSymbolsDayOrdinal =
-                    (unit.ordinal() - AbsoluteUnit.SUNDAY.ordinal()) + Calendar.SUNDAY;
+            int dateSymbolsDayOrdinal = (unit.ordinal() - AbsoluteUnit.SUNDAY.ordinal()) + Calendar.SUNDAY;
             String[] dayNames =
-                    dateFormatSymbols.getWeekdays(
-                            DateFormatSymbols.STANDALONE,
-                            styleToDateFormatSymbolsWidth[style.ordinal()]);
+                    dateFormatSymbols.getWeekdays(DateFormatSymbols.STANDALONE,
+                    styleToDateFormatSymbolsWidth[style.ordinal()]);
             result = dayNames[dateSymbolsDayOrdinal];
         } else {
             // Not PLAIN, or not a weekday.
@@ -818,36 +809,40 @@ public final class RelativeDateTimeFormatter {
     }
 
     /**
-     * Format a combination of RelativeDateTimeUnit and numeric offset using a text style if
-     * possible, e.g. "last week", "this week", "next week", "yesterday", "tomorrow". Falls back to
-     * numeric style if no appropriate text term is available for the specified offset in the
-     * object’s locale.
+     * Format a combination of RelativeDateTimeUnit and numeric offset
+     * using a text style if possible, e.g. "last week", "this week",
+     * "next week", "yesterday", "tomorrow". Falls back to numeric
+     * style if no appropriate text term is available for the specified
+     * offset in the object’s locale.
      *
-     * <p>This method returns a String. To get more information about the formatting result, use
-     * formatToValue().
+     * This method returns a String. To get more information about the
+     * formatting result, use formatToValue().
      *
-     * @param offset The signed offset for the specified field.
-     * @param unit The unit to use when formatting the relative date, e.g.
-     *     RelativeDateTimeUnit.WEEK, RelativeDateTimeUnit.FRIDAY.
-     * @return The formatted string (may be empty in case of error)
+     * @param offset    The signed offset for the specified field.
+     * @param unit      The unit to use when formatting the relative
+     *                  date, e.g. RelativeDateTimeUnit.WEEK,
+     *                  RelativeDateTimeUnit.FRIDAY.
+     * @return          The formatted string (may be empty in case of error)
      */
     public String format(double offset, RelativeDateTimeUnit unit) {
         return adjustForContext(formatRelativeImpl(offset, unit).toString());
     }
 
     /**
-     * Format a combination of RelativeDateTimeUnit and numeric offset using a text style if
-     * possible, e.g. "last week", "this week", "next week", "yesterday", "tomorrow". Falls back to
-     * numeric style if no appropriate text term is available for the specified offset in the
-     * object’s locale.
+     * Format a combination of RelativeDateTimeUnit and numeric offset
+     * using a text style if possible, e.g. "last week", "this week",
+     * "next week", "yesterday", "tomorrow". Falls back to numeric
+     * style if no appropriate text term is available for the specified
+     * offset in the object’s locale.
      *
-     * <p>This method returns a FormattedRelativeDateTime, which exposes more information than the
-     * String returned by format().
+     * This method returns a FormattedRelativeDateTime, which exposes more
+     * information than the String returned by format().
      *
-     * @param offset The signed offset for the specified field.
-     * @param unit The unit to use when formatting the relative date, e.g.
-     *     RelativeDateTimeUnit.WEEK, RelativeDateTimeUnit.FRIDAY.
-     * @return The formatted string (may be empty in case of error)
+     * @param offset    The signed offset for the specified field.
+     * @param unit      The unit to use when formatting the relative
+     *                  date, e.g. RelativeDateTimeUnit.WEEK,
+     *                  RelativeDateTimeUnit.FRIDAY.
+     * @return          The formatted string (may be empty in case of error)
      */
     public FormattedRelativeDateTime formatToValue(double offset, RelativeDateTimeUnit unit) {
         checkNoAdjustForContext();
@@ -861,6 +856,7 @@ public final class RelativeDateTimeFormatter {
         }
         return new FormattedRelativeDateTime(nsb);
     }
+
 
     /** Implementation method for format and formatToValue with RelativeDateTimeUnit. */
     private CharSequence formatRelativeImpl(double offset, RelativeDateTimeUnit unit) {
@@ -876,76 +872,32 @@ public final class RelativeDateTimeFormatter {
         if (offset > -2.1 && offset < 2.1) {
             // Allow a 1% epsilon, so offsets in -1.01..-0.99 map to LAST
             double offsetx100 = offset * 100.0;
-            int intoffsetx100 =
-                    (offsetx100 < 0) ? (int) (offsetx100 - 0.5) : (int) (offsetx100 + 0.5);
+            int intoffsetx100 = (offsetx100 < 0)? (int)(offsetx100-0.5) : (int)(offsetx100+0.5);
             switch (intoffsetx100) {
-                case -200 /*-2*/:
-                    direction = Direction.LAST_2;
-                    useNumeric = false;
-                    break;
-                case -100 /*-1*/:
-                    direction = Direction.LAST;
-                    useNumeric = false;
-                    break;
-                case 0 /* 0*/:
-                    useNumeric = false;
-                    break; // direction = Direction.THIS was set above
-                case 100 /* 1*/:
-                    direction = Direction.NEXT;
-                    useNumeric = false;
-                    break;
-                case 200 /* 2*/:
-                    direction = Direction.NEXT_2;
-                    useNumeric = false;
-                    break;
-                default:
-                    break;
+                case -200/*-2*/: direction = Direction.LAST_2; useNumeric = false; break;
+                case -100/*-1*/: direction = Direction.LAST;   useNumeric = false; break;
+                case    0/* 0*/: useNumeric = false; break; // direction = Direction.THIS was set above
+                case  100/* 1*/: direction = Direction.NEXT;   useNumeric = false; break;
+                case  200/* 2*/: direction = Direction.NEXT_2; useNumeric = false; break;
+                default: break;
             }
         }
         AbsoluteUnit absunit = AbsoluteUnit.NOW;
         switch (unit) {
-            case YEAR:
-                absunit = AbsoluteUnit.YEAR;
-                break;
-            case QUARTER:
-                absunit = AbsoluteUnit.QUARTER;
-                break;
-            case MONTH:
-                absunit = AbsoluteUnit.MONTH;
-                break;
-            case WEEK:
-                absunit = AbsoluteUnit.WEEK;
-                break;
-            case DAY:
-                absunit = AbsoluteUnit.DAY;
-                break;
-            case SUNDAY:
-                absunit = AbsoluteUnit.SUNDAY;
-                break;
-            case MONDAY:
-                absunit = AbsoluteUnit.MONDAY;
-                break;
-            case TUESDAY:
-                absunit = AbsoluteUnit.TUESDAY;
-                break;
-            case WEDNESDAY:
-                absunit = AbsoluteUnit.WEDNESDAY;
-                break;
-            case THURSDAY:
-                absunit = AbsoluteUnit.THURSDAY;
-                break;
-            case FRIDAY:
-                absunit = AbsoluteUnit.FRIDAY;
-                break;
-            case SATURDAY:
-                absunit = AbsoluteUnit.SATURDAY;
-                break;
-            case HOUR:
-                absunit = AbsoluteUnit.HOUR;
-                break;
-            case MINUTE:
-                absunit = AbsoluteUnit.MINUTE;
-                break;
+            case YEAR:      absunit = AbsoluteUnit.YEAR;    break;
+            case QUARTER:   absunit = AbsoluteUnit.QUARTER; break;
+            case MONTH:     absunit = AbsoluteUnit.MONTH;   break;
+            case WEEK:      absunit = AbsoluteUnit.WEEK;    break;
+            case DAY:       absunit = AbsoluteUnit.DAY;     break;
+            case SUNDAY:    absunit = AbsoluteUnit.SUNDAY;  break;
+            case MONDAY:    absunit = AbsoluteUnit.MONDAY;  break;
+            case TUESDAY:   absunit = AbsoluteUnit.TUESDAY; break;
+            case WEDNESDAY: absunit = AbsoluteUnit.WEDNESDAY; break;
+            case THURSDAY:  absunit = AbsoluteUnit.THURSDAY; break;
+            case FRIDAY:    absunit = AbsoluteUnit.FRIDAY;  break;
+            case SATURDAY:  absunit = AbsoluteUnit.SATURDAY; break;
+            case HOUR:      absunit = AbsoluteUnit.HOUR;    break;
+            case MINUTE:    absunit = AbsoluteUnit.MINUTE;  break;
             case SECOND:
                 if (direction == Direction.THIS) {
                     // absunit = AbsoluteUnit.NOW was set above
@@ -969,7 +921,9 @@ public final class RelativeDateTimeFormatter {
         return formatNumericImpl(offset, unit);
     }
 
-    /** Gets the string value from qualitativeUnitMap with fallback based on style. */
+    /**
+     * Gets the string value from qualitativeUnitMap with fallback based on style.
+     */
     private String getAbsoluteUnitString(Style style, AbsoluteUnit unit, Direction direction) {
         EnumMap<AbsoluteUnit, EnumMap<Direction, String>> unitMap;
         EnumMap<Direction, String> dirMap;
@@ -984,6 +938,7 @@ public final class RelativeDateTimeFormatter {
                         return result;
                     }
                 }
+
             }
 
             // Consider other styles from alias fallback.
@@ -993,13 +948,13 @@ public final class RelativeDateTimeFormatter {
     }
 
     /**
-     * Combines a relative date string and a time string in this object's locale. This is done with
-     * the same date-time separator used for the default calendar in this locale.
-     *
+     * Combines a relative date string and a time string in this object's
+     * locale. This is done with the same date-time separator used for the
+     * default calendar in this locale.
      * @param relativeDateString the relative date e.g 'yesterday'
      * @param timeString the time e.g '3:45'
-     * @return the date and time concatenated according to the default calendar in this locale e.g
-     *     'yesterday, 3:45'
+     * @return the date and time concatenated according to the default
+     * calendar in this locale e.g 'yesterday, 3:45'
      */
     public String combineDateAndTime(String relativeDateString, String timeString) {
         // BEGIN Android-changed: use MessageFormat instead of SimpleFormatterImpl (b/63745717).
@@ -1013,7 +968,6 @@ public final class RelativeDateTimeFormatter {
 
     /**
      * Returns a copy of the NumberFormat this object is using.
-     *
      * @return A copy of the NumberFormat.
      */
     public NumberFormat getNumberFormat() {
@@ -1026,7 +980,6 @@ public final class RelativeDateTimeFormatter {
 
     /**
      * Return capitalization context.
-     *
      * @return The capitalization context.
      */
     public DisplayContext getCapitalizationContext() {
@@ -1035,7 +988,6 @@ public final class RelativeDateTimeFormatter {
 
     /**
      * Return style
-     *
      * @return The formatting style.
      */
     public Style getFormatStyle() {
@@ -1043,8 +995,7 @@ public final class RelativeDateTimeFormatter {
     }
 
     private String adjustForContext(String originalFormattedString) {
-        if (breakIterator == null
-                || originalFormattedString.length() == 0
+        if (breakIterator == null || originalFormattedString.length() == 0
                 || !UCharacter.isLowerCase(UCharacter.codePointAt(originalFormattedString, 0))) {
             return originalFormattedString;
         }
@@ -1059,8 +1010,7 @@ public final class RelativeDateTimeFormatter {
 
     private void checkNoAdjustForContext() {
         if (breakIterator != null) {
-            throw new UnsupportedOperationException(
-                    "Capitalization context is not supported in formatV");
+            throw new UnsupportedOperationException("Capitalization context is not supported in formatV");
         }
     }
 
@@ -1112,6 +1062,7 @@ public final class RelativeDateTimeFormatter {
                         return spfCompiledPatterns[pastFutureIndex][pluralIndex];
                     }
                 }
+
             }
 
             // Consider other styles from alias fallback.
@@ -1120,12 +1071,11 @@ public final class RelativeDateTimeFormatter {
         return null;
     }
 
-    private final EnumMap<Style, EnumMap<AbsoluteUnit, EnumMap<Direction, String>>>
-            qualitativeUnitMap;
+    private final EnumMap<Style, EnumMap<AbsoluteUnit, EnumMap<Direction, String>>> qualitativeUnitMap;
     private final EnumMap<Style, EnumMap<RelativeUnit, String[][]>> patternMap;
 
     // Android-changed: use MessageFormat instead of SimpleFormatterImpl (b/63745717).
-    private final String combinedDateAndTime; // MessageFormat pattern for combining date and time.
+    private final String combinedDateAndTime;  // MessageFormat pattern for combining date and time.
     private final PluralRules pluralRules;
     private final NumberFormat numberFormat;
 
@@ -1140,8 +1090,7 @@ public final class RelativeDateTimeFormatter {
 
     private static class RelativeDateTimeFormatterData {
         public RelativeDateTimeFormatterData(
-                EnumMap<Style, EnumMap<AbsoluteUnit, EnumMap<Direction, String>>>
-                        qualitativeUnitMap,
+                EnumMap<Style, EnumMap<AbsoluteUnit, EnumMap<Direction, String>>> qualitativeUnitMap,
                 EnumMap<Style, EnumMap<RelativeUnit, String[][]>> relUnitPatternMap,
                 String dateTimePattern) {
             this.qualitativeUnitMap = qualitativeUnitMap;
@@ -1150,21 +1099,19 @@ public final class RelativeDateTimeFormatter {
             this.dateTimePattern = dateTimePattern;
         }
 
-        public final EnumMap<Style, EnumMap<AbsoluteUnit, EnumMap<Direction, String>>>
-                qualitativeUnitMap;
+        public final EnumMap<Style, EnumMap<AbsoluteUnit, EnumMap<Direction, String>>> qualitativeUnitMap;
         EnumMap<Style, EnumMap<RelativeUnit, String[][]>> relUnitPatternMap;
-        public final String dateTimePattern; // Example: "{1}, {0}"
+        public final String dateTimePattern;  // Example: "{1}, {0}"
     }
 
     private static class Cache {
         private final CacheBase<String, RelativeDateTimeFormatterData, ULocale> cache =
-                new SoftCache<String, RelativeDateTimeFormatterData, ULocale>() {
-                    @Override
-                    protected RelativeDateTimeFormatterData createInstance(
-                            String key, ULocale locale) {
-                        return new Loader(locale).load();
-                    }
-                };
+            new SoftCache<String, RelativeDateTimeFormatterData, ULocale>() {
+                @Override
+                protected RelativeDateTimeFormatterData createInstance(String key, ULocale locale) {
+                    return new Loader(locale).load();
+                }
+            };
 
         public RelativeDateTimeFormatterData get(ULocale locale) {
             String key = locale.toString();
@@ -1194,8 +1141,8 @@ public final class RelativeDateTimeFormatter {
     /**
      * Sink for enumerating all of the relative data time formatter names.
      *
-     * <p>More specific bundles (en_GB) are enumerated before their parents (en_001, en, root): Only
-     * store a value if it is still missing, that is, it has not been overridden.
+     * More specific bundles (en_GB) are enumerated before their parents (en_001, en, root):
+     * Only store a value if it is still missing, that is, it has not been overridden.
      */
     private static final class RelDateTimeDataSink extends UResource.Sink {
 
@@ -1228,53 +1175,53 @@ public final class RelativeDateTimeFormatter {
             private static final DateTimeUnit orNullFromString(CharSequence keyword) {
                 // Quick check from string to enum.
                 switch (keyword.length()) {
-                    case 3:
-                        if ("day".contentEquals(keyword)) {
-                            return DAY;
-                        } else if ("sun".contentEquals(keyword)) {
-                            return SUNDAY;
-                        } else if ("mon".contentEquals(keyword)) {
-                            return MONDAY;
-                        } else if ("tue".contentEquals(keyword)) {
-                            return TUESDAY;
-                        } else if ("wed".contentEquals(keyword)) {
-                            return WEDNESDAY;
-                        } else if ("thu".contentEquals(keyword)) {
-                            return THURSDAY;
-                        } else if ("fri".contentEquals(keyword)) {
-                            return FRIDAY;
-                        } else if ("sat".contentEquals(keyword)) {
-                            return SATURDAY;
-                        }
-                        break;
-                    case 4:
-                        if ("hour".contentEquals(keyword)) {
-                            return HOUR;
-                        } else if ("week".contentEquals(keyword)) {
-                            return WEEK;
-                        } else if ("year".contentEquals(keyword)) {
-                            return YEAR;
-                        }
-                        break;
-                    case 5:
-                        if ("month".contentEquals(keyword)) {
-                            return MONTH;
-                        }
-                        break;
-                    case 6:
-                        if ("minute".contentEquals(keyword)) {
-                            return MINUTE;
-                        } else if ("second".contentEquals(keyword)) {
-                            return SECOND;
-                        }
-                        break;
-                    case 7:
-                        if ("quarter".contentEquals(keyword)) {
-                            return QUARTER; // RelativeUnit.QUARTERS is deprecated
-                        }
-                        break;
-                    default:
-                        break;
+                case 3:
+                    if ("day".contentEquals(keyword)) {
+                        return DAY;
+                    } else if ("sun".contentEquals(keyword)) {
+                        return SUNDAY;
+                    } else if ("mon".contentEquals(keyword)) {
+                        return MONDAY;
+                    } else if ("tue".contentEquals(keyword)) {
+                        return TUESDAY;
+                    } else if ("wed".contentEquals(keyword)) {
+                        return WEDNESDAY;
+                    } else if ("thu".contentEquals(keyword)) {
+                        return THURSDAY;
+                    }    else if ("fri".contentEquals(keyword)) {
+                        return FRIDAY;
+                    } else if ("sat".contentEquals(keyword)) {
+                        return SATURDAY;
+                    }
+                    break;
+                case 4:
+                    if ("hour".contentEquals(keyword)) {
+                        return HOUR;
+                    } else if ("week".contentEquals(keyword)) {
+                        return WEEK;
+                    } else if ("year".contentEquals(keyword)) {
+                        return YEAR;
+                    }
+                    break;
+                case 5:
+                    if ("month".contentEquals(keyword)) {
+                        return MONTH;
+                    }
+                    break;
+                case 6:
+                    if ("minute".contentEquals(keyword)) {
+                        return MINUTE;
+                    }else if ("second".contentEquals(keyword)) {
+                        return SECOND;
+                    }
+                    break;
+                case 7:
+                    if ("quarter".contentEquals(keyword)) {
+                        return QUARTER;  // RelativeUnit.QUARTERS is deprecated
+                    }
+                    break;
+                default:
+                    break;
                 }
                 return null;
             }
@@ -1289,9 +1236,8 @@ public final class RelativeDateTimeFormatter {
 
         // Values keep between levels of parsing the CLDR data.
         int pastFutureIndex;
-        Style style; // {LONG, SHORT, NARROW} Derived from unit key string.
-        DateTimeUnit
-                unit; // From the unit key string, with the style (e.g., "-short") separated out.
+        Style style;                        // {LONG, SHORT, NARROW} Derived from unit key string.
+        DateTimeUnit unit;                  // From the unit key string, with the style (e.g., "-short") separated out.
 
         private Style styleFromKey(UResource.Key key) {
             if (key.endsWith("-short")) {
@@ -1304,24 +1250,21 @@ public final class RelativeDateTimeFormatter {
         }
 
         private Style styleFromAlias(UResource.Value value) {
-            String s = value.getAliasString();
-            if (s.endsWith("-short")) {
-                return Style.SHORT;
-            } else if (s.endsWith("-narrow")) {
-                return Style.NARROW;
-            } else {
-                return Style.LONG;
-            }
+                String s = value.getAliasString();
+                if (s.endsWith("-short")) {
+                    return Style.SHORT;
+                } else if (s.endsWith("-narrow")) {
+                    return Style.NARROW;
+                } else {
+                    return Style.LONG;
+                }
         }
 
         private static int styleSuffixLength(Style style) {
             switch (style) {
-                case SHORT:
-                    return 6;
-                case NARROW:
-                    return 7;
-                default:
-                    return 0;
+            case SHORT: return 6;
+            case NARROW: return 7;
+            default: return 0;
             }
         }
 
@@ -1331,8 +1274,7 @@ public final class RelativeDateTimeFormatter {
                 if (value.getType() == ICUResourceBundle.STRING) {
                     String valueString = value.getString();
 
-                    EnumMap<AbsoluteUnit, EnumMap<Direction, String>> absMap =
-                            qualitativeUnitMap.get(style);
+                    EnumMap<AbsoluteUnit, EnumMap<Direction, String>> absMap = qualitativeUnitMap.get(style);
 
                     if (unit.relUnit == RelativeUnit.SECONDS) {
                         if (key.contentEquals("0")) {
@@ -1396,7 +1338,7 @@ public final class RelativeDateTimeFormatter {
         public void consumeTimeDetail(UResource.Key key, UResource.Value value) {
             UResource.Table unitTypesTable = value.getTable();
 
-            EnumMap<RelativeUnit, String[][]> unitPatterns = styleRelUnitPatterns.get(style);
+            EnumMap<RelativeUnit, String[][]> unitPatterns  = styleRelUnitPatterns.get(style);
             if (unitPatterns == null) {
                 unitPatterns = new EnumMap<>(RelativeUnit.class);
                 styleRelUnitPatterns.put(style, unitPatterns);
@@ -1423,7 +1365,7 @@ public final class RelativeDateTimeFormatter {
         private void handlePlainDirection(UResource.Key key, UResource.Value value) {
             AbsoluteUnit absUnit = unit.absUnit;
             if (absUnit == null) {
-                return; // Not interesting.
+                return;  // Not interesting.
             }
             EnumMap<AbsoluteUnit, EnumMap<Direction, String>> unitMap =
                     qualitativeUnitMap.get(style);
@@ -1431,7 +1373,7 @@ public final class RelativeDateTimeFormatter {
                 unitMap = new EnumMap<>(AbsoluteUnit.class);
                 qualitativeUnitMap.put(style, unitMap);
             }
-            EnumMap<Direction, String> dirMap = unitMap.get(absUnit);
+            EnumMap<Direction,String> dirMap = unitMap.get(absUnit);
             if (dirMap == null) {
                 dirMap = new EnumMap<>(Direction.class);
                 unitMap.put(absUnit, dirMap);
@@ -1467,8 +1409,7 @@ public final class RelativeDateTimeFormatter {
                 // At formatting time, limit to 2 levels of fallback.
                 Style targetStyle = styleFromAlias(value);
                 if (sourceStyle == targetStyle) {
-                    throw new ICUException(
-                            "Invalid style fallback from " + sourceStyle + " to itself");
+                    throw new ICUException("Invalid style fallback from " + sourceStyle + " to itself");
                 }
 
                 // Check for inconsistent fallbacks.
@@ -1476,10 +1417,7 @@ public final class RelativeDateTimeFormatter {
                     fallbackCache[sourceStyle.ordinal()] = targetStyle;
                 } else if (fallbackCache[sourceStyle.ordinal()] != targetStyle) {
                     throw new ICUException(
-                            "Inconsistent style fallback for style "
-                                    + sourceStyle
-                                    + " to "
-                                    + targetStyle);
+                            "Inconsistent style fallback for style " + sourceStyle + " to " + targetStyle);
                 }
                 return;
             }
@@ -1510,7 +1448,8 @@ public final class RelativeDateTimeFormatter {
             }
         }
 
-        RelDateTimeDataSink() {}
+        RelDateTimeDataSink() {
+        }
     }
 
     private static class Loader {
@@ -1529,9 +1468,8 @@ public final class RelativeDateTimeFormatter {
             // Sink for traversing data.
             RelDateTimeDataSink sink = new RelDateTimeDataSink();
 
-            ICUResourceBundle r =
-                    (ICUResourceBundle)
-                            UResourceBundle.getBundleInstance(ICUData.ICU_BASE_NAME, ulocale);
+            ICUResourceBundle r = (ICUResourceBundle)UResourceBundle.
+                    getBundleInstance(ICUData.ICU_BASE_NAME, ulocale);
             r.getAllItemsWithFallback("fields", sink);
 
             // Check fallbacks array for loops or too many levels.
@@ -1550,7 +1488,8 @@ public final class RelativeDateTimeFormatter {
             }
 
             return new RelativeDateTimeFormatterData(
-                    sink.qualitativeUnitMap, sink.styleRelUnitPatterns, getDateTimePattern());
+                    sink.qualitativeUnitMap, sink.styleRelUnitPatterns,
+                    getDateTimePattern());
         }
     }
 

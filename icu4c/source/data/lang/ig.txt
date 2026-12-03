@@ -5,41 +5,15 @@ ig{
     Keys{
         calendar{"Kalenda"}
         cf{"Ụsọrọ egọ"}
-        colAlternate{"Leghara Akara ngosi Nhazi"}
-        colBackwards{"Nhazi Ụda olu Atụgharịrị"}
-        colCaseFirst{"Nhazi Mkpụrụedemede ukwu/Mkpụrụedemede obere"}
-        colCaseLevel{"Nhazi Mkpụrụedemede n’ogo Ukwu ma ọbụ Obere"}
-        colNormalization{"Nhazi emere nke ọma"}
-        colNumeric{"Nhazi Ọnụọgụ"}
-        colReorder{"Nhazigharịa Edemede/Blọk"}
-        colStrength{"Ike nke Nhazi ihe"}
         collation{"Ụsọrọ Nhazị"}
         currency{"Egọ"}
-        d0{"Gbanwee Ebe"}
-        dx{"Mwepu Nkwụsịtụ Akwụkwọ ọkọwa okwu"}
         em{"Ngosiputa Emoji"}
-        fw{"Ụbọchị mbụ n’izu"}
-        h0{"Agwakọnyere"}
         hc{"Okịrịkịrị Awa (12 vs 24)"}
-        i0{"Ụzọ Ntinye"}
-        k0{"Ahụigodo"}
-        kv{"Ndị Akacha Eleghara anya"}
-        lb{"Nkwụsị Akara CJK"}
+        lb{"Akara akanka nkwụsị"}
         lw{"Nkwụsị Ahịrị n’ime Okwu"}
-        m0{"Iwu Mgbanwe"}
         ms{"Ụsọrọ Mmeshọ"}
-        mu{"Yunit Mmeshọ"}
         numbers{"Nọmba"}
-        rg{"Mpaghara Maka Mgbakwụnye Data"}
-        s0{"Gbanwee Isi mmalite"}
-        sd{"Nkebi Mpaghara"}
         ss{"Nkwụsị ahịrịokwu mgbe nkenke gasịrị"}
-        t{"Gbanwe"}
-        t0{"Nke Igwe Tụgharịrị"}
-        timezone{"Oge Mpaghara"}
-        va{"Mpaghara Dị iche iche"}
-        x{"Ojiji Nkeonwe"}
-        x0{"Mgbanwe Ojiji nkeonwe"}
     }
     Languages{
         aa{"Afar"}
@@ -80,7 +54,7 @@ ig{
         bew{"Betawi"}
         bez{"Bena"}
         bg{"Bulgarian"}
-        bgc{"Asụsụ Haryanvi"}
+        bgc{"Haryanvi"}
         bgn{"Western Balochi"}
         bho{"Bojpuri"}
         bi{"Bislama"}
@@ -131,102 +105,101 @@ ig{
         dak{"Dakota"}
         dar{"Dargwa"}
         dav{"Taita"}
-        de{"Asụsụ German"}
-        de_AT{"Asụsụ Austrian German"}
-        de_CH{"Asụsụ Swiss High German"}
+        de{"German"}
+        de_AT{"Austrian German"}
+        de_CH{"Swiss High German"}
         dgr{"Dogrib"}
         dje{"Zarma"}
         doi{"Dogri"}
-        dsb{"Asụsụ Lower Sorbian"}
+        dsb{"Lower Sorbian"}
         dua{"Duala"}
         dv{"Divehi"}
         dyo{"Jola-Fonyi"}
         dz{"Dọzngọka"}
         dzg{"Dazaga"}
         ebu{"Embu"}
-        ee{"Asụsụ Ewe"}
+        ee{"Ewe"}
         efi{"Efik"}
         eka{"Ekajuk"}
-        el{"Asụsụ Grik"}
+        el{"Grik"}
         en{"Bekee"}
         en_AU{"Bekee ndị Australia"}
         en_CA{"Bekee ndị Canada"}
         en_GB{"Bekee ndị United Kingdom"}
         en_US{"Bekee ndị America"}
-        eo{"Asụsụ Esperanto"}
-        es{"Asụsụ Spanish"}
+        eo{"Esperanto"}
+        es{"Spanish"}
         es_419{"Spanish ndị Latin America"}
         es_ES{"Spanish ndị Europe"}
         es_MX{"Spanish ndị Mexico"}
-        et{"Asụsụ Estonia"}
+        et{"Estonian"}
         eu{"Basque"}
         ewo{"Ewondo"}
         fa{"Asụsụ Persia"}
         fa_AF{"Dari"}
-        ff{"Asụsụ Fula"}
-        fi{"Asụsụ Finnish"}
-        fil{"Asụsụ Filipino"}
+        ff{"Fula"}
+        fi{"Finnish"}
+        fil{"Filipino"}
         fj{"Fijanị"}
-        fo{"Asụsụ Faroese"}
+        fo{"Faroese"}
         fon{"Fon"}
-        fr{"Asụsụ French"}
-        fr_CA{"Asụsụ Canadian French"}
-        fr_CH{"Asụsụ Swiss French"}
+        fr{"French"}
+        fr_CA{"Canadian French"}
+        fr_CH{"Swiss French"}
         frc{"Cajun French"}
         frr{"Northern Frisian"}
         fur{"Friulian"}
         fy{"Ọdịda anyanwụ Frisian"}
-        ga{"Asụsụ Irish"}
-        gaa{"Asụsụ Ga"}
+        ga{"Irish"}
+        gaa{"Ga"}
         gd{"Asụsụ Scottish Gaelic"}
         gez{"Geez"}
         gil{"Gilbertese"}
-        gl{"Asụsụ Galicia"}
+        gl{"Galician"}
         gn{"Guarani"}
         gor{"Gorontalo"}
         gsw{"German Swiss"}
-        gu{"Asụsụ Gujarati"}
+        gu{"Gujarati"}
         guz{"Gusii"}
         gv{"Mansị"}
         gwi{"Gwichʼin"}
-        ha{"Asụsụ Hausa"}
+        ha{"Hausa"}
         hai{"Haida"}
         haw{"Hawaịlịan"}
         hax{"Southern Haida"}
-        he{"Asụsụ Hebrew"}
-        hi{"Asụsụ Hindi"}
-        hi_Latn{"Asụsụ Hindi (Latin)"}
+        he{"Hebrew"}
+        hi{"Hindi"}
         hil{"Hiligayanon"}
         hmn{"Hmong"}
         hnj{"Hmong Njua"}
         hr{"Croatian"}
-        hsb{"Asụsụ Upper Sorbian"}
+        hsb{"Upper Sorbian"}
         ht{"Haịtịan ndị Cerọle"}
-        hu{"Asụsụ Hungaria"}
+        hu{"Hungarian"}
         hup{"Hupa"}
         hur{"Halkomelem"}
         hy{"Asụsụ Armenianị"}
         hz{"Herero"}
-        ia{"Asụsụ n’ime asụsụ"}
+        ia{"Interlingua"}
         iba{"Iban"}
-        ibb{"Asụsụ Ibibio"}
-        id{"Asụsụ Indonesia"}
-        ie{"Asụsụ na asụsụ"}
-        ig{"Asụsụ Igbo"}
-        ii{"Asụsụ Sichuan Yi"}
+        ibb{"Ibibio"}
+        id{"Indonesian"}
+        ie{"Interlingue"}
+        ig{"Igbo"}
+        ii{"Sichuan Yi"}
         ikt{"Westarn Canadian Inuktitut"}
         ilo{"Iloko"}
         inh{"Ingush"}
         io{"Ido"}
-        is{"Asụsụ Iceland"}
-        it{"Asụsụ Italian"}
+        is{"Icelandic"}
+        it{"Italian"}
         iu{"Inuktitut"}
-        ja{"Asụsụ Japanese"}
+        ja{"Japanese"}
         jbo{"Lojban"}
         jgo{"Ngomba"}
         jmc{"Machame"}
-        jv{"Asụsụ Javanese"}
-        ka{"Asụsụ Georgia"}
+        jv{"Javanese"}
+        ka{"Georgian"}
         kaa{"Kara-Kalpak"}
         kab{"Kabyle"}
         kac{"Kachin"}
@@ -235,68 +208,68 @@ ig{
         kbd{"Kabadian"}
         kcg{"Tyap"}
         kde{"Makonde"}
-        kea{"Asụsụ Kabụverdịanụ"}
+        kea{"Kabụverdịanụ"}
         ken{"Kenyang"}
         kfo{"Koro"}
-        kgp{"Asụsụ Kaingang"}
+        kgp{"Kaingang"}
         kha{"Khasi"}
         khq{"Koyra Chiini"}
         ki{"Kikuyu"}
         kj{"Kuanyama"}
-        kk{"Asụsụ Kazakh"}
+        kk{"Kazakh"}
         kkj{"Kako"}
         kl{"Kalaallisut"}
         kln{"Kalenjin"}
-        km{"Asụsụ Khmer"}
+        km{"Khmer"}
         kmb{"Kimbundu"}
-        kn{"Asụsụ Kannada"}
-        ko{"Asụsụ Korean"}
-        kok{"Asụsụ Konkani"}
+        kn{"Kannada"}
+        ko{"Korean"}
+        kok{"Konkani"}
         kpe{"Kpelle"}
-        kr{"Asụsụ Kanuri"}
+        kr{"Kanuri"}
         krc{"Karachay-Balkar"}
         krl{"Karelian"}
         kru{"Kurukh"}
-        ks{"Asụsụ Kashmiri"}
+        ks{"Kashmiri"}
         ksb{"Shambala"}
         ksf{"Bafịa"}
         ksh{"Colognian"}
-        ku{"Asụsụ Kurdish"}
+        ku{"Kurdish"}
         kum{"Kumik"}
         kv{"Komi"}
         kw{"Cornish"}
         kwk{"Kwakʼwala"}
-        kxv{"Asụsụ Kuvi"}
-        ky{"Asụsụ Kyrgyz"}
+        kxv{"Kuvi"}
+        ky{"Kyrgyz"}
         la{"Latin"}
         lad{"Ladino"}
         lag{"Langị"}
-        lb{"Asụsụ Luxembourg"}
+        lb{"Luxembourgish"}
         lez{"Lezghian"}
         lg{"Ganda"}
         li{"Limburgish"}
-        lij{"Asụsụ Liguria"}
+        lij{"Ligurian"}
         lil{"Liloetị"}
         lkt{"Lakota"}
         lld{"ID"}
-        lmo{"Asụsụ Lombard"}
+        lmo{"Lombard"}
         ln{"Lingala"}
-        lo{"Asụsụ Lao"}
+        lo{"Lao"}
         lou{"Louisiana Creole"}
         loz{"Lozi"}
         lrc{"Northern Luri"}
         lsm{"Saamia"}
-        lt{"Asụsụ Lithuania"}
+        lt{"Lithuanian"}
         ltg{"Latgalian"}
         lu{"Luba-Katanga"}
         lua{"Luba-Lulua"}
         lun{"Lunda"}
         lus{"Mizo"}
         luy{"Luyia"}
-        lv{"Asụsụ Latvia"}
+        lv{"Latvian"}
         mad{"Madurese"}
         mag{"Magahi"}
-        mai{"Asụsụ Maithili"}
+        mai{"Maithili"}
         mak{"Makasar"}
         mas{"Masai"}
         mdf{"Moksha"}
@@ -308,18 +281,18 @@ ig{
         mgo{"Meta"}
         mh{"Marshallese"}
         mhn{"mhnn"}
-        mi{"Asụsụ Māori"}
+        mi{"Māori"}
         mic{"Mi'kmaw"}
         min{"Minangkabau"}
-        mk{"Asụsụ Macedonia"}
-        ml{"Asụsụ Malayalam"}
-        mn{"Asụsụ Mongolia"}
+        mk{"Macedonian"}
+        ml{"Malayalam"}
+        mn{"Mọngolịan"}
         mni{"Asụsụ Manipuri"}
         moe{"Innu-aimun"}
         moh{"Mohawk"}
         mos{"Mossi"}
         mr{"Asụsụ Marathi"}
-        ms{"Asụsụ Malay"}
+        ms{"Malay"}
         mt{"Asụsụ Malta"}
         mua{"Mundang"}
         mul{"Ọtụtụ asụsụ"}
@@ -333,9 +306,9 @@ ig{
         naq{"Nama"}
         nb{"Norwegian Bokmål"}
         nd{"North Ndebele"}
-        nds{"Asụsụ Low German"}
+        nds{"Low German"}
         nds_NL{"Low Saxon"}
-        ne{"Asụsụ Nepali"}
+        ne{"Nepali"}
         new{"Newari"}
         ng{"Ndonga"}
         nia{"Nias"}
@@ -343,13 +316,13 @@ ig{
         nl{"Dutch"}
         nl_BE{"Flemish"}
         nmg{"Kwasio"}
-        nn{"Asụsụ Norwegian Nynorsk"}
+        nn{"Norwegian Nynorsk"}
         nnh{"Ngiemboon"}
-        no{"Asụsụ Norwegian"}
+        no{"Norwegian"}
         nog{"Nogai"}
-        nqo{"Asụsụ N’Ko"}
+        nqo{"N’Ko"}
         nr{"South Ndebele"}
-        nso{"Asụsụ Northern Sotho"}
+        nso{"Northern Sotho"}
         nus{"Nuer"}
         nv{"Navajo"}
         ny{"Nyanja"}
@@ -360,8 +333,8 @@ ig{
         ojs{"Oji-Cree"}
         ojw{"Westarn Ojibwa"}
         oka{"Okanagan"}
-        om{"Asụsụ Oromo"}
-        or{"Asụsụ Odia"}
+        om{"Oromo"}
+        or{"Ọdịa"}
         os{"Ossetic"}
         osa{"Osage"}
         pa{"Punjabi"}
@@ -372,11 +345,10 @@ ig{
         pcm{"Pidgin ndị Naijirịa"}
         pis{"Pijin"}
         pl{"Asụsụ Polish"}
-        pms{"Asụsụ Piedmonte"}
         pqm{"Maliseet-Passamaquoddy"}
-        prg{"Asụsụ Prussian"}
-        ps{"Asụsụ Pashọ"}
-        pt{"Asụsụ Portuguese"}
+        prg{"Prụssịan"}
+        ps{"Pashọ"}
+        pt{"Pọrtụgụese"}
         pt_BR{"Asụsụ Portugese ndị Brazil"}
         pt_PT{"Asụsụ Portuguese ndị Europe"}
         qu{"Asụsụ Quechua"}
@@ -393,7 +365,7 @@ ig{
         rof{"Rombo"}
         ru{"Asụsụ Russia"}
         rup{"Aromanian"}
-        rw{"Asụsụ Kinyarwanda"}
+        rw{"Kinyarwanda"}
         rwk{"Rwa"}
         sa{"Asụsụ Sanskrit"}
         sad{"Sandawe"}
@@ -403,7 +375,7 @@ ig{
         sba{"Ngambay"}
         sbp{"Sangu"}
         sc{"Asụsụ Sardini"}
-        scn{"Asụsụ Sicilian"}
+        scn{"Sicilian"}
         sco{"Scots"}
         sd{"Asụsụ Sindhi"}
         sdh{"Southern Kurdish"}
@@ -412,8 +384,8 @@ ig{
         ses{"Koyraboro Senni"}
         sg{"Sango"}
         shi{"Tachịkịt"}
-        shn{"Asụsụ Shan"}
-        si{"Asụsụ Sinhala"}
+        shn{"Shan"}
+        si{"Sinhala"}
         sid{"Sidamo"}
         sk{"Asụsụ Slovak"}
         skr{"skrr"}
@@ -426,41 +398,41 @@ ig{
         sms{"Skolt sami"}
         sn{"Shona"}
         snk{"Soninke"}
-        so{"Asụsụ Somali"}
+        so{"Somali"}
         sq{"Asụsụ Albania"}
         sr{"Asụsụ Serbia"}
         srn{"Sranan Tongo"}
         ss{"Swati"}
         ssy{"Saho"}
-        st{"Asụsụ Southern Sotho"}
+        st{"Southern Sotho"}
         str{"Straits Salish"}
         su{"Asụsụ Sundan"}
         suk{"Sukuma"}
-        sv{"Asụsụ Swedish"}
+        sv{"Sụwidiishi"}
         sw{"Asụsụ Swahili"}
         swb{"Comorian"}
         syr{"Sirịak"}
         szl{"Asụsụ Sileshia"}
-        ta{"Asụsụ Tamil"}
+        ta{"Tamil"}
         tce{"Southern Tutchone"}
-        te{"Asụsụ Telugu"}
+        te{"Telugu"}
         tem{"Timne"}
         teo{"Teso"}
         tet{"Tetum"}
-        tg{"Asụsụ Tajik"}
+        tg{"Tajik"}
         tgx{"Tagish"}
-        th{"Asụsụ Thai"}
+        th{"Thai"}
         tht{"Tahitan"}
-        ti{"Asụsụ Tigrinya"}
+        ti{"Tigrinya"}
         tig{"Tigre"}
-        tk{"Asụsụ Turkmen"}
+        tk{"Turkmen"}
         tlh{"Klingon"}
         tli{"Tlingit"}
-        tn{"Asụsụ Tswana"}
-        to{"Asụsụ Tongan"}
+        tn{"Tswana"}
+        to{"Tongan"}
         tok{"Toki Pona"}
         tpi{"Tok pisin"}
-        tr{"Asụsụ Turkish"}
+        tr{"Turkish"}
         trv{"Taroko"}
         trw{"Torwali"}
         ts{"Tsonga"}
@@ -470,19 +442,19 @@ ig{
         tvl{"Tuvalu"}
         twq{"Tasawaq"}
         ty{"Tahitian"}
-        tyv{"Asụsụ Tuvinian"}
+        tyv{"Tuvinian"}
         tzm{"Central Atlas Tamazight"}
         udm{"Udmurt"}
-        ug{"Asụsụ Uyghur"}
+        ug{"Uyghur"}
         uk{"Asụsụ Ukrain"}
         umb{"Umbundu"}
         und{"Asụsụ a na-amaghị"}
-        ur{"Asụsụ Urdu"}
+        ur{"Urdu"}
         uz{"Uzbek"}
         ve{"Venda"}
         vec{"Asụsụ Veneshia"}
         vi{"Vietnamese"}
-        vmw{"Asụsụ Makhuwa"}
+        vmw{"Makhuwa"}
         vo{"Volapük"}
         vun{"Vunjo"}
         wa{"Walloon"}
@@ -494,7 +466,7 @@ ig{
         wuu{"Wu Chinese"}
         xal{"Kalmyk"}
         xh{"Xhosa"}
-        xnr{"Asụsụ Kangri"}
+        xnr{"Kangri"}
         xog{"Soga"}
         yav{"Yangben"}
         ybb{"Yemba"}
@@ -534,7 +506,7 @@ ig{
     }
     Languages%variant{
         ckb{"Kurdish, Sorani"}
-        hi_Latn{"Asụsụ Hinglish"}
+        hi_Latn{"Hinglish"}
     }
     Scripts{
         Adlm{"Adlam"}
@@ -556,14 +528,14 @@ ig{
         Bugi{"Buginese"}
         Buhd{"Buhid"}
         Cakm{"Chakma"}
-        Cans{"Akwụkwọ edemede ndị Aboriginal Canada jikọrọ ọnụ"}
+        Cans{"Unified Canadian Aboriginal Syllabics"}
         Cari{"Carian"}
         Cher{"Cherokee"}
         Chrs{"Chorasmian"}
         Copt{"Coptic"}
         Cpmn{"Cypro-Minoan"}
         Cprt{"Cypriot"}
-        Cyrl{"Asụsụ Cyrillic"}
+        Cyrl{"Cyrillic"}
         Cyrs{"Old Church Slavonic Cyrillic"}
         Deva{"Mkpụrụ ọkwụ Devangarị"}
         Diak{"Dives Akuru"}
@@ -600,25 +572,24 @@ ig{
         Hrkt{"mkpụrụ ọkwụ Japanịsị"}
         Hung{"Old Hungarian"}
         Ital{"Old Italic"}
-        Jamo{"Asụsụ Jamo"}
         Java{"Javanese"}
-        Jpan{"Asụsụ Japanese"}
+        Jpan{"Japanese"}
         Kali{"Kayah Li"}
-        Kana{"Asụsụ Katakana"}
+        Kana{"Katakana"}
         Kawi{"KAWI"}
         Khar{"Kharoshthi"}
-        Khmr{"Asụsụ Khmer"}
+        Khmr{"Khmer"}
         Khoj{"Khojki"}
         Kits{"Khitan small script"}
-        Knda{"Asụsụ Kannada"}
-        Kore{"Asụsụ Korean"}
+        Knda{"Kannada"}
+        Kore{"Korean"}
         Krai{"Kirat Rai"}
         Kthi{"Kaithi"}
         Lana{"Lanna"}
-        Laoo{"Asụsụ Lao"}
+        Laoo{"Lao"}
         Latf{"Fraktur Latin"}
         Latg{"Gaelic Latin"}
-        Latn{"Asụsụ Latin"}
+        Latn{"Latin"}
         Lepc{"Lepcha"}
         Limb{"Limbu"}
         Lina{"Linear A"}
@@ -635,12 +606,12 @@ ig{
         Mend{"Mende"}
         Merc{"Meroitic Cursive"}
         Mero{"Meroitic"}
-        Mlym{"Asụsụ Malayalam"}
+        Mlym{"Malayalam"}
         Mong{"Mongolian"}
         Mroo{"Mro"}
         Mtei{"Meitei Mayek"}
         Mult{"Multani"}
-        Mymr{"Asụsụ Myanmar"}
+        Mymr{"Myanmar"}
         Nagm{"Nag Mundari"}
         Nand{"Nandinagari"}
         Narb{"Old North Arabian"}
@@ -651,7 +622,7 @@ ig{
         Olck{"Ol Chiki"}
         Onao{"Ol Onal"}
         Orkh{"Orkhon"}
-        Orya{"Asụsụ Odia"}
+        Orya{"Odia"}
         Osge{"Osage"}
         Osma{"Osmanya"}
         Ougr{"Old Uyghur"}
@@ -676,7 +647,7 @@ ig{
         Shrd{"Sharada"}
         Sidd{"Siddham"}
         Sind{"Khudawadi"}
-        Sinh{"Asụsụ Sinhala"}
+        Sinh{"Sinhala"}
         Sogd{"Sogdian"}
         Sogo{"Old Sogdian"}
         Sora{"Sora Sompeng"}
@@ -684,7 +655,7 @@ ig{
         Sund{"Sundanese"}
         Sunu{"Sunuwar"}
         Sylo{"Syloti Nagri"}
-        Syrc{"Asụsụ Siriak"}
+        Syrc{"Siriak"}
         Syre{"Estrangelo Syriac"}
         Syrj{"Western Syriac"}
         Syrn{"Eastern Syriac"}
@@ -692,15 +663,14 @@ ig{
         Takr{"Takri"}
         Tale{"Tai Le"}
         Talu{"New Tai Lue"}
-        Taml{"Asụsụ Tamil"}
+        Taml{"Tamil"}
         Tang{"Tangut"}
         Tavt{"Tai Viet"}
-        Telu{"Asụsụ Telugu"}
-        Tfng{"Asụsụ Tifinagh"}
+        Telu{"Telugu"}
+        Tfng{"Tifinagh"}
         Tglg{"Tagalog"}
-        Thaa{"Asụsụ Thaana"}
-        Thai{"Asụsụ Thai"}
-        Tibt{"Asụsụ Tibetan"}
+        Thaa{"Thaana"}
+        Tibt{"Tibetan"}
         Tirh{"Tirhuta"}
         Tnsa{"Tangsa"}
         Todr{"Todhri"}
@@ -720,7 +690,7 @@ ig{
         Zsye{"Emoji"}
         Zsym{"Akara"}
         Zxxx{"A na-edeghị ede"}
-        Zyyy{"Asụsụ Common"}
+        Zyyy{"Common"}
         Zzzz{"Edemede a na-amaghi"}
     }
     Scripts%stand-alone{
@@ -746,7 +716,7 @@ ig{
             iso8601{"Kalenda ISO-8601"}
             japanese{"Kalenda Japanese"}
             persian{"Kalenda Persian"}
-            roc{"Kalenda Minguo"}
+            roc{"Kalenda repụblic nke China"}
         }
         calendar%core{
             buddhist{"Onye ụka Buda"}
@@ -757,71 +727,32 @@ ig{
             ethiopic-amete-alem{"Ethiopic Amete Alem"}
             gregorian{"Gregorian"}
             hebrew{"Hebrew"}
-            indian{"Onye obodo India"}
             islamic{"Hijri"}
             islamic-civil{"Hijri (tabular, civil epoch)"}
-            islamic-rgsa{"Nhụta ọnwa Hijri, Saudi Arabia"}
-            islamic-tbla{"Hijri (tabular, oge mbara igwe)"}
             islamic-umalqura{"Hijri (Umm al-Qura)"}
-            iso8601{"Nke Gregory"}
             japanese{"Japanese"}
             persian{"Persian"}
             roc{"Minguo"}
         }
         cf{
             account{"Ụsọrọ akantụ egọ"}
-            standard{"Ụsọrọ Egọ Nzụgbe"}
+            standard{"Ụsọrọ egọ nzụgbe"}
         }
         cf%core{
             account{"Akantụ egọ"}
             standard{"Ụkpụrụ"}
         }
-        colCaseFirst%core{
-            lower{"Mkpụrụedemede obere"}
-            no{"Mkpụrụedemede obere"}
-            upper{"Mkpụrụedemede ukwu"}
-        }
-        colReorder%core{
-            currency{"Ego"}
-            digit{"Dijit"}
-            punct{"Akara edemede"}
-            space{"Oghere"}
-            symbol{"Akara"}
-        }
-        colStrength%core{
-            identical{"Ha niile"}
-            primary{"Mkpụrụedemede Ntọala Naanị"}
-            quaternary{"Ntọala, Ụda olu, Mkpụrụedemede ukwuu/obere, Ụdị, Kana"}
-            secondary{"Ntọala, Ụda olu"}
-            tertiary{"Ntọala, Ụda olu, Mkpụrụedemede ukwuu/obere, Ụdị"}
-        }
         collation{
-            ducet{"Ụsọrọ Nhazị Unicode Ndabere"}
+            ducet{"Default Unicode ụsọrọ nhazị"}
             phonebook{"Nhazị akwụkwọ ebe a na-ede nọmba fon"}
             pinyin{"Pinyin ụsọrọ nhazị"}
-            search{"Ọchụchụ Ihe Nịle"}
-            standard{"Usoro Nhazi Ọkọlọtọ"}
+            search{"Ọchụchụ nịle"}
+            standard{"Usoro Nhazi"}
         }
         collation%core{
-            compat{"Ndakọrịta"}
-            dictionary{"Akwụkwọ ọkọwa okwu"}
             ducet{"Unicode Ndabere"}
-            emoji{"Emoji"}
-            eor{"Iwu Europe"}
-            phonebook{"Akwụkwọ ekwentị"}
-            phonetic{"Ụdaolu"}
-            pinyin{"Pinyin"}
-            search{"Ọchụchọ"}
-            searchjl{"Ụdaume mbụ Korea"}
+            search{"Ọchụchụ"}
             standard{"Ụkpụrụ"}
-            stroke{"Akara"}
-            traditional{"Ọdịnala"}
-            unihan{"Akara radikal"}
-            zhuyin{"Zhuyin"}
-        }
-        d0{
-            fwidth{"Ruo N’obosara Zuru ezu"}
-            hwidth{"Ruo N’ọkara Obosara"}
         }
         em%core{
             default{"Ndabara"}
@@ -829,31 +760,21 @@ ig{
             text{"Ederede"}
         }
         hc{
-            c12{"Ụsọrọ Okịrịkịrị awa iri na abụọ"}
-            c24{"Ụsọrọ Okịrịkịrị"}
             h11{"Ụsọrọ Okịrịkịrị awa iri na abụọ (0–11)"}
             h12{"Ụsọrọ Okịrịkịrị awa iri na abụọ (0–12)"}
-            h23{"Ụsọrọ Awa (0–23)"}
-            h24{"Ụsọrọ Awa (1–24)"}
+            h23{"Ụsọrọ Okịrịkịrị (0–23)"}
+            h24{"Ụsọrọ Okịrịkịrị (1–24)"}
         }
         hc%core{
-            c12{"12"}
-            c24{"24"}
             h11{"12 (0–11)"}
             h12{"12 (1–12)"}
             h23{"24 (0–23)"}
             h24{"24 (1–24)"}
         }
-        kv%core{
-            currency{"Gbanwee Oghere, akara edemede, akara niile"}
-            punct{"Gbanwee Oghere, akara edemede"}
-            space{"Gbanwee Oghere, akara edemede"}
-            symbol{"Gbanwee Oghere, akara edemede, akara ndị na-abụghị ego"}
-        }
         lb{
-            loose{"Ụdị Nkwụsịtụ Akara Na-esịghị ịke"}
-            normal{"Ụdị Nkwụsịtụ Akara Kwesịrị"}
-            strict{"Ụdị Nkwụsịtụ Akara Sịrị ịke"}
+            loose{"Akara akanka nkwụsị esịghị ịke"}
+            normal{"Akara akanka nkwụsị kwesịrị"}
+            strict{"Akara akanka nkwụsị sịrị ịke"}
         }
         lb%core{
             loose{"Esịghị ịke"}
@@ -865,10 +786,6 @@ ig{
             keepall{"Dobe nke niile"}
             normal{"Nkịtị"}
             phrase{"Dobe na nkebiokwu"}
-        }
-        m0{
-            bgn{"Ntughari okwu US BGN"}
-            ungegn{"Ntughari okwu UN GEGN"}
         }
         ms{
             metric{"Ụsọrọ Metric"}
@@ -909,13 +826,13 @@ ig{
             hans{"Ọnụ ọgụgụ mfe Chịnese"}
             hansfin{"Ọnụ ọgụgụ akantụ mfe nke Chinese"}
             hant{"Ọnụ ọgụgụ ọdinala chinese"}
-            hantfin{"Ọnụ ọgụgụ Akantụ Ọdịnala Chinese"}
+            hantfin{"Ọnụ ọgụgụ akantụ ọdịnala Chinese"}
             hebr{"Ọnụ ọgụgụ Hebrew"}
             hmng{"Ọnụ ọgụgụ Pahawh Hmong"}
             hmnp{"Ọnụ ọgụgụ Nyiakeng Puachue Hmong"}
             java{"Ọnụ ọgụgụ Javanịsị"}
             jpan{"Ọnụ ọgụgụ Japanese"}
-            jpanfin{"Ọnụ ọgụgụ Akantụ Japanese"}
+            jpanfin{"Ọnụ ọgụgụ akantụ Japanese"}
             kali{"Ọnụ ọgụgụ Kayah Li"}
             kawi{"Ọnụ ọgụgụ Kawi"}
             khmr{"Ọnụ ọgụgụ Khmer"}
@@ -943,7 +860,6 @@ ig{
             mymrshan{"Ọnụ ọgụgụ Myanmar Shan"}
             mymrtlng{"Ọnụ ọgụgụ Myanmar Tai Laing"}
             nagm{"Ọnụ ọgụgụ Nag Mundari"}
-            native{"Ọnụọgụgụ Ọdịnala"}
             nkoo{"Ọnụ ọgụgụ N’Ko"}
             olck{"Ọnụ ọgụgụ Ochiki"}
             onao{"Ọnụ ọgụgụ Ol Onal"}
@@ -973,45 +889,9 @@ ig{
             wara{"Ọnụ ọgụgụ Warang Citi"}
             wcho{"Ọnụ ọgụgụ Wancho"}
         }
-        numbers%core{
-            arabext{"Arab na Indị agbatịrị"}
-            armnlow{"Obere mkpụrụedemede Armenịa"}
-            finance{"Ego"}
-            fullwide{"Obosara zuru oke"}
-            greklow{"Obere mkpụrụedemede Grik"}
-            hanidays{"Ngụ ụbọchị nke ọnwa nke Han-ha maka kalenda ọdịnala"}
-            hanidec{"Sistemụ ọnụọgụgụ ọnọdụ na-eji grafụ ọnụọgụ China dị ka ọnụọgụ"}
-            hansfin{"Ego nke Chinese Mfe"}
-            hantfin{"Ego Omenala China"}
-            jpanfin{"Ego Japan"}
-            jpanyear{"Afo-mbụ Japan Gannen numbering"}
-            lanatham{"Tai Tham Tham (ecclesiastical)"}
-            mathbold{"Mgbakọ na mwepụ mbodombo"}
-            mathdbl{"Mgbakọ na mwepụ kụrụ okpukpu abụọ"}
-            mathmono{"Mgbakọ na mwepụ monospace"}
-            mathsanb{"Mgbakọ na mwepụ sans-serif mbodombo"}
-            mathsans{"Mgbakọ na mwepụ sans-serif"}
-            mymrepka{"Myanmar Eastern Pwo Karen"}
-            mymrpao{"Myanmar Pao"}
-            mymrshan{"Myanmar Shan"}
-            mymrtlng{"Myanmar Tai Laing"}
-            native{"Ọnụọgụgụ Ọdịnala"}
-            outlined{"E depụtara"}
-            roman{"Nnukwu mkpurụèdèmèdè Roman"}
-            romanlow{"Obere mkpurụèdèmèdè Roman"}
-            segment{"Ekewara"}
-            tamldec{"Tamil nke Oge a"}
-            traditional{"Ọnụọgụgụ ọdịnala"}
-        }
         ss%core{
             none{"Mgbanyụ"}
             standard{"Mgbanye"}
-        }
-        t0{
-            und{"Ntụgharị Asụsụ igwe Akọwapụtaghị"}
-        }
-        va%core{
-            posix{"POSIX Dị iche iche"}
         }
     }
     characterLabelPattern{

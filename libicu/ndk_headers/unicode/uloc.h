@@ -1303,7 +1303,7 @@ uloc_toLanguageTag(const char* localeID,
  * \xrefitem stable "Stable" "Stable List" ICU 54
  */
 U_CAPI const char* U_EXPORT2
-uloc_toUnicodeLocaleKey(const char* keyword U_LIFETIME_BOUND) __INTRODUCED_IN(31);
+uloc_toUnicodeLocaleKey(const char* keyword) __INTRODUCED_IN(31);
 
 
 
@@ -1336,7 +1336,7 @@ uloc_toUnicodeLocaleKey(const char* keyword U_LIFETIME_BOUND) __INTRODUCED_IN(31
  * \xrefitem stable "Stable" "Stable List" ICU 54
  */
 U_CAPI const char* U_EXPORT2
-uloc_toUnicodeLocaleType(const char* keyword, const char* value U_LIFETIME_BOUND) __INTRODUCED_IN(31);
+uloc_toUnicodeLocaleType(const char* keyword, const char* value) __INTRODUCED_IN(31);
 
 
 
@@ -1353,7 +1353,7 @@ uloc_toUnicodeLocaleType(const char* keyword, const char* value U_LIFETIME_BOUND
  * \xrefitem stable "Stable" "Stable List" ICU 54
  */
 U_CAPI const char* U_EXPORT2
-uloc_toLegacyKey(const char* keyword U_LIFETIME_BOUND) __INTRODUCED_IN(31);
+uloc_toLegacyKey(const char* keyword) __INTRODUCED_IN(31);
 
 
 
@@ -1384,7 +1384,7 @@ uloc_toLegacyKey(const char* keyword U_LIFETIME_BOUND) __INTRODUCED_IN(31);
  * \xrefitem stable "Stable" "Stable List" ICU 54
  */
 U_CAPI const char* U_EXPORT2
-uloc_toLegacyType(const char* keyword, const char* value U_LIFETIME_BOUND) __INTRODUCED_IN(31);
+uloc_toLegacyType(const char* keyword, const char* value) __INTRODUCED_IN(31);
 
 
 

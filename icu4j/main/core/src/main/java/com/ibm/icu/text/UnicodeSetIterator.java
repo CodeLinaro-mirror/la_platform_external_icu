@@ -12,14 +12,15 @@ import java.util.Iterator;
 
 // Android patch: Make UnicodeSetIterator non-final.
 /**
- * UnicodeSetIterator iterates over the contents of a UnicodeSet. It iterates over either code
- * points or code point ranges. After all code points or ranges have been returned, it returns the
+ * UnicodeSetIterator iterates over the contents of a UnicodeSet.  It
+ * iterates over either code points or code point ranges.  After all
+ * code points or ranges have been returned, it returns the
  * multicharacter strings of the UnicodeSet, if any.
  *
  * <p>This class is not intended for public subclassing.
  *
- * <p>To iterate over code points and multicharacter strings, use a loop like this:
- *
+ * <p>To iterate over code points and multicharacter strings,
+ * use a loop like this:
  * <pre>
  * for (UnicodeSetIterator it = new UnicodeSetIterator(set); it.next();) {
  *   processString(it.getString());
@@ -27,7 +28,6 @@ import java.util.Iterator;
  * </pre>
  *
  * <p>To iterate over code point ranges, use a loop like this:
- *
  * <pre>
  * for (UnicodeSetIterator it = new UnicodeSetIterator(set); it.nextRange();) {
  *   if (it.codepoint != UnicodeSetIterator.IS_STRING) {
@@ -38,12 +38,10 @@ import java.util.Iterator;
  * }
  * </pre>
  *
- * <p>To iterate over only the strings, start with <code>new UnicodeSetIterator(set).skipToStrings()
- * </code>.
+ * <p>To iterate over only the strings, start with <code>new UnicodeSetIterator(set).skipToStrings()</code>.
  *
- * <p><b>Warning: </b>For speed, UnicodeSet iteration does not check for concurrent modification. Do
- * not alter the UnicodeSet while iterating.
- *
+ * <p><b>Warning: </b>For speed, UnicodeSet iteration does not check for concurrent modification.
+ * Do not alter the UnicodeSet while iterating.
  * @author M. Davis
  * @stable ICU 2.0
  * @see UnicodeSet#ranges()
@@ -54,42 +52,41 @@ public class UnicodeSetIterator {
 
     // Android patch: Make UnicodeSetIterator.IS_STRING non-final.
     /**
-     * Value of {@code codepoint} if the iterator points to a string. If {@code codepoint ==
-     * IS_STRING}, then examine {@code string} for the current iteration result.
-     *
+     * Value of {@code codepoint} if the iterator points to a string.
+     * If {@code codepoint == IS_STRING}, then examine
+     * {@code string} for the current iteration result.
      * @stable ICU 2.0
      */
     public static int IS_STRING = -1;
 
     /**
-     * Current code point, or the special value {@code IS_STRING}, if the iterator points to a
-     * string.
-     *
+     * Current code point, or the special value {@code IS_STRING}, if
+     * the iterator points to a string.
      * @stable ICU 2.0
      */
     public int codepoint;
 
     /**
-     * When iterating over ranges using {@code nextRange()}, {@code codepointEnd} contains the
-     * inclusive end of the iteration range, if {@code codepoint != IS_STRING}. If iterating over
-     * code points using {@code next()}, or if {@code codepoint == IS_STRING}, then the value of
+     * When iterating over ranges using {@code nextRange()},
+     * {@code codepointEnd} contains the inclusive end of the
+     * iteration range, if {@code codepoint != IS_STRING}.  If
+     * iterating over code points using {@code next()}, or if
+     * {@code codepoint == IS_STRING}, then the value of
      * {@code codepointEnd} is undefined.
-     *
      * @stable ICU 2.0
      */
     public int codepointEnd;
 
     /**
-     * If {@code codepoint == IS_STRING}, then {@code string} points to the current string. If
-     * {@code codepoint != IS_STRING}, the value of {@code string} is undefined.
-     *
+     * If {@code codepoint == IS_STRING}, then {@code string} points
+     * to the current string.  If {@code codepoint != IS_STRING}, the
+     * value of {@code string} is undefined.
      * @stable ICU 2.0
      */
     public String string;
 
     /**
      * Create an iterator over the given set.
-     *
      * @param set set to iterate over
      * @stable ICU 2.0
      */
@@ -98,9 +95,9 @@ public class UnicodeSetIterator {
     }
 
     /**
-     * Create an iterator over nothing. {@code next()} and {@code nextRange()} return false. This is
-     * a convenience constructor allowing the target to be set later.
-     *
+     * Create an iterator over nothing.  {@code next()} and
+     * {@code nextRange()} return false. This is a convenience
+     * constructor allowing the target to be set later.
      * @stable ICU 2.0
      */
     public UnicodeSetIterator() {
@@ -108,9 +105,9 @@ public class UnicodeSetIterator {
     }
 
     /**
-     * Skips over the remaining code points/ranges, if any. A following call to next() or
-     * nextRange() will yield a string, if there is one. No-op if next() would return false, or if
-     * it would yield a string anyway.
+     * Skips over the remaining code points/ranges, if any.
+     * A following call to next() or nextRange() will yield a string, if there is one.
+     * No-op if next() would return false, or if it would yield a string anyway.
      *
      * @return this
      * @stable ICU 70
@@ -125,21 +122,23 @@ public class UnicodeSetIterator {
     }
 
     /**
-     * Returns the next element in the set, either a single code point or a string. If there are no
-     * more elements in the set, return false. If {@code codepoint == IS_STRING}, the value is a
-     * string in the {@code string} field. Otherwise the value is a single code point in the {@code
-     * codepoint} field.
+     * Returns the next element in the set, either a single code point
+     * or a string.  If there are no more elements in the set, return
+     * false.  If {@code codepoint == IS_STRING}, the value is a
+     * string in the {@code string} field.  Otherwise the value is a
+     * single code point in the {@code codepoint} field.
      *
-     * <p>The order of iteration is all code points in sorted order, followed by all strings sorted
-     * order. {@code codepointEnd} is undefined after calling this method. {@code string} is
-     * undefined unless {@code codepoint == IS_STRING}. Do not mix calls to {@code next()} and
-     * {@code nextRange()} without calling {@code reset()} between them. The results of doing so are
-     * undefined.
-     *
-     * <p><b>Warning: </b>For speed, UnicodeSet iteration does not check for concurrent
-     * modification. Do not alter the UnicodeSet while iterating.
-     *
-     * @return true if there was another element in the set and this object contains the element.
+     * <p>The order of iteration is all code points in sorted order,
+     * followed by all strings sorted order.  {@code codepointEnd} is
+     * undefined after calling this method.  {@code string} is
+     * undefined unless {@code codepoint == IS_STRING}.  Do not mix
+     * calls to {@code next()} and {@code nextRange()} without
+     * calling {@code reset()} between them.  The results of doing so
+     * are undefined.
+     * <p><b>Warning: </b>For speed, UnicodeSet iteration does not check for concurrent modification.
+     * Do not alter the UnicodeSet while iterating.
+     * @return true if there was another element in the set and this
+     * object contains the element.
      * @stable ICU 2.0
      */
     public boolean next() {
@@ -167,31 +166,37 @@ public class UnicodeSetIterator {
     }
 
     /**
-     * Returns the next element in the set, either a code point range or a string. If there are no
-     * more elements in the set, return false. If {@code codepoint == IS_STRING}, the value is a
-     * string in the {@code string} field. Otherwise the value is a range of one or more code points
-     * from {@code codepoint} to {@code codepointeEnd} inclusive.
+     * Returns the next element in the set, either a code point range
+     * or a string.  If there are no more elements in the set, return
+     * false.  If {@code codepoint == IS_STRING}, the value is a
+     * string in the {@code string} field.  Otherwise the value is a
+     * range of one or more code points from {@code codepoint} to
+     * {@code codepointeEnd} inclusive.
      *
-     * <p>The order of iteration is all code points ranges in sorted order, followed by all strings
-     * sorted order. Ranges are disjoint and non-contiguous. {@code string} is undefined unless
-     * {@code codepoint == IS_STRING}. Do not mix calls to {@code next()} and {@code nextRange()}
-     * without calling {@code reset()} between them. The results of doing so are undefined.
+     * <p>The order of iteration is all code points ranges in sorted
+     * order, followed by all strings sorted order.  Ranges are
+     * disjoint and non-contiguous.  {@code string} is undefined
+     * unless {@code codepoint == IS_STRING}.  Do not mix calls to
+     * {@code next()} and {@code nextRange()} without calling
+     * {@code reset()} between them.  The results of doing so are
+     * undefined.
      *
-     * @return true if there was another element in the set and this object contains the element.
+     * @return true if there was another element in the set and this
+     * object contains the element.
      * @stable ICU 2.0
      */
     public boolean nextRange() {
         if (nextElement <= endElement) {
             codepointEnd = endElement;
             codepoint = nextElement;
-            nextElement = endElement + 1;
+            nextElement = endElement+1;
             return true;
         }
         if (range < endRange) {
             loadRange(++range);
             codepointEnd = endElement;
             codepoint = nextElement;
-            nextElement = endElement + 1;
+            nextElement = endElement+1;
             return true;
         }
 
@@ -209,9 +214,9 @@ public class UnicodeSetIterator {
     }
 
     /**
-     * Sets this iterator to visit the elements of the given set and resets it to the start of that
-     * set. The iterator is valid only so long as {@code set} is valid.
-     *
+     * Sets this iterator to visit the elements of the given set and
+     * resets it to the start of that set.  The iterator is valid only
+     * so long as {@code set} is valid.
      * @param uset the set to iterate over.
      * @stable ICU 2.0
      */
@@ -222,7 +227,6 @@ public class UnicodeSetIterator {
 
     /**
      * Resets this iterator to the start of the set.
-     *
      * @stable ICU 2.0
      */
     public void reset() {
@@ -242,7 +246,6 @@ public class UnicodeSetIterator {
 
     /**
      * Gets the current string from the iterator. Only use after calling next(), not nextRange().
-     *
      * @stable ICU 4.0
      */
     public String getString() {
@@ -261,7 +264,9 @@ public class UnicodeSetIterator {
     private int endElement;
     private int nextElement;
 
-    /** Invariant: stringIterator is null when there are no (more) strings remaining */
+    /**
+     * Invariant: stringIterator is null when there are no (more) strings remaining
+     */
     private Iterator<String> stringIterator = null;
 
     private void loadRange(int aRange) {

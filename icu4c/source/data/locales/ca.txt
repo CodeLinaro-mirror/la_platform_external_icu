@@ -272,9 +272,6 @@ ca{
                 "UMMMd",
                 "yMd",
             }
-            availableFormats{
-                yyyyMd{"dd-MM-r"}
-            }
             monthNames{
                 format{
                     wide{
@@ -431,10 +428,6 @@ ca{
                     M{"E, d MMM – E, d MMM"}
                     d{"E, d – E, d MMM"}
                 }
-                MMMMd{
-                    M{"d MMMM – d MMMM"}
-                    d{"d – d MMMM"}
-                }
                 MMMd{
                     M{"d MMM – d MMM"}
                     d{"d–d MMM"}
@@ -545,10 +538,6 @@ ca{
                 "yMMMMd",
                 "yMMMd",
                 "yyMd",
-            }
-            appendItems{
-                Era{"{0} {1}"}
-                Time-Day-Of-Week{"{1}, {0}"}
             }
             availableFormats{
                 EHm{"E H:mm"}
@@ -743,10 +732,6 @@ ca{
                     M{"E, d MMM – E, d MMM"}
                     d{"E, d – E, d MMM"}
                 }
-                MMMMd{
-                    M{"d MMMM – d MMMM"}
-                    d{"d–d MMMM"}
-                }
                 MMMd{
                     M{"d MMM – d MMM"}
                     d{"d–d MMM"}
@@ -930,6 +915,7 @@ ca{
             eras{
                 wide{
                     0{"Abans de ROC"}
+                    1{"ROC"}
                 }
             }
         }

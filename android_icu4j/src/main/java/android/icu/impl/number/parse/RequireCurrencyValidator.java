@@ -5,6 +5,7 @@ package android.icu.impl.number.parse;
 
 /**
  * @author sffc
+ *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class RequireCurrencyValidator extends ValidationMatcher {
@@ -20,4 +21,5 @@ public class RequireCurrencyValidator extends ValidationMatcher {
     public String toString() {
         return "<RequireCurrency>";
     }
+
 }

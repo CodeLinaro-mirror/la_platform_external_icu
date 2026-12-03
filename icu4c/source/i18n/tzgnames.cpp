@@ -1173,11 +1173,9 @@ TimeZoneGenericNames::TimeZoneGenericNames()
 TimeZoneGenericNames::~TimeZoneGenericNames() {
     umtx_lock(&gTZGNLock);
     {
-        if (fRef != nullptr) {
-            U_ASSERT(fRef->refCount > 0);
-            // Just decrement the reference count
-            fRef->refCount--;
-        }
+        U_ASSERT(fRef->refCount > 0);
+        // Just decrement the reference count
+        fRef->refCount--;
     }
     umtx_unlock(&gTZGNLock);
 }

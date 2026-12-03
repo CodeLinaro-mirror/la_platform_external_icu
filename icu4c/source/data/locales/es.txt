@@ -22,6 +22,7 @@ es{
                 range{"{0}-{1}"}
             }
             patterns{
+                accountingFormat%alphaNextToNumber{"#,##0.00 ¤"}
                 currencyFormat{"#,##0.00 ¤"}
                 currencyFormat%alphaNextToNumber{"#,##0.00 ¤"}
                 percentFormat{"#,##0 %"}
@@ -191,8 +192,7 @@ es{
                 masculine{"El {0} es…"}
             }
             ordinal{
-                one{"El {0}.ᵉʳ equipo clasificado ganó."}
-                other{"El {0}.º equipo clasificado ganó."}
+                other{"Toma la {0}.ª a la derecha."}
             }
             plural{
                 many{"{0} de días"}
@@ -428,10 +428,6 @@ es{
                     M{"E, d 'de' MMM – E, d 'de' MMM"}
                     d{"E, d 'de' MMM – E, d 'de' MMM"}
                 }
-                MMMMd{
-                    M{"d 'de' MMMM – d 'de' MMMM"}
-                    d{"d–d 'de' MMMM"}
-                }
                 MMMd{
                     M{"d 'de' MMM – d 'de' MMM"}
                     d{"d–d 'de' MMM"}
@@ -533,11 +529,6 @@ es{
                 "yMMMd",
                 "yyMd",
             }
-            appendItems{
-                Day-Of-Week{"{1}, {0}"}
-                Era{"{0} {1}"}
-                Time-Day-Of-Week{"{1}, {0}"}
-            }
             availableFormats{
                 EHm{"E, H:mm"}
                 EHms{"E, H:mm:ss"}
@@ -579,12 +570,12 @@ es{
                 hmsvvvv{"h:mm:ss a (vvvv)"}
                 hmv{"h:mm a v"}
                 yM{"M/y"}
-                yMEd{"E, d/M/y"}
+                yMEd{"EEE, d/M/y"}
                 yMM{"M/y"}
                 yMMM{"MMM y"}
-                yMMMEd{"E, d MMM y"}
+                yMMMEd{"EEE, d MMM y"}
                 yMMMM{"MMMM 'de' y"}
-                yMMMMEd{"E, d 'de' MMMM 'de' y"}
+                yMMMMEd{"EEE, d 'de' MMMM 'de' y"}
                 yMMMMd{"d 'de' MMMM 'de' y"}
                 yMMMd{"d MMM y"}
                 yMd{"d/M/y"}

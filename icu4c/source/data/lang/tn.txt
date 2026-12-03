@@ -3,10 +3,10 @@
 // Generated using tools/cldr/cldr-to-icu/
 tn{
     Languages{
-        en{"English"}
+        en{"Sekgoa"}
         tn{"Setswana"}
     }
     Scripts{
-        Latn{"Latin"}
+        Latn{"Selatine"}
     }
 }

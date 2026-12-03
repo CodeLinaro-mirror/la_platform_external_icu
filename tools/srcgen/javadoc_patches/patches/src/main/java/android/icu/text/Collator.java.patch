@@ -1,7 +1,7 @@
---- android_icu4j/src/main/java/android/icu/text/Collator.java	2026-10-28 14:55:10.914954412 +0000
-+++ android_icu4j/src/main/java/android/icu/text/Collator.java	2026-10-28 14:55:48.272905372 +0000
-@@ -1214,7 +1214,6 @@
-      *     the source String is null, a null CollationKey is returned.
+--- android_icu4j/src/main/java/android/icu/text/Collator.java	2026-03-19 14:48:57.536597912 +0000
++++ android_icu4j/src/main/java/android/icu/text/Collator.java	2026-03-19 14:49:22.557540374 +0000
+@@ -1228,7 +1228,6 @@
+      *         CollationKey is returned.
       * @see CollationKey
       * @see #compare(String, String)
 -     * @see #getRawCollationKey

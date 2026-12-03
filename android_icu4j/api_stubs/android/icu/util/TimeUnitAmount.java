@@ -11,9 +11,7 @@ package android.icu.util;
 
 /**
  * Express a duration as a time unit and number. Patterned after Currency.
- *
  * <p>Immutable.
- *
  * @see TimeUnitAmount
  * @see android.icu.text.TimeUnitFormat
  * @author markdavis

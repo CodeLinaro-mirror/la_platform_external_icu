@@ -533,11 +533,6 @@ en_XA{
             }
         }
         force{
-            dyne{
-                dnam{"[ðýñéš one]"}
-                one{"[{0} ðýñé one two]"}
-                other{"[{0} ðýñéš one two]"}
-            }
             kilogram-force{
                 dnam{"[ķîļöĝŕåɱš‐ƒöŕçé one two three]"}
                 one{"[{0} ķîļöĝŕåɱ‐ƒöŕçé one two three]"}
@@ -557,11 +552,6 @@ en_XA{
                 dnam{"[þöûñðš öƒ ƒöŕçé one two three]"}
                 one{"[{0} þöûñð öƒ ƒöŕçé one two three]"}
                 other{"[{0} þöûñðš öƒ ƒöŕçé one two three]"}
-            }
-            poundal{
-                dnam{"[þöûñðåļ one two]"}
-                one{"[{0} þöûñðåļ one two]"}
-                other{"[{0} þöûñðåļ one two]"}
             }
         }
         frequency{
@@ -718,11 +708,6 @@ en_XA{
                 dnam{"[ɱîļéš‐šçåñðîñåṽîåñ one two three]"}
                 one{"[{0} ɱîļé‐šçåñðîñåṽîåñ one two three]"}
                 other{"[{0} ɱîļéš‐šçåñðîñåṽîåñ one two three]"}
-            }
-            milliinch{
-                dnam{"[ɱîļš one]"}
-                one{"[{0} ɱîļ one two]"}
-                other{"[{0} ɱîļš one two]"}
             }
             millimeter{
                 dnam{"[ɱîļļîɱéţéŕš one two]"}
@@ -1844,11 +1829,6 @@ en_XA{
             }
         }
         force{
-            dyne{
-                dnam{"[ðýñé one]"}
-                one{"[{0} ðýñé one two]"}
-                other{"[{0} ðýñéš one two]"}
-            }
             kilogram-force{
                 dnam{"[ķĝƒ one]"}
                 one{"[{0} ķĝƒ one two]"}
@@ -1868,11 +1848,6 @@ en_XA{
                 dnam{"[þöûñð‐ƒöŕçé one two]"}
                 one{"[{0} ļƀƒ one two]"}
                 other{"[{0} ļƀƒ one two]"}
-            }
-            poundal{
-                dnam{"[þðļ one]"}
-                one{"[{0} þðļ one two]"}
-                other{"[{0} þðļš one two]"}
             }
         }
         frequency{
@@ -2029,11 +2004,6 @@ en_XA{
                 dnam{"[šɱî one]"}
                 one{"[{0} šɱî one two]"}
                 other{"[{0} šɱî one two]"}
-            }
-            milliinch{
-                dnam{"[ɱîļ one]"}
-                one{"[{0} ɱîļ one two]"}
-                other{"[{0} ɱîļ one two]"}
             }
             millimeter{
                 dnam{"[ɱɱ one]"}
@@ -2608,9 +2578,9 @@ en_XA{
                 other{"[{0} šĥåķû ⁅ṽöļ، ĴÞ⁆ one two three]"}
             }
             tablespoon{
-                dnam{"[Ţƀšþ one]"}
-                one{"[{0} Ţƀšþ one two]"}
-                other{"[{0} Ţƀšþ one two]"}
+                dnam{"[ţƀšþ one]"}
+                one{"[{0} ţƀšþ one two]"}
+                other{"[{0} ţƀšþ one two]"}
             }
             teaspoon{
                 dnam{"[ţšþ one]"}

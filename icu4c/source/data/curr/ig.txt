@@ -145,7 +145,7 @@ ig{
         }
         CVE{
             "CVE",
-            "Ego escudos Cape Verdean",
+            "Escudo Caboverdiano",
         }
         CZK{
             "CZK",
@@ -401,7 +401,7 @@ ig{
         }
         NGN{
             "₦",
-            "Nigerian Naira",
+            "Naịra",
         }
         NIO{
             "NIO",
@@ -537,7 +537,7 @@ ig{
         }
         TJS{
             "TJS",
-            "Ego Somoni obodo Tajikistan",
+            "Who Somoni obodo Tajikistan",
         }
         TMT{
             "TMT",
@@ -648,9 +648,6 @@ ig{
         AED{
             other{"Ego dirhams obodo UAE"}
         }
-        AMD{
-            other{"ego dram obodo Armenia"}
-        }
         AOA{
             other{"Ego kwanzas obodo Angola"}
         }
@@ -659,12 +656,6 @@ ig{
         }
         AZN{
             other{"Ego manats obodo Azerbaijan"}
-        }
-        BHD{
-            other{"Ego dinar Obodo Bahrain"}
-        }
-        BIF{
-            other{"ego franc obodo Burundi"}
         }
         BMD{
             other{"Dollars Bermuda"}
@@ -690,9 +681,6 @@ ig{
         CUP{
             other{"Ego pesos obodo Cuba"}
         }
-        CVE{
-            other{"Ego escudos Cape Verdean"}
-        }
         DJF{
             other{"ego francs obodo Djibouti"}
         }
@@ -700,7 +688,7 @@ ig{
             other{"Ego nakfas obodo Eritrea"}
         }
         ETB{
-            other{"ego birrs obodo Ethiopia"}
+            other{"Ego birrs obodo Ethiopia"}
         }
         EUR{
             other{"euro"}
@@ -708,62 +696,38 @@ ig{
         FJD{
             other{"Ego dollars obodo Fijian"}
         }
-        GEL{
-            other{"Ego lari obodo Georgia"}
-        }
         HRK{
             other{"Ego kunas obodo Croatia"}
         }
-        ILS{
-            other{"Ego shekel ọhụrụ obodo Israel"}
-        }
         IQD{
             other{"Ego dinars obodo Iraq"}
-        }
-        JOD{
-            other{"Ego dinar Obodo Jordan"}
-        }
-        KES{
-            other{"ego shilling obodo Kenya"}
-        }
-        KMF{
-            other{"ego franc obodo Comoros"}
-        }
-        KWD{
-            other{"Ego dinar Obodo Kuwait"}
         }
         KYD{
             other{"Ego dollars obodo Cayman Islands"}
         }
         LBP{
-            other{"Ego pound Obodo Lebanon"}
+            other{"Ego Pound Obodo Lebanon"}
         }
         MDL{
             other{"Ego leu mba Moldova"}
         }
         MGA{
-            other{"ego ariaries obodo Madagascar"}
+            other{"Ego ariaries obodo Madagascar"}
         }
         MKD{
             other{"Ego denari mba Macedonia"}
-        }
-        MUR{
-            other{"ego rupee obodo Mauritania"}
         }
         MWK{
             other{"Ego kwachas obodo Malawi"}
         }
         MZN{
-            other{"ego meticals obodo Mozambique"}
-        }
-        NGN{
-            other{"Naira Nigeria"}
+            other{"Ego meticals obodo Mozambique"}
         }
         NZD{
             other{"Ego dollars obodo New Zealand"}
         }
         OMR{
-            other{"Ego rial obodo Oman"}
+            other{"Ego rials Obodo Oman"}
         }
         QAR{
             other{"Ego rials obodo Qatar"}
@@ -771,41 +735,26 @@ ig{
         RON{
             other{"Ego leu Obodo Romania"}
         }
-        RWF{
-            other{"ego franc obodo Rwanda"}
-        }
-        SAR{
-            other{"Ego riyal obodo Saudi"}
-        }
         SBD{
             other{"Ego dollars obodo Solomon Islands"}
         }
         SCR{
-            other{"ego rupees obodo Seychelles"}
-        }
-        SOS{
-            other{"ego shilling obodo Somali"}
+            other{"Ego rupees obodo Seychelles"}
         }
         SSP{
-            other{"ego pound obodo South Sudan"}
-        }
-        SYP{
-            other{"Ego pound obodo Syria"}
+            other{"Ego pounds mba ọdịda anyanwụ Sudan"}
         }
         SZL{
             other{"Ego emalangeni obodo Swaziland"}
-        }
-        TJS{
-            other{"Ego somoni obodo Tajikistan"}
         }
         TTD{
             other{"Dollars Trinidad & Tobago"}
         }
         TZS{
-            other{"ego shillings obodo Tanzania"}
+            other{"Ego Shillings Obodo Tanzania"}
         }
         UGX{
-            other{"ego shillings obodo Uganda"}
+            other{"Ego shillings obodo Uganda"}
         }
         USD{
             other{"Dollars US"}
@@ -819,6 +768,9 @@ ig{
         XAF{
             other{"Ego francs mba etiti Africa"}
         }
+        XCG{
+            other{"Ego Guilder Caribbean"}
+        }
         XOF{
             other{"Ego CFA francs mba ọdịda anyanwụ Afrịka"}
         }
@@ -828,14 +780,14 @@ ig{
         XXX{
             other{"(ego amaghị)"}
         }
-        YER{
-            other{"Ego rial obodo Yemeni"}
-        }
         ZAR{
             other{"Ego rand obodo South Africa"}
         }
         ZMW{
-            other{"ego kwachas obodo Zambia"}
+            other{"Ego kwachas obodo Zambia"}
+        }
+        ZWG{
+            other{"Ego Ọlaọcha Zimbabwe"}
         }
     }
 }

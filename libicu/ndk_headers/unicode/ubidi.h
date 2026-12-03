@@ -24,8 +24,6 @@
 
 #if U_SHOW_CPLUSPLUS_API
 #include "unicode/localpointer.h"
-// Android patch: Guard C++ header unistr.h with U_SHOW_CPLUSPLUS_API.
-#include "unicode/unistr.h"
 #endif   // U_SHOW_CPLUSPLUS_API
 
 /**
@@ -1381,8 +1379,8 @@ ubidi_getBaseDirection(const UChar *text,  int32_t length ) __INTRODUCED_IN(31);
  * @see ubidi_setLine
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-U_CAPI const UChar* U_EXPORT2
-ubidi_getText(const UBiDi* pBiDi) __INTRODUCED_IN(31);
+U_CAPI const UChar * U_EXPORT2
+ubidi_getText(const UBiDi *pBiDi) __INTRODUCED_IN(31);
 
 
 
@@ -1545,8 +1543,8 @@ ubidi_getLevelAt(const UBiDi *pBiDi, int32_t charIndex) __INTRODUCED_IN(31);
  * @see ubidi_getProcessedLength
  * \xrefitem stable "Stable" "Stable List" ICU 2.0
  */
-U_CAPI const UBiDiLevel* U_EXPORT2
-ubidi_getLevels(UBiDi* pBiDi, UErrorCode* pErrorCode) __INTRODUCED_IN(31);
+U_CAPI const UBiDiLevel * U_EXPORT2
+ubidi_getLevels(UBiDi *pBiDi, UErrorCode *pErrorCode) __INTRODUCED_IN(31);
 
 
 
@@ -2290,144 +2288,5 @@ ubidi_writeReverse(const UChar *src, int32_t srcLength,
 
 /*#define BIDI_SAMPLE_CODE*/
 /*@}*/
-
-/* Utilities for MessageFormat ------------------------------------------------*/
-
-#if U_SHOW_CPLUSPLUS_API
-
-U_NAMESPACE_BEGIN
-
-/**
- * Used to denote the directionality of the input to a function.
- *
- * See https://github.com/unicode-org/message-format-wg/blob/main/spec/u-namespace.md#udir
- *
- * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
- * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
- */
-typedef enum UMFBidiOption {
-    /**
-     * Left-to-right directionality.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_OPTION_LTR = 0,
-    /**
-     * Right-to-left directionality.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_OPTION_RTL,
-    /**
-     * Directionality determined from expression contents.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_OPTION_AUTO,
-    /**
-     * Directionality inherited from the message without
-     * requiring isolation of the expression value.
-     * (Default when no u:dir option is present.)
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_OPTION_INHERIT
-} UMFBidiOption;
-
-/**
- * Used to represent the directionality of a message, where
- * the AUTO setting has been resolved based on locale.
- *
- * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
- * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
- */
-typedef enum UMFDirectionality {
-    /**
-     * Denotes a left-to-right message.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_DIRECTIONALITY_LTR = 0,
-    /**
-     * Denotes a right-to-left message.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_DIRECTIONALITY_RTL,
-    /**
-     * Denotes a message with unknown directionality.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_DIRECTIONALITY_UNKNOWN,
-    U_MF_DIRECTIONALITY_DEFAULT = U_MF_DIRECTIONALITY_UNKNOWN
-} UMFDirectionality;
-
-/**
- * Used in conjunction with the
- * MessageFormatter::Builder::setBidiIsolationStrategy() method.
- *
- * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
- * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
- */
-typedef enum UMFBidiIsolationStrategy {
-    /**
-     * Do not perform bidi isolation.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_OFF = 0,
-    /**
-     * Perform bidi isolation using the "default" strategy
-     * described in the MF2 specification (default).
-     * https://github.com/unicode-org/message-format-wg/blob/main/spec/formatting.md#handling-bidirectional-text
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_AUTO,
-    U_MF_BIDI_DEFAULT = U_MF_BIDI_AUTO
-} UMFBidiIsolationStrategy;
-
-/**
- * Used in conjunction with the
- * MessageFormatter::Builder::setBidiIsolationStyle() method.
- *
- * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
- * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
- */
-typedef enum UMFBidiIsolationStyle {
-    /**
-     * Insert bidi control characters for isolation.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_STYLE_CONTROL = 0,
-    /**
-     * Insert HTML markup tags for isolation.
-     *
-     * \xrefitem internal "Internal"  "Internal List"  Do not use. This API is for internal use only. ICU 79 technology preview
-     * \xrefitem deprecated "Deprecated" "Deprecated List" This API is for technology preview only.
-     */
-    U_MF_BIDI_STYLE_HTML,
-    U_MF_BIDI_STYLE_DEFAULT = U_MF_BIDI_STYLE_CONTROL
-} UMFBidiIsolationStyle;
-
-
-
-
-
-U_NAMESPACE_END
-
-#endif
 
 #endif

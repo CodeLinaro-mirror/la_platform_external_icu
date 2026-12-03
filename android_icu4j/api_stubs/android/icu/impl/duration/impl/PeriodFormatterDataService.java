@@ -13,14 +13,14 @@ package android.icu.impl.duration.impl;
 import java.util.Collection;
 
 /**
- * Abstract service for PeriodFormatterData, which defines the localization data used by period
- * formatters.
+ * Abstract service for PeriodFormatterData, which defines the localization data
+ * used by period formatters.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public abstract class PeriodFormatterDataService {
     /**
      * Returns a PeriodFormatterData for the given locale name.
-     *
+     * 
      * @param localeName the name of the locale
      * @return a PeriodFormatterData object
      */
@@ -28,7 +28,7 @@ public abstract class PeriodFormatterDataService {
 
     /**
      * Returns a collection of all the locale names supported by this service.
-     *
+     * 
      * @return a collection of locale names, as String
      */
     public abstract Collection<String> getAvailableLocales();

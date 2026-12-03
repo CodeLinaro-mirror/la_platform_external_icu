@@ -300,7 +300,7 @@ bs{
         ZZ{"Nepoznata oblast"}
     }
     Countries%chagos{
-        IO{"Arhipelag Chagos"}
+        IO{"arhipelag Chagos"}
     }
     Countries%short{
         GB{"UK"}

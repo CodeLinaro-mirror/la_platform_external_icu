@@ -1,23 +1,30 @@
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
-/*
- **************************************************************************
- * Copyright (C) 1996-2016, International Business Machines Corporation   *
- * and others. All Rights Reserved.                                       *
- **************************************************************************
- */
+/*****************************************************************************************
+ *
+ *   Copyright (C) 1996-2016, International Business Machines
+ *   Corporation and others.  All Rights Reserved.
+ **/
 
-/*
- * Port From: JDK 1.4b1 : java.text.Format.IntlTestDecimalFormatSymbols Source File:
- * java/text/format/IntlTestDecimalFormatSymbols.java
- */
+/**
+ * Port From:   JDK 1.4b1 : java.text.Format.IntlTestDecimalFormatSymbols
+ * Source File: java/text/format/IntlTestDecimalFormatSymbols.java
+ **/
 
 /*
     @test 1.4 98/03/06
     @summary test International Decimal Format Symbols
 */
 
+
 package com.ibm.icu.dev.test.format;
+
+import java.util.Arrays;
+import java.util.Locale;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
 
 import com.ibm.icu.dev.test.CoreTestFmwk;
 import com.ibm.icu.text.DecimalFormat;
@@ -25,217 +32,229 @@ import com.ibm.icu.text.DecimalFormatSymbols;
 import com.ibm.icu.text.NumberingSystem;
 import com.ibm.icu.util.Currency;
 import com.ibm.icu.util.ULocale;
-import java.util.Arrays;
-import java.util.Locale;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 
 @RunWith(JUnit4.class)
-public class IntlTestDecimalFormatSymbols extends CoreTestFmwk {
+public class IntlTestDecimalFormatSymbols extends CoreTestFmwk
+{
     // Test the API of DecimalFormatSymbols; primarily a simple get/set set.
     @Test
-    public void TestSymbols() {
+    public void TestSymbols()
+    {
         DecimalFormatSymbols fr = new DecimalFormatSymbols(Locale.FRENCH);
 
         DecimalFormatSymbols en = new DecimalFormatSymbols(Locale.ENGLISH);
 
-        assertNotEquals("ERROR: English DecimalFormatSymbols equal to French", en, fr);
+        if(en.equals(fr)) {
+            errln("ERROR: English DecimalFormatSymbols equal to French");
+        }
 
         // just do some VERY basic tests to make sure that get/set work
 
-        assertEquals("ERROR: getLocale failed", en.getLocale(), Locale.ENGLISH);
-        assertEquals("ERROR: getULocale failed", en.getULocale(), ULocale.ENGLISH);
-        assertEquals("ERROR: getLocale failed", en.getLocale(), Locale.ENGLISH);
-        assertEquals("ERROR: getULocale failed", en.getULocale(), ULocale.ENGLISH);
+        if(!en.getLocale().equals(Locale.ENGLISH)) {
+            errln("ERROR: getLocale failed");
+        }
+        if(!en.getULocale().equals(ULocale.ENGLISH)) {
+            errln("ERROR: getULocale failed");
+        }
+
+        if(!en.getLocale().equals(Locale.ENGLISH)) {
+            errln("ERROR: getLocale failed");
+        }
+        if(!en.getULocale().equals(ULocale.ENGLISH)) {
+            errln("ERROR: getULocale failed");
+        }
 
         char zero = en.getZeroDigit();
         fr.setZeroDigit(zero);
-        assertEquals("ERROR: get/set ZeroDigit failed", fr.getZeroDigit(), en.getZeroDigit());
+        if(fr.getZeroDigit() != en.getZeroDigit()) {
+            errln("ERROR: get/set ZeroDigit failed");
+        }
 
         String[] digits = en.getDigitStrings();
         fr.setDigitStrings(digits);
-        assertEquals(
-                "ERROR: get/set DigitStrings failed", fr.getDigitStrings(), en.getDigitStrings());
+        if (!Arrays.equals(fr.getDigitStrings(), en.getDigitStrings())) {
+            errln("ERROR: get/set DigitStrings failed");
+        }
 
         char sigDigit = en.getSignificantDigit();
         fr.setSignificantDigit(sigDigit);
-        assertEquals(
-                "ERROR: get/set SignificantDigit failed",
-                fr.getSignificantDigit(),
-                en.getSignificantDigit());
+        if(fr.getSignificantDigit() != en.getSignificantDigit()) {
+            errln("ERROR: get/set SignificantDigit failed");
+        }
 
         Currency currency = Currency.getInstance("USD");
         fr.setCurrency(currency);
-        assertEquals("ERROR: get/set Currency failed", fr.getCurrency(), currency);
+        if (!fr.getCurrency().equals(currency)){
+            errln("ERROR: get/set Currency failed");
+        }
 
         char group = en.getGroupingSeparator();
         fr.setGroupingSeparator(group);
-        assertEquals(
-                "ERROR: get/set GroupingSeparator failed",
-                fr.getGroupingSeparator(),
-                en.getGroupingSeparator());
+        if(fr.getGroupingSeparator() != en.getGroupingSeparator()) {
+            errln("ERROR: get/set GroupingSeparator failed");
+        }
 
         String groupStr = en.getGroupingSeparatorString();
         fr.setGroupingSeparatorString(groupStr);
-        assertEquals(
-                "ERROR: get/set GroupingSeparatorString failed",
-                fr.getGroupingSeparatorString(),
-                en.getGroupingSeparatorString());
+        if (!fr.getGroupingSeparatorString().equals(en.getGroupingSeparatorString())) {
+            errln("ERROR: get/set GroupingSeparatorString failed");
+        }
 
         char decimal = en.getDecimalSeparator();
         fr.setDecimalSeparator(decimal);
-        assertEquals(
-                "ERROR: get/set DecimalSeparator failed",
-                fr.getDecimalSeparator(),
-                en.getDecimalSeparator());
+        if(fr.getDecimalSeparator() != en.getDecimalSeparator()) {
+            errln("ERROR: get/set DecimalSeparator failed");
+        }
 
         String decimalStr = en.getDecimalSeparatorString();
         fr.setDecimalSeparatorString(decimalStr);
-        assertEquals(
-                "ERROR: get/set DecimalSeparatorString failed",
-                fr.getDecimalSeparatorString(),
-                en.getDecimalSeparatorString());
+        if (!fr.getDecimalSeparatorString().equals(en.getDecimalSeparatorString())) {
+            errln("ERROR: get/set DecimalSeparatorString failed");
+        }
 
         char monetaryGroup = en.getMonetaryGroupingSeparator();
         fr.setMonetaryGroupingSeparator(monetaryGroup);
-        assertEquals(
-                "ERROR: get/set MonetaryGroupingSeparator failed",
-                fr.getMonetaryGroupingSeparator(),
-                en.getMonetaryGroupingSeparator());
+        if(fr.getMonetaryGroupingSeparator() != en.getMonetaryGroupingSeparator()) {
+            errln("ERROR: get/set MonetaryGroupingSeparator failed");
+        }
 
         String monetaryGroupStr = en.getMonetaryGroupingSeparatorString();
         fr.setMonetaryGroupingSeparatorString(monetaryGroupStr);
-        assertEquals(
-                "ERROR: get/set MonetaryGroupingSeparatorString failed",
-                fr.getMonetaryGroupingSeparatorString(),
-                en.getMonetaryGroupingSeparatorString());
+        if (!fr.getMonetaryGroupingSeparatorString().equals(en.getMonetaryGroupingSeparatorString())){
+            errln("ERROR: get/set MonetaryGroupingSeparatorString failed");
+        }
 
         char monetaryDecimal = en.getMonetaryDecimalSeparator();
         fr.setMonetaryDecimalSeparator(monetaryDecimal);
-        assertEquals(
-                "ERROR: get/set MonetaryDecimalSeparator failed",
-                fr.getMonetaryDecimalSeparator(),
-                en.getMonetaryDecimalSeparator());
+        if(fr.getMonetaryDecimalSeparator() != en.getMonetaryDecimalSeparator()) {
+            errln("ERROR: get/set MonetaryDecimalSeparator failed");
+        }
 
         String monetaryDecimalStr = en.getMonetaryDecimalSeparatorString();
         fr.setMonetaryDecimalSeparatorString(monetaryDecimalStr);
-        assertEquals(
-                "ERROR: get/set MonetaryDecimalSeparatorString failed",
-                fr.getMonetaryDecimalSeparatorString(),
-                en.getMonetaryDecimalSeparatorString());
+        if (!fr.getMonetaryDecimalSeparatorString().equals(en.getMonetaryDecimalSeparatorString())) {
+            errln("ERROR: get/set MonetaryDecimalSeparatorString failed");
+        }
 
         char perMill = en.getPerMill();
         fr.setPerMill(perMill);
-        assertEquals("ERROR: get/set PerMill failed", fr.getPerMill(), en.getPerMill());
+        if(fr.getPerMill() != en.getPerMill()) {
+            errln("ERROR: get/set PerMill failed");
+        }
 
         String perMillStr = en.getPerMillString();
         fr.setPerMillString(perMillStr);
-        assertEquals(
-                "ERROR: get/set PerMillString failed",
-                fr.getPerMillString(),
-                en.getPerMillString());
+        if (!fr.getPerMillString().equals(en.getPerMillString())) {
+            errln("ERROR: get/set PerMillString failed");
+        }
 
         char percent = en.getPercent();
         fr.setPercent(percent);
-        assertEquals("ERROR: get/set Percent failed", fr.getPercent(), en.getPercent());
+        if(fr.getPercent() != en.getPercent()) {
+            errln("ERROR: get/set Percent failed");
+        }
 
         String percentStr = en.getPercentString();
         fr.setPercentString(percentStr);
-        assertEquals(
-                "ERROR: get/set PercentString failed",
-                fr.getPercentString(),
-                en.getPercentString());
+        if (!fr.getPercentString().equals(en.getPercentString())) {
+            errln("ERROR: get/set PercentString failed");
+        }
 
         char digit = en.getDigit();
         fr.setDigit(digit);
-        assertEquals("ERROR: get/set Digit failed", fr.getDigit(), en.getDigit());
+        if(fr.getDigit() != en.getDigit()) {
+            errln("ERROR: get/set Digit failed");
+        }
 
         char patternSeparator = en.getPatternSeparator();
         fr.setPatternSeparator(patternSeparator);
-        assertEquals(
-                "ERROR: get/set PatternSeparator failed",
-                fr.getPatternSeparator(),
-                en.getPatternSeparator());
+        if(fr.getPatternSeparator() != en.getPatternSeparator()) {
+            errln("ERROR: get/set PatternSeparator failed");
+        }
 
         String infinity = en.getInfinity();
         fr.setInfinity(infinity);
         String infinity2 = fr.getInfinity();
-        assertEquals("ERROR: get/set Infinity failed", infinity, infinity2);
+        if(! infinity.equals(infinity2)) {
+            errln("ERROR: get/set Infinity failed");
+        }
 
         String nan = en.getNaN();
         fr.setNaN(nan);
         String nan2 = fr.getNaN();
-        assertEquals("ERROR: get/set NaN failed", nan, nan2);
+        if(! nan.equals(nan2)) {
+            errln("ERROR: get/set NaN failed");
+        }
 
         char minusSign = en.getMinusSign();
         fr.setMinusSign(minusSign);
-        assertEquals("ERROR: get/set MinusSign failed", fr.getMinusSign(), en.getMinusSign());
+        if(fr.getMinusSign() != en.getMinusSign()) {
+            errln("ERROR: get/set MinusSign failed");
+        }
 
         String minusSignStr = en.getMinusSignString();
         fr.setMinusSignString(minusSignStr);
-        assertEquals(
-                "ERROR: get/set MinusSignString failed",
-                fr.getMinusSignString(),
-                en.getMinusSignString());
+        if (!fr.getMinusSignString().equals(en.getMinusSignString())) {
+            errln("ERROR: get/set MinusSignString failed");
+        }
 
         char plusSign = en.getPlusSign();
         fr.setPlusSign(plusSign);
-        assertEquals("ERROR: get/set PlusSign failed", fr.getPlusSign(), en.getPlusSign());
+        if(fr.getPlusSign() != en.getPlusSign()) {
+            errln("ERROR: get/set PlusSign failed");
+        }
 
         String plusSignStr = en.getPlusSignString();
         fr.setPlusSignString(plusSignStr);
-        assertEquals(
-                "ERROR: get/set PlusSignString failed",
-                fr.getPlusSignString(),
-                en.getPlusSignString());
+        if (!fr.getPlusSignString().equals(en.getPlusSignString())) {
+            errln("ERROR: get/set PlusSignString failed");
+        }
 
         char padEscape = en.getPadEscape();
         fr.setPadEscape(padEscape);
-        assertSame("ERROR: get/set PadEscape failed", fr.getPadEscape(), en.getPadEscape());
+        if(fr.getPadEscape() != en.getPadEscape()) {
+            errln("ERROR: get/set PadEscape failed");
+        }
 
         String exponential = en.getExponentSeparator();
         fr.setExponentSeparator(exponential);
-        assertSame(
-                "ERROR: get/set Exponential failed",
-                fr.getExponentSeparator(),
-                en.getExponentSeparator());
+        if(fr.getExponentSeparator() != en.getExponentSeparator()) {
+            errln("ERROR: get/set Exponential failed");
+        }
 
         String exponentMultiplicationSign = en.getExponentMultiplicationSign();
         fr.setExponentMultiplicationSign(exponentMultiplicationSign);
-        assertSame(
-                "ERROR: get/set ExponentMultiplicationSign failed",
-                fr.getExponentMultiplicationSign(),
-                en.getExponentMultiplicationSign());
+        if(fr.getExponentMultiplicationSign() != en.getExponentMultiplicationSign()) {
+            errln("ERROR: get/set ExponentMultiplicationSign failed");
+        }
 
         // Test CurrencySpacing.
         // In CLDR 1.7, only root.txt has CurrencySpacing data. This data might
         // be different between en and fr in the future.
-        for (int i = DecimalFormatSymbols.CURRENCY_SPC_CURRENCY_MATCH;
-                i <= DecimalFormatSymbols.CURRENCY_SPC_INSERT;
-                i++) {
-            assertEquals(
-                    "ERROR: get currency spacing item:" + i + " before the currency",
-                    en.getPatternForCurrencySpacing(i, true),
-                    fr.getPatternForCurrencySpacing(i, true));
-            assertEquals(
-                    "ERROR: get currency spacing item:" + i + " after currency",
-                    en.getPatternForCurrencySpacing(i, false),
-                    fr.getPatternForCurrencySpacing(i, false));
+        for (int i = DecimalFormatSymbols.CURRENCY_SPC_CURRENCY_MATCH; i <= DecimalFormatSymbols.CURRENCY_SPC_INSERT; i++) {
+            if (en.getPatternForCurrencySpacing(i, true) !=
+                fr.getPatternForCurrencySpacing(i, true)) {
+                errln("ERROR: get currency spacing item:"+ i+" before the currency");
+                if (en.getPatternForCurrencySpacing(i, false) !=
+                    fr.getPatternForCurrencySpacing(i, false)) {
+                    errln("ERROR: get currency spacing item:" + i + " after currency");
+                }
+            }
         }
 
         String dash = "-";
         en.setPatternForCurrencySpacing(DecimalFormatSymbols.CURRENCY_SPC_INSERT, true, dash);
-        assertEquals(
-                "ERROR: set currency spacing pattern for before currency.",
-                dash,
-                en.getPatternForCurrencySpacing(DecimalFormatSymbols.CURRENCY_SPC_INSERT, true));
+        if (dash != en.getPatternForCurrencySpacing(DecimalFormatSymbols.CURRENCY_SPC_INSERT, true)) {
+            errln("ERROR: set currency spacing pattern for before currency.");
+        }
 
-        // DecimalFormatSymbols foo = new DecimalFormatSymbols(); //The variable is never used
+        //DecimalFormatSymbols foo = new DecimalFormatSymbols(); //The variable is never used
 
         en = fr.clone();
 
-        assertEquals("ERROR: Clone failed", en, fr);
+        if(! en.equals(fr)) {
+            errln("ERROR: Clone failed");
+        }
     }
 
     @Test
@@ -253,17 +272,16 @@ public class IntlTestDecimalFormatSymbols extends CoreTestFmwk {
         dfs.setZeroDigit('\u1040');
         DecimalFormat df = new DecimalFormat("0");
         df.setDecimalFormatSymbols(dfs);
-        assertEquals(
-                "Should propagate char with number property zero", '\u1041', dfs.getDigits()[1]);
-        assertEquals(
-                "Should propagate char with number property zero",
-                "\u1044\u1040\u1041\u1042\u1043",
-                df.format(40123));
+        assertEquals("Should propagate char with number property zero",
+                '\u1041', dfs.getDigits()[1]);
+        assertEquals("Should propagate char with number property zero",
+                "\u1044\u1040\u1041\u1042\u1043", df.format(40123));
         dfs.setZeroDigit('a');
         df.setDecimalFormatSymbols(dfs);
-        assertEquals("Should propagate char WITHOUT number property zero", 'b', dfs.getDigits()[1]);
-        assertEquals(
-                "Should propagate char WITHOUT number property zero", "eabcd", df.format(40123));
+        assertEquals("Should propagate char WITHOUT number property zero",
+                'b', dfs.getDigits()[1]);
+        assertEquals("Should propagate char WITHOUT number property zero",
+                "eabcd", df.format(40123));
     }
 
     @Test
@@ -312,8 +330,7 @@ public class IntlTestDecimalFormatSymbols extends CoreTestFmwk {
         }
 
         // Check on resource bundle
-        DecimalFormatSymbols fromData =
-                DecimalFormatSymbols.getInstance(new ULocale("en@numbers=osma"));
+        DecimalFormatSymbols fromData = DecimalFormatSymbols.getInstance(new ULocale("en@numbers=osma"));
         if (!Arrays.equals(fromData.getDigitStrings(), osmanyaDigitStrings)) {
             errln("ERROR: Osmanya digits (supplementary) should be set");
         }
@@ -348,17 +365,17 @@ public class IntlTestDecimalFormatSymbols extends CoreTestFmwk {
     @Test
     public void testNumberingSystem() {
         Object[][] cases = {
-            {"en", "latn", "1,234.56", '%'},
-            {"en", "arab", "١٬٢٣٤٫٥٦", "٪\u061C"},
-            {"en", "mathsanb", "𝟭,𝟮𝟯𝟰.𝟱𝟲", '%'},
-            {"en", "mymr", "၁,၂၃၄.၅၆", '%'},
-            {"my", "latn", "1,234.56", '%'},
-            {"my", "arab", "١٬٢٣٤٫٥٦", "٪\u061C"},
-            {"my", "mathsanb", "𝟭,𝟮𝟯𝟰.𝟱𝟲", '%'},
-            {"my", "mymr", "၁,၂၃၄.၅၆", '%'},
-            {"ar", "latn", "1,234.56", "\u200E%\u200E"},
-            {"ar", "arab", "١٬٢٣٤٫٥٦", "٪\u061C"},
-            {"en@numbers=thai", "mymr", "၁,၂၃၄.၅၆", '%'}, // conflicting numbering system
+                {"en", "latn", "1,234.56", '%'},
+                {"en", "arab", "١٬٢٣٤٫٥٦", "٪\u061C"},
+                {"en", "mathsanb", "𝟭,𝟮𝟯𝟰.𝟱𝟲", '%'},
+                {"en", "mymr", "၁,၂၃၄.၅၆", '%'},
+                {"my", "latn", "1,234.56", '%'},
+                {"my", "arab", "١٬٢٣٤٫٥٦", "٪\u061C"},
+                {"my", "mathsanb", "𝟭,𝟮𝟯𝟰.𝟱𝟲", '%'},
+                {"my", "mymr", "၁,၂၃၄.၅၆", '%'},
+                {"ar", "latn", "1,234.56", "\u200E%\u200E"},
+                {"ar", "arab", "١٬٢٣٤٫٥٦", "٪\u061C"},
+                {"en@numbers=thai", "mymr", "၁,၂၃၄.၅၆", '%'}, // conflicting numbering system
         };
 
         for (Object[] cas : cases) {
@@ -370,17 +387,13 @@ public class IntlTestDecimalFormatSymbols extends CoreTestFmwk {
             DecimalFormatSymbols dfs = DecimalFormatSymbols.forNumberingSystem(loc, ns);
             DecimalFormat df = new DecimalFormat("#,##0.##", dfs);
             String actual1 = df.format(1234.56);
-            assertEquals(
-                    "1234.56 with " + loc + " and " + ns.getName(),
-                    expectedFormattedNumberString,
-                    actual1);
+            assertEquals("1234.56 with " + loc + " and " + ns.getName(),
+                    expectedFormattedNumberString, actual1);
 
             // The percent sign differs by numbering system.
             String actual2 = dfs.getPercentString();
-            assertEquals(
-                    "Percent sign with " + loc + " and " + ns.getName(),
-                    expectedPercentSign,
-                    actual2);
+            assertEquals("Percent sign with " + loc + " and " + ns.getName(),
+                    expectedPercentSign, actual2);
 
             // Coverage for JDK Locale overload
             DecimalFormatSymbols dfs2 = DecimalFormatSymbols.forNumberingSystem(loc.toLocale(), ns);
@@ -390,31 +403,21 @@ public class IntlTestDecimalFormatSymbols extends CoreTestFmwk {
 
     @Test
     public void testSetPatternForCurrencySpacing_notSharedByInstances() {
-        for (int type = DecimalFormatSymbols.CURRENCY_SPC_CURRENCY_MATCH;
-                type <= DecimalFormatSymbols.CURRENCY_SPC_INSERT;
-                type++) {
+        for (int type = DecimalFormatSymbols.CURRENCY_SPC_CURRENCY_MATCH; type <= DecimalFormatSymbols.CURRENCY_SPC_INSERT; type++) {
             DecimalFormatSymbols dfs1 = DecimalFormatSymbols.getInstance(Locale.US);
             DecimalFormatSymbols dfs2 = DecimalFormatSymbols.getInstance(Locale.US);
             final String pattern = "foobar";
             // before
             dfs1.setPatternForCurrencySpacing(type, false, pattern);
-            assertEquals(
-                    "setPatternForCurrencySpacing() must set the pattern",
-                    pattern,
+            assertEquals("setPatternForCurrencySpacing() must set the pattern", pattern,
                     dfs1.getPatternForCurrencySpacing(type, false));
-            assertNotEquals(
-                    "DFS instances must not share same pattern",
-                    pattern,
+            assertNotEquals("DFS instances must not share same pattern", pattern,
                     dfs2.getPatternForCurrencySpacing(type, false));
             // after
             dfs1.setPatternForCurrencySpacing(type, true, pattern);
-            assertEquals(
-                    "setPatternForCurrencySpacing() must set the pattern",
-                    pattern,
+            assertEquals("setPatternForCurrencySpacing() must set the pattern", pattern,
                     dfs1.getPatternForCurrencySpacing(type, true));
-            assertNotEquals(
-                    "DFS instances must not share same pattern",
-                    pattern,
+            assertNotEquals("DFS instances must not share same pattern", pattern,
                     dfs2.getPatternForCurrencySpacing(type, true));
         }
     }

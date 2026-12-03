@@ -9,6 +9,7 @@
  */
 package android.icu.impl.locale;
 
+
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class Extension {
     private char _key;

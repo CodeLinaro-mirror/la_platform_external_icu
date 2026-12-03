@@ -213,9 +213,9 @@ UBool CharsetDetector::getStripTagsFlag() const
     return fStripTags;
 }
 
-void CharsetDetector::setDeclaredEncoding(const char *encoding, int32_t len, UErrorCode &status) const
+void CharsetDetector::setDeclaredEncoding(const char *encoding, int32_t len) const
 {
-    textIn->setDeclaredEncoding(encoding,len, status);
+    textIn->setDeclaredEncoding(encoding,len);
 }
 
 int32_t CharsetDetector::getDetectableCount()

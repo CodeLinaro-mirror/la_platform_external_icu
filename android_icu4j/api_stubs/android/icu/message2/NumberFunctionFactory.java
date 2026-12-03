@@ -4,6 +4,14 @@
 
 package android.icu.message2;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.regex.Pattern;
+
 import android.icu.math.BigDecimal;
 import android.icu.message2.MFDataModel.CatchallKey;
 import android.icu.number.FormattedNumber;
@@ -22,18 +30,12 @@ import android.icu.text.PluralRules.PluralType;
 import android.icu.util.Currency;
 import android.icu.util.CurrencyAmount;
 import android.icu.util.NoUnit;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Objects;
-import java.util.regex.Pattern;
 
 /**
- * Creates a {@link Function} doing numeric formatting, similar to <code>{exp, number}</code> in
- * {@link android.icu.text.MessageFormat}, and plural selection, similar to <code>{exp, plural}
- * </code> and to <code>{exp, selectordinal}</code> in {@link android.icu.text.MessageFormat}.
+ * Creates a {@link Function} doing numeric formatting, similar to <code>{exp, number}</code>
+ * in {@link android.icu.text.MessageFormat}, and plural selection,
+ * similar to <code>{exp, plural}</code> and to <code>{exp, selectordinal}</code>
+ * in {@link android.icu.text.MessageFormat}.
  */
 class NumberFunctionFactory implements FunctionFactory {
     private final String kind;
@@ -53,9 +55,11 @@ class NumberFunctionFactory implements FunctionFactory {
         this.kind = kind;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public Function create(Locale locale, Map<String, ?> fixedOptions) {
+    public Function create(Locale locale, Map<String, Object> fixedOptions) {
         boolean reportErrors = OptUtils.reportErrors(fixedOptions);
         String type = OptUtils.getString(fixedOptions, "select", "");
         PluralType pluralType;
@@ -85,13 +89,13 @@ class NumberFunctionFactory implements FunctionFactory {
     static class NumberFunctionImpl implements Function {
         private static final String NO_MATCH = "\uFFFDNO_MATCH\uFFFE"; // Unlikely to show in a key
         private final Locale locale;
-        private final Map<String, ?> fixedOptions;
+        private final Map<String, Object> fixedOptions;
         private final LocalizedNumberFormatter icuFormatter;
         private final String kind;
         private final PluralRules rules;
 
         NumberFunctionImpl(
-                Locale locale, PluralRules rules, Map<String, ?> fixedOptions, String kind) {
+                Locale locale, PluralRules rules, Map<String, Object> fixedOptions, String kind) {
             this.locale = OptUtils.getBestLocale(fixedOptions, locale);
             this.fixedOptions = new HashMap<>(fixedOptions);
             String skeleton = OptUtils.getString(fixedOptions, "icu:skeleton");
@@ -105,15 +109,19 @@ class NumberFunctionFactory implements FunctionFactory {
             return icuFormatter;
         }
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
-        public String formatToString(Object toFormat, Map<String, ?> variableOptions) {
+        public String formatToString(Object toFormat, Map<String, Object> variableOptions) {
             return format(toFormat, variableOptions).toString();
         }
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
-        public FormattedPlaceholder format(Object toFormat, Map<String, ?> variableOptions) {
+        public FormattedPlaceholder format(Object toFormat, Map<String, Object> variableOptions) {
             LocalizedNumberFormatter realFormatter;
 
             Map<String, Object> mergedOptions = new HashMap<>(fixedOptions);
@@ -157,11 +165,14 @@ class NumberFunctionFactory implements FunctionFactory {
             Directionality dir = OptUtils.getBestDirectionality(variableOptions, locale);
             return new FormattedPlaceholder(toFormat, result, dir, false);
         }
+        
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
         public List<String> matches(
-                Object value, List<String> keys, Map<String, ?> variableOptions) {
+                Object value, List<String> keys, Map<String, Object> variableOptions) {
             if (kind.equals("currency")) {
                 // Can't do selection on `currency`
                 return null;
@@ -215,7 +226,7 @@ class NumberFunctionFactory implements FunctionFactory {
             return o1.compareTo(o2);
         }
 
-        private boolean matches(Object value, String key, Map<String, ?> variableOptions) {
+        private boolean matches(Object value, String key, Map<String, Object> variableOptions) {
             if (CatchallKey.isCatchAll(key)) {
                 return true;
             }
@@ -259,7 +270,7 @@ class NumberFunctionFactory implements FunctionFactory {
             return match.equals(key);
         }
 
-        private Number resolveValue(Object toFormat, Map<String, ?> variableOptions) {
+        private Number resolveValue(Object toFormat, Map<String, Object> variableOptions) {
             Map<String, Object> mergedOptions = new HashMap<>(fixedOptions);
             if (!variableOptions.isEmpty()) {
                 mergedOptions.putAll(variableOptions);
@@ -276,8 +287,7 @@ class NumberFunctionFactory implements FunctionFactory {
 
             int offsetOperand = 0;
             if (Objects.equals(kind, "offset")) {
-                ResolvedOffsetOptions resolvedOffsetOptions =
-                        ResolvedOffsetOptions.of(mergedOptions);
+                ResolvedOffsetOptions resolvedOffsetOptions = ResolvedOffsetOptions.of(mergedOptions);
                 offsetOperand = resolvedOffsetOptions.operand;
             }
 
@@ -335,8 +345,7 @@ class NumberFunctionFactory implements FunctionFactory {
                 if (isInt) {
                     toFormat = Math.floor(((Number) toFormat).doubleValue());
                 }
-                double toFormatAdjusted =
-                        ((Number) toFormat).doubleValue() - offset + offsetOperand;
+                double toFormatAdjusted = ((Number) toFormat).doubleValue() - offset + offsetOperand;
                 if (isPercent) {
                     toFormatAdjusted *= 100;
                 }
@@ -349,10 +358,7 @@ class NumberFunctionFactory implements FunctionFactory {
                 String strValue = Objects.toString(toFormat);
                 Number nrValue = OptUtils.asNumber(reportErrors, "argument", strValue);
                 if (nrValue != null) {
-                    double toFormatAdjusted =
-                            isInt
-                                    ? nrValue.intValue()
-                                    : nrValue.doubleValue() - offset + offsetOperand;
+                    double toFormatAdjusted = isInt ? nrValue.intValue() : nrValue.doubleValue() - offset + offsetOperand;
                     if (isPercent) {
                         toFormatAdjusted *= 100;
                     }
@@ -365,11 +371,11 @@ class NumberFunctionFactory implements FunctionFactory {
     }
 
     // Currency ISO code
-    private static final Pattern CURRENCY_ISO_CODE =
+    private final static Pattern CURRENCY_ISO_CODE =
             Pattern.compile("^[A-Z][A-Z][A-Z]$", Pattern.CASE_INSENSITIVE);
 
     private static LocalizedNumberFormatter functionForOptions(
-            Locale locale, Map<String, ?> fixedOptions, String kind) {
+            Locale locale, Map<String, Object> fixedOptions, String kind) {
         boolean reportErrors = OptUtils.reportErrors(fixedOptions);
 
         UnlocalizedNumberFormatter nf;
@@ -412,21 +418,15 @@ class NumberFunctionFactory implements FunctionFactory {
 
             strOption = OptUtils.getString(fixedOptions, "style", "decimal");
 
-            option =
-                    OptUtils.getDigitSizeOption(
-                            fixedOptions, reportErrors, "minimumFractionDigits");
+            option = OptUtils.getInteger(fixedOptions, reportErrors, "minimumFractionDigits");
             if (option != null) {
                 nf = nf.precision(Precision.minFraction(option));
             }
-            option =
-                    OptUtils.getDigitSizeOption(
-                            fixedOptions, reportErrors, "maximumFractionDigits");
+            option = OptUtils.getInteger(fixedOptions, reportErrors, "maximumFractionDigits");
             if (option != null) {
                 nf = nf.precision(Precision.maxFraction(option));
             }
-            option =
-                    OptUtils.getDigitSizeOption(
-                            fixedOptions, reportErrors, "minimumSignificantDigits");
+            option = OptUtils.getInteger(fixedOptions, reportErrors, "minimumSignificantDigits");
             if (option != null) {
                 nf = nf.precision(Precision.minSignificantDigits(option));
             }
@@ -441,12 +441,11 @@ class NumberFunctionFactory implements FunctionFactory {
         }
 
         // The options below apply to both `:number` and `:integer`
-        option = OptUtils.getDigitSizeOption(fixedOptions, reportErrors, "minimumIntegerDigits");
+        option = OptUtils.getInteger(fixedOptions, reportErrors, "minimumIntegerDigits");
         if (option != null) {
             // TODO! Ask Shane. nf.integerWidth(null) ?
         }
-        option =
-                OptUtils.getDigitSizeOption(fixedOptions, reportErrors, "maximumSignificantDigits");
+        option = OptUtils.getInteger(fixedOptions, reportErrors, "maximumSignificantDigits");
         if (option != null) {
             nf = nf.precision(Precision.maxSignificantDigits(option));
         }
@@ -537,7 +536,7 @@ class NumberFunctionFactory implements FunctionFactory {
         return nf.locale(locale);
     }
 
-    static String getCurrency(Map<String, ?> options) {
+    static String getCurrency(Map<String, Object> options) {
         String value = OptUtils.getString(options, "currency", null);
         if (value != null) {
             if (CURRENCY_ISO_CODE.matcher(value).find()) {
@@ -561,20 +560,19 @@ class NumberFunctionFactory implements FunctionFactory {
             this.reportErrors = reportErrors;
         }
 
-        static ResolvedOffsetOptions of(Map<String, ?> options) {
+        static ResolvedOffsetOptions of(Map<String, Object> options) {
             boolean reportErrors = OptUtils.reportErrors(options);
 
             int operand = 0;
-            Integer addOption = OptUtils.getDigitSizeOption(options, reportErrors, "add");
-            Integer subtractOption = OptUtils.getDigitSizeOption(options, reportErrors, "subtract");
+            Integer addOption = OptUtils.getInteger(options, reportErrors, "add");
+            Integer subtractOption = OptUtils.getInteger(options, reportErrors, "subtract");
 
             if (addOption == null) {
                 if (subtractOption == null) { // both null
                     throw new IllegalArgumentException(
                             "bad-option: :offset function needs an `add` or `subtract` option.");
                 } else {
-                    operand =
-                            -OptUtils.asNumber(reportErrors, "subtract", subtractOption).intValue();
+                    operand = -OptUtils.asNumber(reportErrors, "subtract", subtractOption).intValue();
                 }
             } else {
                 if (subtractOption == null) {
@@ -588,4 +586,5 @@ class NumberFunctionFactory implements FunctionFactory {
             return new ResolvedOffsetOptions(operand, reportErrors);
         }
     }
+
 }

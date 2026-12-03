@@ -136,7 +136,7 @@ en_XA{
         GW{"[Ĝûîñéå‐Ɓîššåû one two]"}
         GY{"[Ĝûýåñå one]"}
         HK{"[Ĥöñĝ Ķöñĝ one two]"}
-        HM{"[Ĥéåŕð Îšļåñð ⅋ ṀçÐöñåļð Îšļåñðš one two three four]"}
+        HM{"[Ĥéåŕð ⅋ ṀçÐöñåļð Îšļåñðš one two three]"}
         HN{"[Ĥöñðûŕåš one two]"}
         HR{"[Çŕöåţîå one two]"}
         HT{"[Ĥåîţî one]"}
@@ -241,7 +241,7 @@ en_XA{
         SD{"[Šûðåñ one]"}
         SE{"[Šŵéðéñ one]"}
         SG{"[Šîñĝåþöŕé one two]"}
-        SH{"[Šţ· Ĥéļéñå، Åšçéñšîöñ ⅋ Ţŕîšţåñ ðå Çûñĥå one two three four five]"}
+        SH{"[Šţ· Ĥéļéñå one two]"}
         SI{"[Šļöṽéñîå one two]"}
         SJ{"[Šṽåļƀåŕð ⅋ Ĵåñ Ṁåýéñ one two three]"}
         SK{"[Šļöṽåķîå one two]"}
@@ -259,7 +259,7 @@ en_XA{
         TA{"[Ţŕîšţåñ ðå Çûñĥå one two three]"}
         TC{"[Ţûŕķš ⅋ Çåîçöš Îšļåñðš one two three]"}
         TD{"[Çĥåð one]"}
-        TF{"[Ƒŕéñçĥ Šöûţĥéŕñ åñð Åñţåŕçţîç Ļåñðš one two three four]"}
+        TF{"[Ƒŕéñçĥ Šöûţĥéŕñ Ţéŕŕîţöŕîéš one two three four]"}
         TG{"[Ţöĝö one]"}
         TH{"[Ţĥåîļåñð one two]"}
         TJ{"[Ţåĵîķîšţåñ one two]"}
@@ -306,11 +306,8 @@ en_XA{
         BA{"[Ɓöšñîå one]"}
         CC{"[Çöçöš Îšļåñðš one two]"}
         GB{"[ÛĶ one]"}
-        HM{"[Ĥéåŕð ⅋ ṀçÐöñåļð Îšļåñðš one two three]"}
         MM{"[Ṁýåñɱåŕ one two]"}
         PN{"[Þîţçåîŕñ one two]"}
-        SH{"[Šţ· Ĥéļéñå one two]"}
-        TF{"[Ƒŕéñçĥ Šöûţĥéŕñ Ţéŕŕîţöŕîéš one two three four]"}
         UN{"[ÛÑ one]"}
         US{"[ÛŠ one]"}
     }
@@ -320,7 +317,6 @@ en_XA{
         CI{"[Îṽöŕý Çöåšţ one two]"}
         CV{"[Çåƀö Ṽéŕðé one two]"}
         CZ{"[Çžéçĥ Ŕéþûƀļîç one two]"}
-        NR{"[Ñåöéŕö one]"}
         NZ{"[Åöţéåŕöå Ñéŵ Žéåļåñð one two three]"}
         SZ{"[Šŵåžîļåñð one two]"}
         TL{"[Éåšţ Ţîɱöŕ one two]"}

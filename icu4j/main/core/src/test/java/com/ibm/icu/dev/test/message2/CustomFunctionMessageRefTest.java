@@ -3,6 +3,15 @@
 
 package com.ibm.icu.dev.test.message2;
 
+import java.util.Locale;
+import java.util.Map;
+import java.util.Properties;
+
+import org.junit.BeforeClass;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+
 import com.ibm.icu.dev.test.CoreTestFmwk;
 import com.ibm.icu.message2.FormattedPlaceholder;
 import com.ibm.icu.message2.Function;
@@ -10,19 +19,12 @@ import com.ibm.icu.message2.FunctionFactory;
 import com.ibm.icu.message2.MFFunctionRegistry;
 import com.ibm.icu.message2.MessageFormatter;
 import com.ibm.icu.message2.PlainStringFormattedValue;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Properties;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 
 /**
  * Showing a custom function that can implement message references.
  *
- * <p>Supporting this functionality was strongly requested as a part of the core specification. But
- * this shows that it can be easily implemented as a custom function.
+ * <p>Supporting this functionality was strongly requested as a part of the core specification.
+ * But this shows that it can be easily implemented as a custom function.</p>
  */
 @RunWith(JUnit4.class)
 @SuppressWarnings({"static-method", "javadoc"})
@@ -31,20 +33,20 @@ public class CustomFunctionMessageRefTest extends CoreTestFmwk {
     static class ResourceManagerFactory implements FunctionFactory {
 
         @Override
-        public Function create(Locale locale, Map<String, ?> fixedOptions) {
+        public Function create(Locale locale, Map<String, Object> fixedOptions) {
             return new ResourceManagerFunctionImpl(locale, fixedOptions);
         }
 
         static class ResourceManagerFunctionImpl implements Function {
-            final Map<String, ?> options;
+            final Map<String, Object> options;
 
             @SuppressWarnings("unused")
-            ResourceManagerFunctionImpl(Locale locale, Map<String, ?> options) {
+            ResourceManagerFunctionImpl(Locale locale, Map<String, Object> options) {
                 this.options = options;
             }
 
             @Override
-            public FormattedPlaceholder format(Object toFormat, Map<String, ?> variableOptions) {
+            public FormattedPlaceholder format(Object toFormat, Map<String, Object> variableOptions) {
                 String result = null;
                 Object oProps = options.get("resbundle");
                 // If it was not in the fixed options, try in the variable ones
@@ -54,70 +56,64 @@ public class CustomFunctionMessageRefTest extends CoreTestFmwk {
                 if (oProps != null && oProps instanceof Properties) {
                     Properties props = (Properties) oProps;
                     Object msg = props.get(toFormat.toString());
-                    MessageFormatter mf =
-                            MessageFormatter.builder().setPattern(msg.toString()).build();
+                    MessageFormatter mf = MessageFormatter.builder()
+                            .setPattern(msg.toString())
+                            .build();
                     result = mf.formatToString(options);
                 }
                 return new FormattedPlaceholder(toFormat, new PlainStringFormattedValue(result));
             }
 
             @Override
-            public String formatToString(Object toFormat, Map<String, ?> variableOptions) {
+            public String formatToString(Object toFormat, Map<String, Object> variableOptions) {
                 return format(toFormat, variableOptions).toString();
             }
         }
     }
 
-    static final MFFunctionRegistry REGISTRY =
-            MFFunctionRegistry.builder()
-                    .setFunction("msgRef", new ResourceManagerFactory())
-                    .build();
+    static final MFFunctionRegistry REGISTRY = MFFunctionRegistry.builder()
+            .setFunction("msgRef", new ResourceManagerFactory())
+            .build();
 
     static final Properties PROPERTIES = new Properties();
 
     @BeforeClass
     public static void beforeClass() {
-        PROPERTIES.put(
-                "firefox",
-                ".input {$gcase :string} .match $gcase genitive {{Firefoxin}} * {{Firefox}}");
-        PROPERTIES.put(
-                "chrome",
-                ".input {$gcase :string} .match $gcase genitive {{Chromen}} * {{Chrome}}");
-        PROPERTIES.put(
-                "safari",
-                ".input {$gcase :string} .match $gcase genitive {{Safarin}} * {{Safari}}");
+        PROPERTIES.put("firefox", ".input {$gcase :string} .match $gcase genitive {{Firefoxin}} * {{Firefox}}");
+        PROPERTIES.put("chrome", ".input {$gcase :string} .match $gcase genitive {{Chromen}} * {{Chrome}}");
+        PROPERTIES.put("safari", ".input {$gcase :string} .match $gcase genitive {{Safarin}} * {{Safari}}");
     }
 
     @Test
     public void testSimpleGrammarSelection() {
-        MessageFormatter mf =
-                MessageFormatter.builder().setPattern(PROPERTIES.getProperty("firefox")).build();
-        assertEquals("cust-grammar", "Firefox", mf.formatToString(Map.of("gcase", "whatever")));
-        assertEquals("cust-grammar", "Firefoxin", mf.formatToString(Map.of("gcase", "genitive")));
+        MessageFormatter mf = MessageFormatter.builder()
+                .setPattern(PROPERTIES.getProperty("firefox"))
+                .build();
+        assertEquals("cust-grammar", "Firefox", mf.formatToString(Args.of("gcase", "whatever")));
+        assertEquals("cust-grammar", "Firefoxin", mf.formatToString(Args.of("gcase", "genitive")));
 
-        mf = MessageFormatter.builder().setPattern(PROPERTIES.getProperty("chrome")).build();
-        assertEquals("cust-grammar", "Chrome", mf.formatToString(Map.of("gcase", "whatever")));
-        assertEquals("cust-grammar", "Chromen", mf.formatToString(Map.of("gcase", "genitive")));
+        mf = MessageFormatter.builder()
+                .setPattern(PROPERTIES.getProperty("chrome"))
+                .build();
+        assertEquals("cust-grammar", "Chrome", mf.formatToString(Args.of("gcase", "whatever")));
+        assertEquals("cust-grammar", "Chromen", mf.formatToString(Args.of("gcase", "genitive")));
     }
 
     @Test
     public void test() {
         StringBuffer browser = new StringBuffer();
-        Map<String, ?> arguments =
-                Map.of(
-                        "browser", browser,
-                        "res", PROPERTIES);
+        Map<String, Object> arguments = Args.of(
+                "browser", browser,
+                "res", PROPERTIES);
 
-        MessageFormatter mf1 =
-                MessageFormatter.builder()
-                        .setFunctionRegistry(REGISTRY)
-                        .setPattern("Please start {$browser :msgRef gcase=genitive resbundle=$res}")
-                        .build();
-        MessageFormatter mf2 =
-                MessageFormatter.builder()
-                        .setFunctionRegistry(REGISTRY)
-                        .setPattern("Please start {$browser :msgRef resbundle=$res}")
-                        .build();
+        MessageFormatter mf1 = MessageFormatter.builder()
+                .setFunctionRegistry(REGISTRY)
+                .setPattern("Please start {$browser :msgRef gcase=genitive resbundle=$res}")
+                .build();
+        MessageFormatter mf2 = MessageFormatter.builder()
+                .setFunctionRegistry(REGISTRY)
+                .setPattern("Please start {$browser :msgRef resbundle=$res}")
+                .build();
 
         browser.replace(0, browser.length(), "firefox");
         assertEquals("cust-grammar", "Please start Firefoxin", mf1.formatToString(arguments));

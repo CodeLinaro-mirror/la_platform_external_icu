@@ -9,23 +9,27 @@
  */
 package android.icu.dev.test;
 
-import android.icu.text.UnicodeSet;
 import java.util.List;
+
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+
+import android.icu.text.UnicodeSet;
 import android.icu.testsharding.MainTestShard;
 
-/** Moved from UnicodeMapTest */
+/**
+ * Moved from UnicodeMapTest
+ */
 @MainTestShard
-@RunWith(JUnit4.class)
 public class UnicodeSetBoilerplateTest extends TestBoilerplate<UnicodeSet> {
 
+    public void TestUnicodeSetBoilerplate() throws Exception {
+    }
+ 
     @Test
     public void test() throws Exception {
         _test();
     }
-
+    
     /* (non-Javadoc)
      * @see android.icu.dev.test.TestBoilerplate#_hasSameBehavior(java.lang.Object, java.lang.Object)
      */

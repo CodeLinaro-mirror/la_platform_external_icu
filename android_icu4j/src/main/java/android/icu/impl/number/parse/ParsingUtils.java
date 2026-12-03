@@ -6,7 +6,9 @@ package android.icu.impl.number.parse;
 import android.icu.text.UnicodeSet;
 import android.icu.text.UnicodeSet.EntryRange;
 
-/** A collection of utility functions used by the number parsing package. */
+/**
+ * A collection of utility functions used by the number parsing package.
+ */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class ParsingUtils {
 
