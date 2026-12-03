@@ -267,10 +267,6 @@ en_XA{
             "[ÇÑĤ one]",
             "[Çĥîñéšé Ýûåñ (öƒƒšĥöŕé) one two three]",
         }
-        CNX{
-            "CNX",
-            "[Çĥîñéšé Þéöþļé’š Ɓåñķ Ðöļļåŕ one two three four]",
-        }
         CNY{
             "[ÇÑ¥ one]",
             "[Çĥîñéšé Ýûåñ one two]",
@@ -1496,10 +1492,6 @@ en_XA{
         CNH{
             one{"[Çĥîñéšé ýûåñ (öƒƒšĥöŕé) one two three]"}
             other{"[Çĥîñéšé ýûåñ (öƒƒšĥöŕé) one two three]"}
-        }
-        CNX{
-            one{"[Çĥîñéšé Þéöþļé’š Ɓåñķ ðöļļåŕ one two three four]"}
-            other{"[Çĥîñéšé Þéöþļé’š Ɓåñķ ðöļļåŕš one two three four]"}
         }
         CNY{
             one{"[Çĥîñéšé ýûåñ one two]"}

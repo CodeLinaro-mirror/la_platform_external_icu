@@ -115,8 +115,8 @@ U_NAMESPACE_END
  * @return the display locale 
  * \xrefitem stable "Stable" "Stable List" ICU 4.4
  */
-U_CAPI const char * U_EXPORT2
-uldn_getLocale(const ULocaleDisplayNames *ldn) __INTRODUCED_IN(31);
+U_CAPI const char* U_EXPORT2
+uldn_getLocale(const ULocaleDisplayNames* ldn U_LIFETIME_BOUND) __INTRODUCED_IN(31);
 
 
 

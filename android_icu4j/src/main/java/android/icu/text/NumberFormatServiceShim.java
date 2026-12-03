@@ -10,20 +10,17 @@
 
 package android.icu.text;
 
-import java.util.Locale;
-import java.util.MissingResourceException;
-import java.util.Set;
-
 import android.icu.impl.ICULocaleService;
 import android.icu.impl.ICULocaleService.LocaleKey;
 import android.icu.impl.ICULocaleService.LocaleKeyFactory;
 import android.icu.impl.ICUResourceBundle;
 import android.icu.impl.ICUService;
-import android.icu.impl.ICUService.Factory;
-import android.icu.impl.ICUService.Key;
 import android.icu.text.NumberFormat.NumberFormatFactory;
 import android.icu.util.Currency;
 import android.icu.util.ULocale;
+import java.util.Locale;
+import java.util.MissingResourceException;
+import java.util.Set;
 
 class NumberFormatServiceShim extends NumberFormat.NumberFormatShim {
 
@@ -53,12 +50,12 @@ class NumberFormatServiceShim extends NumberFormat.NumberFormatShim {
         }
 
         @Override
-        public Object create(Key key, ICUService srvc) {
+        public Object create(ICUService.Key key, ICUService srvc) {
             if (!handlesKey(key) || !(key instanceof LocaleKey)) {
                 return null;
             }
 
-            LocaleKey lkey = (LocaleKey)key;
+            LocaleKey lkey = (LocaleKey) key;
             Object result = delegate.createFormat(lkey.canonicalLocale(), lkey.kind());
             if (result == null) {
                 result = srvc.getKey(key, null, this);
@@ -79,20 +76,19 @@ class NumberFormatServiceShim extends NumberFormat.NumberFormatShim {
 
     @Override
     boolean unregister(Object registryKey) {
-        return service.unregisterFactory((Factory)registryKey);
+        return service.unregisterFactory((ICUService.Factory) registryKey);
     }
 
     @Override
     NumberFormat createInstance(ULocale desiredLocale, int choice) {
 
-    // use service cache
-//          if (service.isDefault()) {
-//              return NumberFormat.createInstance(desiredLocale, choice);
-//          }
+        // use service cache
+        //          if (service.isDefault()) {
+        //              return NumberFormat.createInstance(desiredLocale, choice);
+        //          }
 
         ULocale[] actualLoc = new ULocale[1];
-        NumberFormat fmt = (NumberFormat)service.get(desiredLocale, choice,
-                                                     actualLoc);
+        NumberFormat fmt = (NumberFormat) service.get(desiredLocale, choice, actualLoc);
         if (fmt == null) {
             throw new MissingResourceException("Unable to construct NumberFormat", "", "");
         }
@@ -100,12 +96,12 @@ class NumberFormatServiceShim extends NumberFormat.NumberFormatShim {
 
         // If we are creating a currency type formatter, then we may have to set the currency
         // explicitly, since the actualLoc may be different than the desiredLocale
-        if ( choice == NumberFormat.CURRENCYSTYLE ||
-             choice == NumberFormat.ISOCURRENCYSTYLE ||
-             choice == NumberFormat.PLURALCURRENCYSTYLE ||
-             choice == NumberFormat.ACCOUNTINGCURRENCYSTYLE ||
-             choice == NumberFormat.CASHCURRENCYSTYLE ||
-             choice == NumberFormat.STANDARDCURRENCYSTYLE) {
+        if (choice == NumberFormat.CURRENCYSTYLE
+                || choice == NumberFormat.ISOCURRENCYSTYLE
+                || choice == NumberFormat.PLURALCURRENCYSTYLE
+                || choice == NumberFormat.ACCOUNTINGCURRENCYSTYLE
+                || choice == NumberFormat.CASHCURRENCYSTYLE
+                || choice == NumberFormat.STANDARDCURRENCYSTYLE) {
             fmt.setCurrency(Currency.getInstance(desiredLocale));
         }
 
@@ -129,5 +125,6 @@ class NumberFormatServiceShim extends NumberFormat.NumberFormatShim {
             markDefault();
         }
     }
+
     private static ICULocaleService service = new NFService();
 }

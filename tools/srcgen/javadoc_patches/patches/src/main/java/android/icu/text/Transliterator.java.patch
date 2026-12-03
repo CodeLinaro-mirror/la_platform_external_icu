@@ -1,109 +1,108 @@
---- android_icu4j/src/main/java/android/icu/text/Transliterator.java	2026-03-19 14:49:06.440362007 +0000
-+++ android_icu4j/src/main/java/android/icu/text/Transliterator.java	2026-03-19 14:49:22.731516120 +0000
-@@ -182,19 +182,6 @@
-  * returned by {@link #getDisplayName}.
+--- android_icu4j/src/main/java/android/icu/text/Transliterator.java	2026-10-28 14:55:29.577587743 +0000
++++ android_icu4j/src/main/java/android/icu/text/Transliterator.java	2026-10-28 14:55:48.389206987 +0000
+@@ -194,18 +194,6 @@
+  * <p>In addition to programmatic IDs, transliterator objects have display names for presentation in
+  * user interfaces, returned by {@link #getDisplayName}.
   *
-  * <p>
-- * <b>Factory methods and registration</b>
+- * <p><b>Factory methods and registration</b>
 - *
-- * <p>
-- * In general, client code should use the factory method <code>getInstance()</code> to obtain an instance of a
-- * transliterator given its ID. Valid IDs may be enumerated using <code>getAvailableIDs()</code>. Since transliterators
-- * are stateless, multiple calls to <code>getInstance()</code> with the same ID will return the same object.
+- * <p>In general, client code should use the factory method <code>getInstance()</code> to obtain an
+- * instance of a transliterator given its ID. Valid IDs may be enumerated using <code>
+- * getAvailableIDs()</code>. Since transliterators are stateless, multiple calls to <code>
+- * getInstance()</code> with the same ID will return the same object.
 - *
-- * <p>
-- * In addition to the system transliterators registered at startup, user transliterators may be registered by calling
-- * <code>registerInstance()</code> at run time. To register a transliterator subclass without instantiating it (until it
-- * is needed), users may call <code>registerClass()</code>.
+- * <p>In addition to the system transliterators registered at startup, user transliterators may be
+- * registered by calling <code>registerInstance()</code> at run time. To register a transliterator
+- * subclass without instantiating it (until it is needed), users may call <code>registerClass()
+- * </code>.
 - *
-- * <p>
-  * <b>Composed transliterators</b>
+  * <p><b>Composed transliterators</b>
   *
-  * <p>
-@@ -214,16 +201,6 @@
-  * transliterator is instantiated, it appears externally to be a standard transliterator (e.g., getID() returns
-  * "Devanagari-Gujarati").
+  * <p>In addition to built-in system transliterators like "Latin-Greek", there are also built-in
+@@ -225,15 +213,6 @@
+  * "Devanagari~InterIndic;InterIndic~Gujarati". When this transliterator is instantiated, it appears
+  * externally to be a standard transliterator (e.g., getID() returns "Devanagari-Gujarati").
   *
-- * <p>
-- * <b>Subclassing</b>
+- * <p><b>Subclassing</b>
 - *
-- * <p>
-- * Subclasses must implement the abstract method <code>handleTransliterate()</code>.
-- * <p>
-- * Subclasses should override the <code>transliterate()</code> method taking a <code>Replaceable</code> and the
-- * <code>transliterate()</code> method taking a <code>String</code> and <code>StringBuffer</code> if the performance of
-- * these methods can be improved over the performance obtained by the default implementations in this class.
+- * <p>Subclasses must implement the abstract method <code>handleTransliterate()</code>.
+- *
+- * <p>Subclasses should override the <code>transliterate()</code> method taking a <code>Replaceable
+- * </code> and the <code>transliterate()</code> method taking a <code>String</code> and <code>
+- * StringBuffer</code> if the performance of these methods can be improved over the performance
+- * obtained by the default implementations in this class.
 - *
   * <p><b>Rule syntax</b>
   *
-  * <p>A set of rules determines how to perform translations.
-@@ -829,7 +806,6 @@
-      * transliterated into the translation buffer at
-      * <code>index.contextLimit</code>.  If <code>null</code> then no text
-      * is inserted.
+  * <p>A set of rules determines how to perform translations. Rules within a rule set are separated
+@@ -778,7 +757,6 @@
+      *     limit of transliteration.
+      * @param insertion text to be inserted and possibly transliterated into the translation buffer
+      *     at <code>index.contextLimit</code>. If <code>null</code> then no text is inserted.
 -     * @see #handleTransliterate
-      * @exception IllegalArgumentException if <code>index</code>
-      * is invalid
+      * @exception IllegalArgumentException if <code>index</code> is invalid
       */
-@@ -1373,7 +1349,6 @@
-      * Returns a programmatic identifier for this transliterator.
-      * If this identifier is passed to <code>getInstance()</code>, it
-      * will return this object, if it has been registered.
+     public final void transliterate(Replaceable text, Position index, String insertion) {
+@@ -1279,7 +1257,6 @@
+      * Returns a programmatic identifier for this transliterator. If this identifier is passed to
+      * <code>getInstance()</code>, it will return this object, if it has been registered.
+      *
 -     * @see #registerClass
       * @see #getAvailableIDs
       */
      public final String getID() {
-@@ -1534,8 +1509,7 @@
+@@ -1431,8 +1408,8 @@
+     }
  
      /**
-      * Returns a <code>Transliterator</code> object given its ID.
--     * The ID must be either a system transliterator ID or a ID registered
--     * using <code>registerClass()</code>.
-+     * The ID must be a system transliterator ID.
+-     * Returns a <code>Transliterator</code> object given its ID. The ID must be either a system
+-     * transliterator ID or a ID registered using <code>registerClass()</code>.
++     * Returns a <code>Transliterator</code> object given its ID. The ID must be a system
++     * transliterator ID.
       *
       * @param ID a valid ID, as enumerated by <code>getAvailableIDs()</code>
       * @return A <code>Transliterator</code> object with the given ID
-@@ -1547,15 +1521,13 @@
+@@ -1443,15 +1420,14 @@
+     }
  
      /**
-      * Returns a <code>Transliterator</code> object given its ID.
--     * The ID must be either a system transliterator ID or a ID registered
--     * using <code>registerClass()</code>.
-+     * The ID must be a system transliterator ID.
+-     * Returns a <code>Transliterator</code> object given its ID. The ID must be either a system
+-     * transliterator ID or a ID registered using <code>registerClass()</code>.
++     * Returns a <code>Transliterator</code> object given its ID. The ID must be a system
++     * transliterator ID.
       *
       * @param ID a valid ID, as enumerated by <code>getAvailableIDs()</code>
-      * @param dir either FORWARD or REVERSE.  If REVERSE then the
-      * inverse of the given ID is instantiated.
+      * @param dir either FORWARD or REVERSE. If REVERSE then the inverse of the given ID is
+      *     instantiated.
       * @return A <code>Transliterator</code> object with the given ID
       * @exception IllegalArgumentException if the given ID is invalid.
 -     * @see #registerClass
       * @see #getAvailableIDs
       * @see #getID
       */
-@@ -1761,12 +1733,9 @@
-      * input text by this Transliterator.  This incorporates this
-      * object's current filter; if the filter is changed, the return
-      * value of this function will change.  The default implementation
--     * returns an empty set.  Some subclasses may override {@link
--     * #handleGetSourceSet} to return a more precise result.  The
--     * return result is approximate in any case and is intended for
--     * use by tests, tools, or utilities.
-+     * returns an empty set. The return result is approximate in any case
-+     * and is intended for use by tests, tools, or utilities.
+@@ -1648,12 +1624,10 @@
+      * Returns the set of all characters that may be modified in the input text by this
+      * Transliterator. This incorporates this object's current filter; if the filter is changed, the
+      * return value of this function will change. The default implementation returns an empty set.
+-     * Some subclasses may override {@link #handleGetSourceSet} to return a more precise result. The
+-     * return result is approximate in any case and is intended for use by tests, tools, or
++     * The return result is approximate in any case and is intended for use by tests, tools, or
+      * utilities.
+      *
       * @see #getTargetSet
 -     * @see #handleGetSourceSet
       */
      public final UnicodeSet getSourceSet() {
          UnicodeSet result = new UnicodeSet();
-@@ -1907,7 +1876,6 @@
-      * @return a transliterator that is an inverse, not necessarily
-      * exact, of this transliterator, or <code>null</code> if no such
-      * transliterator is registered.
+@@ -1802,7 +1776,6 @@
+      *
+      * @return a transliterator that is an inverse, not necessarily exact, of this transliterator,
+      *     or <code>null</code> if no such transliterator is registered.
 -     * @see #registerClass
       */
      public final Transliterator getInverse() {
          return getInstance(ID, REVERSE);
-@@ -2053,7 +2021,6 @@
+@@ -1940,7 +1913,6 @@
       *
       * @return An <code>Enumeration</code> over <code>String</code> objects
       * @see #getInstance

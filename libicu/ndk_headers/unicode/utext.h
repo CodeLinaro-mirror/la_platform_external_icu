@@ -182,8 +182,8 @@ typedef struct UText UText; /**< C typedef for struct UText. \xrefitem stable "S
   *
   * \xrefitem stable "Stable" "Stable List" ICU 3.4
   */
-U_CAPI UText * U_EXPORT2
-utext_close(UText *ut) __INTRODUCED_IN(31);
+U_CAPI UText* U_EXPORT2
+utext_close(UText* ut U_LIFETIME_BOUND) __INTRODUCED_IN(31);
 
 
 
@@ -208,9 +208,11 @@ utext_close(UText *ut) __INTRODUCED_IN(31);
  *               will always be used and returned.
  * \xrefitem stable "Stable" "Stable List" ICU 3.4
  */
-U_CAPI UText * U_EXPORT2
-utext_openUTF8(UText *ut, const char *s, int64_t length, UErrorCode *status) __INTRODUCED_IN(31);
-
+U_CAPI UText* U_EXPORT2
+utext_openUTF8(UText* ut U_LIFETIME_BOUND,
+               const char* s U_LIFETIME_BOUND,
+               int64_t length,
+               UErrorCode* status) __INTRODUCED_IN(31);
 
 
 
@@ -228,14 +230,15 @@ utext_openUTF8(UText *ut, const char *s, int64_t length, UErrorCode *status) __I
  *               will always be used and returned.
  * \xrefitem stable "Stable" "Stable List" ICU 3.4
  */
-U_CAPI UText * U_EXPORT2
-utext_openUChars(UText *ut, const UChar *s, int64_t length, UErrorCode *status) __INTRODUCED_IN(31);
-
+U_CAPI UText* U_EXPORT2
+utext_openUChars(UText* ut U_LIFETIME_BOUND,
+                 const UChar* s U_LIFETIME_BOUND,
+                 int64_t length,
+                 UErrorCode* status) __INTRODUCED_IN(31);
 
 
 
 #if U_SHOW_CPLUSPLUS_API
-
 
 
 
@@ -305,9 +308,12 @@ utext_openUChars(UText *ut, const UChar *s, int64_t length, UErrorCode *status) 
   *  @return       The newly created clone, or NULL if the clone operation failed.
   *  \xrefitem stable "Stable" "Stable List" ICU 3.4
   */
-U_CAPI UText * U_EXPORT2
-utext_clone(UText *dest, const UText *src, UBool deep, UBool readOnly, UErrorCode *status) __INTRODUCED_IN(31);
-
+U_CAPI UText* U_EXPORT2
+utext_clone(UText* dest U_LIFETIME_BOUND,
+            const UText* src,
+            UBool deep,
+            UBool readOnly,
+            UErrorCode* status) __INTRODUCED_IN(31);
 
 
 
