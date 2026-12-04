@@ -7,8 +7,8 @@ package android.icu.lang;
 import java.util.PrimitiveIterator;
 
 /**
- * Subinterface of Iterable whose iterator() returns a {@link PrimitiveIterator.OfInt}.
- * Allows direct use of the primitive iterator without downcasting.
+ * Subinterface of Iterable whose iterator() returns a {@link PrimitiveIterator.OfInt}. Allows
+ * direct use of the primitive iterator without downcasting.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public interface IterableOfInt extends Iterable<Integer> {

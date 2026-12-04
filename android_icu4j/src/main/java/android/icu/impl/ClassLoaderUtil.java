@@ -12,11 +12,10 @@ package android.icu.impl;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
 
-
 /**
- * This utility class is used for resolving a right ClassLoader from
- * a given class. getClassLoader always returns a non-null ClassLoader
- * even a class is loaded through the bootstrap class loader of JRE.
+ * This utility class is used for resolving a right ClassLoader from a given class. getClassLoader
+ * always returns a non-null ClassLoader even a class is loaded through the bootstrap class loader
+ * of JRE.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class ClassLoaderUtil {
@@ -43,24 +42,25 @@ public class ClassLoaderUtil {
     private static volatile ClassLoader BOOTSTRAP_CLASSLOADER;
 
     /**
-     * Lazily create a singleton BootstrapClassLoader.
-     * This class loader might be necessary when ICU4J classes are
-     * initialized by bootstrap class loader.
+     * Lazily create a singleton BootstrapClassLoader. This class loader might be necessary when
+     * ICU4J classes are initialized by bootstrap class loader.
      *
      * @return The BootStrapClassLoader singleton instance
      */
     private static ClassLoader getBootstrapClassLoader() {
         if (BOOTSTRAP_CLASSLOADER == null) {
-            synchronized(ClassLoaderUtil.class) {
+            synchronized (ClassLoaderUtil.class) {
                 if (BOOTSTRAP_CLASSLOADER == null) {
                     ClassLoader cl = null;
                     if (System.getSecurityManager() != null) {
-                        cl = AccessController.doPrivileged(new PrivilegedAction<ClassLoader>() {
-                            @Override
-                            public BootstrapClassLoader run() {
-                                return new BootstrapClassLoader();
-                            }
-                        });
+                        cl =
+                                AccessController.doPrivileged(
+                                        new PrivilegedAction<ClassLoader>() {
+                                            @Override
+                                            public BootstrapClassLoader run() {
+                                                return new BootstrapClassLoader();
+                                            }
+                                        });
                     } else {
                         cl = new BootstrapClassLoader();
                     }
@@ -71,9 +71,9 @@ public class ClassLoaderUtil {
         return BOOTSTRAP_CLASSLOADER;
     }
 
-
     /**
      * Returns the class loader used for loading the specified class.
+     *
      * @param cls The class
      * @return the class loader
      */
@@ -87,6 +87,7 @@ public class ClassLoaderUtil {
 
     /**
      * Returns a fallback class loader.
+     *
      * @return A class loader
      */
     public static ClassLoader getClassLoader() {
