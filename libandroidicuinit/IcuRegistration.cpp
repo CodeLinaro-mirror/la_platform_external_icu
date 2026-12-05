@@ -25,6 +25,10 @@
 #include <string.h>
 #include <unistd.h>
 
+#if defined(__ANDROID__) && !defined(NO_ANDROID_LIBLOG)
+#include <meminfo/ptshare.h>
+#endif
+
 #include <unicode/putil.h>
 #include <unicode/udata.h>
 #include <unicode/utypes.h>
@@ -146,13 +150,34 @@ bool IcuDataMap::TryMap() {
   }
 
   data_length_ = sb.st_size;
+  data_ = MAP_FAILED;
 
-  // Map it.
-  data_ =
-      mmap(NULL, data_length_, PROT_READ, MAP_SHARED, fd.get(), 0 /* offset */);
+#if defined(__ANDROID__) && !defined(NO_ANDROID_LIBLOG)
+  if (android::meminfo::ptshare_enabled()) {
+    // Skip the PMD/2 threshold check used by other callers: IcuDataMap::Create()
+    // only maps the single i18n common data file (icudt*.dat, ~30 MiB), well
+    // above PMD/2 on both 4 KiB and 16 KiB pages.
+    const ssize_t aligned_len = android::meminfo::ptshare_align(data_length_);
+    if (aligned_len > 0) {
+      const size_t map_len = static_cast<size_t>(aligned_len);
+      data_ = android::meminfo::mmap_ptshare(nullptr, map_len, PROT_READ,
+                                             MAP_PRIVATE, fd.get(),
+                                             0 /* offset */);
+      if (data_ != MAP_FAILED) {
+        data_length_ = map_len;
+      }
+    }
+  }
+#endif
+
+  // Map it if PTSHARE is disabled or not applicable.
   if (data_ == MAP_FAILED) {
-    AICU_LOGE("Couldn't mmap '%s': %s", path_.c_str(), strerror(errno));
-    return false;
+    data_ =
+        mmap(NULL, data_length_, PROT_READ, MAP_SHARED, fd.get(), 0 /* offset */);
+    if (data_ == MAP_FAILED) {
+      AICU_LOGE("Couldn't mmap '%s': %s", path_.c_str(), strerror(errno));
+      return false;
+    }
   }
 
   // Tell the kernel that accesses are likely to be random rather than
