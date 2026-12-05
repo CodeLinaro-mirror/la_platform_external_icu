@@ -50,6 +50,9 @@ cc_library_static {
                 "libbase",
                 "liblog",
             ],
+            static_libs: [
+                "libmeminfo_ptshare",
+            ],
         },
     },
     apex_available: [
