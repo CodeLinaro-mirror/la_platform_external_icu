@@ -5828,9 +5828,6 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
      *
      * @param cp the code point to check
      * @return true if cp is a valid code point
-     * @see allCodePoints
-     * @see allCodePointsStream
-     * @see isScalarValue
      */
     public static final boolean isValidCodePoint(int cp) {
         return cp >= 0 && cp <= MAX_CODE_POINT;

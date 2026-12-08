@@ -575,8 +575,6 @@ public final class StringPrep {
      * @param options       A bit set of options:
      *   <ul>
      *     <li>{@link #DEFAULT} Prohibit processing of unassigned code points in the input</li>
-     *     <li>{@link #ALLOW_UNASSIGNED} Treat the unassigned code points are in the input
-     *          as normal Unicode code points.</li>
      *   </ul>
      * @return String A String containing the output
      * @throws StringPrepParseException An exception when parsing or preparing a string is invalid.
