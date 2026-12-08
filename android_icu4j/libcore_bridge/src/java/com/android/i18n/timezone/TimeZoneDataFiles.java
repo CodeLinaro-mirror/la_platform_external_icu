@@ -24,8 +24,11 @@ import java.io.IOException;
 
 /**
  * Utility methods associated with finding updateable time zone data files. ICU4C and ICU4J also
- * read files affected by time zone updates. That logic is kept in {@link AndroidDataFiles}
- * and should be updated if file locations or lookup order changes.
+ * read files affected by time zone updates.
+ * {@if (surface("hidden")) {
+ *     That logic is kept in {@link AndroidDataFiles}
+ *     and should be updated if file locations or lookup order changes.
+ * }}
  */
 @Hide
 @libcore.api.CorePlatformApi
