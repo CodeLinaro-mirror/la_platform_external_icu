@@ -103,10 +103,12 @@ public class ExtendedTimeZone {
      * @throws ZoneRulesException if the internal rules can't be parsed correctly, or it's not
      * implemented for the subtype of {@link TimeZone}.
      *
-     * @implNote This implementations relies on {@link BasicTimeZone#getTimeZoneRules()} in the
-     * following way:
-     * Returned array starts with {@code InitialTimeZoneRule}, followed by {@code
-     * TimeArrayTimeZoneRule}, and, if available, ends with {@code AnnualTimeZoneRule}.
+     * @if (surface("hidden")) {
+     *     :@implNote This implementations relies on {@link BasicTimeZone#getTimeZoneRules()} in
+     *     the following way:
+     *     Returned array starts with {@code InitialTimeZoneRule}, followed by {@code
+     *     TimeArrayTimeZoneRule}, and, if available, ends with {@code AnnualTimeZoneRule}.
+     * }
      */
     @Hide
     @IntraCoreApi
