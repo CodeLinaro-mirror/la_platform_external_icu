@@ -53,3 +53,14 @@
       * @see #getUnicodeVersion
       */
      public static int getIntPropertyValue(int ch, int type)
+@@ -5846,10 +5828,7 @@
+      *
+      * @param cp the code point to check
+      * @return true if cp is a valid code point
+-     * @see allCodePoints
+-     * @see allCodePointsStream
+-     * @see isScalarValue
+      */
+     public static final boolean isValidCodePoint(int cp) {
+         return cp >= 0 && cp <= MAX_CODE_POINT;
+     }
