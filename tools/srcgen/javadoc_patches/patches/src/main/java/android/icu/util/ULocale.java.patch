@@ -1,6 +1,29 @@
 --- android_icu4j/src/main/java/android/icu/util/ULocale.java	2026-03-19 14:49:05.713002260 +0000
 +++ android_icu4j/src/main/java/android/icu/util/ULocale.java	2026-03-19 14:49:22.917542499 +0000
-@@ -2475,15 +2475,11 @@
+@@ -92,22 +92,6 @@
+  * to canonical form, or the <code>canonicalInstance</code> factory method
+  * can be called.
+  *
+- * <p>This class provides selectors {@link #VALID_LOCALE} and {@link
+- * #ACTUAL_LOCALE} intended for use in methods named
+- * {@code getLocale()}.  These methods exist in several ICU classes,
+- * including {@link android.icu.util.Calendar}, {@link
+- * android.icu.util.Currency}, {@link android.icu.text.UFormat},
+- * {@link android.icu.text.BreakIterator},
+- * {@link android.icu.text.Collator},
+- * {@link android.icu.text.DateFormatSymbols}, and {@link
+- * android.icu.text.DecimalFormatSymbols} and their subclasses, if
+- * any. Once an object of one of these classes has been created,
+- * {@code getLocale()} may be called on it to determine the valid and
+- * actual locale arrived at during the object's construction.
+- *
+- * <p>Note: The <i>actual</i> locale is returned correctly, but the <i>valid</i>
+- * locale is not, in most cases.
+- *
+  * @see java.util.Locale
+  * @author weiv
+  * @author Alan Liu
+@@ -2475,15 +2459,11 @@
       * availableLocales matched).  No ULocale array element should be null; behavior is
       * undefined if this is the case.
       *
@@ -16,7 +39,7 @@
       */
      public static ULocale acceptLanguage(String acceptLanguageList, ULocale[] availableLocales,
              boolean[] fallback) {
-@@ -2520,14 +2516,11 @@
+@@ -2520,14 +2500,11 @@
       * locale was used as a fallback (because nothing else in availableLocales matched).
       * No ULocale array element should be null; behavior is undefined if this is the case.
       *
@@ -31,7 +54,7 @@
       */
  
      public static ULocale acceptLanguage(ULocale[] acceptLanguageList, ULocale[] availableLocales,
-@@ -2566,15 +2559,11 @@
+@@ -2566,15 +2543,11 @@
       * undefined if this is the case.  This function will choose a locale from the
       * ULocale.getAvailableLocales() list as available.
       *
@@ -47,7 +70,7 @@
       */
      public static ULocale acceptLanguage(String acceptLanguageList, boolean[] fallback) {
          return acceptLanguage(acceptLanguageList, ULocale.getAvailableLocales(),
-@@ -2592,13 +2581,10 @@
+@@ -2592,13 +2565,10 @@
       * undefined if this is the case.  This function will choose a locale from the
       * ULocale.getAvailableLocales() list as available.
       *
