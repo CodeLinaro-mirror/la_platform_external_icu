@@ -1,5 +1,5 @@
---- libicu/ndk_headers/unicode/putil.h	2026-03-19 14:50:34.744217713 +0000
-+++ libicu/ndk_headers/unicode/putil.h	2026-03-19 14:50:34.785966398 +0000
+--- libicu/ndk_headers/unicode/putil.h	2026-10-28 16:56:42.782599382 +0000
++++ libicu/ndk_headers/unicode/putil.h	2026-10-28 16:56:42.818285168 +0000
 @@ -56,12 +56,6 @@
  #endif  /* U_HIDE_INTERNAL_API */
  

@@ -6,6 +6,12 @@ package com.ibm.icu.dev.test.message2;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.ibm.icu.message2.MFFunctionRegistry;
+import com.ibm.icu.message2.MessageFormatter;
+import com.ibm.icu.message2.MessageFormatter.BidiIsolation;
+import com.ibm.icu.message2.MessageFormatter.ErrorHandlingBehavior;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,31 +28,25 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
-
 import org.junit.Ignore;
-
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.ibm.icu.message2.MFFunctionRegistry;
-import com.ibm.icu.message2.MessageFormatter;
-import com.ibm.icu.message2.MessageFormatter.BidiIsolation;
-import com.ibm.icu.message2.MessageFormatter.ErrorHandlingBehavior;
 
 /** Utility class, has no test methods. */
 @Ignore("Utility class, has no test methods.")
 public class TestUtils {
 
-    static final Gson GSON = new GsonBuilder()
-        .setDateFormat("yyyy-MM-dd HH:mm:ss")
-        .registerTypeAdapter(Sources.class, new StringToListAdapter())
-        .registerTypeAdapter(ExpErrors.class, new ExpectedErrorAdapter())
-        .create();
+    static final Gson GSON =
+            new GsonBuilder()
+                    .setDateFormat("yyyy-MM-dd HH:mm:ss")
+                    .registerTypeAdapter(Sources.class, new StringToListAdapter())
+                    .registerTypeAdapter(ExpErrors.class, new ExpectedErrorAdapter())
+                    .create();
 
-    private static final MFFunctionRegistry TEST_REGISTRY = MFFunctionRegistry.builder()
-            .setFunction("test:function", new TestFunctionFactory("function"))
-            .setFunction("test:format", new TestFunctionFactory("format"))
-            .setFunction("test:select", new TestFunctionFactory("select"))
-            .build();
+    private static final MFFunctionRegistry TEST_REGISTRY =
+            MFFunctionRegistry.builder()
+                    .setFunction("test:function", new TestFunctionFactory("function"))
+                    .setFunction("test:format", new TestFunctionFactory("format"))
+                    .setFunction("test:select", new TestFunctionFactory("select"))
+                    .build();
 
     // ======= Legacy TestCase utilities, no json-compatible ========
 
@@ -61,9 +61,8 @@ public class TestUtils {
 
         // We can call the "complete" constructor with null values, but we want to test that
         // all constructors work properly.
-        MessageFormatter.Builder mfBuilder = MessageFormatter.builder()
-                .setPattern(testCase.message)
-                .setLocale(testCase.locale);
+        MessageFormatter.Builder mfBuilder =
+                MessageFormatter.builder().setPattern(testCase.message).setLocale(testCase.locale);
         if (customFunctionsRegistry != null) {
             mfBuilder.setFunctionRegistry(customFunctionsRegistry);
         }
@@ -71,15 +70,21 @@ public class TestUtils {
             MessageFormatter mf = mfBuilder.build();
             String result = mf.formatToString(testCase.arguments);
             if (!testCase.errors.isEmpty()) {
-                fail(reportCase(testCase) + "\nExpected error, but it didn't happen.\n"
-                        + "Result: '" + result + "'");
+                fail(
+                        reportCase(testCase)
+                                + "\nExpected error, but it didn't happen.\n"
+                                + "Result: '"
+                                + result
+                                + "'");
             } else {
                 assertEquals(reportCase(testCase), testCase.expected, result);
             }
         } catch (IllegalArgumentException | NullPointerException e) {
             if (testCase.errors.isEmpty()) {
-                fail(reportCase(testCase) + "\nNo error was expected here, but it happened:\n"
-                        + e.getMessage());
+                fail(
+                        reportCase(testCase)
+                                + "\nNo error was expected here, but it happened:\n"
+                                + e.getMessage());
             }
         }
     }
@@ -100,8 +105,10 @@ public class TestUtils {
             Param pair = params[i];
             if (pair.value instanceof Map<?, ?>) {
                 @SuppressWarnings("unchecked")
-                Map<String, Object> innerMap = (Map<String, Object>) pair.value;
-                if (innerMap.size() == 1 && innerMap.containsKey("date") && innerMap.get("date") instanceof Double) {
+                Map<String, ?> innerMap = (Map<String, ?>) pair.value;
+                if (innerMap.size() == 1
+                        && innerMap.containsKey("date")
+                        && innerMap.get("date") instanceof Double) {
                     Long dateValue = Double.valueOf((Double) innerMap.get("date")).longValue();
                     params[i] = new Param(pair.name, new Date(dateValue));
                 }
@@ -119,8 +126,9 @@ public class TestUtils {
             Param pair = params[i];
             if (pair.value instanceof Map<?, ?>) {
                 @SuppressWarnings("unchecked")
-                Map<String, Object> innerMap = (Map<String, Object>) pair.value;
-                if (innerMap.size() == 1 && innerMap.containsKey("decimal")
+                Map<String, ?> innerMap = (Map<String, ?>) pair.value;
+                if (innerMap.size() == 1
+                        && innerMap.containsKey("decimal")
                         && innerMap.get("decimal") instanceof String) {
                     String decimalValue = (String) innerMap.get("decimal");
                     params[i] = new Param(pair.name, new com.ibm.icu.math.BigDecimal(decimalValue));
@@ -129,11 +137,11 @@ public class TestUtils {
         }
     }
 
-    static Map<String, Object> paramsToMap(Param[] params) {
+    static Map<String, ?> paramsToMap(Param[] params) {
         if (params == null) {
             return null;
         }
-        TreeMap<String, Object> result = new TreeMap<String, Object>();
+        Map<String, Object> result = new TreeMap<>();
         for (Param pair : params) {
             result.put(pair.name, pair.value);
         }
@@ -142,7 +150,7 @@ public class TestUtils {
 
     static boolean expectsErrors(DefaultTestProperties defaults, Unit unit) {
         return (unit.expErrors != null && unit.expErrors.expectErrors())
-            || (defaults.getExpErrors().expectErrors());
+                || (defaults.getExpErrors().expectErrors());
     }
 
     static void runTestCase(DefaultTestProperties defaults, Unit unit) {
@@ -150,7 +158,7 @@ public class TestUtils {
     }
 
     static void runTestCase(DefaultTestProperties defaults, Unit unit, Param[] params) {
-        if (unit == null || unit.ignoreJava != null) {
+        if (unit == null) {
             return;
         }
 
@@ -163,9 +171,10 @@ public class TestUtils {
 
         // We can call the "complete" constructor with null values, but we want to test that
         // all constructors work properly.
-        MessageFormatter.Builder mfBuilder = MessageFormatter.builder()
-                .setPattern(pattern.toString())
-                .setFunctionRegistry(TEST_REGISTRY);
+        MessageFormatter.Builder mfBuilder =
+                MessageFormatter.builder()
+                        .setPattern(pattern.toString())
+                        .setFunctionRegistry(TEST_REGISTRY);
 
         if (expectsErrors(defaults, unit)) {
             mfBuilder.setErrorHandlingBehavior(ErrorHandlingBehavior.STRICT);
@@ -199,11 +208,17 @@ public class TestUtils {
             }
             String result = mf.formatToString(paramsToMap(params));
             if (expectsErrors(defaults, unit)) {
-                fail(reportCase(unit)
-                        + "\nExpected error, but it didn't happen.\n"
-                        + "Result: '" + result + "'\n"
-                        + "Params: " + Arrays.toString(params) + "\n"
-                        + "Errors expected: " + unit.expErrors);
+                fail(
+                        reportCase(unit)
+                                + "\nExpected error, but it didn't happen.\n"
+                                + "Result: '"
+                                + result
+                                + "'\n"
+                                + "Params: "
+                                + Arrays.toString(params)
+                                + "\n"
+                                + "Errors expected: "
+                                + unit.expErrors);
             } else {
                 if (unit.exp != null) {
                     assertEquals(reportCase(unit), unit.exp, result);
@@ -211,15 +226,23 @@ public class TestUtils {
             }
         } catch (IllegalArgumentException | NullPointerException e) {
             if (!expectsErrors(defaults, unit)) {
-                fail(reportCase(unit)
-                        + "\nNo error was expected here, but it happened:\n"
-                        + e.getMessage());
+                fail(
+                        reportCase(unit)
+                                + "\nNo error was expected here, but it happened:\n"
+                                + e.getMessage());
             }
         }
     }
 
     private static String reportCase(Unit unit) {
         return unit.toString();
+    }
+
+    static Reader jsonReader(boolean isCldrTest, String jsonFileName) {
+        if (isCldrTest) {
+            jsonFileName = "/com/ibm/icu/dev/data/cldr/messageFormat/tests/" + jsonFileName;
+        }
+        return jsonReader(jsonFileName);
     }
 
     static Reader jsonReader(String jsonFileName) {

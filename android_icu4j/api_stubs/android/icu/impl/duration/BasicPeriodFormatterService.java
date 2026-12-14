@@ -10,18 +10,19 @@
 
 package android.icu.impl.duration;
 
-import java.util.Collection;
-
 import android.icu.impl.duration.impl.PeriodFormatterDataService;
 import android.icu.impl.duration.impl.ResourceBasedPeriodFormatterDataService;
+import java.util.Collection;
 
-/**
- * An implementation of PeriodFormatterService that constructs a
- * BasicPeriodFormatterFactory.
- */
+/** An implementation of PeriodFormatterService that constructs a BasicPeriodFormatterFactory. */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class BasicPeriodFormatterService implements PeriodFormatterService {
-    private static BasicPeriodFormatterService instance;
+    private static final class DefaultHolder {
+        static final BasicPeriodFormatterService SERVICE =
+                new BasicPeriodFormatterService(
+                        ResourceBasedPeriodFormatterDataService.getInstance());
+    }
+
     private PeriodFormatterDataService ds;
 
     /**
@@ -30,17 +31,11 @@ public class BasicPeriodFormatterService implements PeriodFormatterService {
      * @return an BasicPeriodFormatterService
      */
     public static BasicPeriodFormatterService getInstance() {
-        if (instance == null) {
-            PeriodFormatterDataService ds = ResourceBasedPeriodFormatterDataService
-                    .getInstance();
-            instance = new BasicPeriodFormatterService(ds);
-        }
-        return instance;
+        return DefaultHolder.SERVICE;
     }
 
     /**
-     * Construct a BasicPeriodFormatterService using the given
-     * PeriodFormatterDataService.
+     * Construct a BasicPeriodFormatterService using the given PeriodFormatterDataService.
      *
      * @param ds the data service to use
      */

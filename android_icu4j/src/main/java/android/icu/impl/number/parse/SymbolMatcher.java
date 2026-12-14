@@ -8,7 +8,8 @@ import android.icu.impl.StringSegment;
 import android.icu.text.UnicodeSet;
 
 /**
- * A base class for many matchers that performs a simple match against a UnicodeString and/or UnicodeSet.
+ * A base class for many matchers that performs a simple match against a UnicodeString and/or
+ * UnicodeSet.
  *
  * @author sffc
  */

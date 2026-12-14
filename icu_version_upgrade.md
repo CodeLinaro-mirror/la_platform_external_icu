@@ -79,7 +79,7 @@ The below contains the steps and commands in order to upgrade the ICU version in
     git branch ${CLDR_UPSTREAM_BRANCH} --track goog/upstream-release-cldr
     git checkout ${CLDR_UPSTREAM_BRANCH}
 
-    git clone https://github.com/unicode-org/cldr.git ${UPSTREAM_CLDR_GIT}
+    test -d ${UPSTREAM_CLDR_GIT}/.git || git clone https://github.com/unicode-org/cldr.git ${UPSTREAM_CLDR_GIT}
 
     git --git-dir=${UPSTREAM_CLDR_GIT}/.git --work-tree=${UPSTREAM_CLDR_GIT} fetch
     git --git-dir=${UPSTREAM_CLDR_GIT}/.git --work-tree=${UPSTREAM_CLDR_GIT} checkout ${CLDR_UPSTREAM_BRANCH}
@@ -131,23 +131,26 @@ The below contains the steps and commands in order to upgrade the ICU version in
     git branch ${ICU_BRANCH} --track goog/${ICU_BRANCH}
     git checkout ${ICU_BRANCH}
     # Merge main into the staging branch.
-    git merge --no-ff goog/main -m
-    "
+    git merge --no-ff goog/main -m "
     Merge branch goog/main into ${ICU_BRANCH}
 
     Bug: ${ICU_UPGRADE_BUG}
     Test: n/a
     "
-    # Clone the upstream CLDR repo locally to ${UPSTREAM_ICU_GIT}
+    # Clone the upstream ICU repo locally to ${UPSTREAM_ICU_GIT}
     test -d ${UPSTREAM_ICU_GIT}/.git || git clone https://github.com/unicode-org/icu.git ${UPSTREAM_ICU_GIT}
 
     git --git-dir=${UPSTREAM_ICU_GIT}/.git --work-tree=${UPSTREAM_ICU_GIT} fetch
     git --git-dir=${UPSTREAM_ICU_GIT}/.git --work-tree=${UPSTREAM_ICU_GIT} checkout ${UPSTREAM_RELEASE_TAG}
-    find icu4j/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|adjust_icudt_path.mk\|liblayout-jarjar-rules.txt\|.gitignore\|AndroidTest.xml\)" -delete && \
-    find icu4c/ -type f,d ! -regex ".*/\(Android.mk\|Android.bp\|.gitignore\|AndroidTest.xml\|robo-jarjar-rules.txt\)" -delete && \
+    find icu4j/ -type f ! -regex ".*/\(Android.mk\|Android.bp\|adjust_icudt_path.mk\|liblayout-jarjar-rules.txt\|.gitignore\|AndroidTest.xml\)" -delete && \
+    find icu4j/ -type d -empty -delete && \
+    find icu4c/ -type f ! -regex ".*/\(Android.mk\|Android.bp\|.gitignore\|AndroidTest.xml\|robo-jarjar-rules.txt\)" -delete && \
+    find icu4c/ -type d -empty -delete && \
     cp -r ${UPSTREAM_ICU_GIT}/icu4j . && \
     cp -r ${UPSTREAM_ICU_GIT}/icu4c . && \
-    git checkout HEAD -- icu4c/.gitignore icu4j/.gitignore  && # Android has extra .gitignores. Use our version. \
+    cp ${UPSTREAM_ICU_GIT}/pom.xml . && \
+    # Android has extra .gitignores. Use our version.
+    git checkout HEAD -- icu4c/.gitignore icu4j/.gitignore && \
     rm -r tools/cldr && \
     cp -r ${UPSTREAM_ICU_GIT}/tools/cldr tools/cldr && \
 
@@ -177,20 +180,25 @@ The below contains the steps and commands in order to upgrade the ICU version in
       * If any cherry-picks causes conflicts, please resolve them carefully.
           * If the patch and a upstream commit resolves the same issue, or the patch has been upstreamed, the patch can be discarded.
 
-   4b. Cherry-pick theq patches since the ICU upgrade
-      * Find the patches with this query.
+   4b. Cherry-pick the patches since the ICU upgrade
+      * Find the patches with `git log --oneline --no-merges <prev_icu_merge>..goog/main -- icu4c icu4j tools/cldr` (catches commits without `"Android patch"` in the subject) and cross-check Gerrit:
          * AOSP gerrit: https://r.android.com/q/%2522Android+patch%2522+project:platform/external/icu+status:merged+-owner:automerger+-owner:android-build-coastguard-worker%2540google.com+branch:main
          * Internal gerrit: https://googleplex-android-review.git.corp.google.com/q/%2522Android+patch%2522+project:platform/external/icu+status:merged+-owner:automerger+-owner:android-build-coastguard-worker%2540google.com+branch:main
 
    4c. Reset `Change-Id` in the cherry-picked CLs
       * ```shell
         THE_COPY_COMMIT=$(git log --pretty=format:'%h' -n 1 --grep "Copy ICU ${UPSTREAM_RELEASE_TAG} into goog/${ICU_BRANCH}")
+        GIT_SEQUENCE_EDITOR=true git rebase -i ${THE_COPY_COMMIT} \
+          -x 'git commit --amend -m "$(git log -1 --pretty=format:%B | grep -v "^Change-Id:")"'
+        ```
+      * Fallback (manual via `vim`):
+        ```shell
+        THE_COPY_COMMIT=$(git log --pretty=format:'%h' -n 1 --grep "Copy ICU ${UPSTREAM_RELEASE_TAG} into goog/${ICU_BRANCH}")
         git filter-branch -f --msg-filter 'sed "s/Change-Id: .*//g"' ${THE_COPY_COMMIT}..HEAD
         git rebase -i ${THE_COPY_COMMIT} # It should open vim
         # Replace pick with reword in vim `%s/pick /reword /g`
         # Close all commit message edits with :wq in vim
         # It triggers the git-hook to generate a Change-Id.
-        # TODO: Find a better way to generate Change-Id
         ```
 5. Regenerate and commit the artifacts
 
@@ -239,9 +247,13 @@ The below contains the steps and commands in order to upgrade the ICU version in
    5d. Regenerate android_icu4j/
       * Commands
       ```shell
-      tools/srcgen/generate_android_icu4j.sh && \
-
-      git add -A && \
+      tools/srcgen/generate_android_icu4j.sh
+      ```
+      * If any javadoc patches do not apply cleanly (`patch` creates `.orig` pre-patch backups and `.rej` rejected diff hunks that failed due to upstream Javadoc edits), manually apply any `.rej` hunks to `android_icu4j/src/...` and remove `.orig`/`.rej` files **before** committing:
+      ```shell
+      find android_icu4j/ -name "*.rej" # Inspect and manually resolve in android_icu4j/src/ first
+      find android_icu4j/ \( -name "*.orig" -o -name "*.rej" \) -delete
+      git add android_icu4j/ && \
       git commit -F- <<EOF
       Regenerate android_icu4j/ from icu4j/
 
@@ -250,21 +262,15 @@ The below contains the steps and commands in order to upgrade the ICU version in
 
       Test: n/a
       EOF
-      ```
-      * If any java patches are not applied perfectly, remove the .orig and
-         .rej files with the following command
-      ```shell
-      find android_icu4j/ \( -name "*.orig" -o -name "*.rej" \) -delete
-      # Please manually update and resolve conflict of the java doc in android_icu4j/
-      git commit -amend
-      # Regenerate the patch files
+      # Regenerate the patch files (and re-run generate_android_icu4j.sh if api_stubs also needs the updated Javadoc)
       ./tools/srcgen/javadoc_patches/create_patches.sh
-      git add -A && git commit -F- <<EOF
+      git add tools/srcgen/javadoc_patches/ && git commit -F- <<EOF
       Regenerate java doc patches
 
       Test: n/a
       EOF
       ```
+      * Note: `allowlisted-public-api.txt` only hides *newly added* APIs. If upstream changes the signature, superclass, or `@Deprecated` status of an *existing* Android public API (failing Metalava in Step 6a), add a temporary `"Android patch: Revert API changes made in ICU upstream"` commit on `icu4j/` + regenerate `android_icu4j/`, then revert it in Step 11.
 
    5e. Re-genereate libandroidicu/ sources
    ```shell
@@ -283,6 +289,8 @@ The below contains the steps and commands in order to upgrade the ICU version in
       * Commands
       ```shell
       ./tools/icu4c_srcgen/generate_ndk.py
+      # Inspect and resolve any .rej files in libicu/ndk_headers/ first, then remove .orig/.rej:
+      find libicu/ \( -name "*.orig" -o -name "*.rej" \) -delete
 
       git add -A && git commit -a  -F- <<EOF
       Regenerate libicu.so and ICU4C CTS headers
@@ -294,7 +302,7 @@ The below contains the steps and commands in order to upgrade the ICU version in
       EOF
       ```
       * Review the changes in libicu/ndk_headers/unicode. Check that
-         no ABI change is in the C struct or API signature.
+         no ABI change is in the C struct or API signature, and that no C++ headers (e.g. `unicode/unistr.h`) are included outside `#if U_SHOW_CPLUSPLUS_API`.
       ```shell
       git diff HEAD~1 ./libicu/ndk_headers/
       ```
@@ -309,8 +317,11 @@ The below contains the steps and commands in order to upgrade the ICU version in
 
    5g. [Not required for every ICU release] Increment Distro major version
       * See https://android.googlesource.com/platform/system/timezone/+/main/README.android
-        for details. Usually, it’s needed only when it’s the first ICU upgrade
-        in the Android dessert release.
+        for details (including creating `versioned/<N>` in `system/timezone` and running
+        `atest MtsTimeZoneDataTestCases`). Usually, it’s needed only when it’s the first ICU
+        upgrade in the Android dessert release.
+      * Do **not** prefix the `external/icu` version-bump commit subject with `"Android patch:"`
+        so Step 4a does not carry forward obsolete version-bump commits in future upgrades.
 
    5h. Generate time zone files
    ```shell
@@ -370,7 +381,9 @@ The below contains the steps and commands in order to upgrade the ICU version in
 
    6a. Build by `m droid cts`
 
-   6b. Run the device tests by `atest CtsIcu4cTestCases CtsIcuTestCases CtsLibcoreTestCases CtsLibcoreOjTestCases CtsBionicTestCases CtsTextTestCases minikin_tests -- --abi x86_64 # the primary ABI`
+   6b. Run the device tests by `atest CtsIcu4cTestCases CtsIcuTestCases CtsLibcoreTestCases CtsLibcoreOjTestCases CtsBionicTestCases CtsTextTestCases minikin_tests --request-upload-result -- --abi x86_64 # the primary ABI`
+      * Use `./external/icu/tools/testing/parse_atest_failures.py /tmp/atest_result_$(whoami)/LATEST --csv /tmp/icu_failures.csv` to automatically parse `atest` failures into a CSV for the triage spreadsheet (passing multiple run directories separates deterministic failures from intermittent races/deadlocks).
+      * If Cuttlefish fails to boot (`Cannot create threads in zygote` in `adb logcat`), check whether upstream ICU replaced `finalize()` with `Cleaner.create()` in classes preloaded by Zygote (e.g. `SharedObject`), and patch them to use `android.system.SystemCleaner.cleaner()` when repackaged as `android.icu`.
       * If running `CtsIcu4cTestCases` causes a native crash, e.g. `exit code 137`, check `adb logcat` for native crash dump.
       * If the native crash dump isn't found, try to run the following shell command before checking the logcat again.
       * ```shell
@@ -388,6 +401,7 @@ The below contains the steps and commands in order to upgrade the ICU version in
          (Currently, it has some failing tests. No of failures?)
 
    6d. If libcore/ tests are changed, verify the change
+      * Annotate ICU/CLDR-version-dependent test methods with `@NonMts(reason = NonMtsReasons.ICU_VERSION_DEPENDENCY, disabledUntilSdk = VersionCodes.<NEXT_DESSERT>)` (adding a hidden `public static final int <NEXT_DESSERT> = CUR_DEVELOPMENT;` constant to `dalvik.annotation.compat.VersionCodes` if it does not exist yet; do not hardcode `VersionCodes.CUR_DEVELOPMENT` directly, as `10000` would permanently disable the test in MTS) so ART MTS and thin-manifest LUCI runs skip them on older ICU versions.
       * To verify the test change in ART MTS, run `m mts && mts-tradefed run mts-art` on Android S.
       * To verify the test change on LUCI bot, run `art/tools/run-libcore-tests.sh --mode=host`, because LUCI uses older ICU versions.
 
@@ -423,6 +437,9 @@ The below contains the steps and commands in order to upgrade the ICU version in
 
 11. After submitting all the CLs to goog/main, expose the new stable ICU4J APIs to Android SDK
     ```shell
+    # Ensure a release flag exists in aconfig/icu.aconfig (e.g. com.android.icu.icu_27q2_api),
+    # revert any temporary "Android patch: Revert API changes made in ICU upstream" commit,
+    # and add the new public API signatures to tools/srcgen/flagged-api.json.
     rm tools/srcgen/allowlisted-public-api.txt
     ./tools/srcgen/generate_android_icu4j.sh
     # Modify Icu4jTransform.java to allowlist more classes if needed. Check the error message for the details

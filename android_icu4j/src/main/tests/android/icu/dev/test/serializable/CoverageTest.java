@@ -9,31 +9,27 @@
  */
 package android.icu.dev.test.serializable;
 
+import android.icu.dev.test.CoreTestFmwk;
+import android.icu.dev.test.serializable.SerializableTestUtility.Handler;
 import java.io.IOException;
 import java.lang.reflect.Modifier;
 import java.util.List;
-
-import org.junit.Test;
-import org.junit.runner.RunWith;
-
-import android.icu.dev.test.CoreTestFmwk;
-import android.icu.dev.test.serializable.SerializableTestUtility.Handler;
-
 import junitparams.JUnitParamsRunner;
 import junitparams.Parameters;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import android.icu.testsharding.MainTestShard;
 
 /**
  * @author sgill
  * @author emader
- *
  */
 @MainTestShard
 @RunWith(JUnitParamsRunner.class)
 public class CoverageTest extends CoreTestFmwk {
 
     @Test
-    @Parameters(method="generateClassList")
+    @Parameters(method = "generateClassList")
     public void testSerialization(String className) throws ClassNotFoundException, IOException {
         Class<?> c = Class.forName(className);
         int m = c.getModifiers();
@@ -41,7 +37,9 @@ public class CoverageTest extends CoreTestFmwk {
         Handler classHandler = SerializableTestUtility.getHandler(className);
         if (classHandler == null) {
             if (!Modifier.isAbstract(m)) {
-                errln("Missing test handler. Update the list of tests in SerializableTest.java to include a test case for " + className);
+                errln(
+                        "Missing test handler. Update the list of tests in SerializableTest.java to include a test case for "
+                                + className);
             }
             return;
         }
@@ -58,5 +56,4 @@ public class CoverageTest extends CoreTestFmwk {
     List<String> generateClassList() throws IOException {
         return SerializableTestUtility.getSerializationClassList(this);
     }
-
 }

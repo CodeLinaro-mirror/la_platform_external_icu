@@ -13,10 +13,9 @@ import java.util.Map;
 
 /**
  * @author markdavis
- *
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
-public class ImmutableEntry<K,V> implements Map.Entry<K,V> {
+public class ImmutableEntry<K, V> implements Map.Entry<K, V> {
     final K k;
     final V v;
 
@@ -26,10 +25,14 @@ public class ImmutableEntry<K,V> implements Map.Entry<K,V> {
     }
 
     @Override
-    public K getKey()   {return k;}
+    public K getKey() {
+        return k;
+    }
 
     @Override
-    public V getValue() {return v;}
+    public V getValue() {
+        return v;
+    }
 
     @Override
     public V setValue(V value) {
@@ -39,7 +42,8 @@ public class ImmutableEntry<K,V> implements Map.Entry<K,V> {
     @Override
     public boolean equals(Object o) {
         try {
-            Map.Entry e = (Map.Entry)o;
+            @SuppressWarnings("unchecked")
+            Map.Entry<K, V> e = (Map.Entry<K, V>) o;
             return UnicodeMap.areEqual(e.getKey(), k) && UnicodeMap.areEqual(e.getValue(), v);
         } catch (ClassCastException e) {
             return false;
@@ -48,11 +52,11 @@ public class ImmutableEntry<K,V> implements Map.Entry<K,V> {
 
     @Override
     public int hashCode() {
-        return ((k==null ? 0 : k.hashCode()) ^ (v==null ? 0 : v.hashCode()));
+        return ((k == null ? 0 : k.hashCode()) ^ (v == null ? 0 : v.hashCode()));
     }
 
     @Override
     public String toString() {
-        return k+"="+v;
+        return k + "=" + v;
     }
 }

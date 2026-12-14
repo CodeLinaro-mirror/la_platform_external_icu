@@ -3,16 +3,17 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.number;
 
+import android.icu.text.UFormat;
+import android.icu.util.ULocale;
 import java.io.InvalidObjectException;
 import java.util.Locale;
 
-import android.icu.text.UFormat;
-import android.icu.util.ULocale;
-
 /**
- * The main entrypoint to the formatting of ranges of numbers, including currencies and other units of measurement.
- * <p>
- * Usage example:
+ * The main entrypoint to the formatting of ranges of numbers, including currencies and other units
+ * of measurement.
+ *
+ * <p>Usage example:
+ *
  * <pre>
  * NumberRangeFormatter.with()
  *         .identityFallback(RangeIdentityFallback.APPROXIMATELY_OR_SINGLE_VALUE)
@@ -23,9 +24,9 @@ import android.icu.util.ULocale;
  *         .toString();
  * // =&gt; "750 m - 1.2 km"
  * </pre>
- * <p>
- * Like NumberFormatter, NumberRangeFormatter instances (i.e., LocalizedNumberRangeFormatter
- * and UnlocalizedNumberRangeFormatter) are immutable and thread-safe. This API is based on the
+ *
+ * <p>Like NumberFormatter, NumberRangeFormatter instances (i.e., LocalizedNumberRangeFormatter and
+ * UnlocalizedNumberRangeFormatter) are immutable and thread-safe. This API is based on the
  * <em>fluent</em> design pattern popularized by libraries such as Google's Guava.
  *
  * @author sffc
@@ -40,33 +41,34 @@ public abstract class NumberRangeFormatter {
      */
     public enum RangeCollapse {
         /**
-         * Use locale data and heuristics to determine how much of the string to collapse. Could end up collapsing none,
-         * some, or all repeated pieces in a locale-sensitive way.
-         * <p>
-         * The heuristics used for this option are subject to change over time.
+         * Use locale data and heuristics to determine how much of the string to collapse. Could end
+         * up collapsing none, some, or all repeated pieces in a locale-sensitive way.
+         *
+         * <p>The heuristics used for this option are subject to change over time.
          *
          * @see NumberRangeFormatter
          */
         AUTO,
 
         /**
-         * Do not collapse any part of the number. Example: "3.2 thousand kilograms – 5.3 thousand kilograms"
+         * Do not collapse any part of the number. Example: "3.2 thousand kilograms – 5.3 thousand
+         * kilograms"
          *
          * @see NumberRangeFormatter
          */
         NONE,
 
         /**
-         * Collapse the unit part of the number, but not the notation, if present. Example: "3.2 thousand – 5.3 thousand
-         * kilograms"
+         * Collapse the unit part of the number, but not the notation, if present. Example: "3.2
+         * thousand – 5.3 thousand kilograms"
          *
          * @see NumberRangeFormatter
          */
         UNIT,
 
         /**
-         * Collapse any field that is equal across the range sign. May introduce ambiguity on the magnitude of the
-         * number. Example: "3.2 – 5.3 thousand kilograms"
+         * Collapse any field that is equal across the range sign. May introduce ambiguity on the
+         * magnitude of the number. Example: "3.2 – 5.3 thousand kilograms"
          *
          * @see NumberRangeFormatter
          */
@@ -74,8 +76,9 @@ public abstract class NumberRangeFormatter {
     }
 
     /**
-     * Defines the behavior when the two numbers in the range are identical after rounding. To programmatically detect
-     * when the identity fallback is used, compare the lower and upper BigDecimals via FormattedNumber.
+     * Defines the behavior when the two numbers in the range are identical after rounding. To
+     * programmatically detect when the identity fallback is used, compare the lower and upper
+     * BigDecimals via FormattedNumber.
      *
      * @see NumberRangeFormatter
      */
@@ -88,24 +91,24 @@ public abstract class NumberRangeFormatter {
         SINGLE_VALUE,
 
         /**
-         * Show the number using a locale-sensitive approximation pattern. If the numbers were the same before rounding,
-         * show the single value. Example: "~$5" or "$5"
+         * Show the number using a locale-sensitive approximation pattern. If the numbers were the
+         * same before rounding, show the single value. Example: "~$5" or "$5"
          *
          * @see NumberRangeFormatter
          */
         APPROXIMATELY_OR_SINGLE_VALUE,
 
         /**
-         * Show the number using a locale-sensitive approximation pattern. Use the range pattern always, even if the
-         * inputs are the same. Example: "~$5"
+         * Show the number using a locale-sensitive approximation pattern. Use the range pattern
+         * always, even if the inputs are the same. Example: "~$5"
          *
          * @see NumberRangeFormatter
          */
         APPROXIMATELY,
 
         /**
-         * Show the number as the range of two equal values. Use the range pattern always, even if the inputs are the
-         * same. Example (with RangeCollapse.NONE): "$5 – $5"
+         * Show the number as the range of two equal values. Use the range pattern always, even if
+         * the inputs are the same. Example (with RangeCollapse.NONE): "$5 – $5"
          *
          * @see NumberRangeFormatter
          */
@@ -113,28 +116,32 @@ public abstract class NumberRangeFormatter {
     }
 
     /**
-     * Used in the result class FormattedNumberRange to indicate to the user whether the numbers formatted in the range
-     * were equal or not, and whether or not the identity fallback was applied.
+     * Used in the result class FormattedNumberRange to indicate to the user whether the numbers
+     * formatted in the range were equal or not, and whether or not the identity fallback was
+     * applied.
      *
      * @see NumberRangeFormatter
      */
     public static enum RangeIdentityResult {
         /**
-         * Used to indicate that the two numbers in the range were equal, even before any rounding rules were applied.
+         * Used to indicate that the two numbers in the range were equal, even before any rounding
+         * rules were applied.
          *
          * @see NumberRangeFormatter
          */
         EQUAL_BEFORE_ROUNDING,
 
         /**
-         * Used to indicate that the two numbers in the range were equal, but only after rounding rules were applied.
+         * Used to indicate that the two numbers in the range were equal, but only after rounding
+         * rules were applied.
          *
          * @see NumberRangeFormatter
          */
         EQUAL_AFTER_ROUNDING,
 
         /**
-         * Used to indicate that the two numbers in the range were not equal, even after rounding rules were applied.
+         * Used to indicate that the two numbers in the range were not equal, even after rounding
+         * rules were applied.
          *
          * @see NumberRangeFormatter
          */
@@ -151,8 +158,8 @@ public abstract class NumberRangeFormatter {
         /**
          * The concrete field used for spans in FormattedNumberRange.
          *
-         * Instances of NUMBER_RANGE_SPAN should have an associated value, the index within the input
-         * list that is represented by the span.
+         * <p>Instances of NUMBER_RANGE_SPAN should have an associated value, the index within the
+         * input list that is represented by the span.
          */
         public static final SpanField NUMBER_RANGE_SPAN = new SpanField("number-range-span");
 
@@ -161,26 +168,27 @@ public abstract class NumberRangeFormatter {
         }
 
         /**
-         * Serialization method resolve instances to the constant
-         * NumberRangeFormatter.SpanField values
+         * Serialization method resolve instances to the constant NumberRangeFormatter.SpanField
+         * values
+         *
          * @deprecated This API is ICU internal only.
          */
         @android.annotation.Hide // draft / provisional / internal are hidden on Android
         @Deprecated
         @Override
         protected Object readResolve() throws InvalidObjectException {
-            if (this.getName().equals(NUMBER_RANGE_SPAN.getName()))
-                return NUMBER_RANGE_SPAN;
+            if (this.getName().equals(NUMBER_RANGE_SPAN.getName())) return NUMBER_RANGE_SPAN;
 
             throw new InvalidObjectException("An invalid object.");
         }
     }
 
-    private static final UnlocalizedNumberRangeFormatter BASE = new UnlocalizedNumberRangeFormatter();
+    private static final UnlocalizedNumberRangeFormatter BASE =
+            new UnlocalizedNumberRangeFormatter();
 
     /**
-     * Call this method at the beginning of a NumberRangeFormatter fluent chain in which the locale is not currently
-     * known at the call site.
+     * Call this method at the beginning of a NumberRangeFormatter fluent chain in which the locale
+     * is not currently known at the call site.
      *
      * @return An {@link UnlocalizedNumberRangeFormatter}, to be used for chaining.
      */
@@ -189,11 +197,10 @@ public abstract class NumberRangeFormatter {
     }
 
     /**
-     * Call this method at the beginning of a NumberRangeFormatter fluent chain in which the locale is known at the call
-     * site.
+     * Call this method at the beginning of a NumberRangeFormatter fluent chain in which the locale
+     * is known at the call site.
      *
-     * @param locale
-     *            The locale from which to load formats and symbols for number range formatting.
+     * @param locale The locale from which to load formats and symbols for number range formatting.
      * @return A {@link LocalizedNumberRangeFormatter}, to be used for chaining.
      */
     public static LocalizedNumberRangeFormatter withLocale(Locale locale) {
@@ -201,20 +208,16 @@ public abstract class NumberRangeFormatter {
     }
 
     /**
-     * Call this method at the beginning of a NumberRangeFormatter fluent chain in which the locale is known at the call
-     * site.
+     * Call this method at the beginning of a NumberRangeFormatter fluent chain in which the locale
+     * is known at the call site.
      *
-     * @param locale
-     *            The locale from which to load formats and symbols for number range formatting.
+     * @param locale The locale from which to load formats and symbols for number range formatting.
      * @return A {@link LocalizedNumberRangeFormatter}, to be used for chaining.
      */
     public static LocalizedNumberRangeFormatter withLocale(ULocale locale) {
         return BASE.locale(locale);
     }
 
-    /**
-     * Private constructor - this class is not designed for instantiation
-     */
-    private NumberRangeFormatter() {
-    }
+    /** Private constructor - this class is not designed for instantiation */
+    private NumberRangeFormatter() {}
 }

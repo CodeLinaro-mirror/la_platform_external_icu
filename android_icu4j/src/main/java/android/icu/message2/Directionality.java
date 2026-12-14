@@ -4,14 +4,13 @@
 
 package android.icu.message2;
 
-import java.util.Locale;
-
 import android.icu.util.ULocale;
+import java.util.Locale;
 
 /**
  * Encodes info about the direction of the message.
  *
- * <p>It is used to implement the @code u:dir} functionality.</p>
+ * <p>It is used to implement the @code u:dir} functionality.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public enum Directionality {
@@ -38,8 +37,8 @@ public enum Directionality {
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     AUTO,
     /**
-     * Directionality inherited from the <i>message</i> or from the <i>resolved value</i>
-     * of the <i>operand</i> without requiring isolation of the <i>expression</i> value.
+     * Directionality inherited from the <i>message</i> or from the <i>resolved value</i> of the
+     * <i>operand</i> without requiring isolation of the <i>expression</i> value.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     INHERIT;
