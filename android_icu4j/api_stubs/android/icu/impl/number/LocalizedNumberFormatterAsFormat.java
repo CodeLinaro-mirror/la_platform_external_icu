@@ -3,6 +3,12 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.impl.number;
 
+import android.icu.impl.FormattedStringBuilder;
+import android.icu.impl.FormattedValueStringBuilderImpl;
+import android.icu.impl.Utility;
+import android.icu.number.LocalizedNumberFormatter;
+import android.icu.number.NumberFormatter;
+import android.icu.util.ULocale;
 import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
@@ -12,13 +18,6 @@ import java.text.AttributedCharacterIterator;
 import java.text.FieldPosition;
 import java.text.Format;
 import java.text.ParsePosition;
-
-import android.icu.impl.FormattedStringBuilder;
-import android.icu.impl.FormattedValueStringBuilderImpl;
-import android.icu.impl.Utility;
-import android.icu.number.LocalizedNumberFormatter;
-import android.icu.number.NumberFormatter;
-import android.icu.util.ULocale;
 
 /**
  * A wrapper around LocalizedNumberFormatter implementing the Format interface, enabling improved
@@ -31,8 +30,10 @@ public class LocalizedNumberFormatterAsFormat extends Format {
 
     private final transient LocalizedNumberFormatter formatter;
 
-    // Even though the locale is inside the LocalizedNumberFormatter, we have to keep it here, too, because
-    // LocalizedNumberFormatter doesn't have a getLocale() method, and ICU-TC didn't want to add one.
+    // Even though the locale is inside the LocalizedNumberFormatter, we have to keep it here, too,
+    // because
+    // LocalizedNumberFormatter doesn't have a getLocale() method, and ICU-TC didn't want to add
+    // one.
     private final transient ULocale locale;
 
     public LocalizedNumberFormatterAsFormat(LocalizedNumberFormatter formatter, ULocale locale) {
@@ -41,9 +42,10 @@ public class LocalizedNumberFormatterAsFormat extends Format {
     }
 
     /**
-     * Formats a Number using the wrapped LocalizedNumberFormatter. The provided object must be a Number.
+     * Formats a Number using the wrapped LocalizedNumberFormatter. The provided object must be a
+     * Number.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      */
     @Override
     public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
@@ -66,9 +68,10 @@ public class LocalizedNumberFormatterAsFormat extends Format {
     }
 
     /**
-     * Formats a Number using the wrapped LocalizedNumberFormatter. The provided object must be a Number.
+     * Formats a Number using the wrapped LocalizedNumberFormatter. The provided object must be a
+     * Number.
      *
-     * {@inheritDoc}
+     * <p>{@inheritDoc}
      */
     @Override
     public AttributedCharacterIterator formatToCharacterIterator(Object obj) {
@@ -78,9 +81,7 @@ public class LocalizedNumberFormatterAsFormat extends Format {
         return formatter.format((Number) obj).toCharacterIterator();
     }
 
-    /**
-     * Not supported. This method will throw UnsupportedOperationException.
-     */
+    /** Not supported. This method will throw UnsupportedOperationException. */
     @Override
     public Object parseObject(String source, ParsePosition pos) {
         throw new UnsupportedOperationException();
@@ -128,8 +129,7 @@ public class LocalizedNumberFormatterAsFormat extends Format {
         String skeleton;
 
         // Must have public constructor, to enable Externalizable
-        public Proxy() {
-        }
+        public Proxy() {}
 
         @Override
         public void writeExternal(ObjectOutput out) throws IOException {

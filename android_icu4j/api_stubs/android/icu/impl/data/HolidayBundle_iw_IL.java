@@ -10,14 +10,13 @@
 
 package android.icu.impl.data;
 
-import java.util.ListResourceBundle;
-
 import android.icu.util.HebrewHoliday;
 import android.icu.util.Holiday;
+import java.util.ListResourceBundle;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class HolidayBundle_iw_IL extends ListResourceBundle {
-    static private final Holiday[] fHolidays = {
+    private static final Holiday[] fHolidays = {
         HebrewHoliday.ROSH_HASHANAH,
         HebrewHoliday.YOM_KIPPUR,
         HebrewHoliday.HANUKKAH,
@@ -27,9 +26,13 @@ public class HolidayBundle_iw_IL extends ListResourceBundle {
         HebrewHoliday.SELIHOT,
     };
 
-    static private final Object[][] fContents = {
-        { "holidays",   fHolidays },
+    private static final Object[][] fContents = {
+        {"holidays", fHolidays},
     };
+
+    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
-    public synchronized Object[][] getContents() { return fContents; }
+    public synchronized Object[][] getContents() {
+        return fContents;
+    }
 }

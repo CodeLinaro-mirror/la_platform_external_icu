@@ -10,8 +10,8 @@
 package android.icu.util;
 
 /**
- * Simple struct-like class for int output parameters.
- * Like <code>Output&lt;Integer&gt;</code> but without auto-boxing.
+ * Simple struct-like class for int output parameters. Like <code>Output&lt;Integer&gt;</code> but
+ * without auto-boxing.
  *
  * @deprecated This API is ICU internal only.
  */
@@ -24,8 +24,7 @@ public class OutputInt {
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
-    @Deprecated
-    public int value;
+    @Deprecated public int value;
 
     /**
      * Constructs an <code>OutputInt</code> with value 0.
@@ -34,8 +33,7 @@ public class OutputInt {
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android
     @Deprecated
-    public OutputInt() {
-    }
+    public OutputInt() {}
 
     /**
      * Constructs an <code>OutputInt</code> with the given value.
@@ -51,6 +49,7 @@ public class OutputInt {
 
     /**
      * {@inheritDoc}
+     *
      * @deprecated This API is ICU internal only.
      */
     @android.annotation.Hide // draft / provisional / internal are hidden on Android

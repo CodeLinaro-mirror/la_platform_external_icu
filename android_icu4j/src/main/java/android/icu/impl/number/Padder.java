@@ -11,35 +11,38 @@ public class Padder {
 
     @android.annotation.Hide // Only a subset of ICU is exposed in Android
     public enum PadPosition {
-        BEFORE_PREFIX, AFTER_PREFIX, BEFORE_SUFFIX, AFTER_SUFFIX;
+        BEFORE_PREFIX,
+        AFTER_PREFIX,
+        BEFORE_SUFFIX,
+        AFTER_SUFFIX;
 
         public static PadPosition fromOld(int old) {
             switch (old) {
-            case android.icu.text.DecimalFormat.PAD_BEFORE_PREFIX:
-                return PadPosition.BEFORE_PREFIX;
-            case android.icu.text.DecimalFormat.PAD_AFTER_PREFIX:
-                return PadPosition.AFTER_PREFIX;
-            case android.icu.text.DecimalFormat.PAD_BEFORE_SUFFIX:
-                return PadPosition.BEFORE_SUFFIX;
-            case android.icu.text.DecimalFormat.PAD_AFTER_SUFFIX:
-                return PadPosition.AFTER_SUFFIX;
-            default:
-                throw new IllegalArgumentException("Don't know how to map " + old);
+                case android.icu.text.DecimalFormat.PAD_BEFORE_PREFIX:
+                    return PadPosition.BEFORE_PREFIX;
+                case android.icu.text.DecimalFormat.PAD_AFTER_PREFIX:
+                    return PadPosition.AFTER_PREFIX;
+                case android.icu.text.DecimalFormat.PAD_BEFORE_SUFFIX:
+                    return PadPosition.BEFORE_SUFFIX;
+                case android.icu.text.DecimalFormat.PAD_AFTER_SUFFIX:
+                    return PadPosition.AFTER_SUFFIX;
+                default:
+                    throw new IllegalArgumentException("Don't know how to map " + old);
             }
         }
 
         public int toOld() {
             switch (this) {
-            case BEFORE_PREFIX:
-                return android.icu.text.DecimalFormat.PAD_BEFORE_PREFIX;
-            case AFTER_PREFIX:
-                return android.icu.text.DecimalFormat.PAD_AFTER_PREFIX;
-            case BEFORE_SUFFIX:
-                return android.icu.text.DecimalFormat.PAD_BEFORE_SUFFIX;
-            case AFTER_SUFFIX:
-                return android.icu.text.DecimalFormat.PAD_AFTER_SUFFIX;
-            default:
-                return -1; // silence compiler errors
+                case BEFORE_PREFIX:
+                    return android.icu.text.DecimalFormat.PAD_BEFORE_PREFIX;
+                case AFTER_PREFIX:
+                    return android.icu.text.DecimalFormat.PAD_AFTER_PREFIX;
+                case BEFORE_SUFFIX:
+                    return android.icu.text.DecimalFormat.PAD_BEFORE_SUFFIX;
+                case AFTER_SUFFIX:
+                    return android.icu.text.DecimalFormat.PAD_AFTER_SUFFIX;
+                default:
+                    return -1; // silence compiler errors
             }
         }
     }
@@ -72,7 +75,8 @@ public class Padder {
     }
 
     public static Padder forProperties(DecimalFormatProperties properties) {
-        return new Padder(properties.getPadString(),
+        return new Padder(
+                properties.getPadString(),
                 properties.getFormatWidth(),
                 properties.getPadPosition());
     }
@@ -89,8 +93,9 @@ public class Padder {
             int rightIndex) {
         int modLength = mod1.getCodePointCount() + mod2.getCodePointCount();
         int requiredPadding = targetWidth - modLength - string.codePointCount();
-        assert leftIndex == 0 && rightIndex == string.length(); // fix the previous line to remove this
-                                                                // assertion
+        assert leftIndex == 0
+                && rightIndex == string.length(); // fix the previous line to remove this
+        // assertion
 
         int length = 0;
         if (requiredPadding <= 0) {
@@ -117,10 +122,7 @@ public class Padder {
     }
 
     private static int addPaddingHelper(
-            String paddingString,
-            int requiredPadding,
-            FormattedStringBuilder string,
-            int index) {
+            String paddingString, int requiredPadding, FormattedStringBuilder string, int index) {
         for (int i = 0; i < requiredPadding; i++) {
             // TODO: If appending to the end, this will cause actual insertion operations. Improve.
             string.insert(index, paddingString, null);

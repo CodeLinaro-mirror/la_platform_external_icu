@@ -3,9 +3,6 @@
 // License & terms of use: http://www.unicode.org/copyright.html
 package android.icu.impl.number;
 
-import java.math.RoundingMode;
-import java.util.Objects;
-
 import android.icu.number.IntegerWidth;
 import android.icu.number.Notation;
 import android.icu.number.NumberFormatter.DecimalSeparatorDisplay;
@@ -16,6 +13,8 @@ import android.icu.number.Scale;
 import android.icu.text.PluralRules;
 import android.icu.util.MeasureUnit;
 import android.icu.util.ULocale;
+import java.math.RoundingMode;
+import java.util.Objects;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class MacroProps implements Cloneable {
@@ -43,53 +42,34 @@ public class MacroProps implements Cloneable {
     /**
      * Copies values from fallback into this instance if they are null in this instance.
      *
-     * @param fallback
-     *            The instance to copy from; not modified by this operation.
+     * @param fallback The instance to copy from; not modified by this operation.
      */
     public void fallback(MacroProps fallback) {
-        if (notation == null)
-            notation = fallback.notation;
-        if (unit == null)
-            unit = fallback.unit;
-        if (perUnit == null)
-            perUnit = fallback.perUnit;
-        if (precision == null)
-            precision = fallback.precision;
-        if (roundingMode == null)
-            roundingMode = fallback.roundingMode;
-        if (grouping == null)
-            grouping = fallback.grouping;
-        if (padder == null)
-            padder = fallback.padder;
-        if (integerWidth == null)
-            integerWidth = fallback.integerWidth;
-        if (symbols == null)
-            symbols = fallback.symbols;
-        if (unitWidth == null)
-            unitWidth = fallback.unitWidth;
-        if (unitDisplayCase == null)
-            unitDisplayCase = fallback.unitDisplayCase;
-        if (sign == null)
-            sign = fallback.sign;
-        if (approximately == null)
-            approximately = fallback.approximately;
-        if (decimal == null)
-            decimal = fallback.decimal;
-        if (affixProvider == null)
-            affixProvider = fallback.affixProvider;
-        if (scale == null)
-            scale = fallback.scale;
-        if (usage == null)
-            usage = fallback.usage;
-        if (rules == null)
-            rules = fallback.rules;
-        if (loc == null)
-            loc = fallback.loc;
+        if (notation == null) notation = fallback.notation;
+        if (unit == null) unit = fallback.unit;
+        if (perUnit == null) perUnit = fallback.perUnit;
+        if (precision == null) precision = fallback.precision;
+        if (roundingMode == null) roundingMode = fallback.roundingMode;
+        if (grouping == null) grouping = fallback.grouping;
+        if (padder == null) padder = fallback.padder;
+        if (integerWidth == null) integerWidth = fallback.integerWidth;
+        if (symbols == null) symbols = fallback.symbols;
+        if (unitWidth == null) unitWidth = fallback.unitWidth;
+        if (unitDisplayCase == null) unitDisplayCase = fallback.unitDisplayCase;
+        if (sign == null) sign = fallback.sign;
+        if (approximately == null) approximately = fallback.approximately;
+        if (decimal == null) decimal = fallback.decimal;
+        if (affixProvider == null) affixProvider = fallback.affixProvider;
+        if (scale == null) scale = fallback.scale;
+        if (usage == null) usage = fallback.usage;
+        if (rules == null) rules = fallback.rules;
+        if (loc == null) loc = fallback.loc;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(notation,
+        return Objects.hash(
+                notation,
                 unit,
                 perUnit,
                 precision,
@@ -112,12 +92,9 @@ public class MacroProps implements Cloneable {
 
     @Override
     public boolean equals(Object _other) {
-        if (_other == null)
-            return false;
-        if (this == _other)
-            return true;
-        if (!(_other instanceof MacroProps))
-            return false;
+        if (_other == null) return false;
+        if (this == _other) return true;
+        if (!(_other instanceof MacroProps)) return false;
         MacroProps other = (MacroProps) _other;
         return Objects.equals(notation, other.notation)
                 && Objects.equals(unit, other.unit)

@@ -84,12 +84,6 @@ en_XA{
         "Etc:Unknown"{
             ec{"[Ûñķñöŵñ Ļöçåţîöñ one two three]"}
         }
-        "Europe:Dublin"{
-            ld{"[Îŕîšĥ Šţåñðåŕð Ţîɱé one two three]"}
-        }
-        "Europe:London"{
-            ld{"[Ɓŕîţîšĥ Šûɱɱéŕ Ţîɱé one two three]"}
-        }
         "Indian:Chagos"{
             ec{"[Çĥåĝöš Åŕçĥîþéļåĝö one two three]"}
         }
@@ -168,11 +162,6 @@ en_XA{
             sg{"[ÅĶŢ one]"}
             ss{"[ÅĶŠŢ one]"}
         }
-        "meta:Almaty"{
-            ld{"[Åļɱåţý Šûɱɱéŕ Ţîɱé one two three]"}
-            lg{"[Åļɱåţý Ţîɱé one two]"}
-            ls{"[Åļɱåţý Šţåñðåŕð Ţîɱé one two three]"}
-        }
         "meta:Amazon"{
             ld{"[Åɱåžöñ Šûɱɱéŕ Ţîɱé one two three]"}
             lg{"[Åɱåžöñ Ţîɱé one two]"}
@@ -216,19 +205,9 @@ en_XA{
             ls{"[Åñåðýŕ Šţåñðåŕð Ţîɱé one two three]"}
         }
         "meta:Apia"{
-            ld{"[Šåɱöå Ðåýļîĝĥţ Ţîɱé one two three]"}
-            lg{"[Šåɱöå Ţîɱé one two]"}
-            ls{"[Šåɱöå Šţåñðåŕð Ţîɱé one two three]"}
-        }
-        "meta:Aqtau"{
-            ld{"[Åǫţåû Šûɱɱéŕ Ţîɱé one two three]"}
-            lg{"[Åǫţåû Ţîɱé one two]"}
-            ls{"[Åǫţåû Šţåñðåŕð Ţîɱé one two three]"}
-        }
-        "meta:Aqtobe"{
-            ld{"[Åǫţöƀé Šûɱɱéŕ Ţîɱé one two three]"}
-            lg{"[Åǫţöƀé Ţîɱé one two]"}
-            ls{"[Åǫţöƀé Šţåñðåŕð Ţîɱé one two three]"}
+            ld{"[Ŵéšţ Šåɱöå Ðåýļîĝĥţ Ţîɱé one two three]"}
+            lg{"[Ŵéšţ Šåɱöå Ţîɱé one two three]"}
+            ls{"[Ŵéšţ Šåɱöå Šţåñðåŕð Ţîɱé one two three]"}
         }
         "meta:Arabian"{
             ld{"[Åŕåƀîåñ Ðåýļîĝĥţ Ţîɱé one two three]"}
@@ -303,6 +282,10 @@ en_XA{
             ld{"[Ɓŕåšîļîå Šûɱɱéŕ Ţîɱé one two three]"}
             lg{"[Ɓŕåšîļîå Ţîɱé one two]"}
             ls{"[Ɓŕåšîļîå Šţåñðåŕð Ţîɱé one two three]"}
+        }
+        "meta:British"{
+            ld{"[Ɓŕîţîšĥ Šûɱɱéŕ Ţîɱé one two three]"}
+            lg{"[Ɓŕîţîšĥ Ţîɱé one two]"}
         }
         "meta:Brunei"{
             ls{"[Ɓŕûñéî Ţîɱé one two]"}
@@ -403,7 +386,7 @@ en_XA{
             ls{"[Ƒŕéñçĥ Ĝûîåñå Ţîɱé one two three]"}
         }
         "meta:French_Southern"{
-            ls{"[Ƒŕéñçĥ Šöûţĥéŕñ ⅋ Åñţåŕçţîç Ţîɱé one two three four]"}
+            ls{"[Ƒŕéñçĥ Šöûţĥéŕñ Ţéŕŕîţöŕîéš Ţîɱé one two three four]"}
         }
         "meta:GMT"{
             ls{"[Ĝŕééñŵîçĥ Ṁéåñ Ţîɱé one two three]"}
@@ -438,9 +421,6 @@ en_XA{
             lg{"[Ŵéšţ Ĝŕééñļåñð Ţîɱé one two three]"}
             ls{"[Ŵéšţ Ĝŕééñļåñð Šţåñðåŕð Ţîɱé one two three four]"}
         }
-        "meta:Guam"{
-            ls{"[Ĝûåɱ Šţåñðåŕð Ţîɱé one two three]"}
-        }
         "meta:Gulf"{
             ls{"[Ĝûļƒ Šţåñðåŕð Ţîɱé one two three]"}
         }
@@ -448,7 +428,7 @@ en_XA{
             ls{"[Ĝûýåñå Ţîɱé one two]"}
         }
         "meta:Hawaii"{
-            ls{"[Ĥåŵåîî‐Åļéûţîåñ Šţåñðåŕð Ţîɱé one two three four]"}
+            ls{"[Ĥåŵåîî Ţîɱé one two]"}
             ss{"[ĤŠŢ one]"}
         }
         "meta:Hawaii_Aleutian"{
@@ -491,6 +471,10 @@ en_XA{
             ld{"[Îŕåñ Ðåýļîĝĥţ Ţîɱé one two three]"}
             lg{"[Îŕåñ Ţîɱé one two]"}
             ls{"[Îŕåñ Šţåñðåŕð Ţîɱé one two three]"}
+        }
+        "meta:Irish"{
+            ld{"[Îŕîšĥ Šţåñðåŕð Ţîɱé one two three]"}
+            lg{"[Îŕîšĥ Ţîɱé one two]"}
         }
         "meta:Irkutsk"{
             ld{"[Îŕķûţšķ Šûɱɱéŕ Ţîɱé one two three]"}
@@ -537,9 +521,6 @@ en_XA{
         "meta:Kyrgystan"{
             ls{"[Ķýŕĝýžšţåñ Ţîɱé one two three]"}
         }
-        "meta:Lanka"{
-            ls{"[Ļåñķå Ţîɱé one two]"}
-        }
         "meta:Line_Islands"{
             ls{"[Ļîñé Îšļåñðš Ţîɱé one two three]"}
         }
@@ -547,11 +528,6 @@ en_XA{
             ld{"[Ļöŕð Ĥöŵé Ðåýļîĝĥţ Ţîɱé one two three]"}
             lg{"[Ļöŕð Ĥöŵé Ţîɱé one two]"}
             ls{"[Ļöŕð Ĥöŵé Šţåñðåŕð Ţîɱé one two three]"}
-        }
-        "meta:Macau"{
-            ld{"[Ṁåçåö Šûɱɱéŕ Ţîɱé one two three]"}
-            lg{"[Ṁåçåö Ţîɱé one two]"}
-            ls{"[Ṁåçåö Šţåñðåŕð Ţîɱé one two three]"}
         }
         "meta:Magadan"{
             ld{"[Ṁåĝåðåñ Šûɱɱéŕ Ţîɱé one two three]"}
@@ -630,9 +606,6 @@ en_XA{
             lg{"[Ƒéŕñåñðö ðé Ñöŕöñĥå Ţîɱé one two three]"}
             ls{"[Ƒéŕñåñðö ðé Ñöŕöñĥå Šţåñðåŕð Ţîɱé one two three four]"}
         }
-        "meta:North_Mariana"{
-            ls{"[Ñöŕţĥéŕñ Ṁåŕîåñå Îšļåñðš Ţîɱé one two three four]"}
-        }
         "meta:Novosibirsk"{
             ld{"[Ñöṽöšîƀîŕšķ Šûɱɱéŕ Ţîɱé one two three]"}
             lg{"[Ñöṽöšîƀîŕšķ Ţîɱé one two three]"}
@@ -686,11 +659,6 @@ en_XA{
         "meta:Pyongyang"{
             ls{"[Ñöŕţĥ Ķöŕéå Ţîɱé one two three]"}
         }
-        "meta:Qyzylorda"{
-            ld{"[Ķýžýļöŕðå Šûɱɱéŕ Ţîɱé one two three]"}
-            lg{"[Ķýžýļöŕðå Ţîɱé one two]"}
-            ls{"[Ķýžýļöŕðå Šţåñðåŕð Ţîɱé one two three]"}
-        }
         "meta:Reunion"{
             ls{"[Ŕéûñîöñ Ţîɱé one two]"}
         }
@@ -708,9 +676,7 @@ en_XA{
             ls{"[Šåɱåŕå Šţåñðåŕð Ţîɱé one two three]"}
         }
         "meta:Samoa"{
-            ld{"[Åɱéŕîçåñ Šåɱöå Ðåýļîĝĥţ Ţîɱé one two three four]"}
-            lg{"[Åɱéŕîçåñ Šåɱöå Ţîɱé one two three]"}
-            ls{"[Åɱéŕîçåñ Šåɱöå Šţåñðåŕð Ţîɱé one two three four]"}
+            ls{"[Åɱéŕîçåñ Šåɱöå Ţîɱé one two three]"}
         }
         "meta:Seychelles"{
             ls{"[Šéýçĥéļļéš Ţîɱé one two three]"}
@@ -769,6 +735,9 @@ en_XA{
             ld{"[Ûŕûĝûåý Šûɱɱéŕ Ţîɱé one two three]"}
             lg{"[Ûŕûĝûåý Ţîɱé one two]"}
             ls{"[Ûŕûĝûåý Šţåñðåŕð Ţîɱé one two three]"}
+        }
+        "meta:Urumqi"{
+            ls{"[Üŕüɱǫî Ţîɱé one two]"}
         }
         "meta:Uzbekistan"{
             ld{"[Ûžƀéķîšţåñ Šûɱɱéŕ Ţîɱé one two three]"}
