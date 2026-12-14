@@ -11,6 +11,7 @@ package android.icu.util;
 
 /**
  * Simple struct-like class for output parameters.
+ *
  * @param <T> The type of the parameter.
  */
 public class Output<T> {
@@ -30,12 +31,11 @@ public class Output<T> {
     /**
      * Constructs an empty <code>Output</code>
      */
-    public Output() {
-
-    }
+    public Output() {}
 
     /**
      * Constructs an <code>Output</code> with the given value.
+     *
      * @param value the initial value
      */
     public Output(T value) {

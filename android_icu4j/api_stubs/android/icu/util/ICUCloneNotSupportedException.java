@@ -10,9 +10,8 @@
 package android.icu.util;
 
 /**
- * Unchecked version of {@link CloneNotSupportedException}.
- * Some ICU APIs do not throw the standard exception but instead wrap it
- * into this unchecked version.
+ * Unchecked version of {@link CloneNotSupportedException}. Some ICU APIs do not throw the standard
+ * exception but instead wrap it into this unchecked version.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class ICUCloneNotSupportedException extends ICUException {
@@ -21,8 +20,7 @@ public class ICUCloneNotSupportedException extends ICUException {
     /**
      * Default constructor.
      */
-    public ICUCloneNotSupportedException() {
-    }
+    public ICUCloneNotSupportedException() {}
 
     /**
      * Constructor.

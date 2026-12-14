@@ -5,9 +5,7 @@ package android.icu.impl.number;
 
 import android.icu.number.Scale;
 
-/**
- * Wraps a {@link Scale} for use in the number formatting pipeline.
- */
+/** Wraps a {@link Scale} for use in the number formatting pipeline. */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class MultiplierFormatHandler implements MicroPropsGenerator {
     final Scale multiplier;

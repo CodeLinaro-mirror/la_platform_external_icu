@@ -10,12 +10,11 @@
 
 package android.icu.impl.duration.impl;
 
+import android.icu.lang.UCharacter;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
-
-import android.icu.lang.UCharacter;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class XMLRecordWriter implements RecordWriter {

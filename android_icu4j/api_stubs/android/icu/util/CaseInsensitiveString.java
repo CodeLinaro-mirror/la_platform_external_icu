@@ -1,7 +1,7 @@
 /* GENERATED SOURCE. DO NOT MODIFY. */
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
-/**
+/*
  *******************************************************************************
  * Copyright (C) 2001-2013, International Business Machines Corporation and    *
  * others. All Rights Reserved.                                                *
@@ -12,9 +12,8 @@ package android.icu.util;
 import android.icu.lang.UCharacter;
 
 /**
- * A string used as a key in java.util.Hashtable and other
- * collections.  It retains case information, but its equals() and
- * hashCode() methods ignore case.
+ * A string used as a key in java.util.Hashtable and other collections. It retains case information,
+ * but its equals() and hashCode() methods ignore case.
  */
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
 public class CaseInsensitiveString {
@@ -25,13 +24,11 @@ public class CaseInsensitiveString {
 
     private String folded = null;
 
-    private static String foldCase(String foldee)
-    {
+    private static String foldCase(String foldee) {
         return UCharacter.foldCase(foldee, true);
     }
 
-    private void getFolded()
-    {
+    private void getFolded() {
         if (folded == null) {
             folded = foldCase(string);
         }
@@ -39,20 +36,25 @@ public class CaseInsensitiveString {
 
     /**
      * Constructs an CaseInsentiveString object from the given string
+     *
      * @param s The string to construct this object from
      */
     public CaseInsensitiveString(String s) {
         string = s;
     }
+
     /**
      * returns the underlying string
+     *
      * @return String
      */
     public String getString() {
         return string;
     }
+
     /**
      * Compare the object with this
+     *
      * @param o Object to compare this object with
      */
     @Override
@@ -74,6 +76,7 @@ public class CaseInsensitiveString {
 
     /**
      * Returns the hashCode of this object
+     *
      * @return int hashcode
      */
     @Override
@@ -89,6 +92,7 @@ public class CaseInsensitiveString {
 
     /**
      * Overrides superclass method
+     *
      * @return a string representation of the object.
      */
     @Override

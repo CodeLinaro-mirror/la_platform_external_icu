@@ -13,7 +13,7 @@ class OptUtils {
     // This matches JSON number (https://www.rfc-editor.org/rfc/rfc8259#section-6)
     //
     // WARNING: this is not in the MF2 spec/message.abnf anymore.
-    // Any concept of "number literal" was removed from there. 
+    // Any concept of "number literal" was removed from there.
     //
     // This is used to validate options and arguments, for example `maxDigits=|1.|`,
     // or `{|01| :number}` and by the time it gets to the checking the string literal was extracted
@@ -60,7 +60,7 @@ class OptUtils {
         return null;
     }
 
-    static Integer getInteger(Map<String, Object> options, boolean reportErrors, String key) {
+    static Integer getInteger(Map<String, ?> options, boolean reportErrors, String key) {
         Object value = options.get(key);
         if (value == null) {
             return null;
@@ -72,7 +72,18 @@ class OptUtils {
         return null;
     }
 
-    static String getString(Map<String, Object> options, String key, String defaultVal) {
+    static Integer getDigitSizeOption(Map<String, ?> options, boolean reportErrors, String key) {
+        Integer value = getInteger(options, reportErrors, key);
+        if (value == null) {
+            return null;
+        }
+        if (value < 0) {
+            throw new IllegalArgumentException("bad-option: `" + key + "` must be >= 0.");
+        }
+        return value;
+    }
+
+    static String getString(Map<String, ?> options, String key, String defaultVal) {
         Object value = options.get(key);
         if (value instanceof CharSequence) {
             return value.toString();
@@ -80,20 +91,20 @@ class OptUtils {
         return defaultVal;
     }
 
-    static String getString(Map<String, Object> options, String key) {
+    static String getString(Map<String, ?> options, String key) {
         return getString(options, key, null);
     }
 
-    static boolean reportErrors(Map<String, Object> options) {
+    static boolean reportErrors(Map<String, ?> options) {
         String reportErrors = getString(options, "icu:impl:errorPolicy");
         return Objects.equals(reportErrors, "STRICT");
     }
 
-    static boolean reportErrors(Map<String, Object> fixedOptions, Map<String, Object> variableOptions) {
+    static boolean reportErrors(Map<String, ?> fixedOptions, Map<String, ?> variableOptions) {
         return reportErrors(fixedOptions) || reportErrors(variableOptions);
     }
 
-    static Locale getBestLocale(Map<String, Object> options, Locale defaultValue) {
+    static Locale getBestLocale(Map<String, ?> options, Locale defaultValue) {
         Locale result = null;
         String localeOverride = getString(options, "u:locale");
         if (localeOverride != null) {
@@ -101,7 +112,8 @@ class OptUtils {
                 result = Locale.forLanguageTag(localeOverride.replace('_', '-'));
             } catch (Exception e) {
                 if (reportErrors(options)) {
-                    throw new IllegalArgumentException("bad-operand: u:locale must be a valid BCP 47 language tag");
+                    throw new IllegalArgumentException(
+                            "bad-operand: u:locale must be a valid BCP 47 language tag");
                 }
             }
         }
@@ -115,12 +127,12 @@ class OptUtils {
         return result;
     }
 
-    static Directionality getBestDirectionality(Map<String, Object> options, Locale locale) {
+    static Directionality getBestDirectionality(Map<String, ?> options, Locale locale) {
         Directionality result = getDirectionality(options);
         return result == Directionality.UNKNOWN ? Directionality.of(locale) : result;
     }
 
-    static Directionality getDirectionality(Map<String, Object> options) {
+    static Directionality getDirectionality(Map<String, ?> options) {
         String value = getString(options, "u:dir");
         if (value == null) {
             return Directionality.UNKNOWN;
@@ -146,7 +158,7 @@ class OptUtils {
         return result;
     }
 
-    static String getUId(Map<String, Object> options) {
+    static String getUId(Map<String, ?> options) {
         return getString(options, "u:id");
     }
 }

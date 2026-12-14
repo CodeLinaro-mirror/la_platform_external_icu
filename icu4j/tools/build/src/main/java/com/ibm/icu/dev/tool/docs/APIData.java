@@ -1,16 +1,13 @@
 // © 2016 and later: Unicode, Inc. and others.
 // License & terms of use: http://www.unicode.org/copyright.html
-/**
-*******************************************************************************
-* Copyright (C) 2004-2015, International Business Machines Corporation and    *
-* others. All Rights Reserved.                                                *
-*******************************************************************************
-*/
-
-/**
- * Represent a file of APIInfo records.
+/*
+ *******************************************************************************
+ * Copyright (C) 2004-2015, International Business Machines Corporation and    *
+ * others. All Rights Reserved.                                                *
+ *******************************************************************************
  */
 
+/* Represent a file of APIInfo records. */
 package com.ibm.icu.dev.tool.docs;
 
 import java.io.BufferedReader;
@@ -23,7 +20,6 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Enumeration;
-import java.util.Iterator;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.zip.GZIPInputStream;
@@ -43,14 +39,17 @@ public final class APIData {
             data.version = Integer.parseInt(APIInfo.readToken(br)); // version
             if (data.version > APIInfo.VERSION) {
                 throw new IllegalArgumentException(
-                    "data version " + data.version
-                    + " is newer than current version (" + APIInfo.VERSION + ")");
+                        "data version "
+                                + data.version
+                                + " is newer than current version ("
+                                + APIInfo.VERSION
+                                + ")");
             }
             data.name = APIInfo.readToken(br);
             data.base = APIInfo.readToken(br); // base
             br.readLine();
 
-            data.set = new TreeSet(APIInfo.defaultComparator());
+            data.set = new TreeSet<>(APIInfo.defaultComparator());
             for (APIInfo info = new APIInfo(); info.read(br); info = new APIInfo()) {
                 if (internal || !info.isInternal()) {
                     data.set.add(info);
@@ -58,53 +57,50 @@ public final class APIData {
             }
             // System.out.println("read " + data.set.size() + " record(s)");
             return data;
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             RuntimeException re = new RuntimeException("error reading api data");
             re.initCause(e);
             throw re;
         }
     }
 
+    private static APIData read(InputStream is, boolean internal) throws IOException {
+        try (InputStreamReader isr = new InputStreamReader(is, StandardCharsets.UTF_8);
+                BufferedReader br = new BufferedReader(isr)) {
+            return read(br, internal);
+        }
+    }
+
     public static APIData read(File file, boolean internal) {
         String fileName = file.getName();
-        ZipFile zf = null;
         try {
-            InputStream is;
             if (fileName.endsWith(".zip")) {
-                zf = new ZipFile(file);
-                Enumeration<? extends ZipEntry> entryEnum = zf.entries();
-                if (entryEnum.hasMoreElements()) {
-                    ZipEntry entry = entryEnum.nextElement();
-                    is = zf.getInputStream(entry);
-                    // we only handle one!!!
-                } else {
-                    throw new IOException("zip file is empty");
+                try (ZipFile zf = new ZipFile(file)) {
+                    Enumeration<? extends ZipEntry> entryEnum = zf.entries();
+                    if (entryEnum.hasMoreElements()) {
+                        ZipEntry entry = entryEnum.nextElement();
+                        // we only handle one!!!
+                        try (InputStream is = zf.getInputStream(entry)) {
+                            return read(is, internal);
+                        }
+                    } else {
+                        throw new IOException("zip file is empty");
+                    }
+                }
+            } else if (fileName.endsWith(".gz")) {
+                try (InputStream fis = new FileInputStream(file);
+                        InputStream is = new GZIPInputStream(fis)) {
+                    return read(is, internal);
                 }
             } else {
-                is = new FileInputStream(file);
-                if (fileName.endsWith(".gz")) {
-                    is = new GZIPInputStream(is);
+                try (InputStream is = new FileInputStream(file)) {
+                    return read(is, internal);
                 }
-            }
-            try (InputStreamReader isr = new InputStreamReader(is, StandardCharsets.UTF_8);
-                    BufferedReader br = new BufferedReader(isr)) {
-                return read(br, internal);
             }
         } catch (IOException e) {
-            RuntimeException re = new RuntimeException("error getting info stream: " + fileName);
-            re.initCause(e);
+            RuntimeException re =
+                    new RuntimeException("error getting info stream: " + file.getName(), e);
             throw re;
-        } finally {
-            if (zf != null) {
-                try {
-                    zf.close();
-                } catch (IOException e) {
-                    RuntimeException re = new RuntimeException("failed to close the zip file: " + fileName);
-                    re.initCause(e);
-                    throw re;
-                }
-            }
         }
     }
 
@@ -115,9 +111,7 @@ public final class APIData {
     private static final String[] stanames = {
         "draft", "stable", "deprecated", "obsolete", "internal"
     };
-    private static final String[] catnames = {
-        "classes", "fields", "constructors", "methods"
-    };
+    private static final String[] catnames = {"classes", "fields", "constructors", "methods"};
 
     public void printStats(PrintStream ps) {
         // classes, methods, fields
@@ -125,10 +119,7 @@ public final class APIData {
 
         int[] stats = new int[catnames.length * stanames.length];
 
-        Iterator iter = set.iterator();
-        while (iter.hasNext()) {
-            APIInfo info = (APIInfo)iter.next();
-
+        for (APIInfo info : set) {
             if (info.isPublic() || info.isProtected()) {
                 int sta = info.getVal(APIInfo.STA);
                 int cat = info.getVal(APIInfo.CAT);
@@ -164,7 +155,7 @@ public final class APIData {
 
         String fn = "icu4j52.api3.gz";
         if (args.length == 0) {
-            args = new String[] { "-file", fn };
+            args = new String[] {"-file", fn};
         }
 
         for (int i = 0; i < args.length; ++i) {
@@ -177,7 +168,7 @@ public final class APIData {
                 fn = args[++i];
 
                 File f = new File(path, fn);
-                read(f,internal).printStats(out);
+                read(f, internal).printStats(out);
                 out.flush();
             }
         }

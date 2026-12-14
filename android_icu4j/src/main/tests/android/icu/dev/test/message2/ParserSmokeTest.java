@@ -4,12 +4,11 @@
 
 package android.icu.dev.test.message2;
 
+import android.icu.dev.test.CoreTestFmwk;
+import android.icu.message2.MFParser;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
-
-import android.icu.dev.test.CoreTestFmwk;
-import android.icu.message2.MFParser;
 import android.icu.testsharding.MainTestShard;
 
 /*

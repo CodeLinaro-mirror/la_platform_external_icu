@@ -13,23 +13,25 @@ package android.icu.impl.data;
 import java.util.ListResourceBundle;
 
 @android.annotation.Hide // Only a subset of ICU is exposed in Android
-public class HolidayBundle_da extends ListResourceBundle
-{
-    static private final Object[][] fContents =
-    {
-        {   "Armistice Day",        "v\u00e5benhvile" },
-        {   "Ascension",            "himmelfart" },
-        {   "Boxing Day",           "anden juledag" },
-        {   "Christmas Eve",        "juleaften" },
-        {   "Easter",               "p\u00e5ske" },
-        {   "Epiphany",             "helligtrekongersdag" },
-        {   "Good Friday",          "langfredag" },
-        {   "Halloween",            "allehelgensaften" },
-        {   "Maundy Thursday",      "sk\u00e6rtorsdag" },
-        {   "Palm Sunday",          "palmes\u00f8ndag" },
-        {   "Pentecost",            "pinse" },
-        {   "Shrove Tuesday",       "hvidetirsdag" },
+public class HolidayBundle_da extends ListResourceBundle {
+    private static final Object[][] fContents = {
+        {"Armistice Day", "v\u00e5benhvile"},
+        {"Ascension", "himmelfart"},
+        {"Boxing Day", "anden juledag"},
+        {"Christmas Eve", "juleaften"},
+        {"Easter", "p\u00e5ske"},
+        {"Epiphany", "helligtrekongersdag"},
+        {"Good Friday", "langfredag"},
+        {"Halloween", "allehelgensaften"},
+        {"Maundy Thursday", "sk\u00e6rtorsdag"},
+        {"Palm Sunday", "palmes\u00f8ndag"},
+        {"Pentecost", "pinse"},
+        {"Shrove Tuesday", "hvidetirsdag"},
     };
+
+    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
-    public synchronized Object[][] getContents() { return fContents; }
+    public synchronized Object[][] getContents() {
+        return fContents;
+    }
 }

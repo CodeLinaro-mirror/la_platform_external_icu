@@ -9,10 +9,9 @@
  */
 package android.icu.dev.test.rbbi;
 
-import java.util.MissingResourceException;
-
 import android.icu.impl.breakiter.LSTMBreakEngine;
 import android.icu.lang.UScript;
+import java.util.MissingResourceException;
 import android.icu.testsharding.MainTestShard;
 
 @MainTestShard
@@ -34,7 +33,7 @@ public class RBBITstUtils {
     }
 
     static boolean skipLSTMTest() {
-        return ! lstmDataIsBuilt();
+        return !lstmDataIsBuilt();
     }
 
     public static boolean skipDictionaryTest() {

@@ -4,16 +4,11 @@
 
 package android.icu.message2;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.StringJoiner;
-
 import android.icu.message2.MFDataModel.CatchallKey;
 import android.icu.message2.MFDataModel.Declaration;
 import android.icu.message2.MFDataModel.Expression;
-import android.icu.message2.MFDataModel.FunctionRef;
 import android.icu.message2.MFDataModel.FunctionExpression;
+import android.icu.message2.MFDataModel.FunctionRef;
 import android.icu.message2.MFDataModel.InputDeclaration;
 import android.icu.message2.MFDataModel.Literal;
 import android.icu.message2.MFDataModel.LiteralExpression;
@@ -26,6 +21,10 @@ import android.icu.message2.MFDataModel.SelectMessage;
 import android.icu.message2.MFDataModel.VariableExpression;
 import android.icu.message2.MFDataModel.VariableRef;
 import android.icu.message2.MFDataModel.Variant;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.StringJoiner;
 
 // I can merge all this in the MFDataModel class and make it private
 class MFDataModelValidator {

@@ -5,7 +5,6 @@
  * Copyright (C) 2005-2012, International Business Machines Corporation and    *
  * others. All Rights Reserved.                                                *
  *******************************************************************************
- *
  */
 
 package com.ibm.icu.dev.tool.docs;
@@ -29,10 +28,9 @@ import java.util.TreeSet;
 /**
  * Compare ICU4J and JDK APIS.
  *
- * TODO: compare protected APIs.  Reflection on Class allows you
- * to either get all inherited methods with public access, or get methods
- * on the particular class with any access, but no way to get all
- * inherited methods with any access.  Go figure.
+ * <p>TODO: compare protected APIs. Reflection on Class allows you to either get all inherited
+ * methods with public access, or get methods on the particular class with any access, but no way to
+ * get all inherited methods with any access. Go figure.
  */
 public class ICUJDKCompare {
     static final boolean DEBUG = false;
@@ -62,22 +60,24 @@ public class ICUJDKCompare {
         "util.ResourceBundle/UResourceBundle",
     };
 
-    private static final String[] kIgnore = new String[] {
-        "lang.Character <init> charValue compareTo MAX_VALUE MIN_VALUE TYPE",
-        "lang.Character$UnicodeBlock SURROGATES_AREA",
-        "util.Calendar FIELD_COUNT",
-        "util.GregorianCalendar FIELD_COUNT",
-        "util.SimpleTimeZone STANDARD_TIME UTC_TIME WALL_TIME",
-    };
+    private static final String[] kIgnore =
+            new String[] {
+                "lang.Character <init> charValue compareTo MAX_VALUE MIN_VALUE TYPE",
+                "lang.Character$UnicodeBlock SURROGATES_AREA",
+                "util.Calendar FIELD_COUNT",
+                "util.GregorianCalendar FIELD_COUNT",
+                "util.SimpleTimeZone STANDARD_TIME UTC_TIME WALL_TIME",
+            };
 
     private PrintStream out;
     private String srcPrefix;
     private String trgPrefix;
-    private Class[] classPairs;
+    private Class<?>[] classPairs;
     private String[] namePairs;
     private String[] ignore;
     private boolean swap;
-    //private boolean signature;
+
+    // private boolean signature;
 
     // call System.exit with non-zero if there were some missing APIs
     public static void main(String[] args) {
@@ -108,7 +108,7 @@ public class ICUJDKCompare {
         return this;
     }
 
-    public ICUJDKCompare setClassPairs(Class[] classPairs) {
+    public ICUJDKCompare setClassPairs(Class<?>[] classPairs) {
         this.classPairs = classPairs;
         return this;
     }
@@ -193,8 +193,8 @@ public class ICUJDKCompare {
     }
 
     private void processPairInfo(String[] names) {
-        ArrayList cl = new ArrayList();
-        ArrayList nl = new ArrayList();
+        List<Class<?>> cl = new ArrayList<>();
+        List<String> nl = new ArrayList<>();
         for (int i = 0; i < names.length; ++i) {
             String name = names[i];
             String srcName = srcPrefix;
@@ -206,31 +206,30 @@ public class ICUJDKCompare {
                 trgName += name;
             } else {
                 String srcSuffix = name.substring(0, n).trim();
-                String trgSuffix = name.substring(n+1).trim();
-                int jx = srcSuffix.length()+1;
-                int ix = trgSuffix.length()+1;
+                String trgSuffix = name.substring(n + 1).trim();
+                int jx = srcSuffix.length() + 1;
+                int ix = trgSuffix.length() + 1;
                 while (ix != -1) {
-                    jx = srcSuffix.lastIndexOf('.', jx-1);
-                    ix = trgSuffix.lastIndexOf('.', ix-1);
+                    jx = srcSuffix.lastIndexOf('.', jx - 1);
+                    ix = trgSuffix.lastIndexOf('.', ix - 1);
                 }
                 srcName += srcSuffix;
-                trgName += srcSuffix.substring(0, jx+1) + trgSuffix;
+                trgName += srcSuffix.substring(0, jx + 1) + trgSuffix;
             }
 
             try {
-                Class jc = Class.forName(srcName);
-                Class ic = Class.forName(trgName);
+                Class<?> jc = Class.forName(srcName);
+                Class<?> ic = Class.forName(trgName);
                 cl.add(ic);
                 cl.add(jc);
                 nl.add(ic.getName());
                 nl.add(jc.getName());
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 if (DEBUG) System.err.println("can't load class: " + e.getMessage());
             }
         }
-        classPairs = (Class[])cl.toArray(new Class[cl.size()]);
-        namePairs = (String[])nl.toArray(new String[nl.size()]);
+        classPairs = cl.toArray(new Class[cl.size()]);
+        namePairs = nl.toArray(new String[nl.size()]);
     }
 
     private void println(String s) {
@@ -262,11 +261,10 @@ public class ICUJDKCompare {
         println("ICU and Java API Comparison");
         String ICU_VERSION = "unknown";
         try {
-            Class cls = Class.forName("com.ibm.icu.util.VersionInfo");
+            Class<?> cls = Class.forName("com.ibm.icu.util.VersionInfo");
             Field fld = cls.getField("ICU_VERSION");
             ICU_VERSION = fld.get(null).toString();
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             if (DEBUG) System.err.println("can't get VersionInfo: " + e.getMessage());
         }
         println("ICU Version " + ICU_VERSION);
@@ -276,14 +274,13 @@ public class ICUJDKCompare {
         for (int i = 0; i < classPairs.length; i += 2) {
             try {
                 if (swap) {
-                    errorCount += compare(classPairs[i+1], classPairs[i]);
+                    errorCount += compare(classPairs[i + 1], classPairs[i]);
                 } else {
-                    errorCount += compare(classPairs[i], classPairs[i+1]);
+                    errorCount += compare(classPairs[i], classPairs[i + 1]);
                 }
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 System.err.println("exception: " + e);
-                System.err.println("between " + namePairs[i] + " and " + namePairs[i+1]);
+                System.err.println("between " + namePairs[i] + " and " + namePairs[i + 1]);
                 e.printStackTrace();
                 errorCount += 1;
             }
@@ -293,13 +290,13 @@ public class ICUJDKCompare {
 
     static class MorC {
         private Method mref;
-        private Constructor cref;
+        private Constructor<?> cref;
 
         MorC(Method m) {
             mref = m;
         }
 
-        MorC(Constructor c) {
+        MorC(Constructor<?> c) {
             cref = c;
         }
 
@@ -307,11 +304,11 @@ public class ICUJDKCompare {
             return mref == null ? cref.getModifiers() : mref.getModifiers();
         }
 
-        Class getReturnType() {
+        Class<?> getReturnType() {
             return mref == null ? void.class : mref.getReturnType();
         }
 
-        Class[] getParameterTypes() {
+        Class<?>[] getParameterTypes() {
             return mref == null ? cref.getParameterTypes() : mref.getParameterTypes();
         }
 
@@ -324,7 +321,7 @@ public class ICUJDKCompare {
         }
     }
 
-    private int compare(Class class1, Class class2) throws Exception {
+    private int compare(Class<?> class1, Class<?> class2) throws Exception {
         String n1 = class1.getName();
         String n2 = class2.getName();
 
@@ -333,29 +330,29 @@ public class ICUJDKCompare {
         MorC[] conss1 = getMorCArray(class1.getConstructors());
         MorC[] conss2 = getMorCArray(class2.getConstructors());
 
-        Map cmap1 = getMethodMap(conss1);
-        Map cmap2 = getMethodMap(conss2);
+        Map<String, MethodRecord> cmap1 = getMethodMap(conss1);
+        Map<String, MethodRecord> cmap2 = getMethodMap(conss2);
 
         MorC[] meths1 = getMorCArray(class1.getMethods());
         MorC[] meths2 = getMorCArray(class2.getMethods());
 
-        Map map1 = getMethodMap(meths1);
-        Map map2 = getMethodMap(meths2);
+        Map<String, MethodRecord> map1 = getMethodMap(meths1);
+        Map<String, MethodRecord> map2 = getMethodMap(meths2);
 
         Field[] fields1 = class1.getFields();
         Field[] fields2 = class2.getFields();
 
-        Set set1 = getFieldSet(fields1);
-        Set set2 = getFieldSet(fields2);
+        Set<String> set1 = getFieldSet(fields1);
+        Set<String> set2 = getFieldSet(fields2);
 
         if (n1.indexOf("DecimalFormatSymbols") != -1) {
-          out.format("fields in %s: %s%n", n1, set1);
-          out.format("fields in %s: %s%n", n2, set2);
+            out.format("fields in %s: %s%n", n1, set1);
+            out.format("fields in %s: %s%n", n2, set2);
         }
 
-        Map diffConss = diffMethodMaps(cmap2, cmap1);
-        Map diffMeths = diffMethodMaps(map2, map1);
-        Set diffFields = diffFieldSets(set2, set1);
+        Map<String, MethodRecord> diffConss = diffMethodMaps(cmap2, cmap1);
+        Map<String, MethodRecord> diffMeths = diffMethodMaps(map2, map1);
+        Set<String> diffFields = diffFieldSets(set2, set1);
 
         diffConss = removeIgnored(n2, diffConss);
         diffMeths = removeIgnored(n2, diffMeths);
@@ -387,7 +384,7 @@ public class ICUJDKCompare {
         MorC[] overrides;
 
         MethodRecord(MorC m) {
-            overrides = new MorC[] { m };
+            overrides = new MorC[] {m};
         }
 
         MethodRecord(MorC[] ms) {
@@ -418,8 +415,8 @@ public class ICUJDKCompare {
 
         void remove(int index) {
             int i = index;
-            while (overrides[i] != null && i < overrides.length-1) {
-                overrides[i] = overrides[i+1];
+            while (overrides[i] != null && i < overrides.length - 1) {
+                overrides[i] = overrides[i + 1];
                 ++i;
             }
             overrides[i] = null;
@@ -480,25 +477,33 @@ public class ICUJDKCompare {
                 return false;
             }
 
-            Class tr = pairClassEquivalent(t.getReturnType());
-            Class mr = pairClassEquivalent(m.getReturnType());
+            Class<?> tr = pairClassEquivalent(t.getReturnType());
+            Class<?> mr = pairClassEquivalent(m.getReturnType());
             if (!assignableFrom(mr, tr)) { // t return type must be same or narrower than m
                 if (DEBUG) debugmsg(t, m, "return value mismatch");
                 return false;
             }
-            Class[] tts = t.getParameterTypes();
-            Class[] mts = m.getParameterTypes();
+            Class<?>[] tts = t.getParameterTypes();
+            Class<?>[] mts = m.getParameterTypes();
             if (tts.length != mts.length) {
                 if (DEBUG) debugmsg(t, m, "param count mismatch");
                 return false;
             }
 
             for (int i = 0; i < tts.length; ++i) {
-                Class tc = pairClassEquivalent(tts[i]);
-                Class mc = pairClassEquivalent(mts[i]);
+                Class<?> tc = pairClassEquivalent(tts[i]);
+                Class<?> mc = pairClassEquivalent(mts[i]);
                 if (!assignableFrom(tc, mc)) { // m param must be same or narrower than t
-                    if (DEBUG) debugmsg(t, m, "parameter " + i + " mismatch, " +
-                                   tts[i].getName() + " not assignable from " + mts[i].getName());
+                    if (DEBUG)
+                        debugmsg(
+                                t,
+                                m,
+                                "parameter "
+                                        + i
+                                        + " mismatch, "
+                                        + tts[i].getName()
+                                        + " not assignable from "
+                                        + mts[i].getName());
                     return false;
                 }
             }
@@ -514,7 +519,7 @@ public class ICUJDKCompare {
             buf.append(" ");
             buf.append(m.getName());
             buf.append("(");
-            Class[] ptypes = m.getParameterTypes();
+            Class<?>[] ptypes = m.getParameterTypes();
             for (int j = 0; j < ptypes.length; ++j) {
                 if (j > 0) {
                     buf.append(", ");
@@ -539,7 +544,7 @@ public class ICUJDKCompare {
         }
     }
 
-    public static String nameOf(Class c) {
+    public static String nameOf(Class<?> c) {
         if (c.isArray()) {
             return nameOf(c.getComponentType()) + "[]";
         }
@@ -547,9 +552,9 @@ public class ICUJDKCompare {
         return name.substring(name.lastIndexOf('.') + 1);
     }
 
-    static MorC[] getMorCArray(Constructor[] cons) {
+    static MorC[] getMorCArray(Constructor<?>[] cons) {
         MorC[] result = new MorC[cons.length];
-        for (int i = 0 ; i < cons.length; ++i) {
+        for (int i = 0; i < cons.length; ++i) {
             result[i] = new MorC(cons[i]);
         }
         return result;
@@ -557,18 +562,18 @@ public class ICUJDKCompare {
 
     static MorC[] getMorCArray(Method[] meths) {
         MorC[] result = new MorC[meths.length];
-        for (int i = 0 ; i < meths.length; ++i) {
+        for (int i = 0; i < meths.length; ++i) {
             result[i] = new MorC(meths[i]);
         }
         return result;
     }
 
-    private Map getMethodMap(MorC[] meths) {
-        Map result = new TreeMap();
+    private Map<String, MethodRecord> getMethodMap(MorC[] meths) {
+        Map<String, MethodRecord> result = new TreeMap<>();
         for (int i = 0; i < meths.length; ++i) {
             MorC m = meths[i];
             String key = m.getName();
-            MethodRecord mr = (MethodRecord)result.get(key);
+            MethodRecord mr = result.get(key);
             if (mr == null) {
                 mr = new MethodRecord(m);
                 result.put(key, mr);
@@ -579,10 +584,9 @@ public class ICUJDKCompare {
         return result;
     }
 
-    private void dumpMethodMap(Map m) {
-        Iterator iter = m.entrySet().iterator();
-        while (iter.hasNext()) {
-            dumpMethodRecord((MethodRecord)((Map.Entry)iter.next()).getValue());
+    private void dumpMethodMap(Map<String, MethodRecord> m) {
+        for (MethodRecord mr : m.values()) {
+            dumpMethodRecord(mr);
         }
         out.flush();
     }
@@ -591,14 +595,15 @@ public class ICUJDKCompare {
         out.println(mr.toString());
     }
 
-    static Map diffMethodMaps(Map m1, Map m2) {
+    static Map<String, MethodRecord> diffMethodMaps(
+            Map<String, MethodRecord> m1, Map<String, MethodRecord> m2) {
         // get all the methods in m1 that aren't mentioned in m2 at all
-        Map result = (Map)((TreeMap)m1).clone();
+        Map<String, MethodRecord> result = new TreeMap<>(m1);
         result.keySet().removeAll(m2.keySet());
         return result;
     }
 
-    private Map removeIgnored(String name, Map m1) {
+    private Map<String, MethodRecord> removeIgnored(String name, Map<String, MethodRecord> m1) {
         if (ignore == null) {
             return m1;
         }
@@ -608,12 +613,12 @@ public class ICUJDKCompare {
         name += " "; // to avoid accidental prefix of nested class name
 
         // prune ignore list to relevant items
-        ArrayList il = null;
+        List<String> il = null;
         for (int i = 0; i < ignore.length; ++i) {
             String s = ignore[i];
             if (s.startsWith(name)) {
                 if (il == null) {
-                    il = new ArrayList();
+                    il = new ArrayList<>();
                 }
                 il.add(s);
             }
@@ -622,14 +627,15 @@ public class ICUJDKCompare {
             return m1;
         }
 
-        Map result = new TreeMap(((TreeMap)m1).comparator());
+        Map<String, MethodRecord> result = new TreeMap<>(m1);
         result.putAll(m1);
-        Iterator iter = result.entrySet().iterator();
-        loop: while (iter.hasNext()) {
-            Map.Entry e = (Map.Entry)iter.next();
-            String key = (String)e.getKey();
+        Iterator<Map.Entry<String, MethodRecord>> iter = result.entrySet().iterator();
+        loop:
+        while (iter.hasNext()) {
+            Map.Entry<String, MethodRecord> e = iter.next();
+            String key = e.getKey();
             for (int i = 0; i < il.size(); ++i) {
-                String ig = (String)il.get(i);
+                String ig = il.get(i);
                 if (ig.indexOf(" " + key) != 0) {
                     iter.remove();
                     continue loop;
@@ -639,7 +645,7 @@ public class ICUJDKCompare {
         return result;
     }
 
-    private Set removeIgnored(String name, Set s1) {
+    private Set<String> removeIgnored(String name, Set<String> s1) {
         if (ignore == null) {
             return s1;
         }
@@ -649,12 +655,12 @@ public class ICUJDKCompare {
         name += " "; // to avoid accidental prefix of nested class name
 
         // prune ignore list to relevant items
-        ArrayList il = null;
+        List<String> il = null;
         for (int i = 0; i < ignore.length; ++i) {
             String s = ignore[i];
             if (s.startsWith(name)) {
                 if (il == null) {
-                    il = new ArrayList();
+                    il = new ArrayList<>();
                 }
                 il.add(s);
             }
@@ -663,13 +669,14 @@ public class ICUJDKCompare {
             return s1;
         }
 
-        Set result = (Set)((TreeSet)s1).clone();
-        Iterator iter = result.iterator();
-        loop: while (iter.hasNext()) {
-            String key = (String)iter.next();
+        Set<String> result = new TreeSet<>(s1);
+        Iterator<String> iter = result.iterator();
+        loop:
+        while (iter.hasNext()) {
+            String key = iter.next();
             String fieldname = key.substring(0, key.indexOf(' '));
             for (int i = 0; i < il.size(); ++i) {
-                String ig = (String)il.get(i);
+                String ig = il.get(i);
                 if (ig.indexOf(" " + fieldname) != 0) {
                     iter.remove();
                     continue loop;
@@ -681,23 +688,30 @@ public class ICUJDKCompare {
 
     static final boolean[][] assignmentMap = {
         // bool   char   byte  short    int   long  float double   void
-        {  true, false, false, false, false, false, false, false, false }, // boolean
-        { false,  true,  true,  true, false, false, false, false, false }, // char
-        { false, false,  true, false, false, false, false, false, false }, // byte
-        { false, false,  true,  true, false, false, false, false, false }, // short
-        { false,  true,  true,  true,  true, false, false, false, false }, // int
-        { false,  true,  true,  true,  true,  true, false, false, false }, // long
-        { false,  true,  true,  true,  true, false,  true, false, false }, // float
-        { false,  true,  true,  true,  true, false,  true,  true, false }, // double
-        { false, false, false, false, false, false, false, false,  true }, // void
+        {true, false, false, false, false, false, false, false, false}, // boolean
+        {false, true, true, true, false, false, false, false, false}, // char
+        {false, false, true, false, false, false, false, false, false}, // byte
+        {false, false, true, true, false, false, false, false, false}, // short
+        {false, true, true, true, true, false, false, false, false}, // int
+        {false, true, true, true, true, true, false, false, false}, // long
+        {false, true, true, true, true, false, true, false, false}, // float
+        {false, true, true, true, true, false, true, true, false}, // double
+        {false, false, false, false, false, false, false, false, true}, // void
     };
 
-    static final Class[] prims = {
-        boolean.class, char.class, byte.class, short.class,
-        int.class, long.class, float.class, double.class, void.class
+    static final Class<?>[] prims = {
+        boolean.class,
+        char.class,
+        byte.class,
+        short.class,
+        int.class,
+        long.class,
+        float.class,
+        double.class,
+        void.class
     };
 
-    static int primIndex(Class cls) {
+    static int primIndex(Class<?> cls) {
         for (int i = 0; i < prims.length; ++i) {
             if (cls == prims[i]) {
                 return i;
@@ -706,7 +720,7 @@ public class ICUJDKCompare {
         throw new IllegalStateException("could not find primitive class: " + cls);
     }
 
-    static boolean assignableFrom(Class lhs, Class rhs) {
+    static boolean assignableFrom(Class<?> lhs, Class<?> rhs) {
         if (lhs == rhs) {
             return true;
         }
@@ -734,24 +748,23 @@ public class ICUJDKCompare {
         return buf.toString();
     }
 
-    private Set getFieldSet(Field[] fs) {
-        Set set = new TreeSet();
+    private Set<String> getFieldSet(Field[] fs) {
+        Set<String> set = new TreeSet<>();
         for (int i = 0; i < fs.length; ++i) {
             set.add(toString(fs[i]));
         }
         return set;
     }
 
-    static Set diffFieldSets(Set s1, Set s2) {
-        Set result = (Set)((TreeSet)s1).clone();
+    static Set<String> diffFieldSets(Set<String> s1, Set<String> s2) {
+        Set<String> result = new TreeSet<>(s1);
         result.removeAll(s2);
         return result;
     }
 
-    private void dumpFieldSet(Set s) {
-        Iterator iter = s.iterator();
-        while (iter.hasNext()) {
-            out.println(iter.next());
+    private void dumpFieldSet(Set<String> s) {
+        for (String item : s) {
+            out.println(item);
         }
         out.flush();
     }
@@ -761,27 +774,31 @@ public class ICUJDKCompare {
     private String pairEquivalent(String target) {
         for (int i = 0; i < namePairs.length; i += 2) {
             if (swap) {
-                if (target.equals(namePairs[i+1])) {
+                if (target.equals(namePairs[i + 1])) {
                     return namePairs[i];
                 }
             } else {
                 if (target.equals(namePairs[i])) {
-                    return namePairs[i+1];
+                    return namePairs[i + 1];
                 }
             }
         }
         return target;
     }
 
-    private Class pairClassEquivalent(Class target) {
+    private Class<?> pairClassEquivalent(Class<?> target) {
         for (int i = 0; i < classPairs.length; i += 2) {
             if (target.equals(classPairs[i])) {
-                return classPairs[i+1];
+                return classPairs[i + 1];
             }
         }
         return target;
     }
 
-    static final int MOD_MASK = ~(Modifier.FINAL|Modifier.SYNCHRONIZED|
-                                  Modifier.VOLATILE|Modifier.TRANSIENT|Modifier.NATIVE);
+    static final int MOD_MASK =
+            ~(Modifier.FINAL
+                    | Modifier.SYNCHRONIZED
+                    | Modifier.VOLATILE
+                    | Modifier.TRANSIENT
+                    | Modifier.NATIVE);
 }

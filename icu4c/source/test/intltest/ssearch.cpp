@@ -29,9 +29,8 @@
 #include "xmlparser.h"
 
 #include <iomanip>
-#include <iostream>
 #include <sstream>
-#include <stdio.h>  // for snprintf
+#include <string>
 
 char testId[100];
 
@@ -527,48 +526,36 @@ UBool OrderList::matchesAt(int32_t offset, const OrderList &other) const
     return true;
 }
 
-static char* printOffsets(std::string &buffer, OrderList &list)
-{
-    int32_t size = list.size();
-    buffer.clear();
-    buffer.reserve(size * 10 + 2);
-    std::stringstream s(buffer);
+static std::string printOffsets(const OrderList &list) {
+    std::ostringstream out;
 
-    for(int32_t i = 0; i < size; i += 1) {
+    for (int32_t i = 0; i < list.size(); i += 1) {
         const Order *order = list.get(i);
 
         if (i != 0) {
-            s << ", ";
+            out << ", ";
         }
 
-        s << "(" << order->lowOffset << ", " << order->highOffset << ")";
+        out << '(' << order->lowOffset << ", " << order->highOffset << ')';
     }
 
-    return buffer.data();
+    return out.str();
 }
 
-static char* printOrders(std::string &buffer, OrderList &list)
-{
-    int32_t size = list.size();
-    buffer.clear();
-    // 10 chars is enough room for 8 hex digits plus ", "
-    buffer.reserve(size * 10 + 2);
-    std::stringstream s(buffer);
+static std::string printOrders(const OrderList &list) {
+    std::ostringstream out;
+    out << std::uppercase << std::hex << std::setfill('0');
 
-    for(int32_t i = 0; i < size; i += 1) {
+    for (int32_t i = 0; i < list.size(); i += 1) {
         const Order *order = list.get(i);
 
         if (i != 0) {
-            s << ", ";
+            out << ", ";
         }
-
-        s << std::hex
-          << std::uppercase
-          << std::setw(8)
-          << std::setfill('0')
-          << order->order;
+        out << std::setw(8) << order->order;
     }
-    return buffer.data();
+
+    return out.str();
 }
 
 void SSearchTest::offsetTest()
@@ -642,8 +629,6 @@ void SSearchTest::offsetTest()
         errcheckln(status, "Failed to create collator in offsetTest! - %s", u_errorName(status));
         return;
     }
-    std::string buffer;
-
     col->setAttribute(UCOL_NORMALIZATION_MODE, UCOL_ON, status);
 
     for(int32_t i = 0; i < testCount; i += 1) {
@@ -682,20 +667,18 @@ void SSearchTest::offsetTest()
 
         if (forwardList.compare(backwardList)) {
             logln("Works with \"%s\"", test[i]);
-            logln("Forward offsets:  [%s]", printOffsets(buffer, forwardList));
-//          logln("Backward offsets: [%s]", printOffsets(buffer, backwardList));
+            logln("Forward offsets:  [%s]", printOffsets(forwardList).c_str());
 
-            logln("Forward CEs:  [%s]", printOrders(buffer, forwardList));
-//          logln("Backward CEs: [%s]", printOrders(buffer, backwardList));
+            logln("Forward CEs:  [%s]", printOrders(forwardList).c_str());
 
             logln();
         } else {
             errln("Fails with \"%s\"", test[i]);
-            infoln("Forward offsets:  [%s]", printOffsets(buffer, forwardList));
-            infoln("Backward offsets: [%s]", printOffsets(buffer, backwardList));
+            infoln("Forward offsets:  [%s]", printOffsets(forwardList).c_str());
+            infoln("Backward offsets: [%s]", printOffsets(backwardList).c_str());
 
-            infoln("Forward CEs:  [%s]", printOrders(buffer, forwardList));
-            infoln("Backward CEs: [%s]", printOrders(buffer, backwardList));
+            infoln("Forward CEs:  [%s]", printOrders(forwardList).c_str());
+            infoln("Backward CEs: [%s]", printOrders(backwardList).c_str());
 
             infoln();
         }

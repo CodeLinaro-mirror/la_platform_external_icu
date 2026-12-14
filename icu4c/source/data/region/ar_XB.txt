@@ -136,7 +136,7 @@ ar_XB{
         GW{"؜‮Guinea‬؜-؜‮Bissau‬؜"}
         GY{"؜‮Guyana‬؜"}
         HK{"؜‮Hong‬؜ ؜‮Kong‬؜"}
-        HM{"؜‮Heard‬؜ & ؜‮McDonald‬؜ ؜‮Islands‬؜"}
+        HM{"؜‮Heard‬؜ ؜‮Island‬؜ & ؜‮McDonald‬؜ ؜‮Islands‬؜"}
         HN{"؜‮Honduras‬؜"}
         HR{"؜‮Croatia‬؜"}
         HT{"؜‮Haiti‬؜"}
@@ -241,7 +241,7 @@ ar_XB{
         SD{"؜‮Sudan‬؜"}
         SE{"؜‮Sweden‬؜"}
         SG{"؜‮Singapore‬؜"}
-        SH{"؜‮St‬؜. ؜‮Helena‬؜"}
+        SH{"؜‮St‬؜. ؜‮Helena‬؜, ؜‮Ascension‬؜ & ؜‮Tristan‬؜ ؜‮da‬؜ ؜‮Cunha‬؜"}
         SI{"؜‮Slovenia‬؜"}
         SJ{"؜‮Svalbard‬؜ & ؜‮Jan‬؜ ؜‮Mayen‬؜"}
         SK{"؜‮Slovakia‬؜"}
@@ -259,7 +259,7 @@ ar_XB{
         TA{"؜‮Tristan‬؜ ؜‮da‬؜ ؜‮Cunha‬؜"}
         TC{"؜‮Turks‬؜ & ؜‮Caicos‬؜ ؜‮Islands‬؜"}
         TD{"؜‮Chad‬؜"}
-        TF{"؜‮French‬؜ ؜‮Southern‬؜ ؜‮Territories‬؜"}
+        TF{"؜‮French‬؜ ؜‮Southern‬؜ ؜‮and‬؜ ؜‮Antarctic‬؜ ؜‮Lands‬؜"}
         TG{"؜‮Togo‬؜"}
         TH{"؜‮Thailand‬؜"}
         TJ{"؜‮Tajikistan‬؜"}
@@ -306,8 +306,11 @@ ar_XB{
         BA{"؜‮Bosnia‬؜"}
         CC{"؜‮Cocos‬؜ ؜‮Islands‬؜"}
         GB{"؜‮UK‬؜"}
+        HM{"؜‮Heard‬؜ & ؜‮McDonald‬؜ ؜‮Islands‬؜"}
         MM{"؜‮Myanmar‬؜"}
         PN{"؜‮Pitcairn‬؜"}
+        SH{"؜‮St‬؜. ؜‮Helena‬؜"}
+        TF{"؜‮French‬؜ ؜‮Southern‬؜ ؜‮Territories‬؜"}
         UN{"؜‮UN‬؜"}
         US{"؜‮US‬؜"}
     }
@@ -317,6 +320,7 @@ ar_XB{
         CI{"؜‮Ivory‬؜ ؜‮Coast‬؜"}
         CV{"؜‮Cabo‬؜ ؜‮Verde‬؜"}
         CZ{"؜‮Czech‬؜ ؜‮Republic‬؜"}
+        NR{"؜‮Naoero‬؜"}
         NZ{"؜‮Aotearoa‬؜ ؜‮New‬؜ ؜‮Zealand‬؜"}
         SZ{"؜‮Swaziland‬؜"}
         TL{"؜‮East‬؜ ؜‮Timor‬؜"}
