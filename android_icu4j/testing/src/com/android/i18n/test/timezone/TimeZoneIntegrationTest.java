@@ -418,6 +418,7 @@ public class TimeZoneIntegrationTest {
      * android.icu.util.TimeZone.
      */
     @Test
+    @DisabledOnRavenwood(reason = "java.util.TimeZone uses host JDK CLDR data on Ravenwood")
     public void testDstMeansSummer() {
         // Ireland was the original example that caused the default IANA upstream tzdata to contain
         // a zone where DST is in the Winter (since tzdata 2018e, though it was tried in 2018a
