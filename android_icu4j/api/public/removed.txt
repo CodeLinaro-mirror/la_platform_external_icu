@@ -1,5 +1,6 @@
 // Signature format: 6.0
 // - style=java
+// - add-additional-overrides=yes
 package android.icu.util {
 
   public abstract class Calendar implements Cloneable Comparable<android.icu.util.Calendar> java.io.Serializable {
