@@ -151,7 +151,6 @@ public class Row<C0, C1, C2, C3, C4>
         }
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public int compareTo(Row<C0, C1, C2, C3, C4> other) {
         int result = items.length - other.items.length;

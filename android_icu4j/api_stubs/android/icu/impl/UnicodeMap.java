@@ -65,7 +65,6 @@ public final class UnicodeMap<T>
 
     public UnicodeMap() {}
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public UnicodeMap(UnicodeMap<T> other) {
         this.putAll(other);
     }

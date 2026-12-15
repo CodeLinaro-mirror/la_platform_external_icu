@@ -269,7 +269,6 @@ public class Grego {
                 millis);
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static int gregorianShift(int eyear) {
         long y = eyear - 1;
         long gregShift = floorDivide(y, 400L) - floorDivide(y, 100L) + 2;

@@ -2,5 +2,121 @@
   {
     "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#NO_BLOCK_ID",
     "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#ARCHAIC_CUNEIFORM_NUMERALS_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#BENGALI_SUPPLEMENT_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#JURCHEN_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#JURCHEN_RADICALS_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#MUSICAL_SYMBOLS_SUPPLEMENT_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#SEAL_ID",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#ARCHAIC_CUNEIFORM_NUMERALS",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#BENGALI_SUPPLEMENT",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#JURCHEN",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#JURCHEN_RADICALS",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#MUSICAL_SYMBOLS_SUPPLEMENT",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$UnicodeBlock#SEAL",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_AIN",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_BEH",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_FEH",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_HAH",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_HEH",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_KAF",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_MEEM",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_SAD",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_SEEN",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UCharacter$JoiningGroup#CROWN_TAH",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UScript#PROTO_CUNEIFORM",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.lang.UScript#SEAL",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "method:android.icu.util.MeasureUnit#withConstantDenominator(long)",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "method:android.icu.util.MeasureUnit#getConstantDenominator()",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
+  },
+  {
+    "@location": "field:android.icu.util.VersionInfo#UNICODE_18_0",
+    "value": "com.android.icu.Flags.FLAG_ICU_27Q2_API"
   }
 ]

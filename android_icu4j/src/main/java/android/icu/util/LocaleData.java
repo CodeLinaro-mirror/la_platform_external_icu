@@ -331,7 +331,6 @@ public final class LocaleData {
         /**
          * {@inheritDoc}
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public String toString() {
             if (this == SI) return "SI";

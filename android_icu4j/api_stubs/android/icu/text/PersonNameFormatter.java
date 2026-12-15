@@ -78,27 +78,23 @@ public class PersonNameFormatter {
         /**
          * The longest name length. Generally uses most of the fields in the name object.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         LONG,
 
         /**
          * The most typical name length. Generally includes the given name and surname, but
          * generally not most of the other fields.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         MEDIUM,
 
         /**
          * A shortened name. Skips most fields and may abbreviate some name fields to just their
          * initials. When Formality is INFORMAL, may only include one field.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         SHORT,
 
         /**
          * The default name length for the locale. For most locales, this is the same as MEDIUM.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         DEFAULT
     }
 
@@ -111,13 +107,11 @@ public class PersonNameFormatter {
          * Used for when the name is going to be used to address the user directly: "Turn left here,
          * John."
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         ADDRESSING,
 
         /**
          * Used in general cases, when the name is used to refer to somebody else.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         REFERRING,
 
         /**
@@ -127,7 +121,6 @@ public class PersonNameFormatter {
          * parameter can be used to get different lengths of monograms: Length.SHORT is generally a
          * single letter; Length.LONG may be as many as three or four.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         MONOGRAM
     }
 
@@ -139,21 +132,18 @@ public class PersonNameFormatter {
         /**
          * The more formal version of the name.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         FORMAL,
 
         /**
          * The more informal version of the name. In English, this might omit fields or use the
          * "informal" variant of the given name.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         INFORMAL,
 
         /**
          * The default formality for the locale. For most locales, this is the same as FORMAL, but
          * for English, this is the same as INFORMAL.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         DEFAULT
     }
 
@@ -165,7 +155,6 @@ public class PersonNameFormatter {
         /**
          * The default display order; used to indicate normal formatting.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         DEFAULT,
 
         /**
@@ -173,21 +162,18 @@ public class PersonNameFormatter {
          * would put the surnames first, with a comma between them and the rest of the name: "Smith,
          * John".
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         SORTING,
 
         /**
          * Forces the formatter to format the name in given-first order. If the name itself
          * specifies a display order, this overrides it.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         FORCE_GIVEN_FIRST,
 
         /**
          * Forces the formatter to format the name in surname-first order. If the name itself
          * specifies a display order, this overrides it.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         FORCE_SURNAME_FIRST,
     }
 
@@ -208,7 +194,6 @@ public class PersonNameFormatter {
          * @param locale The new formatter locale. May not be null.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setLocale(Locale locale) {
             if (locale != null) {
                 this.locale = locale;
@@ -222,7 +207,6 @@ public class PersonNameFormatter {
          * @param length The new name length.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setLength(Length length) {
             this.length = length;
             return this;
@@ -234,7 +218,6 @@ public class PersonNameFormatter {
          * @param usage The new name length.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setUsage(Usage usage) {
             this.usage = usage;
             return this;
@@ -246,7 +229,6 @@ public class PersonNameFormatter {
          * @param formality The new name length.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setFormality(Formality formality) {
             this.formality = formality;
             return this;
@@ -261,7 +243,6 @@ public class PersonNameFormatter {
          * @param order The desired display order for formatted names.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setDisplayOrder(DisplayOrder order) {
             this.displayOrder = order;
             return this;
@@ -274,7 +255,6 @@ public class PersonNameFormatter {
          * @param allCaps If true, the surname in the formatted result will be rendered in ALL CAPS.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setSurnameAllCaps(boolean allCaps) {
             this.surnameAllCaps = allCaps;
             return this;
@@ -288,7 +268,6 @@ public class PersonNameFormatter {
          *
          * @return A new PersonNameFormatter.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public PersonNameFormatter build() {
             return new PersonNameFormatter(
                     locale, length, usage, formality, displayOrder, surnameAllCaps);
@@ -312,7 +291,6 @@ public class PersonNameFormatter {
      *
      * @return A new Builder.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static Builder builder() {
         return new Builder();
     }
@@ -323,7 +301,6 @@ public class PersonNameFormatter {
      *
      * @return A new Builder that can be used to create a new formatter based on this formatter.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public Builder toBuilder() {
         Builder builder = builder();
         builder.setLocale(impl.getLocale());
@@ -343,7 +320,6 @@ public class PersonNameFormatter {
      * @return The name, formatted according to the locale and other parameters passed to the
      *     formatter's constructor.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String formatToString(PersonName name) {
         // TODO: Add a format() method that returns a FormattedPersonName object that descends from
         // FormattedValue.
@@ -383,7 +359,6 @@ public class PersonNameFormatter {
     /**
      * {@inheritDoc}
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public String toString() {
         return impl.toString();
