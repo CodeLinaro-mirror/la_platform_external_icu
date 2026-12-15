@@ -99,7 +99,7 @@ public class SharedObject implements Cloneable {
 
         private static Cleaner createCleaner() {
             // Only use SystemCleaner when repackaged as android.icu on Android;
-            // un-repackaged com.ibm.icu builds also compile and run on host JVMs where
+            // un-repackaged android.icu builds also compile and run on host JVMs where
             // android.system.SystemCleaner is not on the classpath.
             if (!SharedObject.class.getName().startsWith("android.icu.")) {
                 return Cleaner.create();
@@ -138,7 +138,6 @@ public class SharedObject implements Cloneable {
          * @param ref A Reference object pointing a SharedObject. This constructor automatically
          *     increment reference count of the SharedObject.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Reference(Reference<T> ref) {
             this(ref.readOnly());
         }
@@ -165,7 +164,6 @@ public class SharedObject implements Cloneable {
          * it's currently not used by ICU4J implementation, this design allow ICU4J developer to use
          * try-with-resource statement to close the resource automatically.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public void close() throws Exception {
             cleanable.clean();

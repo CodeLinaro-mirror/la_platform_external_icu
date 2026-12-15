@@ -37,7 +37,6 @@ public class HolidayBundle_en_GB extends ListResourceBundle {
         {"Labor Day", "Labour Day"},
     };
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public synchronized Object[][] getContents() {
         return fContents;

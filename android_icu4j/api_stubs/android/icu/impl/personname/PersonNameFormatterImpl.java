@@ -37,7 +37,6 @@ public class PersonNameFormatterImpl {
     private final PersonNameFormatter.Formality formality;
     private final PersonNameFormatter.DisplayOrder displayOrder;
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PersonNameFormatterImpl(
             Locale locale,
             PersonNameFormatter.Length length,
@@ -128,7 +127,6 @@ public class PersonNameFormatterImpl {
      * THIS IS A DUMMY CONSTRUCTOR JUST FOR THE USE OF THE UNIT TESTS TO CHECK SOME OF THE INTERNAL
      * IMPLEMENTATION!
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PersonNameFormatterImpl(
             Locale locale,
             String[] gnFirstPatterns,
@@ -168,7 +166,6 @@ public class PersonNameFormatterImpl {
         }
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public String toString() {
         return "PersonNameFormatter: "
@@ -183,7 +180,6 @@ public class PersonNameFormatterImpl {
                 + locale;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String formatToString(PersonName name) {
         // TODO: Should probably return a FormattedPersonName object
 
@@ -233,47 +229,38 @@ public class PersonNameFormatterImpl {
         return result;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public Locale getLocale() {
         return locale;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PersonNameFormatter.Length getLength() {
         return length;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PersonNameFormatter.Usage getUsage() {
         return usage;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PersonNameFormatter.Formality getFormality() {
         return formality;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PersonNameFormatter.DisplayOrder getDisplayOrder() {
         return displayOrder;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public boolean getSurnameAllCaps() {
         return capitalizeSurname;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getInitialPattern() {
         return initialPattern;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getInitialSequencePattern() {
         return initialSequencePattern;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public boolean shouldCapitalizeSurname() {
         return capitalizeSurname;
     }

@@ -36,7 +36,6 @@ public class SimplePersonName implements PersonName {
          *     locale is unknown.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setLocale(Locale locale) {
             this.locale = locale;
             return this;
@@ -48,7 +47,6 @@ public class SimplePersonName implements PersonName {
          * @param preferredOrder The preferred order for the new name object.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder setPreferredOrder(PreferredOrder preferredOrder) {
             this.preferredOrder = preferredOrder;
             return this;
@@ -63,7 +61,6 @@ public class SimplePersonName implements PersonName {
          * @param value The value for this field.
          * @return This builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Builder addField(
                 NameField field, Collection<FieldModifier> modifiers, String value) {
             // generate the modifiers' internal names, and sort them alphabetically
@@ -95,7 +92,6 @@ public class SimplePersonName implements PersonName {
          * @return A SimplePersonName with the field values and name locale that were passed to this
          *     builder.
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public SimplePersonName build() {
             // special-case code for the "surname" field -- if it isn't specified, but
             // "surname-prefix" and
@@ -134,7 +130,6 @@ public class SimplePersonName implements PersonName {
      *
      * @return A Builder object that can be used to construct a new SimplePersonName object.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static Builder builder() {
         return new Builder();
     }
@@ -153,7 +148,6 @@ public class SimplePersonName implements PersonName {
      *
      * @return The name's locale, or null if it's unknown.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public Locale getNameLocale() {
         return nameLocale;
@@ -165,7 +159,6 @@ public class SimplePersonName implements PersonName {
      *
      * @return The name's preferred field order.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public PreferredOrder getPreferredOrder() {
         return preferredOrder;
@@ -184,7 +177,6 @@ public class SimplePersonName implements PersonName {
      * @return The value of the requested field, optionally modified by some or all of the requested
      *     modifiers, or null if the requested field isn't present in the name.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public String getFieldValue(NameField nameField, Set<FieldModifier> modifiers) {
         // first look for the fully modified name in the internal table
@@ -230,7 +222,6 @@ public class SimplePersonName implements PersonName {
     /**
      * {@inheritDoc}
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

@@ -83,7 +83,6 @@ public class UnicodeMapIterator<T> {
      *
      * @param set set to iterate over
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public UnicodeMapIterator(UnicodeMap<T> set) {
         reset(set);
     }
@@ -177,7 +176,6 @@ public class UnicodeMapIterator<T> {
      *
      * @param set the set to iterate over.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public void reset(UnicodeMap<T> set) {
         this.map = set;
         reset();

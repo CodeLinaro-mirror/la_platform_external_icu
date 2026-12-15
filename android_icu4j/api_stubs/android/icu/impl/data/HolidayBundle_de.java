@@ -67,7 +67,6 @@ public class HolidayBundle_de extends ListResourceBundle {
         {"Whit Sunday", "Pfingstsonntag"},
     };
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public synchronized Object[][] getContents() {
         return fContents;

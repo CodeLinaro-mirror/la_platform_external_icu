@@ -1109,12 +1109,12 @@ public final class UScript {
 
     /**
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
     public static final int PROTO_CUNEIFORM = 213; /* Pcun */
 
     /**
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
     public static final int SEAL = 214; /* Seal */
 
     /**

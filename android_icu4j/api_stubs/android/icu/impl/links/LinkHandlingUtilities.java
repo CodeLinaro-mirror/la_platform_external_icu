@@ -160,7 +160,6 @@ public class LinkHandlingUtilities {
                     .addAll(EMAIL_ASCII_INCLUDES)
                     .freeze();
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static int scanEmailBackwards(CharSequence source, int hardStart, int atSignPos) {
         // TODO: Markus: The API doc says that we _assume_ that atSignPos is before @,
         // but does not say that we _require_ it. Not clear to me that we need to.
@@ -312,7 +311,6 @@ public class LinkHandlingUtilities {
          * @param unescape TODO
          * @return
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public static UrlInternals from(String source) {
             Map<Part, List<List<String>>> result = new EnumMap<>(Part.class);
             // quick and dirty
@@ -369,9 +367,7 @@ public class LinkHandlingUtilities {
 
         @android.annotation.Hide // Only a subset of ICU is exposed in Android
         public enum EndStatus {
-            @android.annotation.Hide // @hide Hide new API in Android temporarily
             MEDIAL,
-            @android.annotation.Hide // @hide Hide new API in Android temporarily
             FINAL
         }
 
@@ -381,7 +377,6 @@ public class LinkHandlingUtilities {
          * @param endStatus TODO
          * @param escapedCounter TODO
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public String minimalEscape(EndStatus endStatus) {
             StringBuilder output = new StringBuilder();
             // get the last part
@@ -507,7 +502,6 @@ public class LinkHandlingUtilities {
             return output.toString();
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public String fullEscape() {
             Output<Part> last = new Output<>();
             String result =
@@ -535,18 +529,15 @@ public class LinkHandlingUtilities {
             return result;
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public List<List<String>> get(Part part) {
             return data.get(part);
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public String toString() {
             return toString(Part.ALL); // show all
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public boolean equals(Object obj) {
             if (obj instanceof UrlInternals) {
@@ -555,13 +546,11 @@ public class LinkHandlingUtilities {
             return false;
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public int hashCode() {
             return Objects.hash(data);
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public String toString(Set<Part> partsToShow) {
             StringBuilder result = new StringBuilder("{");
             for (Entry<Part, List<List<String>>> partListList : data.entrySet()) {
@@ -668,7 +657,6 @@ public class LinkHandlingUtilities {
      * If lastSafe == n+1, then the entire part is safe; continue to the next part<br>
      * Otherwise, stop linkification and return lastSafe<br>
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static int parsePathQueryFragment(String source, int codePointOffset) {
         // For simplicity, and to match the spec, we just get the code points.
         // Production code would be optimized, of course.
@@ -813,7 +801,6 @@ public class LinkHandlingUtilities {
     }
 
     /** percent-escape all the toEscape characters. */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static String escape(String source, UnicodeSet toEscape) {
         StringBuilder result = new StringBuilder();
         int lastEnd = 0;
@@ -866,7 +853,6 @@ public class LinkHandlingUtilities {
         return new String(temp, StandardCharsets.UTF_8);
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static Map<String, List<List<String>>> getInternals(String source) {
         UrlInternals ui = UrlInternals.from(source.toString());
         Map<String, List<List<String>>> result = new LinkedHashMap<>();

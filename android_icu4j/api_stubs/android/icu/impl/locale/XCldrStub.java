@@ -140,7 +140,6 @@ public class XCldrStub {
             return map.hashCode();
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public String toString() {
             return "["
@@ -339,7 +338,6 @@ public class XCldrStub {
             this(Pattern.compile("\\Q" + c + "\\E"));
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Splitter(String s) {
             this(Pattern.compile("\\Q" + s + "\\E"));
         }
@@ -352,7 +350,6 @@ public class XCldrStub {
             return new Splitter(c);
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public static Splitter on(String sub) {
             return new Splitter(sub);
         }
@@ -371,7 +368,6 @@ public class XCldrStub {
             return Arrays.asList(items);
         }
 
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         public Stream<String> splitToStream(String input) {
             return splitToList(input).stream();
         }
@@ -495,7 +491,6 @@ public class XCldrStub {
     }
 
     /** Utilities because regular java doesn't have some nice Guava features */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @SafeVarargs
     public static <T> Set<T> setofOrdered(T... source) {
         return Arrays.stream(source)
@@ -505,7 +500,6 @@ public class XCldrStub {
     }
 
     /** Not as good as Guava, since it makes a new set instead of a view */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static <T> Set<T> setsDifference(Set<T> set1, Set<T> set2) {
         return set1.stream()
                 .filter(element -> !set2.contains(element))
@@ -514,18 +508,15 @@ public class XCldrStub {
                                 Collectors.toCollection(LinkedHashSet::new), Set::copyOf));
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static <K, V> NavigableMap<K, V> immutableSortedMap(Map<K, V> existingMap) {
         return Collections.unmodifiableNavigableMap(new TreeMap<>(existingMap));
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static final Comparator<String> LONGEST_FIRST =
             Comparator.<String>comparingInt(x -> x.length())
                     .reversed()
                     .thenComparing(Comparator.naturalOrder());
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static final void joinUninterruptibly(Thread toJoin) {
         boolean interrupted = false;
         try {

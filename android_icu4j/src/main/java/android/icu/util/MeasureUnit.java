@@ -456,7 +456,7 @@ public class MeasureUnit implements Serializable {
      * @return A new MeasureUnit with the specified constant denominator.
      * @throws UnsupportedOperationException if the unit is not a COMPOUND unit.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
     public MeasureUnit withConstantDenominator(long denominator) {
         if (denominator < 0) {
             throw new IllegalArgumentException("Denominator cannot be negative");
@@ -497,7 +497,7 @@ public class MeasureUnit implements Serializable {
      * @return The value of the constant denominator.
      * @throws UnsupportedOperationException if the unit is not a COMPOUND unit.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
     public long getConstantDenominator() {
         // TODO(ICU-23219)
         MeasureUnitImpl measureUnitImpl = getCopyOfMeasureUnitImpl();
