@@ -82,7 +82,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      *     "abc[:bc=N:]. See UnicodeSet for the differences in syntax.
      * @return A processed Java regex pattern, suitable for input to Pattern.compile().
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public String transform(String regex) {
         StringBuilder result = new StringBuilder();
@@ -148,7 +147,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      * @param regex as in process()
      * @return processed regex pattern, as in process()
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static String fix(String regex) {
         return STANDARD.transform(regex);
     }
@@ -159,7 +157,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      * @param regex Raw regex pattern, as in fix(...).
      * @return Pattern
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static Pattern compile(String regex) {
         return Pattern.compile(STANDARD.transform(regex));
     }
@@ -170,7 +167,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      * @param regex Raw regex pattern, as in fix(...).
      * @return Pattern
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static Pattern compile(String regex, int options) {
         return Pattern.compile(STANDARD.transform(regex), options);
     }
@@ -181,7 +177,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      * @param bnfLines Series of BNF lines.
      * @return Pattern
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String compileBnf(String bnfLines) {
         return compileBnf(Arrays.asList(bnfLines.split("\\r\\n?|\\n")));
     }
@@ -211,7 +206,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      *     multiple statements on a line. A hash quotes to the end of the line.
      * @return Pattern
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String compileBnf(List<String> lines) {
         Map<String, String> variables = getVariables(lines);
         Set<String> unused = new LinkedHashSet<>(variables.keySet());
@@ -249,32 +243,26 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
         return variables.get(unused.iterator().next());
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getBnfCommentString() {
         return bnfCommentString;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public void setBnfCommentString(String bnfCommentString) {
         this.bnfCommentString = bnfCommentString;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getBnfVariableInfix() {
         return bnfVariableInfix;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public void setBnfVariableInfix(String bnfVariableInfix) {
         this.bnfVariableInfix = bnfVariableInfix;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getBnfLineSeparator() {
         return bnfLineSeparator;
     }
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public void setBnfLineSeparator(String bnfLineSeparator) {
         this.bnfLineSeparator = bnfLineSeparator;
     }
@@ -288,7 +276,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      * @return filled list
      * @throws IOException If there were problems opening the file for input stream.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static List<String> appendLines(List<String> result, String file, String encoding)
             throws IOException {
         InputStream is = new FileInputStream(file);
@@ -308,7 +295,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
      * @return filled list
      * @throws IOException If there were problems opening the input stream for reading.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public static List<String> appendLines(
             List<String> result, InputStream inputStream, String encoding)
             throws UnsupportedEncodingException, IOException {
@@ -326,7 +312,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
     /* (non-Javadoc)
      * @see android.icu.util.Freezable#cloneAsThawed()
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public UnicodeRegex cloneAsThawed() {
         // TODO Auto-generated method stub
@@ -340,7 +325,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
     /* (non-Javadoc)
      * @see android.icu.util.Freezable#freeze()
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public UnicodeRegex freeze() {
         // no action needed now.
@@ -350,7 +334,6 @@ public class UnicodeRegex implements Cloneable, Freezable<UnicodeRegex>, StringT
     /* (non-Javadoc)
      * @see android.icu.util.Freezable#isFrozen()
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public boolean isFrozen() {
         // at this point, always true

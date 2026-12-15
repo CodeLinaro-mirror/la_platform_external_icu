@@ -282,6 +282,16 @@ package android.icu.lang {
     field public static final int BEH = 4; // 0x4
     field public static final int BETH = 5; // 0x5
     field public static final int BURUSHASKI_YEH_BARREE = 54; // 0x36
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_AIN = 106; // 0x6a
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_BEH = 107; // 0x6b
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_FEH = 108; // 0x6c
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_HAH = 109; // 0x6d
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_HEH = 110; // 0x6e
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_KAF = 111; // 0x6f
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_MEEM = 112; // 0x70
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_SAD = 113; // 0x71
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_SEEN = 114; // 0x72
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int CROWN_TAH = 115; // 0x73
     field public static final int DAL = 6; // 0x6
     field public static final int DALATH_RISH = 7; // 0x7
     field public static final int E = 8; // 0x8
@@ -508,6 +518,8 @@ package android.icu.lang {
     field public static final int ARABIC_PRESENTATION_FORMS_B_ID = 85; // 0x55
     field public static final android.icu.lang.UCharacter.UnicodeBlock ARABIC_SUPPLEMENT;
     field public static final int ARABIC_SUPPLEMENT_ID = 128; // 0x80
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock ARCHAIC_CUNEIFORM_NUMERALS;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int ARCHAIC_CUNEIFORM_NUMERALS_ID = 347; // 0x15b
     field public static final android.icu.lang.UCharacter.UnicodeBlock ARMENIAN;
     field public static final int ARMENIAN_ID = 10; // 0xa
     field public static final android.icu.lang.UCharacter.UnicodeBlock ARROWS;
@@ -528,6 +540,8 @@ package android.icu.lang {
     field public static final int BATAK_ID = 199; // 0xc7
     field public static final android.icu.lang.UCharacter.UnicodeBlock BENGALI;
     field public static final int BENGALI_ID = 16; // 0x10
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock BENGALI_SUPPLEMENT;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int BENGALI_SUPPLEMENT_ID = 348; // 0x15c
     field public static final android.icu.lang.UCharacter.UnicodeBlock BERIA_ERFE;
     field public static final int BERIA_ERFE_ID = 339; // 0x153
     field public static final android.icu.lang.UCharacter.UnicodeBlock BHAIKSUKI;
@@ -774,6 +788,10 @@ package android.icu.lang {
     field public static final int IPA_EXTENSIONS_ID = 5; // 0x5
     field public static final android.icu.lang.UCharacter.UnicodeBlock JAVANESE;
     field public static final int JAVANESE_ID = 181; // 0xb5
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock JURCHEN;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int JURCHEN_ID = 349; // 0x15d
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock JURCHEN_RADICALS;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int JURCHEN_RADICALS_ID = 350; // 0x15e
     field public static final android.icu.lang.UCharacter.UnicodeBlock KAITHI;
     field public static final int KAITHI_ID = 193; // 0xc1
     field public static final android.icu.lang.UCharacter.UnicodeBlock KAKTOVIK_NUMERALS;
@@ -896,6 +914,8 @@ package android.icu.lang {
     field public static final int MISCELLANEOUS_MATHEMATICAL_SYMBOLS_B_ID = 105; // 0x69
     field public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_SYMBOLS;
     field public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_SYMBOLS_AND_ARROWS;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED_ID = 351; // 0x15f
     field public static final int MISCELLANEOUS_SYMBOLS_AND_ARROWS_ID = 115; // 0x73
     field public static final android.icu.lang.UCharacter.UnicodeBlock MISCELLANEOUS_SYMBOLS_AND_PICTOGRAPHS;
     field public static final int MISCELLANEOUS_SYMBOLS_AND_PICTOGRAPHS_ID = 205; // 0xcd
@@ -918,6 +938,8 @@ package android.icu.lang {
     field public static final int MULTANI_ID = 259; // 0x103
     field public static final android.icu.lang.UCharacter.UnicodeBlock MUSICAL_SYMBOLS;
     field public static final int MUSICAL_SYMBOLS_ID = 92; // 0x5c
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock MUSICAL_SYMBOLS_SUPPLEMENT;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int MUSICAL_SYMBOLS_SUPPLEMENT_ID = 352; // 0x160
     field public static final android.icu.lang.UCharacter.UnicodeBlock MYANMAR;
     field public static final android.icu.lang.UCharacter.UnicodeBlock MYANMAR_EXTENDED_A;
     field public static final int MYANMAR_EXTENDED_A_ID = 182; // 0xb6
@@ -1016,6 +1038,8 @@ package android.icu.lang {
     field public static final int SAMARITAN_ID = 172; // 0xac
     field public static final android.icu.lang.UCharacter.UnicodeBlock SAURASHTRA;
     field public static final int SAURASHTRA_ID = 161; // 0xa1
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.lang.UCharacter.UnicodeBlock SEAL;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int SEAL_ID = 353; // 0x161
     field public static final android.icu.lang.UCharacter.UnicodeBlock SHARADA;
     field public static final int SHARADA_ID = 217; // 0xd9
     field public static final android.icu.lang.UCharacter.UnicodeBlock SHARADA_SUPPLEMENT;
@@ -1609,6 +1633,7 @@ package android.icu.lang {
     field public static final int PHAGS_PA = 90; // 0x5a
     field public static final int PHOENICIAN = 91; // 0x5b
     field public static final int PHONETIC_POLLARD = 92; // 0x5c
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int PROTO_CUNEIFORM = 213; // 0xd5
     field public static final int PSALTER_PAHLAVI = 123; // 0x7b
     field public static final int REJANG = 110; // 0x6e
     field public static final int RONGORONGO = 93; // 0x5d
@@ -1616,6 +1641,7 @@ package android.icu.lang {
     field public static final int SAMARITAN = 126; // 0x7e
     field public static final int SARATI = 94; // 0x5e
     field public static final int SAURASHTRA = 111; // 0x6f
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final int SEAL = 214; // 0xd6
     field public static final int SHARADA = 151; // 0x97
     field public static final int SHAVIAN = 51; // 0x33
     field public static final int SIDDHAM = 166; // 0xa6
@@ -4750,6 +4776,7 @@ package android.icu.util {
     method public static java.util.Set<android.icu.util.MeasureUnit> getAvailable(String);
     method public static java.util.Set<String> getAvailableTypes();
     method public android.icu.util.MeasureUnit.Complexity getComplexity();
+    method @FlaggedApi("com.android.icu.icu_27q2_api") public long getConstantDenominator();
     method public int getDimensionality();
     method public String getIdentifier();
     method public android.icu.util.MeasureUnit.MeasurePrefix getPrefix();
@@ -4758,6 +4785,7 @@ package android.icu.util {
     method public android.icu.util.MeasureUnit product(android.icu.util.MeasureUnit);
     method public android.icu.util.MeasureUnit reciprocal();
     method public java.util.List<android.icu.util.MeasureUnit> splitToSingleUnits();
+    method @FlaggedApi("com.android.icu.icu_27q2_api") public android.icu.util.MeasureUnit withConstantDenominator(long);
     method public android.icu.util.MeasureUnit withDimensionality(int);
     method public android.icu.util.MeasureUnit withPrefix(android.icu.util.MeasureUnit.MeasurePrefix);
     field public static final android.icu.util.MeasureUnit ACRE;
@@ -5278,6 +5306,7 @@ package android.icu.util {
     field public static final android.icu.util.VersionInfo UNICODE_15_1;
     field public static final android.icu.util.VersionInfo UNICODE_16_0;
     field public static final android.icu.util.VersionInfo UNICODE_17_0;
+    field @FlaggedApi("com.android.icu.icu_27q2_api") public static final android.icu.util.VersionInfo UNICODE_18_0;
     field public static final android.icu.util.VersionInfo UNICODE_1_0;
     field public static final android.icu.util.VersionInfo UNICODE_1_0_1;
     field public static final android.icu.util.VersionInfo UNICODE_1_1_0;

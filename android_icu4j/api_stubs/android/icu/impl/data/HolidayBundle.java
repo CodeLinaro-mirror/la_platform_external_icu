@@ -27,7 +27,6 @@ public class HolidayBundle extends ListResourceBundle {
         {"", ""}, // Can't be empty!
     };
 
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     @Override
     public synchronized Object[][] getContents() {
         return fContents;
