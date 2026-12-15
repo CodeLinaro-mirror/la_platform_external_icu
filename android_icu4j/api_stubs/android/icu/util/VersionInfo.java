@@ -209,7 +209,7 @@ public final class VersionInfo implements Comparable<VersionInfo> {
     /**
      * Unicode 18.0 version
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
+    @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
     public static final VersionInfo UNICODE_18_0;
 
     /**

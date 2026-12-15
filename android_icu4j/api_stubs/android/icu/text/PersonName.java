@@ -236,7 +236,6 @@ public interface PersonName {
      *
      * @return The name's locale, or null if it's not known.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public Locale getNameLocale();
 
     /**
@@ -247,7 +246,6 @@ public interface PersonName {
      *
      * @return The name's preferred field order.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public PreferredOrder getPreferredOrder();
 
     /**
@@ -262,6 +260,5 @@ public interface PersonName {
      * @return The value of the requested field, optionally modified by some or all of the requested
      *     modifiers, or null if the requested field isn't present in the name.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getFieldValue(NameField identifier, Set<FieldModifier> modifiers);
 }

@@ -460,7 +460,6 @@ public final class Normalizer implements Cloneable {
         /**
          * {@inheritDoc}
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
         @Override
         public String toString() {
             if (this == NO) return "NO";

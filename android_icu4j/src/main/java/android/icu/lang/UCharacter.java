@@ -1622,37 +1622,37 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int ARCHAIC_CUNEIFORM_NUMERALS_ID = 347; /*[12550]*/
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int BENGALI_SUPPLEMENT_ID = 348; /*[11DF0]*/
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int JURCHEN_ID = 349; /*[18E00]*/
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int JURCHEN_RADICALS_ID = 350; /*[191A0]*/
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED_ID = 351; /*[1DB00]*/
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int MUSICAL_SYMBOLS_SUPPLEMENT_ID = 352; /*[1D250]*/
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int SEAL_ID = 353; /*[3D000]*/
 
         /**
@@ -3459,30 +3459,30 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock ARCHAIC_CUNEIFORM_NUMERALS =
                 new UnicodeBlock("ARCHAIC_CUNEIFORM_NUMERALS", ARCHAIC_CUNEIFORM_NUMERALS_ID);
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock BENGALI_SUPPLEMENT =
                 new UnicodeBlock("BENGALI_SUPPLEMENT", BENGALI_SUPPLEMENT_ID);
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock JURCHEN = new UnicodeBlock("JURCHEN", JURCHEN_ID);
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock JURCHEN_RADICALS =
                 new UnicodeBlock("JURCHEN_RADICALS", JURCHEN_RADICALS_ID);
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED =
                 new UnicodeBlock(
                         "MISCELLANEOUS_SYMBOLS_AND_ARROWS_EXTENDED",
@@ -3490,13 +3490,13 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock MUSICAL_SYMBOLS_SUPPLEMENT =
                 new UnicodeBlock("MUSICAL_SYMBOLS_SUPPLEMENT", MUSICAL_SYMBOLS_SUPPLEMENT_ID);
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final UnicodeBlock SEAL = new UnicodeBlock("SEAL", SEAL_ID);
 
         /**
@@ -4231,52 +4231,52 @@ public final class UCharacter implements ECharacterCategory, ECharacterDirection
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_AIN = 106;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_BEH = 107;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_FEH = 108;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_HAH = 109;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_HEH = 110;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_KAF = 111;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_MEEM = 112;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_SAD = 113;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_SEEN = 114;
 
         /**
          */
-        @android.annotation.Hide // @hide Hide new API in Android temporarily
+        @android.annotation.FlaggedApi(com.android.icu.Flags.FLAG_ICU_27Q2_API)
         public static final int CROWN_TAH = 115;
 
         /**

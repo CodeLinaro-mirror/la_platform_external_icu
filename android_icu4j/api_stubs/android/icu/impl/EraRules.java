@@ -211,7 +211,6 @@ public class EraRules {
      *
      * @return calendar type ID
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public String getCalendarTypeId() {
         return calTypeId;
     }
@@ -221,7 +220,6 @@ public class EraRules {
      *
      * @return calendar type ID
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public EraRules getInheritEraRules() {
         return inheritEraRules;
     }
@@ -249,7 +247,6 @@ public class EraRules {
      *
      * @return minimum defined era code
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public int getMinEraCode() {
         int minEraCode = minEra;
         if (inheritEraRules != null) {
@@ -264,7 +261,6 @@ public class EraRules {
      * @param eraCode Current era code
      * @return Next era code. If not available, maximum era code is returned.
      */
-    @android.annotation.Hide // @hide Hide new API in Android temporarily
     public int getNextEraCode(int eraCode) {
         int nextEra = eraCode + 1;
         if (nextEra < minEra) {
