@@ -14,7 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-LIBICU_31 { # introduced=31
+LIBICU_31 { # introduced=31 artless
   global:
     u_charAge;
     u_charDigitValue;
@@ -289,7 +289,7 @@ LIBICU_31 { # introduced=31
 };
 
 
-LIBICU_T { # introduced=Tiramisu
+LIBICU_T { # introduced=Tiramisu artless
   global:
     ucol_clone;
     ucol_close;
