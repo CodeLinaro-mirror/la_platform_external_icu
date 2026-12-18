@@ -5084,12 +5084,42 @@ testUBidiGetRunsBufferOverflow (void) {
     UErrorCode status = U_ZERO_ERROR;
     UBiDi* bidi;
     static const int32_t length = 400000000;
+    /* Android-changed: Lightweight check for 32-bit size_t multiplication overflow in
+     * getInitialRunsMemory (follow-up to ICU-23397,
+     * https://github.com/unicode-org/icu/commit/6f0e464): 400,000,000 * sizeof(Run) (12) wraps
+     * modulo 2^32 to ~481.6 MiB on 32-bit platforms if not checked before multiplication.
+     */
+    bidi = ubidi_openSized(0, length, &status);
+    if (bidi != NULL || status != U_MEMORY_ALLOCATION_ERROR) {
+        log_err("ubidi_openSized(0, %d) should have failed with U_MEMORY_ALLOCATION_ERROR, "
+                "got bidi=%p, status=%s\n",
+                (int)length, (void *)bidi, u_errorName(status));
+        ubidi_close(bidi);
+    }
+
+    /* Android-changed: Skip the ~1.6 GiB allocation in quick mode on memory-constrained devices. */
+    if (getTestOption(QUICK_OPTION)) {
+        return;
+    }
+
+    status = U_ZERO_ERROR;
     UChar* text = uprv_malloc(length * sizeof(UChar));
+    if (text == NULL) {
+        log_info("Skipping testUBidiGetRunsBufferOverflow: failed to allocate %d UChars\n",
+                 (int)length);
+        return;
+    }
     for (int32_t i = 0; i < length; ++i) {
         text[i] = i % 2 == 0 ? u'A' : u'א';
     }
     bidi = ubidi_open();
     ubidi_setPara(bidi, text, length, UBIDI_DEFAULT_RTL, NULL, &status);
+    if (status == U_MEMORY_ALLOCATION_ERROR) {
+        log_info("Skipping testUBidiGetRunsBufferOverflow: ubidi_setPara OOM\n");
+        ubidi_close(bidi);
+        uprv_free(text);
+        return;
+    }
     int32_t logicalLimit = 0xBADBEEF;
     UBiDiLevel level = 0xDB;
     ubidi_getLogicalRun(bidi, length / 2, &logicalLimit, &level);
