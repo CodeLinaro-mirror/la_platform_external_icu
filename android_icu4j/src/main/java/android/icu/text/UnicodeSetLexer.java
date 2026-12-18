@@ -453,23 +453,9 @@ class UnicodeSetLexer {
                                 escaped = chars_.isEscaped();
                             }
                         } else {
-                            if (VersionInfo.ICU_VERSION.getMajor() < 81) {
-                                if (PatternProps.isWhiteSpace(next)) {
-                                    // Transitional prohibition of unescaped spaces in string
-                                    // literals (in ICU 78 and earlier, these were ignored; in
-                                    // ICU 81 they will mean themselves).
-                                    throw lexicalError(
-                                            "Unescaped Pattern_White_Space in UnicodeSet string"
-                                                    + " literals is prohibited until ICU 81. "
-                                                    + " Escape U+"
-                                                    + Utility.hex(next)
-                                                    + ".");
-                                }
-                            } else {
-                                throw new IllegalArgumentException(
-                                        "Remove this transitional check, see ICU-23307"
-                                                + " and ICU-TC minutes of 2026-01-16.");
-                            }
+                            // Android-changed: Skip ICU 79-80 transitional error (ICU-23307) and
+                            // adopt ICU 81+ literal Pattern_White_Space behavior directly to avoid
+                            // crashing existing Android apps.
                             escaped = false;
                         }
                         if (!escaped && next == '}') {
