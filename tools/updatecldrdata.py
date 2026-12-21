@@ -109,17 +109,20 @@ def main():
   cldr_to_icu_pom_dir = os.path.join(icu_tools_build_dir, 'cldr', 'cldr-to-icu')
   cldr_tools_pom_dir = os.path.join(cldr_build_dir, 'tools')
   subprocess.check_call([
-     'mvn', 'versions:set-property', '-DgenerateBackupPoms=false',
+     'mvn', 'org.codehaus.mojo:versions-maven-plugin:2.21.0:set-property',
+     '-DgenerateBackupPoms=false',
      '-Dproperty=icu4j.version', '-DnewVersion=' + real_icu_ver,
      '-f', cldr_to_icu_pom_dir
   ])
   subprocess.check_call([
-    'mvn', 'versions:set-property', '-DgenerateBackupPoms=false',
+    'mvn', 'org.codehaus.mojo:versions-maven-plugin:2.21.0:set-property',
+    '-DgenerateBackupPoms=false',
     '-Dproperty=cldr-code.version', '-DnewVersion=' + real_cldr_ver,
     '-f', cldr_to_icu_pom_dir
   ])
   subprocess.check_call([
-    'mvn', 'versions:set-property', '-DgenerateBackupPoms=false',
+    'mvn', 'org.codehaus.mojo:versions-maven-plugin:2.21.0:set-property',
+    '-DgenerateBackupPoms=false',
     '-Dproperty=icu4j.version', '-DnewVersion=' + real_icu_ver,
     '-f', cldr_tools_pom_dir
   ])

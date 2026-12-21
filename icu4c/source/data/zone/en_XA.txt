@@ -286,6 +286,7 @@ en_XA{
         "meta:British"{
             ld{"[Ɓŕîţîšĥ Šûɱɱéŕ Ţîɱé one two three]"}
             lg{"[Ɓŕîţîšĥ Ţîɱé one two]"}
+            ls{"[Ĝŕééñŵîçĥ Ṁéåñ Ţîɱé one two three]"}
         }
         "meta:Brunei"{
             ls{"[Ɓŕûñéî Ţîɱé one two]"}
@@ -475,6 +476,7 @@ en_XA{
         "meta:Irish"{
             ld{"[Îŕîšĥ Šţåñðåŕð Ţîɱé one two three]"}
             lg{"[Îŕîšĥ Ţîɱé one two]"}
+            ls{"[Ĝŕééñŵîçĥ Ṁéåñ Ţîɱé one two three]"}
         }
         "meta:Irkutsk"{
             ld{"[Îŕķûţšķ Šûɱɱéŕ Ţîɱé one two three]"}
