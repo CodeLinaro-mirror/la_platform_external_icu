@@ -897,68 +897,74 @@ StringTest::TestCharString() {
         assertEquals("append(INT32_MAX - len)", U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
         assertEquals("append(INT32_MAX - len) length unchanged", 3, s.length());
 
-        constexpr int32_t kChunkLen = 0x30000000;
-        CharString chunk;
-        char* buf = chunk.getAppendBuffer(kChunkLen, kChunkLen, capacity, errorCode);
-        if (buf != nullptr && errorCode.isSuccess()) {
-            uprv_memset(buf, 'a', kChunkLen);
-            chunk.append(buf, kChunkLen, errorCode);
-            CharString dest;
-            int64_t total = 0;
-            for (int32_t i = 0; i < 3; ++i) {
-                int32_t prevLen = dest.length();
-                dest.append(chunk, errorCode);
-                total += kChunkLen;
-                if (total < INT32_MAX) {
-                    if (errorCode.isFailure()) {
-                        assertEquals("append allocation failure",
-                                     U_MEMORY_ALLOCATION_ERROR, errorCode.reset());
-                        break;
+        // Android-changed: Gate the ~4.25 GiB peak allocation (ICU-23537,
+        // https://github.com/unicode-org/icu/pull/4243) on exhaustive mode so default
+        // quick-mode CTS runs do not OOM low-RAM devices.
+        if (!quick) {
+            constexpr int32_t kChunkLen = 0x30000000;
+            CharString chunk;
+            char* buf = chunk.getAppendBuffer(kChunkLen, kChunkLen, capacity, errorCode);
+            if (buf != nullptr && errorCode.isSuccess()) {
+                uprv_memset(buf, 'a', kChunkLen);
+                chunk.append(buf, kChunkLen, errorCode);
+                CharString dest;
+                int64_t total = 0;
+                for (int32_t i = 0; i < 3; ++i) {
+                    int32_t prevLen = dest.length();
+                    dest.append(chunk, errorCode);
+                    total += kChunkLen;
+                    if (total < INT32_MAX) {
+                        if (errorCode.isFailure()) {
+                            assertEquals("append allocation failure",
+                                         U_MEMORY_ALLOCATION_ERROR, errorCode.reset());
+                            break;
+                        }
+                        assertEquals("dest.length()", static_cast<int32_t>(total), dest.length());
+                    } else {
+                        assertEquals("append overflow", U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
+                        assertEquals("dest.length() unchanged", prevLen, dest.length());
                     }
-                    assertEquals("dest.length()", static_cast<int32_t>(total), dest.length());
-                } else {
-                    assertEquals("append overflow", U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
-                    assertEquals("dest.length() unchanged", prevLen, dest.length());
                 }
-            }
-            if (dest.length() == 2 * kChunkLen) {
-                int32_t remain = (INT32_MAX - 1) - dest.length();
-                dest.append(chunk.data(), remain, errorCode);
-                if (errorCode.isSuccess()) {
-                    assertEquals("dest at max length", INT32_MAX - 1, dest.length());
+                if (dest.length() == 2 * kChunkLen) {
+                    int32_t remain = (INT32_MAX - 1) - dest.length();
+                    dest.append(chunk.data(), remain, errorCode);
+                    if (errorCode.isSuccess()) {
+                        assertEquals("dest at max length", INT32_MAX - 1, dest.length());
 
-                    dest.append('a', errorCode);
-                    assertEquals("append(char) overflow",
-                                 U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
-                    assertEquals("dest.length() after append(char)", INT32_MAX - 1, dest.length());
+                        dest.append('a', errorCode);
+                        assertEquals("append(char) overflow",
+                                     U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
+                        assertEquals("dest.length() after append(char)",
+                                     INT32_MAX - 1, dest.length());
 
-                    dest.append("a", 1, errorCode);
-                    assertEquals("append(char*, 1) overflow",
-                                 U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
-                    assertEquals("dest.length() after append(char*, 1)",
-                                 INT32_MAX - 1, dest.length());
+                        dest.append("a", 1, errorCode);
+                        assertEquals("append(char*, 1) overflow",
+                                     U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
+                        assertEquals("dest.length() after append(char*, 1)",
+                                     INT32_MAX - 1, dest.length());
 
-                    dest.appendInvariantChars(u"a", 1, errorCode);
-                    assertEquals("appendInvariantChars(1) overflow",
-                                 U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
-                    assertEquals("dest.length() after appendInvariantChars(1)",
-                                 INT32_MAX - 1, dest.length());
+                        dest.appendInvariantChars(u"a", 1, errorCode);
+                        assertEquals("appendInvariantChars(1) overflow",
+                                     U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
+                        assertEquals("dest.length() after appendInvariantChars(1)",
+                                     INT32_MAX - 1, dest.length());
 
-                    dest.appendInvariantChars(u"ab", 2, errorCode);
-                    assertEquals("appendInvariantChars(2) overflow",
-                                 U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
-                    assertEquals("dest.length() after appendInvariantChars(2)",
-                                 INT32_MAX - 1, dest.length());
-                } else {
-                    assertEquals("append remain allocation failure",
-                                 U_MEMORY_ALLOCATION_ERROR, errorCode.reset());
+                        dest.appendInvariantChars(u"ab", 2, errorCode);
+                        assertEquals("appendInvariantChars(2) overflow",
+                                     U_ILLEGAL_ARGUMENT_ERROR, errorCode.reset());
+                        assertEquals("dest.length() after appendInvariantChars(2)",
+                                     INT32_MAX - 1, dest.length());
+                    } else {
+                        assertEquals("append remain allocation failure",
+                                     U_MEMORY_ALLOCATION_ERROR, errorCode.reset());
+                    }
                 }
+            } else {
+                // Allocating 768 MiB (kChunkLen) can legitimately fail on 32-bit
+                // platforms or memory-constrained test runners.
+                assertEquals("chunk allocation failure",
+                             U_MEMORY_ALLOCATION_ERROR, errorCode.reset());
             }
-        } else {
-            // Allocating 768 MiB (kChunkLen) can legitimately fail on 32-bit
-            // platforms or memory-constrained test runners.
-            assertEquals("chunk allocation failure",
-                         U_MEMORY_ALLOCATION_ERROR, errorCode.reset());
         }
     }
 }
