@@ -286,6 +286,7 @@ ar_XB{
         "meta:British"{
             ld{"؜‮British‬؜ ؜‮Summer‬؜ ؜‮Time‬؜"}
             lg{"؜‮British‬؜ ؜‮Time‬؜"}
+            ls{"؜‮Greenwich‬؜ ؜‮Mean‬؜ ؜‮Time‬؜"}
         }
         "meta:Brunei"{
             ls{"؜‮Brunei‬؜ ؜‮Time‬؜"}
@@ -475,6 +476,7 @@ ar_XB{
         "meta:Irish"{
             ld{"؜‮Irish‬؜ ؜‮Standard‬؜ ؜‮Time‬؜"}
             lg{"؜‮Irish‬؜ ؜‮Time‬؜"}
+            ls{"؜‮Greenwich‬؜ ؜‮Mean‬؜ ؜‮Time‬؜"}
         }
         "meta:Irkutsk"{
             ld{"؜‮Irkutsk‬؜ ؜‮Summer‬؜ ؜‮Time‬؜"}
