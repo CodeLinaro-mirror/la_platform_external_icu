@@ -4360,6 +4360,21 @@ public class UnicodeSetTest extends CoreTestFmwk {
                     // TODO(egg): Propose making them ill-formed in ICU4J too.
                     new TestCase("[\\x{DBFF}\\x{DFFF}]", "[\\U0010FFFF]"),
                     new TestCase("[\\U0000DBFF\\U0000DFFF]", "[\\U0010FFFF]"),
+                    // Android-added: Android skips the ICU 79-80 transitional error (ICU-23307)
+                    // and adopts ICU 81+ literal Pattern_White_Space behavior in string literals.
+                    new TestCase(
+                            "[ { Z e i c h e n k e t t e } Zeichenmenge ]",
+                            "[Zceg-imn{\\ Z\\ e\\ i\\ c\\ h\\ e\\ n\\ k\\ e\\ t\\ t\\ e\\ }]"),
+                    new TestCase(
+                            "[ { \\x5A e i c h e n k e t t e } \\x5Aeichenmenge ]",
+                            "[Zceg-imn{\\ Z\\ e\\ i\\ c\\ h\\ e\\ n\\ k\\ e\\ t\\ t\\ e\\ }]"),
+                    new TestCase(
+                            "[ { Z e i c h e n k e t t e } [] Zeichenmenge ]",
+                            "[{\\ Z\\ e\\ i\\ c\\ h\\ e\\ n\\ k\\ e\\ t\\ t\\ e\\ }[]Zeichenmenge]"),
+                    new TestCase(
+                            "[ { \\x5A e i c h e n k e t t e } [] \\x5Aeichenmenge ]",
+                            "[{\\ Z\\ e\\ i\\ c\\ h\\ e\\ n\\ k\\ e\\ t\\ t\\ e\\ }[]Zeichenmenge]"),
+                    new TestCase("[{\u200E\u066A}]", "[{\\\u200E\u066A}]"),
                 }) {
             final var set = new UnicodeSet(testCase.expression);
             final String actual = set.toPattern(false);
@@ -4453,25 +4468,9 @@ public class UnicodeSetTest extends CoreTestFmwk {
                         "\\N{ latin small letter a }",
                         "Expected property-query | [, got named-element '\\N{ latin small letter a }' ☞\\N{ latin small letter a }"
                     },
-                    // Well-formed in ICU 78 and earlier (spaces ignored).
-                    // In ICU 81 and later, the spaces will mean spaces.
-                    // Ill-formed in ICU 79 and 80.
-                    {
-                        "[ { Z e i c h e n k e t t e } Zeichenmenge ]",
-                        "Unescaped Pattern_White_Space in UnicodeSet string literals is prohibited until ICU 81.  Escape U+0020. [ { ☜Z e i c h e n k e t t e } Zeichenmenge ]"
-                    },
-                    {
-                        "[ { \\x5A e i c h e n k e t t e } \\x5Aeichenmenge ]",
-                        "Unescaped Pattern_White_Space in UnicodeSet string literals is prohibited until ICU 81.  Escape U+0020. [ { ☜\\x5A e i c h e n k e t t e } \\x5Aeichenmenge ]"
-                    },
-                    {
-                        "[ { Z e i c h e n k e t t e } [] Zeichenmenge ]",
-                        "Unescaped Pattern_White_Space in UnicodeSet string literals is prohibited until ICU 81.  Escape U+0020. [ { ☜Z e i c h e n k e t t e } [] Zeichenmenge ]"
-                    },
-                    {
-                        "[ { \\x5A e i c h e n k e t t e } [] \\x5Aeichenmenge ]",
-                        "Unescaped Pattern_White_Space in UnicodeSet string literals is prohibited until ICU 81.  Escape U+0020. [ { ☜\\x5A e i c h e n k e t t e } [] \\x5Aeichenmenge ]"
-                    },
+                    // Android-removed: Android skips the ICU 79-80 transitional error (ICU-23307)
+                    // and adopts ICU 81+ literal Pattern_White_Space behavior directly (tested in
+                    // TestToPatternOutput above).
                     // ICU-23497 Implicit Directional Marks should not separate UnicodeSet lexical
                     // elements.
                     {
