@@ -4767,6 +4767,17 @@ void UnicodeSetTest::TestToPatternOutput() {
             {uR"([\uDBFF \uDFFF])", uR"([\uDFFF\uDBFF])"},
             // ICU-2906, ICU extension to UnicodeSet.
             {uR"([\uDBFF\uDFFF])", uR"([\U0010FFFF])"},
+            // Android-added: Android skips the ICU 79-80 transitional error (ICU-23307)
+            // and adopts ICU 81+ literal Pattern_White_Space behavior in string literals.
+            {u"[ { Z e i c h e n k e t t e } Zeichenmenge ]",
+             uR"([Zceg-imn{\ Z\ e\ i\ c\ h\ e\ n\ k\ e\ t\ t\ e\ }])"},
+            {uR"([ { \x5A e i c h e n k e t t e } \x5Aeichenmenge ])",
+             uR"([Zceg-imn{\ Z\ e\ i\ c\ h\ e\ n\ k\ e\ t\ t\ e\ }])"},
+            {u"[ { Z e i c h e n k e t t e } [] Zeichenmenge ]",
+             uR"([{\ Z\ e\ i\ c\ h\ e\ n\ k\ e\ t\ t\ e\ }[]Zeichenmenge])"},
+            {uR"([ { \x5A e i c h e n k e t t e } [] \x5Aeichenmenge ])",
+             uR"([{\ Z\ e\ i\ c\ h\ e\ n\ k\ e\ t\ t\ e\ }[]Zeichenmenge])"},
+            {u"[{\u200E\u066A}]", u"[{\\\u200E\u066A}]"},
         }) {
         UErrorCode errorCode = U_ZERO_ERROR;
         const UnicodeSet set(expression, errorCode);
@@ -4836,13 +4847,9 @@ void UnicodeSetTest::TestParseErrors() {
             // This was a well-formed set in ICU 78 and earlier; now it must be enclosed in square
             // brackets.
             uR"(\N{ latin small letter a })",
-            // Well-formed in ICU 78 and earlier (spaces ignored).
-            // In ICU 81 and later, the spaces will mean spaces.
-            // Ill-formed in ICU 79 and 80.
-            u"[ { Z e i c h e n k e t t e } Zeichenmenge ]",
-            uR"([ { \x5A e i c h e n k e t t e } \x5Aeichenmenge ])",
-            u"[ { Z e i c h e n k e t t e } [] Zeichenmenge ]",
-            uR"([ { \x5A e i c h e n k e t t e } [] \x5Aeichenmenge ])",
+            // Android-removed: Android skips the ICU 79-80 transitional error (ICU-23307)
+            // and adopts ICU 81+ literal Pattern_White_Space behavior directly (tested in
+            // TestToPatternOutput above).
             // ICU-23497 Implicit Directional Marks should not separate UnicodeSet lexical elements.
             u"[\\xD\u200EF]",
             u"[\\00\u200E7]",
