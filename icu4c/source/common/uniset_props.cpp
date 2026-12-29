@@ -637,16 +637,9 @@ class UnicodeSet::Lexer {
                         next = chars_.next(charsOptions_, escaped, errorCode);
                     }
                 } else {
-#if U_ICU_VERSION_MAJOR_NUM < 81
-                    if (U_SUCCESS(errorCode) && PatternProps::isWhiteSpace(next)) {
-                        // Transitional prohibition of unescaped spaces in string literals (in
-                        // ICU 78 and earlier, these were ignored; in ICU 81 they will mean
-                        // themselves).
-                        errorCode = UErrorCode::U_ILLEGAL_ARGUMENT_ERROR;
-                    }
-#else
-#error Remove this transitional check, see ICU-23307 and ICU-TC minutes of 2026-01-16.
-#endif
+                    // Android-changed: Skip ICU 79-80 transitional error (ICU-23307) and
+                    // adopt ICU 81+ literal Pattern_White_Space behavior directly to avoid
+                    // crashing existing Android apps.
                     escaped = false;
                 }
                 if (!escaped && next == u'}') {
